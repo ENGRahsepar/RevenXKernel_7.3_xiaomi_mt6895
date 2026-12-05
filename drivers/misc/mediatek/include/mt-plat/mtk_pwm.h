@@ -101,6 +101,16 @@ void mt_pwm_dump_regs(void);
 void mt_pwm_disable(u32 pwm_no, u8 pmic_pad);
 void mt_pwm_clk_sel(u32 pwm_no, bool pmic_pad, u32 clk_src);
 
+void mt_set_pwm_enable_seqmode(void);
+void mt_set_pwm_disable_seqmode(void);
+s32 mt_set_pwm_test_sel(u32 val);
+s32 mt_set_pwm_clk(u32 pwm_no, u32 clksrc, u32 div);
+s32 mt_get_pwm_clk(u32 pwm_no);
+s32 mt_set_pwm_buf0_addr(u32 pwm_no, dma_addr_t addr);
+s32 mt_set_pwm_buf0_size(u32 pwm_no, u16 size);
+s32 mt_get_pwm_send_wavenum(u32 pwm_no);
+bool mtk_pwm_ir_ready(void);
+
 /*----------3dLCM support-----------*/
 void mt_set_pwm_3dlcm_enable(u8 enable);
 /*

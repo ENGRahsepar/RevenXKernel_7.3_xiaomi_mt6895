@@ -270,6 +270,8 @@ soc_temp_lvts.ko
 spi-mt65xx.ko
 spmi-mtk-mpu.ko
 spmi-mtk-pmif.ko
+st21nfc.ko
+st54spi.ko
 sspm_v3.ko
 syscon-reboot-mode.ko
 system_heap.ko

@@ -1,0 +1,5 @@
+# Pinned xaga NFC modules; source remains in the R54-compatible in-tree paths.
+LINUXINCLUDE := -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+
+obj-m += st21nfc/ st54spi.o
+CFLAGS_st54spi.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat

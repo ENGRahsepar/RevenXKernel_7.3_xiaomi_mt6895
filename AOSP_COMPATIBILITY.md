@@ -12,6 +12,8 @@ The compatibility design below is inherited from the RevenX 6.12.119 baseline. E
 
 The same native-firmware, r54 UK 1.38, Vulkan 1.3, camera, guarded AFBC, legacy HWC, and no-MGLRU requirements remain mandatory for 7.3. The 7.3 kernel and 148 in-tree modules now compile successfully; vendor-module, DTB, package, image, and runtime validation remain pending.
 
+Targeted 7.3 builds have now produced `st21nfc.ko`, `st54spi.ko`, `mtk_irtx_pwm.ko`, and the `mtk-pwm.ko` provider. R54 SPI delay behavior and the R54 IR character-device ABI are preserved. This is compile/modpost evidence only; NFC, secure-element, IR transmit, and Android service behavior still require device validation.
+
 ## Native xaga compatibility changes
 
 ### Android init
@@ -83,6 +85,8 @@ A local no-flash rehearsal successfully repacked Infinity's actual boot, vendor_
 - **GPUEB/SSPM:** verify native firmware probe, IPI, shared-memory, suspend/resume, and frequency behavior.
 - **Camera:** verify preview, video, all sensor variants, and restored MiuiCamera behavior.
 - **Graphics:** verify stable HWC frame takeover, AFBC/video layers, EGL, Vulkan 1.3, and actual 3D rendering.
+- **Panel modes:** verify every advertised refresh rate, including 144 Hz, plus dynamic refresh switching, brightness, doze/AOD, and suspend/resume.
+- **Consumer I/O:** verify the IR blaster, NFC, 3.5 mm headset audio and jack detection, touch, haptics, buttons, LEDs, and accessory detection against working R54 interfaces and userspace behavior.
 
 ## Controlled validation sequence
 
@@ -90,8 +94,9 @@ A local no-flash rehearsal successfully repacked Infinity's actual boot, vendor_
 2. Test recovery first: kernel start, UFS, first-stage mounts, module errors, L16 panel, backlight, and touch.
 3. Test normal vanilla RevenX only after the required source corrections are built and reviewed.
 4. Collect kernel and Android logs before changing anything else. Check init scripts, GPUEB/VCP/SSPM, HRT translation, HWC/SurfaceFlinger, Mali, charging, touch, camera, and IMS.
-5. Test EGL/Vulkan, suspend/resume, screen off/on, refresh, charging, and recovery reboot.
-6. Address PQ or DisplayFeature only from captured failures and focused source evidence.
-7. Keep any future BakaSU/SUSFS/LXC/NoMount variant separate from this vanilla path.
+5. Test EGL/Vulkan, suspend/resume, screen off/on, every panel refresh mode including 144 Hz, charging, and recovery reboot.
+6. Test the IR blaster, NFC, 3.5 mm headset output/input and jack events, touch, haptics, buttons, LEDs, and accessories; collect read-only evidence before changing drivers or userspace.
+7. Address PQ or DisplayFeature only from captured failures and focused source evidence.
+8. Keep any future BakaSU/SUSFS/LXC/NoMount variant separate from this vanilla path.
 
 Successful compilation and local repacking are not proof of device boot or hardware compatibility. No OTA or validated release is published by this process.

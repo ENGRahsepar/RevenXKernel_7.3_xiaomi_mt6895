@@ -5,7 +5,7 @@ RevenX is an independent kernel project for the Xiaomi Redmi Note 11T Pro / POCO
 ## Current source
 
 - Target kernel: **7.3.0**, Google `android18-7.3`
-- Branch: **`revenx-android18-7.3`**
+- Active independent repository: **`ENGRahsepar/RevenXKernel_7.3_xiaomi_mt6895`**, default branch **`main`**
 - Original device baseline: **5.10.274 R54**, commit `9598a04349e6`
 - API reference only, **unbooted**: RevenX **6.12.119**, commit `47607b7e017e`
 - Android 6.12.119 archive base: `073252999717`
@@ -54,6 +54,10 @@ Established for 7.3 on 2026-12-05:
 - Fresh xaga configuration with MGLRU and VNL serial-debug options disabled
 - Kernel and 148 in-tree modules compiled with `JOBS=8`
 - `7.3.0-RevenX` `Image.gz` (17,381,453 bytes) and `Module.symvers` generated successfully
+- Pinned NFC `st21nfc.ko` and `st54spi.ko` built successfully with R54 userspace-requested SPI timing preserved through the 7.3 `spi_delay` API
+- R54-compatible `mtk_irtx_pwm.ko` and its `mtk-pwm.ko` provider built and passed modpost with the real PWM symbols
+
+NFC and IR compilation does not prove userspace probing, SPI/PWM operation, or Android ConsumerIR/NFC functionality. The remaining vendor-module build and device validation are still in progress.
 
 Inherited from the 6.12 baseline, but **not yet established for 7.3**:
 

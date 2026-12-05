@@ -1,6 +1,7 @@
 # RevenX Android 18 / 7.3 port instructions
 
 - Use `JOBS=8` for kernel and vendor-module builds.
+- Legacy vendor `missing-prototypes` diagnostics may remain visible but non-fatal. Do not disable unrelated compiler diagnostics or treat those warnings as proof of API correctness.
 - Keep the vanilla `VNL` variant separate from rooted and `BOOT_DEBUG=1` variants.
 - Do not enable or reintroduce MGLRU; keep its Android vendor-hook exports disabled as in the stable RevenX baseline.
 - Preserve r54 UK 1.38 and Vulkan 1.3 userspace compatibility.
@@ -14,3 +15,5 @@
 - Keep the existing AnyKernel3 layout. Do not flash packages, change device partitions/properties/services/SELinux, or publish releases without explicit user confirmation.
 - Device evidence collection must remain read-only. A successful build or local image rehearsal is not proof of device boot or hardware compatibility.
 - Keep changes narrow and documented. Update `README.md`, `UPSTREAM.md`, `PORTING.md`, `AOSP_COMPATIBILITY.md`, this file, and the corresponding builder documentation whenever behavior or validation status changes.
+- Include device-specific drivers in every inventory audit: NFC, IR blaster, 3.5 mm headset/accessory detection, all panel refresh modes, touch, haptics, LEDs, and accessories. A Kconfig symbol or existing DT node is not evidence that the module is built or packaged.
+- Pinned vendor modules may use repository-relative source links when the builder dereferences them with `cp -aL`; do not restore the entire legacy `drivers/misc/mediatek` parent Makefile or create duplicate source copies just to add one small driver. Verify every external symbol provider with modpost.

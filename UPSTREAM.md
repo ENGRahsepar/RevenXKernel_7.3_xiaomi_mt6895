@@ -3,7 +3,7 @@
 ## Current update target
 
 - RevenX target series: **Linux 7.3.0**, Android 18 common kernel
-- Branch: **`revenx-android18-7.3`**
+- Active independent repository: **`ENGRahsepar/RevenXKernel_7.3_xiaomi_mt6895`**, default branch **`main`**
 - Google branch: **`android18-7.3`**
 - Google branch head inspected on 2026-12-04: `b43d5bddbd59ec6569281ee449aad6478dc33c90`
 - Source archive: `https://android.googlesource.com/kernel/common/+archive/refs/heads/android18-7.3.tar.gz`
@@ -29,6 +29,8 @@ The Android 7.3 import has the Android 6.12.119 import as its parent. This provi
 - RGB888 AFBC legacy-pitch correction: `4bf51f0c4bd7`
 
 The 7.3 branch retains the 5.10 ancestry and merges the Android upstream delta using exact archive bases. The working 5.10.274/R54 tree is authoritative for hardware behavior and userspace ABI. The unbooted 6.12 tree is used only for API adaptation guidance; its display, GPU, HWC, firmware, and module behavior must not be treated as validated or automatically preferred over the working 5.10 implementation.
+
+For smaller device interfaces, the same rule applies. The R54 `mt_irtx` character-device driver was restored instead of keeping the incompatible RC-core replacement, and stock `st21nfc`/`st54spi` outputs were restored with R54's SPI delay semantics. These are pinned vendor modules, not a restoration of the entire legacy MediaTek parent Makefile.
 
 ## Porting references
 

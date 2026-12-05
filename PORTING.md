@@ -19,6 +19,23 @@ Before display/GPU validation, compare and selectively port the working 5.10 imp
 
 Do not debug Android/zygote failures by changing unrelated userspace or security settings. Establish kernel/display evidence first and keep VNL unchanged. The working 5.10 R54 commits after `03889a9b047f` require explicit review; they were not validated by the unbooted 6.12 tree and must not be assumed present.
 
+### Corrective work derived from the 5.10 audits
+
+- [x] Restore `clk-mt6895-mfgcfg.o` in the active clock Kbuild and `clk-mt6895-mfgcfg.ko` in `modules.xaga`.
+- [x] Restore coherent GPUEB/PMA `no-map` reservations and R54 PMA sizes with the active dashed properties.
+- [x] Add the explicit `gpueb.ko` → `mtk_gpueb.ko` builder alias.
+- [x] Restore pinned `st21nfc.ko` and `st54spi.ko`, preserve R54 SPI delay behavior with the 7.3 `spi_delay` API, and verify both modules with a targeted JOBS=8 build.
+- [x] Restore the R54 `mt_irtx` character-device implementation and stock `mtk_irtx_pwm.ko`, add the missing public PWM declarations, and pass targeted modpost with the real `mtk-pwm.ko` provider symbols.
+- [ ] Validate NFC, secure-element, IR transmit, and their Android services on device; targeted compilation does not establish probing or runtime behavior.
+- [ ] Restore `ccci_md_clk`, `ccci_rtc`, `ccci_fsm_scp`, and `mac80211` to the staged inventory with complete dependencies.
+- [ ] Preserve stock `wmt_chrdev_wifi.ko` and `gps_drv.ko` filenames and RC-managed BT/WLAN/GPS load ordering; make unresolved first-stage seeds fatal.
+- [ ] Rebaseline modem, gen4m, conninfra, and BT sources from working 5.10 instead of accepting the larger unbooted 6.12 stacks.
+- [ ] Restore R54 Mali PM/core-mask/CSG behavior and make the Arm-devfreq versus MTK DVFS policy path coherent.
+- [ ] Remove the unvalidated synthetic boot-mode, LK framebuffer remapping, and first-enable experiments from the first display candidate.
+- [ ] Restore sensor FOD/AOD/NONUI wakeups, READY recovery, and stock BT built-in configuration.
+- [ ] Complete cfg80211 `wireless_dev`, `radio_idx`, ROC `rx_addr`, radar link ID, and caller-owned 64-bit control-port cookie migration.
+- [ ] Validate the effective DTB, all module aliases/dependencies, and actual package contents before any device test.
+
 The build worktree is `/home/akali/Documents/RevenX-android18-7.3`. Linux 7.3 Kbuild rejects paths containing spaces, so the original `Default Project` worktree path could not be used. The original 5.10 source remains in place and clean.
 
 ## Phase 0 — source integration
@@ -74,6 +91,7 @@ Gate: kernel and DTB build cleanly, UFS/PMIC/SCPSYS/mailbox/SCMI/DSI sources hav
 - [ ] Audio: deferred ASoC card instantiation, TFA98xx control creation, routing, microphone/MTKAIF lifetime.
 - [ ] Camera/VCP: bounded GCE waits, native sensor set, request-format preservation, CCD session IOVA, codec buffer semantics, and PDAF paths.
 - [ ] Charging, USB, modem/IMS, Bluetooth, sensors, and xaga/xagapro variants.
+- [ ] Consumer/device-specific I/O: IR blaster, NFC, 3.5 mm headset/headphone jack detection and audio routing, 144 Hz and every advertised panel mode, touch, haptics, buttons, LEDs, and accessory detection. Compare each effective driver, DT node, firmware/interface, and userspace-visible name with working R54 rather than assuming the larger platform modules cover them.
 
 Apply fixes only after source evidence or captured failures justify them. Mainline Panthor changes are not interchangeable with RevenX's Mali-r54/kbase stack.
 
@@ -86,6 +104,6 @@ Apply fixes only after source evidence or captured failures justify them. Mainli
 - [ ] Run the no-flash Infinity boot, vendor_boot, vendor_dlkm, DTBO, and identity rehearsal.
 - [ ] Inspect archive contents, hashes, module counts, vermagic, and VNL security flags.
 - [ ] Flash only after explicit user confirmation, verified backups, and a rollback path; test recovery before normal Android.
-- [ ] Collect read-only device evidence and validate display, GPU, touch, camera, charging, audio, connectivity, IMS, suspend/resume, and recovery.
+- [ ] Collect read-only device evidence and validate display (including 144 Hz), GPU, touch, camera, charging, speaker/3.5 mm headset audio, IR blaster, NFC, connectivity, IMS, sensors, suspend/resume, and recovery. Compilation alone cannot establish a bug-free or fully working kernel.
 
 Rooted, LXC/NoMount, and debug-permissive variants remain separate from the initial VNL candidate.

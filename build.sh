@@ -42,7 +42,9 @@ case "${1:-all}" in
         mkdir -p "$MODULES_OUT"
         if [[ ! -f "$MODULES_OUT/.auto.conf" ]] || \
             ! cmp -s "$KERNEL_OUT/include/config/auto.conf" "$MODULES_OUT/.auto.conf"; then
-            make "${args[@]}" -j"$JOBS" M="$MODULES_OUT" clean
+            if [[ -e "$MODULES_OUT/Kbuild" || -e "$MODULES_OUT/Makefile" ]]; then
+                make "${args[@]}" -j"$JOBS" M="$MODULES_OUT" clean
+            fi
         fi
         cp -aL "$MODULES_SRC/." "$MODULES_OUT/"
         cp "$KERNEL_OUT/include/config/auto.conf" "$MODULES_OUT/.auto.conf"

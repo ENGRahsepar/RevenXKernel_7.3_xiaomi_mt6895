@@ -58,7 +58,8 @@ Established for 7.3 through 2026-12-06:
 - `dtbs-006.log` generated the 403,910-byte `xaga.dtb` with all 25 R54 unused-power-domain nodes. Its SHA-256 is `ecff4971dd5e0bd825c757f6590ff81541113e239ae8b8b584c8ef1893760d10`; DTS warning classes and counts are unchanged from `dtbs-005.log` and remain visible for review.
 - `validate-009.log` created `RevenX-7.3.0-VNL-AnyKernel3.zip` and passed normal and recovery symbol/order checks with 362 and 356 modules respectively, each with zero errors. Stock-normal coverage passed for all 174 stock entries, including the 14 audited normal-first-stage supplements.
 - The ZIP passes integrity testing and the local Infinity boot/vendor_boot/vendor_dlkm rehearsal. The package contains 215 vendor_boot and 156 vendor_dlkm module files with no physical overlap. DTB, kernel, and native firmware payloads were verified without writing device images or partitions.
-- Candidate ZIP SHA-256: `618b0accfd3294340e5b8debe519130589b4c3498a1a929bc4a1260eb09d6dc6`.
+- A separate `out-clean-validate010` build reproduced every gate from a fresh output directory. Its module-clean rule now skips `make clean` until an external Kbuild/Makefile exists; `KBUILD_MODPOST_WARN=1` was used only to create the initial cross-symbol metadata, and all final clean-build/modpost/package steps ran without it.
+- Clean-output candidate ZIP SHA-256: `810d0257fb58bbb896bb99bf0d16a48939f3720d32a697e603c524f4b7b7f468`.
 
 These are build, dependency, package, and local-image results only. No 7.3 device has been flashed or booted. They do not establish display/GPU operation, normal non-stagger direct-coupled camera behavior, RPMB I/O, CQDMA binding, or any other hardware compatibility. The restored CQDMA module retains R54's `mediatek,mt6765-cqdma` match, which does not bind the xaga `mediatek,cqdma` node; no unproven match-table change is hidden by the package checks.
 

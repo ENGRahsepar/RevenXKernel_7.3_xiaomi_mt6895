@@ -544,6 +544,8 @@ struct mtk_fine_integ_line {
 #ifdef __XIAOMI_CAMERA__
 #define VIDIOC_XIAOMI_S_ENABLE_SEAMLESS_SWITCH \
 	_IOW('M', BASE_VIDIOC_PRIVATE + 300, __u32)
+#define VIDIOC_XIAOMI_S_LOCK_SETTING_WORK_QUEUE \
+	_IOW('M', BASE_VIDIOC_PRIVATE + 301, __u32)
 #endif
 
 #endif

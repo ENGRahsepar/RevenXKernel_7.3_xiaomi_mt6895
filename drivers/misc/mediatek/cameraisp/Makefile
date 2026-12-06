@@ -14,6 +14,13 @@
 
 $(info "enter cameraisp makefile")
 
+subdir-ccflags-y += -I$(srctree)/include/mediatek
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/trusted_mem
+subdir-ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect
+subdir-ccflags-y += -I$(src)/src/isp_6s/pkvm
+# Keep legacy vendor prototype diagnostics visible without blocking the port.
+subdir-ccflags-y += -Wno-error=missing-prototypes
+
 obj-$(CONFIG_MTK_CAMERA_ISP_SUPPORT) += dip/
 obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += src/
 #obj-y += owe/

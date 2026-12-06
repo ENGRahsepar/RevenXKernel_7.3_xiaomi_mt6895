@@ -152,6 +152,39 @@ void ipi_monitor_dump(struct mtk_ipi_device *ipidev)
 }
 EXPORT_SYMBOL(ipi_monitor_dump);
 
+void mtk_ipi_device_unregister(struct mtk_ipi_device *ipidev)
+{
+	unsigned int index, chan_count;
+	struct mtk_rpmsg_device *mtk_rpdev = ipidev->mrpdev;
+
+	if (!ipidev->table && !mtk_rpdev)
+		return;
+
+	ipidev->ipi_inited = 0;
+	if (ipidev->mbdev && ipidev->mbdev->ipi_priv == ipidev) {
+		ipidev->mbdev->ipi_cb = NULL;
+		ipidev->mbdev->ipi_timeout_cb = NULL;
+		ipidev->mbdev->ipi_priv = NULL;
+	}
+
+	if (ipidev->table) {
+		chan_count = mtk_rpdev ? mtk_rpdev->rpdev.src : 0;
+		for (index = 0; index < chan_count; index++) {
+			if (ipidev->table[index].ept)
+				rpmsg_destroy_ept(ipidev->table[index].ept);
+			kfree(ipidev->table[index].rpchan);
+		}
+		kfree(ipidev->table);
+		ipidev->table = NULL;
+	}
+
+	if (mtk_rpdev) {
+		mtk_rpmsg_destroy_device(mtk_rpdev);
+		ipidev->mrpdev = NULL;
+	}
+}
+EXPORT_SYMBOL(mtk_ipi_device_unregister);
+
 int mtk_ipi_device_register(struct mtk_ipi_device *ipidev,
 		struct platform_device *pdev, struct mtk_mbox_device *mbox,
 		unsigned int ipi_chan_count)
@@ -194,13 +227,16 @@ int mtk_ipi_device_register(struct mtk_ipi_device *ipidev,
 		sizeof(struct mtk_ipi_chan_table), GFP_KERNEL);
 	if (!ipi_chan_table)
 		return -ENOMEM;
+	ipidev->table = ipi_chan_table;
 
 	mtk_rpdev = mtk_rpmsg_create_device(pdev, mbox, ipi_chan_count);
 	if (!mtk_rpdev) {
 		pr_err("%s create mtk rpmsg device fail.\n", ipidev->name);
 		kfree(ipi_chan_table);
+		ipidev->table = NULL;
 		return IPI_RPMSG_ERR;
 	}
+	ipidev->mrpdev = mtk_rpdev;
 
 	for (index = 0; index < ipi_chan_count; index++) {
 		snprintf(chan_name, RPMSG_NAME_SIZE, "%s_ipi#%d",
@@ -248,8 +284,6 @@ int mtk_ipi_device_register(struct mtk_ipi_device *ipidev,
 	mbox->ipi_cb = ipi_isr_cb;
 	mbox->ipi_timeout_cb = ipi_isr_timeout_cb;
 	mbox->ipi_priv = (void *)ipidev;
-	ipidev->mrpdev = mtk_rpdev;
-	ipidev->table = ipi_chan_table;
 	ipidev->mbdev = mbox;
 	smp_store_release(&ipidev->ipi_inited, 1);
 
@@ -258,16 +292,7 @@ int mtk_ipi_device_register(struct mtk_ipi_device *ipidev,
 	return IPI_ACTION_DONE;
 
 unwind_channels:
-	/* Zeroed entries also cover the current channel when endpoint creation
-	 * failed. Device-model ownership is balanced after endpoint references.
-	 */
-	for (index = 0; index < ipi_chan_count; index++) {
-		if (ipi_chan_table[index].ept)
-			rpmsg_destroy_ept(ipi_chan_table[index].ept);
-		kfree(ipi_chan_table[index].rpchan);
-	}
-	mtk_rpmsg_destroy_device(mtk_rpdev);
-	kfree(ipi_chan_table);
+	mtk_ipi_device_unregister(ipidev);
 	return ret;
 }
 EXPORT_SYMBOL(mtk_ipi_device_register);

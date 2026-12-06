@@ -1435,7 +1435,6 @@ static int lcm_probe(struct mipi_dsi_device *dsi)
 	struct lcm *ctx;
 	struct device_node *backlight;
 	int ret;
-	bool lk_panel_prepared;
 	pr_info("l16_42_02_0a_dsc_vdo %s+\n", __func__);
 	dsi_node = of_get_parent(dev->of_node);
 	if (dsi_node) {
@@ -1461,7 +1460,7 @@ static int lcm_probe(struct mipi_dsi_device *dsi)
 	dsi->lanes = 4;
 	dsi->format = MIPI_DSI_FMT_RGB888;
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE
-			 |MIPI_DSI_MODE_LPM;
+			 |MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET;
 	backlight = of_parse_phandle(dev->of_node, "backlight", 0);
 	if (backlight) {
 		ctx->backlight = of_find_backlight_by_node(backlight);
@@ -1493,14 +1492,9 @@ static int lcm_probe(struct mipi_dsi_device *dsi)
 	ret = lcm_panel_vddi_regulator_init(dev);
 	if (ret)
 		return ret;
-	ret = regulator_is_enabled(disp_vddi);
-	if (ret < 0)
-		return ret;
-	lk_panel_prepared = ret > 0;
 	ret = lcm_panel_vddi_enable(dev);
 	if (ret < 0)
 		return ret;
-	dev_info(dev, "LK panel state retained: %d\n", lk_panel_prepared);
 	ext_params.err_flag_irq_gpio = of_get_named_gpio(
 		dev->of_node, "mi,esd-err-irq-gpio", 0);
 	/* Preserve this Xiaomi binding's raw second GPIO cell when present. */
@@ -1526,13 +1520,12 @@ static int lcm_probe(struct mipi_dsi_device *dsi)
 	ext_params_120hz.err_flag_irq_flags = ext_params.err_flag_irq_flags;
 	ext_params_144hz.err_flag_irq_gpio = ext_params.err_flag_irq_gpio;
 	ext_params_144hz.err_flag_irq_flags = ext_params.err_flag_irq_flags;
-	ctx->prepared = lk_panel_prepared;
-	ctx->enabled = lk_panel_prepared;
+	ctx->prepared = true;
+	ctx->enabled = true;
 	ctx->hbm_enabled = false;
 	ctx->panel_info = panel_name;
 	ctx->dynamic_fps = 60;
 	ctx->max_brightness_clone = MAX_BRIGHTNESS_CLONE;
-	drm_panel_init(&ctx->panel, dev, &lcm_drm_funcs, DRM_MODE_CONNECTOR_DSI);
 	ctx->panel.dev = dev;
 	ctx->panel.funcs = &lcm_drm_funcs;
 	drm_panel_add(&ctx->panel);

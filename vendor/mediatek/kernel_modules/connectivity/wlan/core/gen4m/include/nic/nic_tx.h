@@ -920,7 +920,9 @@ struct MSDU_INFO {
 	uint32_t u4MgmtLength;
 	u_int8_t fgMgmtForceAutoRate;
 
-#if CFG_SUPPORT_TX_MGMT_USE_DATAQ
+#if (CFG_SUPPORT_TX_MGMT_USE_DATAQ == 1) || \
+	((KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE) && \
+	 (CFG_SUPPORT_CONTROL_PORT_OVER_NL80211 == 1))
 	uint64_t u8Cookie;
 #endif
 

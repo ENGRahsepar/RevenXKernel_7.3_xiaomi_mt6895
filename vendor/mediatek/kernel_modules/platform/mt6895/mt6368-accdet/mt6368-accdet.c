@@ -30,6 +30,8 @@
 #include <linux/mfd/mt6397/core.h>
 #include "mt6368-accdet.h"
 #include "mt6368.h"
+#include "drivers/misc/mediatek/typec/tcpc/inc/tcpci_core.h"
+#include "drivers/misc/mediatek/typec/tcpc/inc/tcpm.h"
 /* grobal variable definitions */
 #define REGISTER_VAL(x)	(x - 1)
 #define HAS_CAP(_c, _x)	(((_c) & (_x)) == (_x))
@@ -62,6 +64,25 @@
 #define EINT_PLUG_OUT			(0)
 #define EINT_PLUG_IN			(1)
 #define EINT_MOISTURE_DETECTED	(2)
+
+/* Audio Start */
+#define MEDIA_PREVIOUS_SCAN_CODE 257
+#define MEDIA_NEXT_SCAN_CODE 258
+/* Audio End */
+
+#if defined(CONFIG_TARGET_PRODUCT_PEARL) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+#define USB_3_5_UNSUPPORT 1
+#endif
+
+#ifdef USB_3_5_UNSUPPORT
+struct snd_soc_jack g_usb_3_5_jack;
+struct usb_priv *g_usbc_priv = NULL;
+struct usb_priv {
+	struct device *dev;
+	struct notifier_block psy_nb;
+	struct tcpc_device *tcpc_dev;
+};
+#endif
 
 struct mt63xx_accdet_data {
 	struct snd_soc_jack jack;
@@ -190,6 +211,83 @@ static void recover_moisture_setting(u32 moistureID);
 static void send_status_event(u32 cable_type, u32 status);
 
 /* global function declaration */
+
+#ifdef USB_3_5_UNSUPPORT
+static int analog_usb_typec_event_changed(struct notifier_block *nb,
+					unsigned long evt, void *ptr)
+{
+	int ret = 0;
+	struct tcp_notify *noti = ptr;
+	struct usb_priv *usbc_priv = container_of(nb, struct usb_priv, psy_nb);
+
+	if (NULL == noti) {
+		pr_err("%s:data is NULL. \n", __func__);
+		return 0;
+	}
+
+	if (!usbc_priv || (usbc_priv != g_usbc_priv))
+		return -EINVAL;
+
+	pr_info("%s:USB change event received, evt %ld, expected %d, ole state %d, new state %d\n",
+		__func__, evt, TCP_NOTIFY_TYPEC_STATE, noti->typec_state.old_state, noti->typec_state.new_state);
+	switch (evt) {
+	case TCP_NOTIFY_TYPEC_STATE:
+		if (noti->typec_state.old_state == TYPEC_UNATTACHED &&
+			noti->typec_state.new_state == TYPEC_ATTACHED_AUDIO) {
+			/* Audio Plug in */
+			snd_soc_jack_report(&g_usb_3_5_jack, (SND_JACK_HEADSET | SND_JACK_VIDEOOUT),
+			(SND_JACK_HEADSET | SND_JACK_VIDEOOUT));
+		} else if (noti->typec_state.old_state == TYPEC_ATTACHED_AUDIO &&
+			noti->typec_state.new_state == TYPEC_UNATTACHED) {
+			/* Audio Plug out */
+			snd_soc_jack_report(&g_usb_3_5_jack, 0, (SND_JACK_HEADSET | SND_JACK_VIDEOOUT));
+		}
+		break;
+	}
+
+	return ret;
+}
+
+static int analog_usb_typec_event_setup(struct platform_device *platform_device)
+{
+	int rc = 0;
+
+	if (NULL != g_usbc_priv) {
+		pr_info("%s: had done! \n", __func__);
+		return 0;
+	}
+
+	g_usbc_priv = devm_kzalloc(&platform_device->dev, sizeof(*g_usbc_priv),
+				GFP_KERNEL);
+	if (!g_usbc_priv)
+		return -ENOMEM;
+
+	g_usbc_priv->dev = &platform_device->dev;
+
+	g_usbc_priv->tcpc_dev = tcpc_dev_get_by_name("type_c_port0");
+	if (!g_usbc_priv->tcpc_dev) {
+		rc = -EPROBE_DEFER;
+		pr_err("%s get tcpc device type_c_port0 fail \n", __func__);
+		goto err_data;
+	}
+
+	/* register tcpc_event */
+	g_usbc_priv->psy_nb.notifier_call = analog_usb_typec_event_changed;
+	g_usbc_priv->psy_nb.priority = 0;
+	rc = register_tcp_dev_notifier(g_usbc_priv->tcpc_dev, &g_usbc_priv->psy_nb, TCP_NOTIFY_TYPE_USB);
+	if (rc)
+	{
+		pr_err("%s: register_tcp_dev_notifier failed\n", __func__);
+	}
+
+	return 0;
+
+err_data:
+	devm_kfree(&platform_device->dev, g_usbc_priv);
+	return rc;
+}
+#endif // USB_3_5_UNSUPPORT
+
 inline u32 accdet_read(u32 addr)
 {
 	u32 val = 0;
@@ -704,10 +802,14 @@ static u32 accdet_get_auxadc(void)
 		}
 	}
 
-	pr_info("%s() vol_val:%d mv!\n", __func__, vol);
+	pr_info("%s() vol_val:%d offset:%d real vol:%d mv!\n", __func__, vol,
+		accdet->auxadc_offset,
+		(vol < accdet->auxadc_offset) ? 0 : (vol-accdet->auxadc_offset));
 
-	if (vol < 0)
+	if (vol < accdet->auxadc_offset)
 		vol = 0;
+	else
+		vol -= accdet->auxadc_offset;
 
 	return vol;
 }
@@ -3010,6 +3112,16 @@ int mt6368_accdet_init(struct snd_soc_component *component,
 {
 	int ret;
 
+#ifdef USB_3_5_UNSUPPORT
+	ret = snd_soc_card_jack_new(card,
+					"USB_3_5 Jack",
+					(SND_JACK_VIDEOOUT | SND_JACK_HEADSET),
+					&g_usb_3_5_jack);
+	if (ret) {
+		pr_err("USB_3_5 Jack create failed");
+	}
+#endif
+
 	/* Enable Headset and 4 Buttons Jack detection */
 	ret = snd_soc_card_jack_new(card,
 				    "Headset Jack",
@@ -3023,9 +3135,9 @@ int mt6368_accdet_init(struct snd_soc_component *component,
 	}
 
 	accdet->jack.jack->input_dev->id.bustype = BUS_HOST;
-	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
-	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_1, KEY_VOLUMEDOWN);
-	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
+	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_0, KEY_MEDIA);
+	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_1, MEDIA_NEXT_SCAN_CODE);
+	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_2, MEDIA_PREVIOUS_SCAN_CODE);
 	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_3, KEY_VOICECOMMAND);
 
 	snd_soc_component_set_jack(component, &accdet->jack, NULL);
@@ -3262,6 +3374,13 @@ static int accdet_probe(struct platform_device *pdev)
 	atomic_set(&accdet_first, 1);
 	mod_timer(&accdet_init_timer, (jiffies + ACCDET_INIT_WAIT_TIMER));
 
+#ifdef USB_3_5_UNSUPPORT
+	ret = analog_usb_typec_event_setup(pdev);
+	if (ret) {
+		pr_notice("%s analog usb typeC event setup fail.ret:%d\n", __func__, ret);
+	}
+#endif
+
 	// Mark variables as used to prevent warnings
 	(void)res;
 
@@ -3361,3 +3480,4 @@ module_exit(accdet_soc_exit);
 MODULE_DESCRIPTION("MT6368 ALSA SoC accdet driver");
 MODULE_AUTHOR("Argus Lin <argus.lin@mediatek.com>");
 MODULE_LICENSE("GPL v2");
+MODULE_IMPORT_NS("IIO_CONSUMER");

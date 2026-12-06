@@ -4207,7 +4207,7 @@ void scanLogEssResult(struct ADAPTER *prAdapter)
 					"%s", strbuf);
 			}
 		}
-		kalStrnCpy(ssid, prEssResult[u4Index].aucSSID, sizeof(ssid));
+		kalMemCopy(ssid, prEssResult[u4Index].aucSSID, PARAM_MAX_LEN_SSID);
 		ssid[sizeof(ssid) - 1] = '\0';
 		pos += kalSnprintf(pos, end - pos, " %s;", ssid);
 	}
@@ -4961,8 +4961,8 @@ void scanReqLog(struct CMD_SCAN_REQ_V2 *prCmdScanReq)
 			for (j = 0; j < snum[i]; ++j) {
 				char ssid[PARAM_MAX_LEN_SSID + 1] = {0};
 
-				kalStrnCpy(ssid,
-					slist[i][j].aucSsid, sizeof(ssid));
+				kalMemCopy(ssid, slist[i][j].aucSsid,
+					PARAM_MAX_LEN_SSID);
 				ssid[sizeof(ssid) - 1] = '\0';
 				pos += kalSnprintf(pos, end - pos, " %s", ssid);
 			}

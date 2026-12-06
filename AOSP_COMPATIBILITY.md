@@ -10,9 +10,9 @@ This document describes source and local-image validation only. RevenX has not y
 
 The compatibility design below is inherited from the RevenX 6.12.119 baseline. Every reference to completed builds, 316 modules, module counts, symbol checks, DTBO merging, and local image rehearsal is **historical 6.12 build evidence**, not a 7.3 validation result. The 6.12 tree itself is unbooted and has known display/GPU failures and repeated Android userspace restarts; it is not a hardware-behavior reference. The working 5.10.274/R54 implementation is authoritative for hardware and userspace compatibility. These checks must be repeated after the Android 7.3 source merge and driver adaptation. No 7.3 device boot or runtime compatibility is claimed.
 
-The same native-firmware, r54 UK 1.38, Vulkan 1.3, camera, guarded AFBC, legacy HWC, and no-MGLRU requirements remain mandatory for 7.3. The 7.3 kernel and 148 in-tree modules now compile successfully; vendor-module, DTB, package, image, and runtime validation remain pending.
+The same native-firmware, r54 UK 1.38, Vulkan 1.3, camera, guarded AFBC, legacy HWC, and no-MGLRU requirements remain mandatory for 7.3. `kernel-009.log` rebuilt the 7.3 kernel and 148 in-tree modules with a fresh xaga configuration, no duplicate in-tree clock/pinctrl providers, and Arm `MALI_DEVFREQ` disabled. Full vendor modpost, DTB, package, image, and runtime validation remain pending.
 
-Targeted 7.3 builds have now produced `st21nfc.ko`, `st54spi.ko`, `mtk_irtx_pwm.ko`, and the `mtk-pwm.ko` provider. R54 SPI delay behavior and the R54 IR character-device ABI are preserved. This is compile/modpost evidence only; NFC, secure-element, IR transmit, and Android service behavior still require device validation.
+Targeted 7.3 builds have produced `st21nfc.ko`, `st54spi.ko`, `mtk_irtx_pwm.ko`, and the singular `mtk-pwm.ko` provider. R54 SPI delay behavior and the R54 IR character-device ABI are preserved. Gen4m and Mali composite modules linked in `vendor-modules-084.log`; camera EEPROM/sensor and hardware-codec corrective sources also compiled. `vendor-modules-085.log` reached final modpost but still requires namespace and undefined-symbol corrections. This is compile/link evidence only; NFC, secure-element, IR transmit, WLAN, GPU, camera, codec, and Android service behavior still require device validation.
 
 ## Native xaga compatibility changes
 
@@ -26,7 +26,7 @@ Infinity X supplies native xaga GPUEB firmware, not KuruKurunel's Aristotle A16 
 
 The native profile retains the firmware-paired `0x1000` GPUFREQ region and `0x180000` log region, with `gpueb_mem_addr = 0x7c600000` and `gpueb_mem_size = 0x200000`. Modern dashed and legacy underscore memory properties must not be mixed: the RevenX GPUEB driver deliberately rejects duplicate families. Runtime probe and r54 behavior still require device validation.
 
-VCP remains in the builder's `native` profile with `vcp_native.ko` and `vcp_native_bridge.ko`. Infinity's GPUEB, VCP, and SSPM partition images are not renamed or replaced. No SSPM incompatibility has been established statically.
+VCP remains in the builder's `native` profile with one profile-selected `vcp.ko` implementation and the separate `vcp_native_bridge.ko` GCE adapter. The retired `vcp_native.ko` artifact name is not packaged or loaded alongside it. Infinity's GPUEB, VCP, and SSPM partition images are not renamed or replaced. No SSPM incompatibility has been established statically.
 
 ### Camera sensors
 
@@ -39,7 +39,7 @@ RevenX selects the six native xaga sensors used by the validated configuration:
 - `xagagc02m1_mipi_raw`
 - `xagaov02b10_mipi_raw`
 
-The HM2 driver comes from the native source shared by the validated 5.10 tree and BkaNeko's 6.12 reference, with only the required fallthrough annotation and 64-bit log-format correction. It is built through the active pinned `vendor/mediatek/kernel_modules/platform/mt6895/imgsensor` module, not merely added to the legacy reference copy. No MiuiCamera APK or vendor camera experiment is part of this work. Camera preview and every sensor variant still require device validation.
+The HM2 driver comes from the native source shared by the validated 5.10 tree and BkaNeko's 6.12 reference, with only the required fallthrough annotation and 64-bit log-format correction. It is built through the active pinned `vendor/mediatek/kernel_modules/platform/mt6895/imgsensor` module, not merely added to the legacy reference copy. The R54 HM2 EEPROM layout has also been restored and appears in the actual nine-layout `camera-eeprom` compile command; S5K4H7 CUSTOM1 is restored to 2460×1844. Legacy ISP/memory artifact restoration is still being compiled and is not covered by the sensor composite link. No MiuiCamera APK or vendor camera experiment is part of this work. Camera preview, EEPROM reads, CUSTOM1 allocation, legacy ISP interfaces, and every sensor variant still require device validation.
 
 ### Legacy Composer/HWC ABI
 
@@ -87,6 +87,8 @@ A local no-flash rehearsal successfully repacked Infinity's actual boot, vendor_
 - **Graphics:** verify stable HWC frame takeover, AFBC/video layers, EGL, Vulkan 1.3, and actual 3D rendering.
 - **Panel modes:** verify every advertised refresh rate, including 144 Hz, plus dynamic refresh switching, brightness, doze/AOD, and suspend/resume.
 - **Consumer I/O:** verify the IR blaster, NFC, 3.5 mm headset audio and jack detection, touch, haptics, buttons, LEDs, and accessory detection against working R54 interfaces and userspace behavior.
+- **Fingerprint/FOD:** verify fingerprint SPI/TEE, panel/FOD wake handling, unlock behavior, and Android fingerprint HAL compatibility.
+- **Hardware codecs:** verify VCP firmware/IPI, video encoder and decoder modules, IOMMU and buffer handling, and userspace media encode/decode behavior.
 
 ## Controlled validation sequence
 

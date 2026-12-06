@@ -10234,7 +10234,7 @@ void wlanCfgSetChip(struct ADAPTER *prAdapter)
 		rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 		rChipConfigInfo.u2MsgSize = kalStrnLen(aucValue,
 						       WLAN_CFG_VALUE_LEN_MAX);
-		kalStrnCpy(rChipConfigInfo.aucCmd, aucValue,
+		strscpy(rChipConfigInfo.aucCmd, aucValue,
 		  kal_min_t(uint32_t, CHIP_CONFIG_RESP_SIZE,
 					WLAN_CFG_VALUE_LEN_MAX));
 
@@ -10504,14 +10504,13 @@ uint32_t wlanCfgGet(struct ADAPTER *prAdapter,
 	prWlanCfgEntry = wlanCfgGetEntry(prAdapter, pucKey, u4Flags);
 
 	if (prWlanCfgEntry) {
-		kalStrnCpy(pucValue, prWlanCfgEntry->aucValue,
-			   WLAN_CFG_VALUE_LEN_MAX);
+		strscpy(pucValue, prWlanCfgEntry->aucValue,
+			WLAN_CFG_VALUE_LEN_MAX);
 		return WLAN_STATUS_SUCCESS;
 	}
 done:
 	if (pucValueDef) {
-		kalStrnCpy(pucValue, pucValueDef,
-			   WLAN_CFG_VALUE_LEN_MAX);
+		strscpy(pucValue, pucValueDef, WLAN_CFG_VALUE_LEN_MAX);
 		return WLAN_STATUS_SUCCESS;
 	}
 
@@ -10685,13 +10684,13 @@ uint32_t wlanCfgSet(struct ADAPTER *prAdapter,
 
 	if (prWlanCfgEntry) {
 		if (ucExist == 0) {
-			kalStrnCpy(prWlanCfgEntry->aucKey, pucKey,
-				   WLAN_CFG_KEY_LEN_MAX - 1);
+			strscpy(prWlanCfgEntry->aucKey, pucKey,
+				WLAN_CFG_KEY_LEN_MAX);
 			prWlanCfgEntry->aucKey[WLAN_CFG_KEY_LEN_MAX - 1] = '\0';
 		}
 		if (pucValue && pucValue[0] != '\0') {
-			kalStrnCpy(prWlanCfgEntry->aucValue, pucValue,
-				   WLAN_CFG_VALUE_LEN_MAX - 1);
+			strscpy(prWlanCfgEntry->aucValue, pucValue,
+				WLAN_CFG_VALUE_LEN_MAX);
 			prWlanCfgEntry->aucValue[WLAN_CFG_VALUE_LEN_MAX - 1] =
 									'\0';
 		} else {
@@ -11325,7 +11324,7 @@ wlanCfgParseAddEntry(struct ADAPTER *prAdapter,
 	if (u4Len >= WLAN_CFG_KEY_LEN_MAX)
 		u4Len = WLAN_CFG_KEY_LEN_MAX - 1;
 
-	kalStrnCpy(aucKey, pucKeyHead, u4Len);
+	kalMemCopy(aucKey, pucKeyHead, u4Len);
 
 	if (pucValueTail) {
 		if (pucValueHead > pucValueTail)
@@ -11338,7 +11337,7 @@ wlanCfgParseAddEntry(struct ADAPTER *prAdapter,
 	if (u4Len >= WLAN_CFG_VALUE_LEN_MAX)
 		u4Len = WLAN_CFG_VALUE_LEN_MAX - 1;
 
-	kalStrnCpy(aucValue, pucValueHead, u4Len);
+	kalMemCopy(aucValue, pucValueHead, u4Len);
 
 	return wlanCfgSet(prAdapter, aucKey, aucValue, WLAN_CFG_DEFAULT);
 }
@@ -11377,7 +11376,7 @@ uint32_t wlanCfgParseToFW(int8_t **args, int8_t *args_size,
 	}
 
 	cmd_v1.itemStringLength = args_size[ED_STRING_SITE];
-	strncpy(cmd_v1.itemString, args[ED_STRING_SITE],
+	memcpy(cmd_v1.itemString, args[ED_STRING_SITE],
 		cmd_v1.itemStringLength);
 	DBGLOG(INIT, DEBUG, "itemString:");
 	for (i = 0; i < cmd_v1.itemStringLength; i++)
@@ -11434,7 +11433,7 @@ uint32_t wlanCfgParseToFW(int8_t **args, int8_t *args_size,
 		cmd_v1.itemValueLength = bufferindex;
 	} else if (cmd_v1.itemType == ITEM_TYPE_STR) {
 		cmd_v1.itemValueLength = args_size[ED_VALUE_SITE];
-		strncpy(cmd_v1.itemValue, args[ED_VALUE_SITE],
+		memcpy(cmd_v1.itemValue, args[ED_VALUE_SITE],
 			cmd_v1.itemValueLength);
 	}
 
@@ -14487,7 +14486,7 @@ uint32_t wlanDecimalStr2Hexadecimals(uint8_t *pucDecimalStr, uint16_t *pu2Out)
 
 	while (*pucDecimalStr == '0')
 		pucDecimalStr++;
-	kalStrnCpy(aucDecimalStr, pucDecimalStr, sizeof(aucDecimalStr) - 1);
+	strscpy(aucDecimalStr, pucDecimalStr, sizeof(aucDecimalStr));
 	aucDecimalStr[31] = 0;
 	pucDecimalPart = strchr(aucDecimalStr, '.');
 	if (!pucDecimalPart) {
@@ -16523,13 +16522,11 @@ wlanBackupEmCfgSetting(struct ADAPTER *
 			break;
 
 
-		kalStrnCpy(g_rEmCfgBk[i].aucKey, prWlanCfgEntry->aucKey,
-			WLAN_CFG_KEY_LEN_MAX - 1);
-		prWlanCfgEntry->aucKey[WLAN_CFG_KEY_LEN_MAX - 1] = '\0';
+		strscpy(g_rEmCfgBk[i].aucKey, prWlanCfgEntry->aucKey,
+			sizeof(g_rEmCfgBk[i].aucKey));
 
-		kalStrnCpy(g_rEmCfgBk[i].aucValue, prWlanCfgEntry->aucValue,
-			WLAN_CFG_VALUE_LEN_MAX - 1);
-		prWlanCfgEntry->aucValue[WLAN_CFG_VALUE_LEN_MAX - 1] = '\0';
+		strscpy(g_rEmCfgBk[i].aucValue, prWlanCfgEntry->aucValue,
+			sizeof(g_rEmCfgBk[i].aucValue));
 
 
 		g_rEmCfgBk[i].u4Flag = WLAN_CFG_EM;
@@ -16606,8 +16603,8 @@ int wlanChipConfigWithType(struct ADAPTER *prAdapter,
 
 	rChipConfigInfo.ucType = type;
 	rChipConfigInfo.u2MsgSize = u4CmdLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand,
-		   CHIP_CONFIG_RESP_SIZE - 1);
+	strscpy(rChipConfigInfo.aucCmd, pcCommand,
+		sizeof(rChipConfigInfo.aucCmd));
 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 	rStatus = kalIoctl(prAdapter->prGlueInfo, wlanoidQueryChipConfig,
 		&rChipConfigInfo, sizeof(rChipConfigInfo), &u4BufLen);
@@ -16668,8 +16665,8 @@ int wlanChipCommand(struct ADAPTER *prAdapter,
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rChipConfigInfo.u2MsgSize = u4CmdLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand,
-		   CHIP_CONFIG_RESP_SIZE - 1);
+	strscpy(rChipConfigInfo.aucCmd, pcCommand,
+		sizeof(rChipConfigInfo.aucCmd));
 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 
 	rStatus = wlanSetChipConfig(prAdapter,

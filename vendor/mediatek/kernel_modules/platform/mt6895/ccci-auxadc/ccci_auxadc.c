@@ -150,3 +150,4 @@ module_exit(ccci_auxadc_exit);
 MODULE_AUTHOR("ccci");
 MODULE_DESCRIPTION("ccci auxadc driver");
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");

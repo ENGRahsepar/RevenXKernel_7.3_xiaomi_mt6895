@@ -75,12 +75,12 @@
 uint32_t msg_vcp_ready0, msg_vcp_ready1;
 char msg_vcp_err_info0[40], msg_vcp_err_info1[40];
 
-/* Native driver was designed for permanent ownership. Keep diagnostic callbacks
- * resident even on partial startup, and expose the actual startup error. */
 static int startup_error;
-static bool native_probe_ready;
+static bool native_probe_attempted;
+static bool vcp_wdt_irq_requested;
+static bool vcp_reserved_irq_requested;
 module_param(startup_error, int, 0444);
-MODULE_PARM_DESC(startup_error, "Native VCP startup result; nonzero is failure, reboot before retry");
+MODULE_PARM_DESC(startup_error, "Native VCP probe/startup result; nonzero is failure");
 /* vcp ready status for notify*/
 unsigned int vcp_ready[VCP_CORE_TOTAL];
 
@@ -214,6 +214,13 @@ struct vcp_status_fp vcp_helper_fp = {
 		if (vcp_dbg_log) \
 			pr_info(fmt, ##arg); \
 	} while (0)
+
+/* Prefer the native spelling, but accept the R54 spelling when it is absent. */
+static const char *vcp_dt_property_name(const struct device_node *np,
+		const char *native_name, const char *r54_name)
+{
+	return of_property_present(np, native_name) ? native_name : r54_name;
+}
 
 static void vcp_enable_dapc(void)
 {
@@ -1341,7 +1348,7 @@ static struct miscdevice vcp_device = {
  * register /dev and /sys files
  * @return:     0: success, otherwise: fail
  */
-static int create_files(void)
+static int create_files_impl(void)
 {
 	int ret;
 
@@ -1459,6 +1466,19 @@ static int create_files(void)
 	return 0;
 }
 
+static int create_files(void)
+{
+	int ret;
+
+	vcp_device.this_device = NULL;
+	ret = create_files_impl();
+	if (ret && !IS_ERR_OR_NULL(vcp_device.this_device)) {
+		misc_deregister(&vcp_device);
+		vcp_device.this_device = NULL;
+	}
+	return ret;
+}
+
 
 struct device *vcp_get_io_device(enum VCP_IOMMU_DEV io_num)
 {
@@ -1551,8 +1571,9 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev)
 
 #if (!VCP_IOMMU_ENABLE)
 	/* Get reserved memory */
-	ret = of_property_read_string(pdev->dev.of_node, "vcp-mem-key",
-			&mem_key);
+	ret = of_property_read_string(pdev->dev.of_node,
+			vcp_dt_property_name(pdev->dev.of_node,
+				"vcp-mem-key", "vcp_mem_key"), &mem_key);
 	if (ret) {
 		pr_info("[VCP] cannot find property\n");
 		return -EINVAL;
@@ -1591,6 +1612,8 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev)
 	}
 	vcp_mem_base_virt = (phys_addr_t)(size_t)ioremap_wc(vcp_mem_base_phys,
 		vcp_mem_size);
+	if (!vcp_mem_base_virt)
+		return -ENOMEM;
 	pr_debug("[VCP] rsrv_phy_base = 0x%llx, len:0x%llx\n",
 		(uint64_t)vcp_mem_base_phys, (uint64_t)vcp_mem_size);
 	pr_debug("[VCP] rsrv_vir_base = 0x%llx, len:0x%llx\n",
@@ -1614,7 +1637,7 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev)
 				&m_idx);
 		if (ret) {
 			pr_notice("Cannot get memory index(%d)\n", i);
-			return -1;
+			return ret;
 		}
 
 		ret = of_property_read_u32_index(pdev->dev.of_node,
@@ -1623,7 +1646,7 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev)
 				&m_size);
 		if (ret) {
 			pr_notice("Cannot get memory size(%d)\n", i);
-			return -1;
+			return ret;
 		}
 
 		if (m_idx >= NUMS_MEM_ID) {
@@ -1710,6 +1733,33 @@ static int vcp_reserve_memory_ioremap(struct platform_device *pdev)
 	}
 #endif  // DEBUG
 	return 0;
+}
+
+static void vcp_reserve_memory_cleanup(struct platform_device *pdev)
+{
+	enum vcp_reserve_mem_id_t id;
+
+#if VCP_IOMMU_ENABLE
+	for (id = 0; id < NUMS_MEM_ID; id++) {
+		if (!vcp_reserve_mblock[id].start_virt)
+			continue;
+		dma_free_coherent(&pdev->dev, vcp_reserve_mblock[id].size,
+			(void *)(uintptr_t)vcp_reserve_mblock[id].start_virt,
+			vcp_reserve_mblock[id].start_phys);
+		vcp_reserve_mblock[id].start_virt = 0;
+		vcp_reserve_mblock[id].start_phys = 0;
+	}
+#else
+	if (vcp_mem_base_virt)
+		iounmap((void __iomem *)(uintptr_t)vcp_mem_base_virt);
+	vcp_mem_base_virt = 0;
+	for (id = 0; id < NUMS_MEM_ID; id++) {
+		vcp_reserve_mblock[id].start_virt = 0;
+		vcp_reserve_mblock[id].start_phys = 0;
+	}
+#endif
+	vcp_mem_base_phys = 0;
+	vcp_mem_size = 0;
 }
 #endif
 
@@ -1999,17 +2049,21 @@ void vcp_region_info_init(void)
 void vcp_region_info_init(void) {}
 #endif
 
-void vcp_recovery_init(void)
+static int vcp_recovery_init(void)
 {
 #if VCP_RECOVERY_SUPPORT
 	/*create wq for vcp reset*/
 	vcp_reset_workqueue = create_singlethread_workqueue("VCP_RESET_WQ");
+	if (!vcp_reset_workqueue)
+		return -ENOMEM;
 	/*init reset work*/
 	INIT_WORK(&vcp_sys_reset_work.work, vcp_sys_reset_ws);
 
 	vcp_loader_virt = ioremap_wc(
 		vcp_region_info_copy.ap_loader_start,
 		vcp_region_info_copy.ap_loader_size);
+	if (vcp_region_info_copy.ap_loader_size && !vcp_loader_virt)
+		goto err_recovery;
 	pr_debug("[VCP] loader image mem: virt:0x%llx - 0x%llx\n",
 		(uint64_t)(phys_addr_t)vcp_loader_virt,
 		(uint64_t)(phys_addr_t)vcp_loader_virt +
@@ -2021,6 +2075,8 @@ void vcp_recovery_init(void)
 	vcp_regdump_virt = ioremap_wc(
 			vcp_region_info_copy.regdump_start,
 			vcp_region_info_copy.regdump_size);
+	if (vcp_region_info_copy.regdump_size && !vcp_regdump_virt)
+		goto err_recovery;
 	pr_debug("[VCP] vcp_regdump_virt map: 0x%x + 0x%x\n",
 		vcp_region_info_copy.regdump_start,
 		vcp_region_info_copy.regdump_size);
@@ -2030,26 +2086,273 @@ void vcp_recovery_init(void)
 		vcp_ap_dram_virt = ioremap_wc(
 		vcp_region_info_copy.ap_dram_start,
 		ROUNDUP(vcp_region_info_copy.ap_dram_size, 1024)*4);
+		if (!vcp_ap_dram_virt)
+			goto err_recovery;
 
 	pr_debug("[VCP] vcp_ap_dram_virt map: 0x%x + 0x%x\n",
 		vcp_region_info_copy.ap_dram_start,
 		vcp_region_info_copy.ap_dram_size);
 	}
 #endif
+	return 0;
+
+#if VCP_RECOVERY_SUPPORT
+err_recovery:
+	if (vcp_loader_virt)
+		iounmap(vcp_loader_virt);
+	vcp_loader_virt = NULL;
+	if (vcp_regdump_virt)
+		iounmap(vcp_regdump_virt);
+	vcp_regdump_virt = NULL;
+	if (vcp_ap_dram_virt)
+		iounmap(vcp_ap_dram_virt);
+	vcp_ap_dram_virt = NULL;
+	destroy_workqueue(vcp_reset_workqueue);
+	vcp_reset_workqueue = NULL;
+	return -ENOMEM;
+#endif
 }
 
-static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platform_device *pdev)
+#define VCP_INIT_WORKQUEUE	BIT(0)
+#define VCP_INIT_EXCEP		BIT(1)
+#define VCP_INIT_READY_0	BIT(2)
+#define VCP_INIT_READY_1	BIT(3)
+#define VCP_INIT_ERROR_0	BIT(4)
+#define VCP_INIT_ERROR_1	BIT(5)
+#define VCP_INIT_PM		BIT(6)
+#define VCP_INIT_FILES		BIT(7)
+#define VCP_INIT_LOGGER_WQ	BIT(8)
+#define VCP_INIT_LOGGER		BIT(9)
+#define VCP_INIT_RECOVERY	BIT(10)
+
+static unsigned int vcp_init_state;
+
+static void vcp_late_cleanup(void)
+{
+	driver_init_done = false;
+	vcp_ready[VCP_A_ID] = 0;
+	vcp_set_fp(NULL);
+
+#if VCP_RECOVERY_SUPPORT
+	if (vcp_init_state & VCP_INIT_RECOVERY) {
+		flush_workqueue(vcp_reset_workqueue);
+		destroy_workqueue(vcp_reset_workqueue);
+		vcp_reset_workqueue = NULL;
+		if (vcp_loader_virt)
+			iounmap(vcp_loader_virt);
+		vcp_loader_virt = NULL;
+		if (vcp_regdump_virt)
+			iounmap(vcp_regdump_virt);
+		vcp_regdump_virt = NULL;
+		if (vcp_ap_dram_virt)
+			iounmap(vcp_ap_dram_virt);
+		vcp_ap_dram_virt = NULL;
+	}
+#endif
+#if VCP_LOGGER_ENABLE
+	if (vcp_init_state & VCP_INIT_LOGGER) {
+		mtk_ipi_unregister(&vcp_ipidev, IPI_IN_LOGGER_CTRL);
+		vcp_logger_cleanup();
+	}
+	if (vcp_init_state & VCP_INIT_LOGGER_WQ) {
+		flush_workqueue(vcp_logger_workqueue);
+		destroy_workqueue(vcp_logger_workqueue);
+		vcp_logger_workqueue = NULL;
+	}
+#endif
+	if (vcp_init_state & VCP_INIT_FILES) {
+		misc_deregister(&vcp_device);
+		vcp_device.this_device = NULL;
+	}
+	if (vcp_init_state & VCP_INIT_PM)
+		unregister_pm_notifier(&vcp_pm_notifier_block);
+#ifdef VCP_DEBUG_REMOVED
+	if (vcp_init_state & VCP_INIT_ERROR_1)
+		mtk_ipi_unregister(&vcp_ipidev, IPI_IN_VCP_ERROR_INFO_1);
+	if (vcp_init_state & VCP_INIT_ERROR_0)
+		mtk_ipi_unregister(&vcp_ipidev, IPI_IN_VCP_ERROR_INFO_0);
+	if (vcp_init_state & VCP_INIT_READY_0)
+		mtk_ipi_unregister(&vcp_ipidev, IPI_IN_VCP_READY_0);
+#endif
+	if (vcp_init_state & VCP_INIT_READY_1)
+		mtk_ipi_unregister(&vcp_ipidev, IPI_IN_VCP_READY_1);
+	if (vcp_init_state & VCP_INIT_EXCEP)
+		vcp_excep_cleanup();
+	if (vcp_init_state & VCP_INIT_WORKQUEUE) {
+		flush_workqueue(vcp_workqueue);
+		destroy_workqueue(vcp_workqueue);
+		vcp_workqueue = NULL;
+	}
+	vcp_init_state = 0;
+}
+
+static int vcp_late_init(void)
+{
+	int ret;
+
+	if (!vcp_enable[VCP_A_ID]) {
+		pr_notice("[VCP] vcp disabled!!\n");
+		return -ENODEV;
+	}
+
+	vcp_region_info_init();
+	vcp_awake_init();
+	vcp_workqueue = create_singlethread_workqueue("VCP_WQ");
+	if (!vcp_workqueue)
+		return -ENOMEM;
+	vcp_init_state |= VCP_INIT_WORKQUEUE;
+
+	ret = vcp_excep_init();
+	if (ret) {
+		pr_notice("[VCP]Excep Init Fail\n");
+		return ret;
+	}
+	vcp_init_state |= VCP_INIT_EXCEP;
+	INIT_WORK(&vcp_A_notify_work.work, vcp_A_notify_ws);
+
+#ifdef VCP_DEBUG_REMOVED
+	ret = mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_READY_0,
+			vcp_A_ready_ipi_handler, NULL, &msg_vcp_ready0);
+	if (ret)
+		goto err_ipi;
+	vcp_init_state |= VCP_INIT_READY_0;
+#endif
+	ret = mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_READY_1,
+			vcp_A_ready_ipi_handler, NULL, &msg_vcp_ready1);
+	if (ret)
+		goto err_ipi;
+	vcp_init_state |= VCP_INIT_READY_1;
+#ifdef VCP_DEBUG_REMOVED
+	ret = mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_ERROR_INFO_0,
+			(void *)vcp_err_info_handler, NULL, msg_vcp_err_info0);
+	if (ret)
+		goto err_ipi;
+	vcp_init_state |= VCP_INIT_ERROR_0;
+	ret = mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_ERROR_INFO_1,
+			(void *)vcp_err_info_handler, NULL, msg_vcp_err_info1);
+	if (ret)
+		goto err_ipi;
+	vcp_init_state |= VCP_INIT_ERROR_1;
+#endif
+	ret = register_pm_notifier(&vcp_pm_notifier_block);
+	if (ret) {
+		pr_notice("[VCP] failed to register PM notifier %d\n", ret);
+		return ret;
+	}
+	vcp_init_state |= VCP_INIT_PM;
+
+	ret = create_files();
+	if (ret) {
+		pr_notice("[VCP] create files failed\n");
+		return ret;
+	}
+	vcp_init_state |= VCP_INIT_FILES;
+
+#if VCP_LOGGER_ENABLE
+	vcp_logger_workqueue = create_singlethread_workqueue("VCP_LOG_WQ");
+	if (!vcp_logger_workqueue)
+		return -ENOMEM;
+	vcp_init_state |= VCP_INIT_LOGGER_WQ;
+	ret = vcp_logger_init(vcp_get_reserve_mem_virt(VCP_A_LOGGER_MEM_ID),
+			vcp_get_reserve_mem_size(VCP_A_LOGGER_MEM_ID));
+	if (ret < 0) {
+		pr_notice("[VCP] vcp_logger_init_fail\n");
+		return ret;
+	}
+	vcp_init_state |= VCP_INIT_LOGGER;
+#endif
+
+#if ENABLE_VCP_EMI_PROTECTION
+	set_vcp_mpu();
+#endif
+	ret = vcp_recovery_init();
+	if (ret)
+		return ret;
+	vcp_init_state |= VCP_INIT_RECOVERY;
+
+#ifdef VCP_PARAMS_TO_VCP_SUPPORT
+	ret = params_to_vcp();
+	if (ret)
+		return ret < 0 ? ret : -EIO;
+#endif
+	vcp_disable_irqs();
+	is_suspending = false;
+	pwclkcnt = 0;
+	driver_init_done = true;
+	vcp_set_fp(&vcp_helper_fp);
+	return 0;
+
+err_ipi:
+	return ret < 0 ? ret : -EIO;
+}
+
+static void vcp_device_cleanup(struct platform_device *pdev)
+{
+	u32 i;
+
+#if VCP_BOOT_TIME_OUT_MONITOR
+	for (i = 0; i < VCP_CORE_TOTAL ; i++)
+		timer_delete_sync(&vcp_ready_timer[i].tl);
+#endif
+	vcp_late_cleanup();
+	if (vcp_mbox_info) {
+		for (i = 0; i < vcp_mboxdev.count; i++) {
+			if (!READ_ONCE(vcp_mbox_info[i].enable))
+				continue;
+			disable_irq_wake(vcp_mbox_info[i].irq_num);
+			free_irq(vcp_mbox_info[i].irq_num, &vcp_mbox_info[i]);
+			WRITE_ONCE(vcp_mbox_info[i].enable, false);
+		}
+	}
+	mtk_ipi_device_unregister(&vcp_ipidev);
+
+	vfree(vcp_ipi_legacy_id[0].msg_0);
+	vcp_ipi_legacy_id[0].msg_0 = NULL;
+	vfree(vcp_ipi_legacy_id[0].msg_1);
+	vcp_ipi_legacy_id[0].msg_1 = NULL;
+	vfree(vcp_mbox_info);
+	vcp_mbox_info = NULL;
+	vcp_mboxdev.info_table = NULL;
+	vfree(vcp_mbox_pin_recv);
+	vcp_mbox_pin_recv = NULL;
+	vcp_mboxdev.pin_recv_table = NULL;
+	vfree(vcp_mbox_pin_send);
+	vcp_mbox_pin_send = NULL;
+	vcp_mboxdev.pin_send_table = NULL;
+	vcp_mboxdev.count = 0;
+	vcp_mboxdev.recv_count = 0;
+	vcp_mboxdev.send_count = 0;
+
+#if VCP_RESERVED_MEM && defined(CONFIG_OF)
+	vcp_reserve_memory_cleanup(pdev);
+#endif
+	for (i = 0; i < VCP_IOMMU_DEV_NUM; i++)
+		if (vcp_io_devs[i] == &pdev->dev)
+			vcp_io_devs[i] = NULL;
+	if (vcp_wdt_irq_requested)
+		disable_irq_wake(vcpreg.irq0);
+	vcp_wdt_irq_requested = false;
+	if (vcp_reserved_irq_requested)
+		disable_irq_wake(vcpreg.irq1);
+	vcp_reserved_irq_requested = false;
+	pm_runtime_disable(&pdev->dev);
+}
+
+static int vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platform_device *pdev)
 {
 	enum table_item_num {
 		send_item_num = 3,
 		recv_item_num = 4
 	};
-	u32 i, ret, mbox_id, recv_opt;
-	of_property_read_u32(pdev->dev.of_node, "mbox-count"
-						, &vcp_mboxdev->count);
+	u32 i, mbox_id, recv_opt;
+	const char *legacy_table;
+	int ret;
+	of_property_read_u32(pdev->dev.of_node,
+			vcp_dt_property_name(pdev->dev.of_node,
+				"mbox-count", "mbox_count"), &vcp_mboxdev->count);
 	if (!vcp_mboxdev->count) {
 		pr_notice("[VCP] mbox count not found\n");
-		return false;
+		return -ENODEV;
 	}
 
 	vcp_mboxdev->send_count = of_property_count_u32_elems(
@@ -2057,7 +2360,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				/ send_item_num;
 	if (vcp_mboxdev->send_count <= 0) {
 		pr_notice("[VCP] vcp send table not found\n");
-		return false;
+		return -ENODEV;
 	}
 
 	vcp_mboxdev->recv_count = of_property_count_u32_elems(
@@ -2065,13 +2368,13 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				/ recv_item_num;
 	if (vcp_mboxdev->recv_count <= 0) {
 		pr_notice("[VCP] vcp recv table not found\n");
-		return false;
+		return -ENODEV;
 	}
 	/* alloc and init vcp_mbox_info */
 	vcp_mboxdev->info_table = vzalloc(sizeof(struct mtk_mbox_info) * vcp_mboxdev->count);
 	if (!vcp_mboxdev->info_table) {
 		pr_notice("[VCP]%s: vmlloc info table fail:%d\n", __func__, __LINE__);
-		return false;
+		return -ENOMEM;
 	}
 	vcp_mbox_info = vcp_mboxdev->info_table;
 	for (i = 0; i < vcp_mboxdev->count; ++i) {
@@ -2085,7 +2388,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 	vcp_mboxdev->pin_send_table = vzalloc(sizeof(struct mtk_mbox_pin_send) * vcp_mboxdev->send_count);
 	if (!vcp_mboxdev->pin_send_table) {
 		pr_notice("[VCP]%s: vmlloc send table fail:%d\n", __func__, __LINE__);
-		return false;
+		return -ENOMEM;
 	}
 	vcp_mbox_pin_send = vcp_mboxdev->pin_send_table;
 	for (i = 0; i < vcp_mboxdev->send_count; ++i) {
@@ -2095,7 +2398,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&vcp_mbox_pin_send[i].chan_id);
 		if (ret) {
 			pr_notice("[VCP]%s:Cannot get ipi id (%d):%d\n", __func__, i,__LINE__);
-			return false;
+			return ret;
 		}
 		ret = of_property_read_u32_index(pdev->dev.of_node,
 				"send_table",
@@ -2103,7 +2406,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&mbox_id);
 		if (ret) {
 			pr_notice("[VCP] %s:Cannot get mbox id (%d):%d\n", __func__, i, __LINE__);
-			return false;
+			return ret;
 		}
 		/* because mbox and recv_opt is a bit-field */
 		vcp_mbox_pin_send[i].mbox = mbox_id;
@@ -2113,14 +2416,14 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&vcp_mbox_pin_send[i].msg_size);
 		if (ret) {
 			pr_notice("[VCP]%s:Cannot get pin size (%d):%d\n", __func__, i, __LINE__);
-			return false;
+			return ret;
 		}
 	}
 	/* alloc and init recv table */
 	vcp_mboxdev->pin_recv_table = vzalloc(sizeof(struct mtk_mbox_pin_recv) * vcp_mboxdev->recv_count);
 	if (!vcp_mboxdev->pin_recv_table) {
 		pr_notice("[VCP]%s: vmlloc recv table fail:%d\n", __func__, __LINE__);
-		return false;
+		return -ENOMEM;
 	}
 	vcp_mbox_pin_recv = vcp_mboxdev->pin_recv_table;
 	for (i = 0; i < vcp_mboxdev->recv_count; ++i) {
@@ -2130,7 +2433,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&vcp_mbox_pin_recv[i].chan_id);
 		if (ret) {
 			pr_notice("[VCP]%s:Cannot get ipi id (%d):%d\n", __func__, i,__LINE__);
-			return false;
+			return ret;
 		}
 		ret = of_property_read_u32_index(pdev->dev.of_node,
 				"recv_table",
@@ -2138,7 +2441,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&mbox_id);
 		if (ret) {
 			pr_notice("[VCP] %s:Cannot get mbox id (%d):%d\n", __func__, i, __LINE__);
-			return false;
+			return ret;
 		}
 		/* because mbox and recv_opt is a bit-field */
 		vcp_mbox_pin_recv[i].mbox = mbox_id;
@@ -2148,7 +2451,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&vcp_mbox_pin_recv[i].msg_size);
 		if (ret) {
 			pr_notice("[VCP]%s:Cannot get pin size (%d):%d\n", __func__, i, __LINE__);
-			return false;
+			return ret;
 		}
 		ret = of_property_read_u32_index(pdev->dev.of_node,
 				"recv_table",
@@ -2156,7 +2459,7 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 				&recv_opt);
 		if (ret) {
 			pr_notice("[VCP]%s:Cannot get recv opt (%d):%d\n", __func__, i, __LINE__);
-			return false;
+			return ret;
 		}
 		/* because mbox and recv_opt is a bit-field */
 		vcp_mbox_pin_recv[i].recv_opt = recv_opt;
@@ -2164,51 +2467,53 @@ static bool vcp_ipi_table_init(struct mtk_mbox_device *vcp_mboxdev, struct platf
 
 
 	/* wrapper_ipi_init */
-	if (!of_get_property(pdev->dev.of_node, "legacy-table", NULL)) {
+	legacy_table = vcp_dt_property_name(pdev->dev.of_node,
+			"legacy-table", "legacy_table");
+	if (!of_get_property(pdev->dev.of_node, legacy_table, NULL)) {
 		pr_notice("[VCP]%s: wrapper_ipi don't exist\n", __func__);
-		return true;
+		return 0;
 	}
 	ret = of_property_read_u32_index(pdev->dev.of_node,
-			"legacy-table", 0, &vcp_ipi_legacy_id[0].out_id_0);
+			legacy_table, 0, &vcp_ipi_legacy_id[0].out_id_0);
 	if (ret) {
 		pr_notice("[VCP]%s:Cannot get out_id_0\n", __func__);
 	}
 	ret = of_property_read_u32_index(pdev->dev.of_node,
-			"legacy-table", 1, &vcp_ipi_legacy_id[0].out_id_1);
+			legacy_table, 1, &vcp_ipi_legacy_id[0].out_id_1);
 	if (ret) {
 		pr_notice("[VCP]%s:Cannot get out_id_1\n", __func__);
 	}
 	ret = of_property_read_u32_index(pdev->dev.of_node,
-			"legacy-table", 2, &vcp_ipi_legacy_id[0].in_id_0);
+			legacy_table, 2, &vcp_ipi_legacy_id[0].in_id_0);
 	if (ret) {
 		pr_notice("[VCP]%s:Cannot get in_id_0\n", __func__);
 	}
 	ret = of_property_read_u32_index(pdev->dev.of_node,
-			"legacy-table", 3, &vcp_ipi_legacy_id[0].in_id_1);
+			legacy_table, 3, &vcp_ipi_legacy_id[0].in_id_1);
 	if (ret) {
 		pr_notice("[VCP]%s:Cannot get in_id_1\n", __func__);
 	}
 	ret = of_property_read_u32_index(pdev->dev.of_node,
-			"legacy-table", 4, &vcp_ipi_legacy_id[0].out_size);
+			legacy_table, 4, &vcp_ipi_legacy_id[0].out_size);
 	if (ret) {
 		pr_notice("[%s]:Cannot get out_size\n", __func__);
 	}
 	ret = of_property_read_u32_index(pdev->dev.of_node,
-			"legacy-table", 5, &vcp_ipi_legacy_id[0].in_size);
+			legacy_table, 5, &vcp_ipi_legacy_id[0].in_size);
 	if (ret) {
 		pr_notice("[VCP]%s:Cannot get in_size\n", __func__);
 	}
 	vcp_ipi_legacy_id[0].msg_0 = vzalloc(vcp_ipi_legacy_id[0].in_size * MBOX_SLOT_SIZE);
 	if (!vcp_ipi_legacy_id[0].msg_0) {
 		pr_notice("[VCP]%s: vmlloc legacy msg_0 fail\n", __func__);
-		return false;
+		return -ENOMEM;
 	}
 	vcp_ipi_legacy_id[0].msg_1 = vzalloc(vcp_ipi_legacy_id[0].in_size * MBOX_SLOT_SIZE);
 	if (!vcp_ipi_legacy_id[0].msg_1) {
 		pr_notice("[VCP]%s: vmlloc legacy msg_1 fail\n", __func__);
-		return false;
+		return -ENOMEM;
 	}
-	return true;
+	return 0;
 }
 
 static int vcp_io_device_probe(struct platform_device *pdev)
@@ -2243,12 +2548,16 @@ static int vcp_io_device_probe(struct platform_device *pdev)
 	return 0;
 }
 
-static void vcp_io_device_remove(struct platform_device *dev)
+static void vcp_io_device_remove(struct platform_device *pdev)
 {
-	return;
+	int i;
+
+	for (i = 0; i < VCP_IOMMU_DEV_NUM; i++)
+		if (vcp_io_devs[i] == &pdev->dev)
+			vcp_io_devs[i] = NULL;
 }
 
-static int vcp_device_probe(struct platform_device *pdev)
+static int vcp_device_probe_impl(struct platform_device *pdev)
 {
 	int ret = 0, i = 0;
 	struct resource *res;
@@ -2262,6 +2571,8 @@ static int vcp_device_probe(struct platform_device *pdev)
 
 	pr_debug("[VCP] %s", __func__);
 
+	vcp_wdt_irq_requested = false;
+	vcp_reserved_irq_requested = false;
 	pm_runtime_enable(&pdev->dev);
 	of_property_read_u32(pdev->dev.of_node, "vcp-support",
 		 &vcp_support);
@@ -2351,7 +2662,9 @@ static int vcp_device_probe(struct platform_device *pdev)
 	pr_debug("[VCP] vcpreg.vcp_tcmsize = %d\n", vcpreg.vcp_tcmsize);
 
 	/* vcp core 0 */
-	if (of_property_read_string(pdev->dev.of_node, "core-0", &core_status))
+	if (of_property_read_string(pdev->dev.of_node,
+			vcp_dt_property_name(pdev->dev.of_node,
+				"core-0", "core_0"), &core_status))
 		return -1;
 
 	if (strcmp(core_status, "enable") != 0)
@@ -2387,6 +2700,7 @@ static int vcp_device_probe(struct platform_device *pdev)
 			pr_notice("[VCP] wdt require fail %d %d\n",
 				vcpreg.irq0, ret);
 		else {
+			vcp_wdt_irq_requested = true;
 			ret = enable_irq_wake(vcpreg.irq0);
 			if (ret < 0)
 				pr_notice("[VCP] wdt wake fail:%d,%d\n",
@@ -2405,6 +2719,7 @@ static int vcp_device_probe(struct platform_device *pdev)
 			pr_notice("[VCP] reserved require irq fail %d %d\n",
 				vcpreg.irq1, ret);
 		else {
+			vcp_reserved_irq_requested = true;
 			ret = enable_irq_wake(vcpreg.irq1);
 			if (ret < 0)
 				pr_notice("[VCP] reserved wake fail:%d,%d\n",
@@ -2413,8 +2728,9 @@ static int vcp_device_probe(struct platform_device *pdev)
 	}
 
 	/* probe mbox info from dts */
-	if (!vcp_ipi_table_init(&vcp_mboxdev, pdev))
-		return -ENODEV;
+	ret = vcp_ipi_table_init(&vcp_mboxdev, pdev);
+	if (ret)
+		return ret;
 	/* create mbox dev */
 	pr_debug("[VCP] mbox probe\n");
 	for (i = 0; i < vcp_mboxdev.count; i++) {
@@ -2521,30 +2837,29 @@ static int vcp_device_probe(struct platform_device *pdev)
 		return PTR_ERR(vcp26m);
 	}
 
-	native_probe_ready = true;
-	pr_info("[VCP] %s done\n", __func__);
+	ret = vcp_late_init();
+	if (ret)
+		return ret;
 
+	pr_info("[VCP] %s done\n", __func__);
+	return 0;
+}
+
+static int vcp_device_probe(struct platform_device *pdev)
+{
+	int ret;
+
+	native_probe_attempted = true;
+	ret = vcp_device_probe_impl(pdev);
+	startup_error = ret;
+	if (ret)
+		vcp_device_cleanup(pdev);
 	return ret;
 }
 
 static void vcp_device_remove(struct platform_device *pdev)
 {
-	pm_runtime_disable(&pdev->dev);
-
-	if (vcp_mbox_info) {
-		kfree(vcp_mbox_info);
-		vcp_mbox_info = NULL;
-	}
-	if (vcp_mbox_pin_recv) {
-		kfree(vcp_mbox_pin_recv);
-		vcp_mbox_pin_recv = NULL;
-	}
-	if (vcp_mbox_pin_send) {
-		kfree(vcp_mbox_pin_send);
-		vcp_mbox_pin_send = NULL;
-	}
-
-	return;
+	vcp_device_cleanup(pdev);
 }
 
 static int mtk_vcp_suspend(struct device *pdev)
@@ -2661,142 +2976,81 @@ static struct platform_driver mtk_vcp_io_ube_core = {
  */
 static int __init vcp_init(void)
 {
-	int ret = 0;
-	int i = 0;
+	int ret;
+	int i;
+
 #if VCP_BOOT_TIME_OUT_MONITOR
 	vcp_ready_timer[VCP_A_ID].tid = VCP_A_TIMER;
 	timer_setup(&(vcp_ready_timer[VCP_A_ID].tl), vcp_wait_ready_timeout, 0);
 	vcp_timeout_times = 0;
 #endif
-	__module_get(THIS_MODULE);
-	/* vcp platform initialise */
 	pr_info("[VCP] %s begins\n", __func__);
+	startup_error = 0;
+	native_probe_attempted = false;
+	driver_init_done = false;
+	vcp_init_state = 0;
 
-	/* vcp ready static flag initialise */
 	for (i = 0; i < VCP_CORE_TOTAL ; i++) {
 		vcp_enable[i] = 0;
 		vcp_ready[i] = 0;
 	}
 	vcp_support = 1;
 	vcp_dbg_log = 0;
-
-	/* vco io device initialise */
 	for (i = 0; i < VCP_IOMMU_DEV_NUM; i++)
 		vcp_io_devs[i] = NULL;
 
-	vcp_set_fp(&vcp_helper_fp);
-
-	if (platform_driver_register(&mtk_vcp_device)) {
-		pr_info("[VCP] vcp probe fail\n");
-		goto err_vcp;
-	}
-
-	if (!native_probe_ready) {
-		startup_error = -ENODEV;
-		pr_err("[VCP] native probe failed; diagnostic owner retained, no firmware startup\n");
-		return 0;
-	}
-	if (platform_driver_register(&mtk_vcp_io_ube_lat)) {
-		pr_info("[VCP] mtk_vcp_io_ube_lat  not exist\n");
+	/* Register the main device last so deferred probes see all I/O drivers. */
+	ret = platform_driver_register(&mtk_vcp_io_ube_lat);
+	if (ret) {
+		pr_info("[VCP] mtk_vcp_io_ube_lat registration failed %d\n", ret);
 		goto err_io_ube_lat;
 	}
-	if (platform_driver_register(&mtk_vcp_io_ube_core)) {
-		pr_info("[VCP] mtk_vcp_io_ube_core not exist\n");
+	ret = platform_driver_register(&mtk_vcp_io_ube_core);
+	if (ret) {
+		pr_info("[VCP] mtk_vcp_io_ube_core registration failed %d\n", ret);
 		goto err_io_ube_core;
 	}
-	if (platform_driver_register(&mtk_vcp_io_vdec)) {
-		pr_info("[VCP] mtk_vcp_io_vdec probe fail\n");
+	ret = platform_driver_register(&mtk_vcp_io_vdec);
+	if (ret) {
+		pr_info("[VCP] mtk_vcp_io_vdec registration failed %d\n", ret);
 		goto err_io_vdec;
 	}
-	if (platform_driver_register(&mtk_vcp_io_venc)) {
-		pr_info("[VCP] mtk_vcp_io_venc probe fail\n");
+	ret = platform_driver_register(&mtk_vcp_io_venc);
+	if (ret) {
+		pr_info("[VCP] mtk_vcp_io_venc registration failed %d\n", ret);
 		goto err_io_venc;
 	}
-	if (platform_driver_register(&mtk_vcp_io_work)) {
-		pr_info("[VCP] mtk_vcp_io_work probe fail\n");
+	ret = platform_driver_register(&mtk_vcp_io_work);
+	if (ret) {
+		pr_info("[VCP] mtk_vcp_io_work registration failed %d\n", ret);
 		goto err_io_work;
 	}
-
-	if (!vcp_support) {
-		return 0;
-	}
-
-	/* skip initial if dts status = "disable" */
-	if (!vcp_enable[VCP_A_ID]) {
-		pr_notice("[VCP] vcp disabled!!\n");
-		goto err;
-	}
-	/* vcp platform initialise */
-	vcp_region_info_init();
-	pr_debug("[VCP] platform init\n");
-	vcp_awake_init();
-	vcp_workqueue = create_singlethread_workqueue("VCP_WQ");
-	ret = vcp_excep_init();
+	ret = platform_driver_register(&mtk_vcp_device);
 	if (ret) {
-		pr_notice("[VCP]Excep Init Fail\n");
-		goto err;
+		pr_info("[VCP] main driver registration failed %d\n", ret);
+		goto err_main;
 	}
 
-	INIT_WORK(&vcp_A_notify_work.work, vcp_A_notify_ws);
-
-#ifdef VCP_DEBUG_REMOVED
-	mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_READY_0,
-			vcp_A_ready_ipi_handler, NULL, &msg_vcp_ready0);
-#endif
-	ret = mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_READY_1,
-			vcp_A_ready_ipi_handler, NULL, &msg_vcp_ready1);
-	if (ret) goto err;
-#ifdef VCP_DEBUG_REMOVED
-	mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_ERROR_INFO_0,
-			(void *)vcp_err_info_handler, NULL, msg_vcp_err_info0);
-
-	mtk_ipi_register(&vcp_ipidev, IPI_IN_VCP_ERROR_INFO_1,
-			(void *)vcp_err_info_handler, NULL, msg_vcp_err_info1);
-#endif
-	ret = register_pm_notifier(&vcp_pm_notifier_block);
-	if (ret)
-		pr_notice("[VCP] failed to register PM notifier %d\n", ret);
-
-	/* vcp sysfs initialise */
-	pr_debug("[VCP] sysfs init\n");
-	ret = create_files();
-	if (unlikely(ret != 0)) {
-		pr_notice("[VCP] create files failed\n");
-		goto err;
+	/* A deferred probe owns the later feature-init handshake. */
+	if (startup_error == -EPROBE_DEFER || !vcp_support)
+		return 0;
+	if (!native_probe_attempted) {
+		ret = -ENODEV;
+		goto err_vcp;
 	}
-
-#if VCP_LOGGER_ENABLE
-	/* vcp logger initialise */
-	pr_debug("[VCP] logger init\n");
-	/*create wq for vcp logger*/
-	vcp_logger_workqueue = create_singlethread_workqueue("VCP_LOG_WQ");
-	if (vcp_logger_init(vcp_get_reserve_mem_virt(VCP_A_LOGGER_MEM_ID),
-			vcp_get_reserve_mem_size(VCP_A_LOGGER_MEM_ID)) == -1) {
-		pr_notice("[VCP] vcp_logger_init_fail\n");
-		goto err;
+	if (startup_error) {
+		ret = startup_error;
+		goto err_vcp;
 	}
-#endif
+	if (!driver_init_done) {
+		ret = -ENODEV;
+		goto err_vcp;
+	}
+	return 0;
 
-#if ENABLE_VCP_EMI_PROTECTION
-	set_vcp_mpu();
-#endif
-
-	vcp_recovery_init();
-
-#ifdef VCP_PARAMS_TO_VCP_SUPPORT
-	/* The function, sending parameters to vcp must be anchored before
-	 * 1. disabling 26M, 2. resetting VCP
-	 */
-	if (params_to_vcp() != 0)
-		goto err;
-#endif
-	vcp_disable_irqs();
-	driver_init_done = true;
-	is_suspending = false;
-	pwclkcnt = 0;
-
-	return ret;
-err:
+err_vcp:
+	platform_driver_unregister(&mtk_vcp_device);
+err_main:
 	platform_driver_unregister(&mtk_vcp_io_work);
 err_io_work:
 	platform_driver_unregister(&mtk_vcp_io_venc);
@@ -2807,11 +3061,13 @@ err_io_vdec:
 err_io_ube_core:
 	platform_driver_unregister(&mtk_vcp_io_ube_lat);
 err_io_ube_lat:
-	platform_driver_unregister(&mtk_vcp_device);
-err_vcp:
-	startup_error = ret ? ret : -EIO;
-	pr_err("[VCP] startup failed %d; diagnostic owner retained, reboot before retry\n", startup_error);
-	return 0;
+#if VCP_BOOT_TIME_OUT_MONITOR
+	for (i = 0; i < VCP_CORE_TOTAL ; i++)
+		timer_delete_sync(&vcp_ready_timer[i].tl);
+#endif
+	startup_error = ret;
+	pr_err("[VCP] startup failed %d\n", startup_error);
+	return ret;
 }
 
 /*
@@ -2819,41 +3075,12 @@ err_vcp:
  */
 static void __exit vcp_exit(void)
 {
-#if VCP_BOOT_TIME_OUT_MONITOR
-	int i = 0;
-#endif
-
-#if VCP_LOGGER_ENABLE
-	vcp_logger_uninit();
-#endif
-
-	free_irq(vcpreg.irq0, NULL);
-	free_irq(vcpreg.irq1, NULL);
-	misc_deregister(&vcp_device);
-
-	flush_workqueue(vcp_workqueue);
-	destroy_workqueue(vcp_workqueue);
-
-#if VCP_RECOVERY_SUPPORT
-	flush_workqueue(vcp_reset_workqueue);
-	destroy_workqueue(vcp_reset_workqueue);
-#endif
-
-#if VCP_LOGGER_ENABLE
-	flush_workqueue(vcp_logger_workqueue);
-	destroy_workqueue(vcp_logger_workqueue);
-#endif
-
-#if VCP_BOOT_TIME_OUT_MONITOR
-	for (i = 0; i < VCP_CORE_TOTAL ; i++)
-		timer_delete(&vcp_ready_timer[i].tl);
-#endif
+	platform_driver_unregister(&mtk_vcp_device);
 	platform_driver_unregister(&mtk_vcp_io_work);
 	platform_driver_unregister(&mtk_vcp_io_venc);
 	platform_driver_unregister(&mtk_vcp_io_vdec);
 	platform_driver_unregister(&mtk_vcp_io_ube_core);
 	platform_driver_unregister(&mtk_vcp_io_ube_lat);
-	platform_driver_unregister(&mtk_vcp_device);
 }
 
 device_initcall_sync(vcp_init);

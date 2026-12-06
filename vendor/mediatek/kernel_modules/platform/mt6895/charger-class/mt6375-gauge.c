@@ -483,7 +483,8 @@ static int gauge_add_irq_chip(struct mt6375_priv *priv)
 	priv->irq_chip.irq_disable = gauge_irq_disable;
 	priv->irq_chip.irq_enable = gauge_irq_enable;
 
-	priv->domain = irq_domain_add_linear(priv->dev->of_node, NUM_IRQ_REG * 8,
+	priv->domain = irq_domain_create_linear(of_fwnode_handle(priv->dev->of_node),
+					     NUM_IRQ_REG * 8,
 					     &gauge_domain_ops, priv);
 	if (!priv->domain) {
 		dev_err(priv->dev, "Failed to create IRQ domain\n");
@@ -4253,3 +4254,4 @@ module_platform_driver(mt6375_gauge_driver);
 MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
 MODULE_DESCRIPTION("MediaTek MT6375 Fuel Gauge Driver");
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");

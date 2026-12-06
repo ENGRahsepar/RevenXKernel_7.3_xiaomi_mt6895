@@ -3260,7 +3260,7 @@ uint32_t aisSendChipConfigCmd(struct ADAPTER *prAdapter,
 	kalMemZero(&rChipConfigInfo, sizeof(rChipConfigInfo));
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rChipConfigInfo.u2MsgSize = kalStrnLen(aucCmd, WLAN_CFG_VALUE_LEN_MAX);
-	kalStrnCpy(rChipConfigInfo.aucCmd, aucCmd, WLAN_CFG_VALUE_LEN_MAX);
+	strscpy(rChipConfigInfo.aucCmd, aucCmd, WLAN_CFG_VALUE_LEN_MAX);
 
 	DBGLOG(REQ, TRACE, "Notify FW %s, strlen=%d",
 		aucCmd, rChipConfigInfo.u2MsgSize);

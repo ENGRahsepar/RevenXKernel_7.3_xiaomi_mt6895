@@ -1464,7 +1464,8 @@ static int fg_read_dts_val(struct mtk_battery *gm, const struct device_node *np,
 	if (temp == NULL)
 		return -1;
 
-	strncpy(temp, node_srting, s_len + 1);
+	memcpy(temp, node_srting, s_len);
+	temp[s_len] = '\0';
 	fg_convert_prop_tolower(temp);
 	if (!of_property_read_u32(np, temp, &val)) {
 		*param = (int)val * unit;
@@ -1493,7 +1494,8 @@ static int fg_read_dts_val_by_idx(struct mtk_battery *gm, const struct device_no
 	if (temp == NULL)
 		return -1;
 
-	strncpy(temp, node_srting, s_len + 1);
+	memcpy(temp, node_srting, s_len);
+	temp[s_len] = '\0';
 	fg_convert_prop_tolower(temp);
 	if (!of_property_read_u32_index(np, temp, idx, &val)) {
 		*param = (int)val * unit;
@@ -1583,7 +1585,8 @@ static void fg_custom_parse_table(struct mtk_battery *gm,
 		return;
 
 	idx = 0;
-	strncpy(temp, node_srting, s_len + 1);
+	memcpy(temp, node_srting, s_len);
+	temp[s_len] = '\0';
 	fg_convert_prop_tolower(temp);
 
 	if (!of_property_read_u32_index(np, temp, idx, &mah))
@@ -3058,7 +3061,7 @@ static ssize_t bat_sysfs_store(struct device *dev,
 
 	if (battery_attr->setbuf != NULL) {
 		memset(t_data, 0, sizeof(t_data));
-		strncpy(t_data, buf, count);
+		memcpy(t_data, buf, min(count, sizeof(t_data) - 1));
 		battery_attr->setbuf(gm, battery_attr, t_data);
 	} else if (battery_attr->set != NULL) {
 		battery_attr->set(gm, battery_attr, val);

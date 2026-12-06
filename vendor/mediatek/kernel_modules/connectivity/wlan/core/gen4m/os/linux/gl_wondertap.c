@@ -1950,7 +1950,7 @@ uint32_t wondertapSetMaxRate(
 
 	rConfig.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rConfig.u2MsgSize = strLen;
-	kalStrnCpy(rConfig.aucCmd, cmd, strLen);
+	kalMemCopy(rConfig.aucCmd, cmd, strLen);
 
 	rStatus = kalIoctlByBssIdx(prGlueInfo, wlanoidSetChipConfig,
 		(void *)&rConfig,

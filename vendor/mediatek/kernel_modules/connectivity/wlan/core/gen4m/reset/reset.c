@@ -980,12 +980,7 @@ enum ReturnStatus resetko_register_module(enum ModuleType module,
 					void *resetFunc,
 					void *notifyFunc)
 {
-#if KERNEL_VERSION(4, 3, 0) <= LINUX_VERSION_CODE
 	strscpy(&moduleName[module][0], name, RFSM_NAME_MAX_LEN);
-#else
-	strncpy(&moduleName[module][0], name, RFSM_NAME_MAX_LEN);
-	moduleName[module][RFSM_NAME_MAX_LEN - 1] = 0;
-#endif
 	moduleNotifyFunc[module] = notifyFunc;
 
 	return RESET_RETURN_STATUS_SUCCESS;

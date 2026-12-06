@@ -13,7 +13,7 @@
 
 #include <linux/atomic.h>
 #include <linux/bitops.h>
-#include <linux/io-pgtable-arm.h>
+#include "arm-lpae-private.h"
 #include <linux/kernel.h>
 #include <linux/sizes.h>
 #include <linux/slab.h>
@@ -50,12 +50,11 @@ static void *mtk_iommu_alloc_pages(size_t size, gfp_t gfp,
 				   void *cookie)
 {
 	struct device *dev = cfg->iommu_dev;
-	int order = get_order(size);
 	int retry_count = 0;
 	int retry_max = 8;
 	void *pages;
 
-	pages = iommu_alloc_pages_node(dev_to_node(dev), gfp, order);
+	pages = iommu_alloc_pages_node_sz(dev_to_node(dev), gfp, size);
 	if (pages)
 		return pages;
 
@@ -72,7 +71,7 @@ static void *mtk_iommu_alloc_pages(size_t size, gfp_t gfp,
 			gfp_flags = (gfp & ~GFP_ATOMIC) | GFP_KERNEL;
 		}
 
-		pages = iommu_alloc_pages_node(dev_to_node(dev), gfp_flags, order);
+		pages = iommu_alloc_pages_node_sz(dev_to_node(dev), gfp_flags, size);
 		dev_info_ratelimited(dev,
 				     "[%s] retry:%d size:0x%zx gfp:0x%x->0x%x ret:%d\n",
 				     __func__, retry_count + 1, size, gfp,
@@ -101,7 +100,6 @@ void *__arm_lpae_alloc_pages(size_t size, gfp_t gfp,
 			     void *cookie)
 {
 	struct device *dev = cfg->iommu_dev;
-	int order = get_order(size);
 	dma_addr_t dma;
 	void *pages;
 
@@ -112,7 +110,7 @@ void *__arm_lpae_alloc_pages(size_t size, gfp_t gfp,
 	if (cfg->alloc)
 		pages = cfg->alloc(cookie, size, gfp);
 	else
-		pages = iommu_alloc_pages_node(dev_to_node(dev), gfp, order);
+		pages = iommu_alloc_pages_node_sz(dev_to_node(dev), gfp, size);
 
 	if (!pages) {
 		/* Retry if alloc pages fail */
@@ -144,7 +142,7 @@ out_free:
 	if (cfg->free)
 		cfg->free(cookie, pages, size);
 	else
-		iommu_free_pages(pages, order);
+		iommu_free_pages(pages);
 
 	return NULL;
 }
@@ -160,7 +158,7 @@ void __arm_lpae_free_pages(void *pages, size_t size,
 	if (cfg->free)
 		cfg->free(cookie, pages, size);
 	else
-		iommu_free_pages(pages, get_order(size));
+		iommu_free_pages(pages);
 }
 
 void __arm_lpae_sync_pte(arm_lpae_iopte *ptep, int num_entries,
@@ -175,15 +173,14 @@ static void arm_lpae_free_pgtable(struct io_pgtable *iop)
 	struct arm_lpae_io_pgtable *data = io_pgtable_to_data(iop);
 	struct arm_lpae_io_pgtable_ext *data_ext = io_pgtable_to_data_ext(data);
 
-	__arm_lpae_free_pgtable(data, data->start_level, data->pgd);
+	__arm_lpae_free_pgtable(data, data->start_level, data->pgd, NULL);
 	kfree(data_ext);
 }
 
 static int visit_dirty(struct io_pgtable_walk_data *walk_data, int lvl,
 		       arm_lpae_iopte *ptep, size_t size)
 {
-	struct io_pgtable_walk_common *walker = walk_data->data;
-	struct iommu_dirty_bitmap *dirty = walker->data;
+	struct iommu_dirty_bitmap *dirty = walk_data->data;
 
 	if (!iopte_leaf(*ptep, lvl, walk_data->iop->fmt))
 		return 0;
@@ -204,12 +201,9 @@ static int arm_lpae_read_and_clear_dirty(struct io_pgtable_ops *ops,
 {
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
-	struct io_pgtable_walk_common walker = {
-		.data = dirty,
-	};
 	struct io_pgtable_walk_data walk_data = {
 		.iop = &data->iop,
-		.data = &walker,
+		.data = dirty,
 		.visit = visit_dirty,
 		.flags = flags,
 		.addr = iova,
@@ -266,16 +260,8 @@ out_free_data:
 	return NULL;
 }
 
-static int arm_64_lpae_configure_s1(struct io_pgtable_cfg *cfg)
-{
-	struct arm_lpae_io_pgtable data = {};
-
-	return arm_lpae_init_pgtable_s1(cfg, &data);
-}
-
 struct io_pgtable_init_fns mtk_io_pgtable_arm_64_lpae_s1_contig_fns = {
 	.caps	= IO_PGTABLE_CAP_CUSTOM_ALLOCATOR,
 	.alloc	= arm_64_lpae_alloc_pgtable_s1,
 	.free	= arm_lpae_free_pgtable,
-	.configure	= arm_64_lpae_configure_s1,
 };

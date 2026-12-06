@@ -947,13 +947,13 @@ uint32_t wlanImageSectionGetBtPatchInfo(struct ADAPTER *prAdapter,
 
 	/* Dump image information */
 	kalMemZero(aucBuffer, 32);
-	kalStrnCpy(aucBuffer, prPatchFormat->aucPlatform, 4);
+	kalMemCopy(aucBuffer, prPatchFormat->aucPlatform, 4);
 	DBGLOG(INIT, DEBUG,
 	       "PATCH INFO: platform[%s] HW/SW ver[0x%04X] ver[0x%04X]\n",
 	       aucBuffer, prPatchFormat->u4SwHwVersion,
 	       prPatchFormat->u4PatchVersion);
 
-	kalStrnCpy(aucBuffer, prPatchFormat->aucBuildDate, 16);
+	kalMemCopy(aucBuffer, prPatchFormat->aucBuildDate, 16);
 	DBGLOG(INIT, DEBUG, "date[%s]\n", aucBuffer);
 
 	if (prPatchFormat->u4PatchVersion != PATCH_VERSION_MAGIC_NUM) {

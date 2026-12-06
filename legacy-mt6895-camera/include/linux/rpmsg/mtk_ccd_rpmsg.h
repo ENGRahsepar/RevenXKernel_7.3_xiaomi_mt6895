@@ -57,7 +57,7 @@ struct mtk_ccd_channel_info {
 struct mtk_ccd_rpmsg_ops {
 	int (*ccd_send)(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 			struct mtk_ccd_rpmsg_endpoint *mept,
-			void *buf, unsigned int len, unsigned int wait);
+			const void *buf, unsigned int len, unsigned int wait);
 };
 
 struct mtk_rpmsg_device *mtk_create_client_msgdevice(

@@ -4,6 +4,8 @@
  * Author: Ning Li <ning.li@mediatek.com>
  */
 
+#include <linux/interrupt.h>
+
 #include "arm-smmu-v3.h"
 
 struct arm_smmu_device *arm_smmu_v3_impl_init(struct arm_smmu_device *smmu)

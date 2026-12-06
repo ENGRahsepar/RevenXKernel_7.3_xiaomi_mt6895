@@ -8364,7 +8364,7 @@ void nanSet6GModeCtrl(struct ADAPTER *prAdapter, uint8_t mode)
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
 	rChipConfigInfo.u2MsgSize = strLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
+	kalMemCopy(rChipConfigInfo.aucCmd, cmd, strLen);
 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
 #endif

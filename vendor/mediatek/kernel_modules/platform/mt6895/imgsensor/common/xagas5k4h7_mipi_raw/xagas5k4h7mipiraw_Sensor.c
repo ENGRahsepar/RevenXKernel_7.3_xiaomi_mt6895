@@ -1789,8 +1789,8 @@ static struct mtk_mbus_frame_desc_entry frame_desc_cust1[] = {
 		.bus.csi2 = {
 			.channel = 0,
 			.data_type = 0x2b,
-			.hsize = 2400,
-			.vsize = 1800,
+			.hsize = 2460,
+			.vsize = 1844,
 		},
 	},
 };

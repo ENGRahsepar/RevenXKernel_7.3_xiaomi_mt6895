@@ -1065,6 +1065,9 @@ static int pm_handle_mcu_sleep_on_runtime_suspend(struct kbase_device *kbdev, bo
 		dev_dbg(kbdev->dev,
 			"Device became active on runtime suspend after suspending Scheduler");
 		suspension_aborted = true;
+		if (is_gpu_level_suspend_supported(kbdev) && !ret)
+			kbase_csf_scheduler_revert_all_csg_suspension_preparation(kbdev);
+
 		ret = -EBUSY;
 	} else if (is_gpu_level_suspend_supported(kbdev))
 		kbdev->pm.backend.gpu_sleep_mode_active = false;

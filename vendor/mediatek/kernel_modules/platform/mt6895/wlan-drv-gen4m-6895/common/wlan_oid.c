@@ -8655,7 +8655,7 @@ wlanoidSetKeyCfg(struct ADAPTER *prAdapter,
 	} else {
 		wlanCfgSet(prAdapter, prKeyCfgInfo->aucKey,
 			   prKeyCfgInfo->aucValue, prKeyCfgInfo->u4Flag);
-		kalStrnCpy(&aucKey[0], prKeyCfgInfo->aucKey,
+		strscpy(&aucKey[0], prKeyCfgInfo->aucKey,
 			MAX_CMD_NAME_MAX_LENGTH);
 		pucKey = &aucKey[0];
 		wlanInitFeatureOptionImpl(prAdapter, prKeyCfgInfo->aucKey);
@@ -17667,15 +17667,15 @@ uint32_t wlanoidGetWifiType(struct ADAPTER *prAdapter,
 	}
 	ucPhyType = prBssInfo->ucPhyTypeSet;
 	if (ucPhyType & PHY_TYPE_SET_802_11AC)
-		kalStrnCpy(pNameBuf, "11AC", ucMaxCopySize);
+		strscpy(pNameBuf, "11AC", ucMaxCopySize);
 	else if (ucPhyType & PHY_TYPE_SET_802_11N)
-		kalStrnCpy(pNameBuf, "11N", ucMaxCopySize);
+		strscpy(pNameBuf, "11N", ucMaxCopySize);
 	else if (ucPhyType & PHY_TYPE_SET_802_11G)
-		kalStrnCpy(pNameBuf, "11G", ucMaxCopySize);
+		strscpy(pNameBuf, "11G", ucMaxCopySize);
 	else if (ucPhyType & PHY_TYPE_SET_802_11A)
-		kalStrnCpy(pNameBuf, "11A", ucMaxCopySize);
+		strscpy(pNameBuf, "11A", ucMaxCopySize);
 	else if (ucPhyType & PHY_TYPE_SET_802_11B)
-		kalStrnCpy(pNameBuf, "11B", ucMaxCopySize);
+		strscpy(pNameBuf, "11B", ucMaxCopySize);
 	else
 		DBGLOG(OID, DEBUG,
 		       "unknown wifi type, prBssInfo->ucPhyTypeSet: %u\n",

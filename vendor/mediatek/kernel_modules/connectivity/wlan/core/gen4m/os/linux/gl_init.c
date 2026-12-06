@@ -5317,7 +5317,6 @@ uint32_t wlanConnFemGetId(void)
 static void wlanResetGlueInfo(struct GLUE_INFO *prGlueInfo, uint8_t fgNeedRsvd)
 {
 	uint8_t *prResetAddr = NULL;
-	uint32_t u4WlanFbLen = 0;
 	uint32_t u4RsvdStart, u4RsvdEnd;
 
 	if (!prGlueInfo)
@@ -5360,13 +5359,8 @@ static void wlanResetGlueInfo(struct GLUE_INFO *prGlueInfo, uint8_t fgNeedRsvd)
 	prGlueInfo->rMtkRegdControl.state = REGD_STATE_UNDEFINED;
 #endif
 
-	if ((kalStrLen("wlan_fb_notifier") + 1) <
-			(sizeof(prGlueInfo->aucFbName) - 1))
-		u4WlanFbLen = kalStrLen("wlan_fb_notifier") + 1;
-	else
-		u4WlanFbLen = sizeof(prGlueInfo->aucFbName) - 1;
-
-	kalStrnCpy(prGlueInfo->aucFbName, "wlan_fb_notifier", u4WlanFbLen);
+	strscpy(prGlueInfo->aucFbName, "wlan_fb_notifier",
+		sizeof(prGlueInfo->aucFbName));
 
 	prGlueInfo->fgDriverHalt = TRUE;
 }
@@ -7859,7 +7853,8 @@ uint32_t wlanConnac3XDownloadBufferBin(struct ADAPTER *prAdapter)
 				goto label_exit;
 			}
 			if(strcmp(aucEeprom, (uint8_t*) "EEPROM_MT7903.bin") == 0)
-				strncpy(aucEeprom, (uint8_t*) "BELLWETHER_EEPROM.bin", 32);
+				strscpy(aucEeprom, (uint8_t *) "BELLWETHER_EEPROM.bin",
+					sizeof(aucEeprom));
 
 			DBGLOG(INIT, DEBUG,
 			       "gen BIN file name '%s' success\n", aucEeprom);
@@ -10910,6 +10905,11 @@ static void exitWlan(void)
 #endif /* CFG_MTK_ANDROID_WMT */
 
 	glUnregisterBus(wlanRemove);
+
+#if (KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE) && \
+	(CFG_SUPPORT_CONTROL_PORT_OVER_NL80211 == 1)
+	kalControlPortCookieUninit();
+#endif
 
 #ifdef CFG_MTK_CONNSYS_DEDICATED_LOG_PATH
 	fw_log_wifi_inf_deinit();

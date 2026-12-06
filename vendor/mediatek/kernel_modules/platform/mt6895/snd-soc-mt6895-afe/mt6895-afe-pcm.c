@@ -3509,7 +3509,7 @@ static u32 copy_from_buffer_request(void *dest, size_t destsize, const void *src
  */
 
 static ssize_t afe_sysfs_debug_read(struct file *filep, struct kobject *kobj,
-				    struct bin_attribute *attr,
+				    const struct bin_attribute *attr,
 				    char *buf, loff_t offset, size_t size)
 {
 	size_t read_size, ceil_size, page_mask;
@@ -3536,7 +3536,7 @@ static ssize_t afe_sysfs_debug_read(struct file *filep, struct kobject *kobj,
  * sysfs bin_attribute node
  */
 static ssize_t afe_sysfs_debug_write(struct file *filep, struct kobject *kobj,
-				     struct bin_attribute *attr,
+				     const struct bin_attribute *attr,
 				     char *buf, loff_t offset, size_t size)
 {
 	struct mtk_base_afe *afe = (struct mtk_base_afe *)attr->private;
@@ -3585,7 +3585,7 @@ struct bin_attribute bin_attr_afe_dump = {
 	.write = afe_sysfs_debug_write,
 };
 
-static struct bin_attribute *afe_bin_attrs[] = {
+static const struct bin_attribute * const afe_bin_attrs[] = {
 	&bin_attr_afe_dump,
 	NULL,
 };
@@ -3618,8 +3618,8 @@ static int mt6895_afe_component_probe(struct snd_soc_component *component)
 static const struct snd_soc_component_driver mt6895_afe_component = {
 	.name = AFE_PCM_NAME,
 	.probe = mt6895_afe_component_probe,
-	.pcm_construct = mtk_afe_pcm_new,
-	.pcm_destruct = mtk_afe_pcm_free,
+	.pcm_new = mtk_afe_pcm_new,
+	.pcm_free = mtk_afe_pcm_free,
 	.open = mtk_afe_pcm_open,
 	.pointer = mtk_afe_pcm_pointer,
 	.copy = mtk_afe_pcm_copy_user,

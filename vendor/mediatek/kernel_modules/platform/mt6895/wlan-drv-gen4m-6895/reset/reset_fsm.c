@@ -88,12 +88,7 @@ struct FsmEntity *allocFsmEntity(uint32_t dongle_id,
 		kfree(fsm);
 		return NULL;
 	}
-#if KERNEL_VERSION(4, 3, 0) <= LINUX_VERSION_CODE
 	strscpy(fsm->name, name, RFSM_NAME_MAX_LEN);
-#else
-	strncpy(fsm->name, name, RFSM_NAME_MAX_LEN);
-	fsm->name[RFSM_NAME_MAX_LEN - 1] = 0;
-#endif
 	fsm->eModuleType = eModuleType;
 	fsm->fgReady = false;
 	fsm->notifyFunc = NULL;

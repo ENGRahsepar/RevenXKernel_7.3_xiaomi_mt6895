@@ -81,15 +81,15 @@ static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
 	dev_info(dev, "========================\n");
 }
 
-static uint32_t calculate_csum(void *data, uint32_t len)
+static uint32_t calculate_csum(const void *data, uint32_t len)
 {
 	uint32_t csum = 0, res = 0, i;
-	uint8_t *ptr;
+	const uint8_t *ptr;
 
 	for (i = 0; i < (len / sizeof(csum)); i++)
-		csum += *(((uint32_t *)data) + i);
+		csum += *(((const uint32_t *)data) + i);
 
-	ptr = (uint8_t *)data + len / sizeof(csum) * sizeof(csum);
+	ptr = (const uint8_t *)data + len / sizeof(csum) * sizeof(csum);
 	for (i = 0; i < (len % sizeof(csum)); i++)
 		res |= *(ptr + i) << i * 8;
 
@@ -118,7 +118,7 @@ static void ipi_usage_cnt_update(struct mtk_apu *apu, u32 id, int diff)
 
 extern int apu_deepidle_power_on_aputop(struct mtk_apu *apu);
 
-int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
+int apu_ipi_send(struct mtk_apu *apu, u32 id, const void *data, u32 len,
 		 u32 wait_ms)
 {
 	struct apu_ipi_desc *ipi;
@@ -427,7 +427,7 @@ done:
 	return IRQ_HANDLED;
 }
 
-static int apu_send_ipi(struct platform_device *pdev, u32 id, void *buf,
+static int apu_send_ipi(struct platform_device *pdev, u32 id, const void *buf,
 			unsigned int len, unsigned int wait)
 {
 	struct mtk_apu *apu = platform_get_drvdata(pdev);

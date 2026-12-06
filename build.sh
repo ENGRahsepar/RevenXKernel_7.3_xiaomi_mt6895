@@ -26,13 +26,24 @@ if [[ ! -f "$KERNEL_OUT/.config" ]]; then
     make "${args[@]}" xaga_defconfig
 fi
 case "${1:-all}" in
-    config) make "${args[@]}" olddefconfig ;;
+    config) make "${args[@]}" xaga_defconfig ;;
     prepare) make "${args[@]}" -j"$JOBS" olddefconfig modules_prepare ;;
-    kernel) make "${args[@]}" -j"$JOBS" Image.gz modules ;;
+    kernel)
+        extra_symbols=()
+        [[ -s "$MODULES_OUT/Module.symvers" ]] && \
+            extra_symbols=(KBUILD_EXTRA_SYMBOLS="$MODULES_OUT/Module.symvers")
+        make "${args[@]}" -j"$JOBS" "${extra_symbols[@]}" Image.gz modules
+        ;;
     modules)
         [[ -s "$KERNEL_OUT/Module.symvers" ]] || { echo 'Build the kernel first: ./build.sh kernel' >&2; exit 1; }
+        make "${args[@]}" -j"$JOBS" modules_prepare
         mkdir -p "$MODULES_OUT"
+        if [[ ! -f "$MODULES_OUT/.auto.conf" ]] || \
+            ! cmp -s "$KERNEL_OUT/include/config/auto.conf" "$MODULES_OUT/.auto.conf"; then
+            make "${args[@]}" -j"$JOBS" M="$MODULES_OUT" clean
+        fi
         cp -aL "$MODULES_SRC/." "$MODULES_OUT/"
+        cp "$KERNEL_OUT/include/config/auto.conf" "$MODULES_OUT/.auto.conf"
         make "${args[@]}" -j"$JOBS" M="$MODULES_OUT" KBUILD_EXTRA_SYMBOLS= modules
         python3 "$XAGA_ROOT/scripts/stage_modules.py" "$OUT_DIR"
         ;;

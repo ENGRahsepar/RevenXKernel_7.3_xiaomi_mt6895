@@ -32,7 +32,7 @@ struct mt_leds_desp_info {
 	struct led_desp *leds[];
 };
 
-static DEFINE_MUTEX(leds_mutex);
+static __maybe_unused DEFINE_MUTEX(leds_mutex);
 static BLOCKING_NOTIFIER_HEAD(mtk_leds_chain_head);
 
 struct mt_leds_desp_info *leds_info;

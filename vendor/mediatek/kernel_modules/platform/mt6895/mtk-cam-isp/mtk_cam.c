@@ -1361,7 +1361,7 @@ static void config_img_in_fmt_stagger(struct mtk_cam_device *cam,
 			rawi_port_num = 1;
 			ptr_rawi = stagger_dcif_1exp_rawi;
 		}
-	} else {
+	} else if (scenario == STAGGER_M2M) {
 		if (mtk_cam_feature_is_2_exposure(feature)) {
 			rawi_port_num = 2;
 			ptr_rawi = stagger_m2m_2exp_rawi;
@@ -5384,6 +5384,7 @@ void mtk_cam_apply_pending_dev_config(struct mtk_cam_request_stream_data *s_data
 		return;
 	}
 
+	ctx->pipe->hw_mode = ctx->pipe->hw_mode_pending;
 	ctx->pipe->stagger_path = s_raw_pipe_data->stagger_select.stagger_path;
 	ctx->pipe->enabled_raw = s_raw_pipe_data->enabled_raw;
 	ctx->used_raw_dev = s_raw_pipe_data->enabled_raw;

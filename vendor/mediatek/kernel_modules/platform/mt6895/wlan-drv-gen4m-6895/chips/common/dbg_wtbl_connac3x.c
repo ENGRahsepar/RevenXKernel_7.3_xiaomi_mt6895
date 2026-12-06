@@ -219,12 +219,12 @@ static int32_t connac3x_wtbl_rate_to_string(
 
 		if (pWtbl->trx_cap.wtbl_d9.field.rate_idx == i) {
 			if (TxRx == 0)
-				kalStrnCpy(prefix, "[Last RX Rate] ", 16);
+				strscpy(prefix, "[Last RX Rate] ", sizeof(prefix));
 			else
-				kalStrnCpy(prefix, "[Last TX Rate] ", 16);
+				strscpy(prefix, "[Last TX Rate] ", sizeof(prefix));
 		}
 		else
-			kalStrnCpy(prefix, "               ", 16);
+			strscpy(prefix, "               ", sizeof(prefix));
 
 		if (txmode == TX_RATE_MODE_CCK)
 			i4BytesWritten = SHOW_DBGLOG(pcCommand, i4TotalLen,

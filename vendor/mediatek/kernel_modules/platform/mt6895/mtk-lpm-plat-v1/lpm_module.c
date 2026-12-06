@@ -402,9 +402,11 @@ static int lpm_state_enter(int type, struct cpuidle_device *dev,
  lpm_cpuidle_resume(drv,idx,ret);return ret;
 }
 
-static int lpm_suspend_enter(void)
+static int lpm_suspend_enter(void *data)
 {
 	int ret = 0;
+
+	(void)data;
 	unsigned long flags;
 	const int cpuid = smp_processor_id();
 
@@ -419,9 +421,11 @@ static int lpm_suspend_enter(void)
 	return ret;
 }
 
-static void lpm_suspend_resume(void)
+static void lpm_suspend_resume(void *data)
 {
 	unsigned long flags;
+
+	(void)data;
 	const int cpuid = smp_processor_id();
 
 	spin_lock_irqsave(&lpm_mod_locker, flags);
@@ -430,9 +434,13 @@ static void lpm_suspend_resume(void)
 	spin_unlock_irqrestore(&lpm_mod_locker, flags);
 }
 
-struct syscore_ops lpm_suspend = {
+static const struct syscore_ops lpm_suspend = {
 	.suspend = lpm_suspend_enter,
 	.resume = lpm_suspend_resume,
+};
+
+static struct syscore lpm_syscore = {
+	.ops = &lpm_suspend,
 };
 
 /* Callers hold lock_system_sleep across registration and module resource changes. */
@@ -660,7 +668,7 @@ static void lpm_core_release(void)
  core_ready=false;
  if(pm_registered){unregister_pm_notifier(&lpm_pm_notifier_func);pm_registered=false;}
  if(early_registered){unregister_pm_notifier(&lpm_pm_early_notifier_func);early_registered=false;}
- if(syscore_registered){unregister_syscore_ops(&lpm_suspend);syscore_registered=false;}
+ if(syscore_registered){unregister_syscore(&lpm_syscore);syscore_registered=false;}
  lpm_hooks_remove();
  if(suspend_sys_sync_work_queue){cancel_work_sync(&suspend_sys_sync_work);destroy_workqueue(suspend_sys_sync_work_queue);suspend_sys_sync_work_queue=NULL;}
  if(lpm_lock){__pm_relax(lpm_lock);wakeup_source_unregister(lpm_lock);lpm_lock=NULL;}
@@ -677,7 +685,7 @@ static int __init lpm_init(void)
  suspend_sys_sync_work_queue=alloc_ordered_workqueue("fs_suspend_syssync",WQ_MEM_RECLAIM);
  if(!suspend_sys_sync_work_queue)return -ENOMEM;
  ret=lpm_hooks_install();if(ret)goto fail;
- if(!(lpm_system.suspend.flag&LPM_REQ_NOSYSCORE_CB)){register_syscore_ops(&lpm_suspend);syscore_registered=true;}
+ if(!(lpm_system.suspend.flag&LPM_REQ_NOSYSCORE_CB)){register_syscore(&lpm_syscore);syscore_registered=true;}
  ret=register_pm_notifier(&lpm_pm_early_notifier_func);if(ret)goto fail;early_registered=true;
  ret=register_pm_notifier(&lpm_pm_notifier_func);if(ret)goto fail;pm_registered=true;
  /* Native platform firmware configuration is a separate qualification stage. */

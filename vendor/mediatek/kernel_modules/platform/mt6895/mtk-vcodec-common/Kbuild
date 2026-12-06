@@ -7,29 +7,29 @@ ccflags-y +=-I$(src)/native-vcu -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/co
 
 ccflags-y +=  -fdiagnostics-parseable-fixits -ferror-limit=0
 
-ccflags-y += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1
+ccflags-y += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0
 
 # Device module selection.
 obj-m := mtk-vcodec-common.o mtk-vcodec-dec-v2.o
 
 # Per-object platform compilation context.
-CFLAGS_mtk_vcodec_dec_pm.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_dec_drv.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_enc.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_enc_pm.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_dec.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_intr.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_vdec_drv_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_venc_drv_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_native-enc-vcodec_dvfs.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_enc_drv.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_mtk_vcodec_util.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_v2/vcodec_dvfs.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_v2/mtk_vcodec_enc_pm_plat.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_v2/mtk_vcodec_dec_pm_plat.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_vdec/vdec_common_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_vdec/vdec_vcp_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_vdec/vdec_vcu_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_venc/venc_vcp_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_venc/venc_common_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
-CFLAGS_venc/venc_vcu_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=1 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_dec_pm.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_dec_drv.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_enc.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_enc_pm.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_dec.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_intr.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_vdec_drv_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_venc_drv_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_native-enc-vcodec_dvfs.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_enc_drv.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_mtk_vcodec_util.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_v2/vcodec_dvfs.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_v2/mtk_vcodec_enc_pm_plat.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_v2/mtk_vcodec_dec_pm_plat.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_vdec/vdec_common_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_vdec/vdec_vcp_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_vdec/vdec_vcu_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_venc/venc_vcp_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_venc/venc_common_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h
+CFLAGS_venc/venc_vcu_if.o += -DCONFIG_VIDEO_MEDIATEK_NATIVE_UAPI=0 -include $(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/native_compat.h

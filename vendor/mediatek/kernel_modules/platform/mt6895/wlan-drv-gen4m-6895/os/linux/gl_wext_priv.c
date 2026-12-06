@@ -10411,10 +10411,14 @@ int priv_driver_set_em_cfg(struct net_device *prNetDev, char *pcCommand,
 
 		for (i = 0; i < (u4CfgSetNum * 2); i += 2) {
 
-			kalStrnCpy(rKeyCfgInfo.aucKey, apcArgv[2 + i],
-				   WLAN_CFG_KEY_LEN_MAX - 1);
-			kalStrnCpy(rKeyCfgInfo.aucValue, apcArgv[2 + (i + 1)],
-				   WLAN_CFG_VALUE_LEN_MAX - 1);
+			kalMemZero(rKeyCfgInfo.aucKey,
+				   sizeof(rKeyCfgInfo.aucKey));
+			kalMemZero(rKeyCfgInfo.aucValue,
+				   sizeof(rKeyCfgInfo.aucValue));
+			strscpy(rKeyCfgInfo.aucKey, apcArgv[2 + i],
+				sizeof(rKeyCfgInfo.aucKey));
+			strscpy(rKeyCfgInfo.aucValue, apcArgv[2 + (i + 1)],
+				sizeof(rKeyCfgInfo.aucValue));
 			rKeyCfgInfo.u4Flag = WLAN_CFG_EM;
 
 			DBGLOG(REQ, DEBUG,
@@ -10575,13 +10579,13 @@ int priv_driver_set_cfg(struct net_device *prNetDev, char *pcCommand,
 				return -1;
 			}
 
-			kalStrnCpy(pucCurrBuf + offset, apcArgv[i], u4BufLen);
+			kalMemCopy(pucCurrBuf + offset, apcArgv[i], u4BufLen);
 			offset += u4BufLen;
 
 			if (offset + 1 < WLAN_CFG_VALUE_LEN_MAX - 1 &&
 			    i != i4Argc - 1) {
 				/* cpy size 2 for coverity */
-				kalStrnCpy(pucCurrBuf + offset, " ", 2);
+				kalMemCopy(pucCurrBuf + offset, " ", 2);
 				offset += 1;
 			}
 		}
@@ -10592,10 +10596,10 @@ int priv_driver_set_cfg(struct net_device *prNetDev, char *pcCommand,
 			return -1;
 		}
 
-		kalStrnCpy(rKeyCfgInfo.aucKey, apcArgv[0],
-			   WLAN_CFG_KEY_LEN_MAX - 1);
-		kalStrnCpy(rKeyCfgInfo.aucValue, ucValTmp,
-			   WLAN_CFG_VALUE_LEN_MAX - 1);
+		strscpy(rKeyCfgInfo.aucKey, apcArgv[0],
+			sizeof(rKeyCfgInfo.aucKey));
+		strscpy(rKeyCfgInfo.aucValue, ucValTmp,
+			sizeof(rKeyCfgInfo.aucValue));
 		DBGLOG(INIT, TRACE, "cfg [%s:%s]\n", rKeyCfgInfo.aucKey,
 		       rKeyCfgInfo.aucValue);
 
@@ -10642,13 +10646,13 @@ int priv_driver_get_cfg(struct net_device *prNetDev, char *pcCommand,
 		if (wlanCfgGet(prAdapter, apcArgv[1], aucValue, NULL,
 			       WLAN_CFG_DEFAULT, FEATURE_TO_CUSTOMER)
 					== WLAN_STATUS_SUCCESS) {
-			kalStrnCpy(pcCommand, aucValue, WLAN_CFG_VALUE_LEN_MAX);
+			strscpy(pcCommand, aucValue, i4TotalLen);
 			i4BytesWritten = kalStrnLen(pcCommand,
 				WLAN_CFG_VALUE_LEN_MAX);
 		} else if (wlanCfgGet(prAdapter, apcArgv[1], aucValue, NULL,
 				      WLAN_CFG_REC, FEATURE_TO_CUSTOMER)
 						== WLAN_STATUS_SUCCESS) {
-			kalStrnCpy(pcCommand, aucValue, WLAN_CFG_VALUE_LEN_MAX);
+			strscpy(pcCommand, aucValue, i4TotalLen);
 			i4BytesWritten = kalStrnLen(pcCommand,
 				WLAN_CFG_VALUE_LEN_MAX);
 		}
@@ -10699,11 +10703,11 @@ int priv_driver_set_chip_config(struct net_device *prNetDev,
 		 *					CHIP_CONFIG_RESP_SIZE);
 		 */
 		rChipConfigInfo.u2MsgSize = u4CmdLen - u4PrefixLen;
-		/* kalStrnCpy(rChipConfigInfo.aucCmd, apcArgv[1],
-		 *	      CHIP_CONFIG_RESP_SIZE);
+		/* strscpy(rChipConfigInfo.aucCmd, apcArgv[1],
+		 *	   sizeof(rChipConfigInfo.aucCmd));
 		 */
-		kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
-			   CHIP_CONFIG_RESP_SIZE - 1);
+		strscpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
+			sizeof(rChipConfigInfo.aucCmd));
 		rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 
 #if CFG_SUPPORT_MET_LOG
@@ -10860,11 +10864,11 @@ int priv_driver_get_chip_config(struct net_device *prNetDev,
 		 *                             CHIP_CONFIG_RESP_SIZE);
 		 */
 		rChipConfigInfo.u2MsgSize = u4CmdLen - u4PrefixLen;
-		/* kalStrnCpy(rChipConfigInfo.aucCmd, apcArgv[1],
-		 *            CHIP_CONFIG_RESP_SIZE);
+		/* strscpy(rChipConfigInfo.aucCmd, apcArgv[1],
+		 *          sizeof(rChipConfigInfo.aucCmd));
 		 */
-		kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
-			   CHIP_CONFIG_RESP_SIZE - 1);
+		strscpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
+			sizeof(rChipConfigInfo.aucCmd));
 		rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 		rStatus = kalIoctl(prGlueInfo, wlanoidQueryChipConfig,
 				   &rChipConfigInfo, sizeof(rChipConfigInfo),
@@ -13668,7 +13672,7 @@ int parseValueInString(
 			} else {
 				u8 *addr = aucValue;
 
-				kalStrnCpy(addr, pucValueHead, u4Len);
+				kalMemCopy(addr, pucValueHead, u4Len);
 				*((char *)aucValue + u4Len) = '\0';
 				DBGLOG(REQ, TRACE,
 					"STR type = %s\n", (char *)aucValue);

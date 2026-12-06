@@ -51,7 +51,9 @@ The update must preserve:
 - the active legacy Infinity X HWC adapter;
 - r54 UK 1.38 and Vulkan 1.3 compatibility;
 - dependency-closed normal/recovery module manifests;
-- vanilla/rooted variant separation and the no-MGLRU requirement.
+- vanilla/rooted variant separation and the no-MGLRU requirement;
+- regenerated `xaga_defconfig` state before every source build target, with singular pinned clock/pinctrl providers and no stale `MALI_DEVFREQ` selection;
+- R54 MTK-owned GPU DVFS and a bounded, error-reporting MT6895 bus-idle check rather than an unbounded power-off wait.
 
 `CONFIG_LRU_GEN`, `CONFIG_LRU_GEN_ENABLED`, and `CONFIG_LRU_GEN_WALKS_MMU` remain disabled in the xaga configuration. MGLRU-specific Android vendor-hook exports are excluded; unrelated Android and RevenX hooks remain intact. New Android 7.3 defaults must not silently re-enable MGLRU.
 

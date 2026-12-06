@@ -167,9 +167,11 @@ modpost-args += -i $(objtree)/Module.symvers
 modpost-deps += $(objtree)/Module.symvers
 endif
 
-modpost-args += -e $(addprefix -i , $(KBUILD_EXTRA_SYMBOLS))
-
 endif # ($(KBUILD_EXTMOD),)
+
+# Accept additional provider symbols for both in-tree and external modules.
+modpost-args += -e $(addprefix -i , $(KBUILD_EXTRA_SYMBOLS))
+modpost-deps += $(KBUILD_EXTRA_SYMBOLS)
 
 ifdef CONFIG_MODULE_SIG_PROTECT
 mod-protect-list := $(CONFIG_MODULE_SIG_PROTECT_LIST)

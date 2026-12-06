@@ -642,7 +642,6 @@ void kbase_pm_cache_snoop_enable(struct kbase_device *kbdev);
  */
 void kbase_pm_cache_snoop_disable(struct kbase_device *kbdev);
 
-#ifdef CONFIG_MALI_DEVFREQ
 /**
  * kbase_devfreq_set_core_mask - Set devfreq core mask
  * @kbdev:     Device pointer
@@ -652,7 +651,6 @@ void kbase_pm_cache_snoop_disable(struct kbase_device *kbdev);
  * required by Dynamic Core Scaling.
  */
 void kbase_devfreq_set_core_mask(struct kbase_device *kbdev, u64 core_mask);
-#endif
 
 /**
  * kbase_pm_reset_start_locked - Signal that GPU reset has started

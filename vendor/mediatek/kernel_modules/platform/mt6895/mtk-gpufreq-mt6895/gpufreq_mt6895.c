@@ -16,6 +16,7 @@
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/ioport.h>
+#include <linux/iopoll.h>
 #include <linux/err.h>
 #include <linux/regulator/consumer.h>
 #include <linux/clk.h>
@@ -111,6 +112,8 @@ static unsigned int g_mcl50_load;
 static DEFINE_MUTEX(gpufreq_lock);
 
 static struct gpufreq_platform_fp platform_eb_fp = {
+	.set_timestamp = __gpufreq_set_timestamp,
+	.check_bus_idle = __gpufreq_check_bus_idle,
 	.dump_external_status = __gpufreq_dump_external_status,
 	.get_dyn_pgpu = __gpufreq_get_dyn_pgpu,
 	.get_dyn_pstack = __gpufreq_get_dyn_pstack,
@@ -258,6 +261,43 @@ int __gpufreq_fix_target_oppidx_gpu(int oppidx)
 	GPUFREQ_UNREFERENCED(oppidx);
 
 	return GPUFREQ_EINVAL;
+}
+
+void __gpufreq_set_timestamp(void)
+{
+	/* MFG_TIMESTAMP 0x13FBF130 [0] enable timestamp = 1'b1 */
+	/* MFG_TIMESTAMP 0x13FBF130 [1] timer from internal module = 1'b0 */
+	/* MFG_TIMESTAMP 0x13FBF130 [1] timer from soc = 1'b0 */
+	writel(0x00000003, g_mfg_top_base + 0x130);
+}
+
+int __gpufreq_check_bus_idle(void)
+{
+	u32 val = 0;
+	int ret;
+
+	/* MFG_QCHANNEL_CON 0x13FBF0B4 [0] MFG_ACTIVE_SEL = 1'b1 */
+	val = readl(g_mfg_top_base + 0xB4);
+	val |= (1UL << 0);
+	writel(val, g_mfg_top_base + 0xB4);
+
+	/* MFG_DEBUG_SEL 0x13FBF170 [1:0] MFG_DEBUG_TOP_SEL = 2'b11 */
+	val = readl(g_mfg_top_base + 0x170);
+	val |= (1UL << 0);
+	val |= (1UL << 1);
+	writel(val, g_mfg_top_base + 0x170);
+
+	/*
+	 * polling MFG_DEBUG_TOP 0x13FBF178 [0] MFG_DEBUG_TOP
+	 * 0x0: bus idle
+	 * 0x1: bus busy
+	 */
+	ret = readl_poll_timeout_atomic(g_mfg_top_base + 0x178, val,
+					!(val & 0x1), 10, 100000);
+	if (ret)
+		GPUFREQ_LOGE("Timeout waiting for MFG bus idle");
+
+	return ret;
 }
 
 void __gpufreq_dump_external_status(char *log_buf, int *log_len, int log_size)

@@ -794,7 +794,7 @@ static ssize_t procPktDelayDbgCfgRead(struct file *filp, char __user *buf,
 		"\n";
 	u4StrLen = kalStrLen(str);
 	temp = pucProcBuf;
-	kalStrnCpy(temp, str, u4StrLen);
+	kalMemCopy(temp, str, u4StrLen);
 	temp += u4StrLen;
 
 #if (CFG_SUPPORT_STATISTICS == 1)
@@ -1097,17 +1097,17 @@ void print_txpwr_tbl(struct txpwr_table *txpwr_tbl, unsigned char ch,
 
 			switch (stream_idx) {
 			case STREAM_SISO:
-				kalStrnCpy(prefix, "siso", sizeof(prefix));
+				strscpy(prefix, "siso", sizeof(prefix));
 				break;
 			/*
 			 * CDD offset did not include
 			 * The CDD values are the same as the values of SISO
 			 */
 			case STREAM_CDD:
-				kalStrnCpy(prefix, "cdd", sizeof(prefix));
+				strscpy(prefix, "cdd", sizeof(prefix));
 				break;
 			case STREAM_MIMO:
-				kalStrnCpy(prefix, "mimo", sizeof(prefix));
+				strscpy(prefix, "mimo", sizeof(prefix));
 				break;
 			}
 
@@ -1123,9 +1123,9 @@ void print_txpwr_tbl(struct txpwr_table *txpwr_tbl, unsigned char ch,
 				tmp_pwr = (tmp_pwr > 0) ? tmp_pwr : 0;
 
 				if (pwr_idx + 1 == TXPWR_TBL_NUM)
-					kalStrnCpy(tmp, "\n", sizeof(tmp));
+					strscpy(tmp, "\n", sizeof(tmp));
 				else
-					kalStrnCpy(tmp, ", ", sizeof(tmp));
+					strscpy(tmp, ", ", sizeof(tmp));
 				*pos += kalScnprintf(buf + *pos, TMP_SZ - *pos,
 					"%d.%d%s",
 					tmp_pwr / 2,
@@ -1438,7 +1438,7 @@ static ssize_t procDbgLevelRead(struct file *filp, char __user *buf,
 	    "Usage: Module Index:Module Level, such as 0x00:0x1ff\n\n"
 	    "Debug Module\tIndex\tLevel\tDebug Module\tIndex\tLevel\n\n";
 	u4StrLen = kalStrLen(str);
-	kalStrnCpy(temp, str, u4StrLen);
+	kalMemCopy(temp, str, u4StrLen);
 	temp += u4StrLen;
 
 	u2ModuleNum = ARRAY_SIZE(apcDbModuleName);
@@ -1770,7 +1770,7 @@ static ssize_t procCfgRead(struct file *filp, char __user *buf, size_t count,
 	    "'D': driver part current setting\n"
 	    "===================================\n";
 	u4StrLen = kalStrLen(str);
-	kalStrnCpy(temp, str, u4StrLen);
+	kalMemCopy(temp, str, u4StrLen);
 	temp += u4StrLen;
 
 	for (i = 0; i < WLAN_CFG_ENTRY_NUM_MAX; i++) {
@@ -1796,7 +1796,7 @@ static ssize_t procCfgRead(struct file *filp, char __user *buf, size_t count,
 			       (uint32_t)prWlanCfgEntry->aucValue[
 				WLAN_CFG_VALUE_LEN_MAX - 1]);
 			kalMemSet(pucProcBuf, 0, u4StrLen);
-			kalStrnCpy(pucProcBuf, str2, kalStrLen(str2) + 1);
+			strscpy(pucProcBuf, str2, PROC_MAX_BUF_SIZE);
 			pucProcBuf[kalStrLen(str2)] = '\0';
 			goto procCfgReadLabel;
 		}
@@ -1829,7 +1829,7 @@ static ssize_t procCfgRead(struct file *filp, char __user *buf, size_t count,
 			       (uint32_t)prWlanCfgEntry->aucValue[
 				WLAN_CFG_VALUE_LEN_MAX - 1]);
 			kalMemSet(pucProcBuf, 0, u4StrLen);
-			kalStrnCpy(pucProcBuf, str2, kalStrLen(str2) + 1);
+			strscpy(pucProcBuf, str2, PROC_MAX_BUF_SIZE);
 			pucProcBuf[kalStrLen(str2)] = '\0';
 			goto procCfgReadLabel;
 		}

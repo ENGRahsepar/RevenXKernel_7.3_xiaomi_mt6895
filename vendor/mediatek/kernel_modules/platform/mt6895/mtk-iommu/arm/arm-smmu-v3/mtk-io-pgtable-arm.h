@@ -7,7 +7,7 @@
 #ifndef _MTK_IO_PGTABLE_ARM_
 #define _MTK_IO_PGTABLE_ARM_
 
-#include <linux/io-pgtable-arm.h>
+#include "arm-lpae-private.h"
 
 struct arm_lpae_io_pgtable_ext {
 	struct arm_lpae_io_pgtable	data;

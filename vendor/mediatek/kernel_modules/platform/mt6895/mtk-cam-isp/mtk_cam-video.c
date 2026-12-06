@@ -1852,7 +1852,7 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 
 	if (node->desc.dma_port == MTKCAM_IPI_RAW_META_STATS_CFG) {
 		pde_cfg = &cam->raw.pipelines[node->uid.pipe_id].pde_config;
-		pde_info = &pde_cfg->pde_info;
+		pde_info = &pde_cfg->pde_info[CAM_SET_CTRL];
 		if (pde_info->pd_table_offset) {
 			node->active_fmt.fmt.meta.buffersize =
 				default_fmt->fmt.meta.buffersize
@@ -1864,7 +1864,7 @@ int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 	}
 	if (node->desc.dma_port == MTKCAM_IPI_RAW_META_STATS_0) {
 		pde_cfg = &cam->raw.pipelines[node->uid.pipe_id].pde_config;
-		pde_info = &pde_cfg->pde_info;
+		pde_info = &pde_cfg->pde_info[CAM_SET_CTRL];
 		if (pde_info->pd_table_offset) {
 			node->active_fmt.fmt.meta.buffersize =
 				default_fmt->fmt.meta.buffersize

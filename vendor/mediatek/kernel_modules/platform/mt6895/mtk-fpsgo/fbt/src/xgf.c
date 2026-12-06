@@ -342,7 +342,7 @@ int xgf_check_main_sf_pid(int pid, int process_id)
 	gtsk = find_task_by_vpid(tmp_process_id);
 	if (gtsk) {
 		get_task_struct(gtsk);
-		strncpy(tmp_process_name, gtsk->comm, 16);
+		strscpy(tmp_process_name, gtsk->comm, 16);
 		tmp_process_name[15] = '\0';
 		put_task_struct(gtsk);
 	} else
@@ -367,7 +367,7 @@ int xgf_check_specific_pid(int pid)
 	tsk = find_task_by_vpid(pid);
 	if (tsk) {
 		get_task_struct(tsk);
-		strncpy(thread_name, tsk->comm, 16);
+		strscpy(thread_name, tsk->comm, 16);
 		thread_name[15] = '\0';
 		put_task_struct(tsk);
 	} else
@@ -449,18 +449,10 @@ int set_xgf_spid_list(char *proc_name,
 		goto out;
 	}
 
-	if (!strncpy(new_xgf_spid->process_name, proc_name, 16)) {
-		xgf_free(new_xgf_spid);
-		retval = -ENOMEM;
-		goto out;
-	}
+	strscpy(new_xgf_spid->process_name, proc_name, 16);
 	new_xgf_spid->process_name[15] = '\0';
 
-	if (!strncpy(new_xgf_spid->thread_name,	thrd_name, 16)) {
-		xgf_free(new_xgf_spid);
-		retval = -ENOMEM;
-		goto out;
-	}
+	strscpy(new_xgf_spid->thread_name, thrd_name, 16);
 	new_xgf_spid->thread_name[15] = '\0';
 
 	new_xgf_spid->pid = 0;
@@ -695,22 +687,12 @@ static int xgf_render_setup_wspid_list(struct xgf_render *render)
 						goto out;
 					}
 
-					if (!strncpy(new_xgf_spid->process_name,
-							xgf_spid_iter->process_name, 16)) {
-						xgf_free(new_xgf_spid);
-						ret = -ENOMEM;
-						put_task_struct(sib);
-						goto out;
-					}
+					strscpy(new_xgf_spid->process_name,
+						xgf_spid_iter->process_name, 16);
 					new_xgf_spid->process_name[15] = '\0';
 
-					if (!strncpy(new_xgf_spid->thread_name,
-							xgf_spid_iter->thread_name, 16)) {
-						xgf_free(new_xgf_spid);
-						ret = -ENOMEM;
-						put_task_struct(sib);
-						goto out;
-					}
+					strscpy(new_xgf_spid->thread_name,
+						xgf_spid_iter->thread_name, 16);
 					new_xgf_spid->thread_name[15] = '\0';
 
 					new_xgf_spid->pid = gtsk->pid;
@@ -3655,7 +3637,7 @@ static void xgf_sched_waking_tracer(void *ignore, struct task_struct *p)
 }
 
 static void xgf_hrtimer_expire_entry_tracer(void *ignore,
-	struct hrtimer *hrtimer, ktime_t *now)
+	struct hrtimer *hrtimer, ktime_t now)
 {
 	unsigned long long ts = xgf_get_time();
 	int c_wake_cpu = xgf_get_task_wake_cpu(current);

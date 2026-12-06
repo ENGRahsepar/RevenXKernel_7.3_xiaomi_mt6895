@@ -719,6 +719,9 @@ struct gpufreq_platform_fp {
 	unsigned int (*get_dyn_pstack)(unsigned int freq, unsigned int volt);
 	int (*fix_target_oppidx_stack)(int oppidx);
 	int (*fix_custom_freq_volt_stack)(unsigned int freq, unsigned int volt);
+	/* MT6895 PM hooks; append to preserve existing callback offsets. */
+	void (*set_timestamp)(void);
+	int (*check_bus_idle)(void);
 };
 
 struct gpuppm_platform_fp {
@@ -768,6 +771,8 @@ unsigned int gpufreq_active_sleep_ctrl_enable(void);
 unsigned int gpufreq_get_power_state(void);
 unsigned int gpufreq_get_dvfs_state(void);
 unsigned int gpufreq_get_shader_present(void);
+void gpufreq_set_timestamp(void);
+int gpufreq_check_bus_idle(void);
 unsigned int gpufreq_get_segment_id(void);
 unsigned int gpufreq_get_checker_result(void);
 void gpufreq_dump_infra_status(void);

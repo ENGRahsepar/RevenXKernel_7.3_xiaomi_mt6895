@@ -49,15 +49,17 @@ No package is flashed and no release is published automatically.
 
 ## Validation status
 
-Established for 7.3 on 2026-12-05:
+Established for 7.3 through 2026-12-06:
 
-- Fresh xaga configuration with MGLRU and VNL serial-debug options disabled
-- Kernel and 148 in-tree modules compiled with `JOBS=8`
-- `7.3.0-RevenX` `Image.gz` (17,381,453 bytes) and `Module.symvers` generated successfully
+- `xaga_defconfig` is regenerated before source build targets; MGLRU, VNL serial-debug options, duplicate in-tree clock/pinctrl providers, and Arm `MALI_DEVFREQ` are disabled
+- Kernel and 148 in-tree modules compiled with `JOBS=8` in `kernel-009.log`
+- `7.3.0-RevenX` `Image.gz` (17,663,901 bytes) and corrected `Module.symvers` generated successfully
 - Pinned NFC `st21nfc.ko` and `st54spi.ko` built successfully with R54 userspace-requested SPI timing preserved through the 7.3 `spi_delay` API
-- R54-compatible `mtk_irtx_pwm.ko` and its `mtk-pwm.ko` provider built and passed modpost with the real PWM symbols
+- R54-compatible `mtk_irtx_pwm.ko` and its singular `mtk-pwm.ko` provider built; the duplicate IR output selection was removed
+- Gen4m and Mali composite modules linked in `vendor-modules-084.log`; camera EEPROM/sensor and hardware-codec corrective sources also compiled
+- `vendor-modules-085.log` reached final modpost. Namespace imports and the last undefined-symbol corrections are still required before a complete vendor build can be claimed
 
-NFC and IR compilation does not prove userspace probing, SPI/PWM operation, or Android ConsumerIR/NFC functionality. The remaining vendor-module build and device validation are still in progress.
+Compilation and composite linking do not prove userspace probing, SPI/PWM operation, Android ConsumerIR/NFC functionality, WLAN interoperability, GPU operation, or camera/codec HAL compatibility. Full vendor modpost, packaging, and device validation are still in progress.
 
 Inherited from the 6.12 baseline, but **not yet established for 7.3**:
 

@@ -3359,6 +3359,11 @@ u_int8_t nicTxFillMsduInfo(struct ADAPTER *prAdapter,
 #endif
 
 	prMsduInfo->prPacket = prPacket;
+#if (KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE) && \
+	(CFG_SUPPORT_CONTROL_PORT_OVER_NL80211 == 1)
+	if (GLUE_GET_PKT_IS_CONTROL_PORT_TX(prPacket))
+		prMsduInfo->u8Cookie = kalControlPortCookieTake(prPacket);
+#endif
 #if CFG_SUPPORT_WIFI_SYSDVT
 	if (prAdapter->ucTxTestUP != TX_TEST_UP_UNDEF)
 		prMsduInfo->ucUserPriority = prAdapter->ucTxTestUP;

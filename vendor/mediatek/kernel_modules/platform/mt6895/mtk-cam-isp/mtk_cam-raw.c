@@ -75,6 +75,8 @@ MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 #define FRZ_PXLMODE_THRES		71
 #define MHz		1000000
 #define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 2
+#define DC_SUPPORT_RAW_FEATURE_MASK	\
+	(STAGGER_2_EXPOSURE_LE_SE | STAGGER_2_EXPOSURE_SE_LE)
 
 #define sizeof_u32(__struct__) ((sizeof(__struct__) + sizeof(u32) - 1)/ \
 				sizeof(u32))
@@ -184,31 +186,31 @@ enum cam_stagger_raw_select {
 static const struct cam_stagger_order stagger_mode_plan[] = {
 	[STAGGER_STREAM_PLAN_OTF_ALL] = {
 		.stagger_select = {
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY}
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_ON_THE_FLY},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_ON_THE_FLY},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_ON_THE_FLY},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_ON_THE_FLY}
 			} },
 	[STAGGER_STREAM_PLAN_OFF_ALL] = {
 		.stagger_select = {
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE}
+			{.raw_select = RAW_SELECTION_C, .mode_decision = HW_MODE_OFFLINE},
+			{.raw_select = RAW_SELECTION_C, .mode_decision = HW_MODE_OFFLINE},
+			{.raw_select = RAW_SELECTION_C, .mode_decision = HW_MODE_OFFLINE},
+			{.raw_select = RAW_SELECTION_C, .mode_decision = HW_MODE_OFFLINE}
 			} },
 	[STAGGER_STREAM_PLAN_OTF_DCIF_OFF_2EXP] = {
 		.stagger_select = {
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_DCIF},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE}
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_ON_THE_FLY},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_DIRECT_COUPLED},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_OFFLINE},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_OFFLINE}
 			} },
 	[STAGGER_STREAM_PLAN_OTF_DCIF_OFF_3EXP] = {
 		.stagger_select = {
-			{.raw_select = RAW_SELECTION_AB_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_DCIF},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE}
+			{.raw_select = RAW_SELECTION_AB_AUTO, .mode_decision = HW_MODE_ON_THE_FLY},
+			{.raw_select = RAW_SELECTION_C, .mode_decision = HW_MODE_DIRECT_COUPLED},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_OFFLINE},
+			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = HW_MODE_OFFLINE}
 			} },
 };
 
@@ -318,15 +320,37 @@ static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 static s64 mtk_cam_get_stagger_path(s64 hw_mode)
 {
 	switch (hw_mode) {
-	case ON_THE_FLY:
+	case HW_MODE_ON_THE_FLY:
 		return STAGGER_ON_THE_FLY;
-	case DCIF:
+	case HW_MODE_DIRECT_COUPLED:
 		return STAGGER_DCIF;
+	case HW_MODE_OFFLINE:
+		return STAGGER_OFFLINE;
+	case HW_MODE_M2M:
+		return STAGGER_M2M;
 	default:
 		break;
 	}
 
 	return STAGGER_ON_THE_FLY;
+}
+
+static s64 mtk_cam_get_hw_mode(s64 stagger_path)
+{
+	switch (stagger_path) {
+	case STAGGER_ON_THE_FLY:
+		return HW_MODE_ON_THE_FLY;
+	case STAGGER_DCIF:
+		return HW_MODE_DIRECT_COUPLED;
+	case STAGGER_OFFLINE:
+		return HW_MODE_OFFLINE;
+	case STAGGER_M2M:
+		return HW_MODE_M2M;
+	default:
+		break;
+	}
+
+	return HW_MODE_DEFAULT;
 }
 
 int
@@ -415,6 +439,8 @@ int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 		pipeline->res_config.raw_feature = res_user->raw_res.feature;
 		pipeline->feature_pending = res_user->raw_res.feature;
 		pipeline->feature_active = res_user->raw_res.feature;
+		pipeline->hw_mode = res_user->raw_res.hw_mode;
+		pipeline->hw_mode_pending = res_user->raw_res.hw_mode;
 		return 0;
 	}
 
@@ -490,6 +516,17 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 	res_cfg->res_plan = res_user->raw_res.strategy;
 	res_cfg->raw_feature = res_user->raw_res.feature;
 	res_cfg->raw_path = res_user->raw_res.path_sel;
+	res_cfg->hw_mode = res_user->raw_res.hw_mode;
+
+	/* currently only support normal & stagger 2-exp */
+	if (res_cfg->hw_mode != HW_MODE_DEFAULT) {
+		if (res_cfg->raw_feature & ~DC_SUPPORT_RAW_FEATURE_MASK) {
+			dev_info(dev, "feature(%d) not support hw_mode(%d)",
+				res_cfg->raw_feature, res_cfg->hw_mode);
+			res_cfg->hw_mode = HW_MODE_DEFAULT;
+			res_user->raw_res.hw_mode = HW_MODE_DEFAULT;
+		}
+	}
 
 	if (res_user->sensor_res.cust_pixel_rate)
 		prate = res_user->sensor_res.cust_pixel_rate;
@@ -790,12 +827,12 @@ static int mtk_raw_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	case V4L2_CID_MTK_CAM_CAMSYS_HW_MODE:
 	{
-		pipeline->hw_mode = *ctrl->p_new.p_s64;
+		pipeline->hw_mode_pending = *ctrl->p_new.p_s64;
 
 		dev_dbg(dev,
 			"%s:pipe(%d):streaming(%d), hw_mode(0x%llx)\n",
 			__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
-			pipeline->hw_mode);
+			pipeline->hw_mode_pending);
 
 		ret = 0;
 	}
@@ -819,80 +856,128 @@ static const struct v4l2_ctrl_ops cam_ctrl_ops = {
 static int mtk_raw_pde_get_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_raw_pipeline *pipeline;
-	struct mtk_raw_pde_config *pde_cfg;
-	struct mtk_cam_pde_info *pde_info_p;
+	struct mtk_cam_pde_info *pde_info_user;
 	struct device *dev;
-	int ret = 0;
+	int i;
 
 	pipeline = mtk_cam_ctrl_handler_to_raw_pipeline(ctrl->handler);
-	pde_cfg = &pipeline->pde_config;
-	pde_info_p = ctrl->p_new.p;
 	dev = pipeline->raw->devs[pipeline->id];
 
-	switch (ctrl->id) {
-	case V4L2_CID_MTK_CAM_PDE_INFO:
-		pde_info_p->pdo_max_size = pde_cfg->pde_info.pdo_max_size;
-		pde_info_p->pdi_max_size = pde_cfg->pde_info.pdi_max_size;
-		pde_info_p->pd_table_offset = pde_cfg->pde_info.pd_table_offset;
-		break;
-	default:
-		dev_info(dev, "%s(id:0x%x,val:%d) is not handled\n",
-			 __func__, ctrl->id, ctrl->val);
-		ret = -EINVAL;
+	for (i = CAM_SET_CTRL; i < CAM_CTRL_NUM; i++) {
+		pde_info_user =
+			(struct mtk_cam_pde_info *)ctrl->p_new.p + i;
+		pde_info_user->pdo_max_size =
+			pipeline->pde_config.pde_info[i].pdo_max_size;
+		pde_info_user->pdi_max_size =
+			pipeline->pde_config.pde_info[i].pdi_max_size;
+		pde_info_user->pd_table_offset =
+			pipeline->pde_config.pde_info[i].pd_table_offset;
+		pde_info_user->meta_cfg_size =
+			pipeline->pde_config.pde_info[i].meta_cfg_size;
+		pde_info_user->meta_0_size =
+			pipeline->pde_config.pde_info[i].meta_0_size;
+		dev_dbg(dev,
+			"%s:type[%s] pdo/pdi/offset/cfg_sz/0_sz:%d/%d/%d/%d/%d\n",
+			__func__, i == CAM_SET_CTRL ? "SET" : "TRY",
+			pde_info_user->pdo_max_size,
+			pde_info_user->pdi_max_size,
+			pde_info_user->pd_table_offset,
+			pde_info_user->meta_cfg_size,
+			pde_info_user->meta_0_size);
 	}
 
-	return ret;
+	return 0;
+}
+
+static int mtk_raw_pde_try_set_ctrl(struct v4l2_ctrl *ctrl,
+				    enum mtk_cam_ctrl_type ctrl_type)
+{
+	struct mtk_raw_pipeline *pipeline;
+	struct mtk_cam_pde_info *pde_info_pipe;
+	struct mtk_cam_pde_info *pde_info_user;
+	struct device *dev;
+	struct mtk_cam_video_device *node;
+	struct mtk_cam_dev_node_desc *desc;
+	const struct v4l2_format *default_fmt;
+	bool is_reset;
+
+	pipeline = mtk_cam_ctrl_handler_to_raw_pipeline(ctrl->handler);
+	dev = pipeline->raw->devs[pipeline->id];
+
+	pde_info_pipe = &pipeline->pde_config.pde_info[ctrl_type];
+	pde_info_user =
+		(struct mtk_cam_pde_info *)ctrl->p_new.p + ctrl_type;
+
+	if (!pde_info_user->pdo_max_size || !pde_info_user->pdi_max_size)
+		is_reset = true;
+	else
+		is_reset = false;
+
+	pde_info_pipe->pdo_max_size = pde_info_user->pdo_max_size;
+	pde_info_pipe->pdi_max_size = pde_info_user->pdi_max_size;
+
+	/* meta config */
+	node = &pipeline->vdev_nodes[MTK_RAW_META_IN - MTK_RAW_SINK_NUM];
+	desc = &node->desc;
+	default_fmt = &desc->fmts[desc->default_fmt_idx].vfmt;
+	if (!is_reset) {
+		pde_info_pipe->pd_table_offset = default_fmt->fmt.meta.buffersize;
+		pde_info_pipe->meta_cfg_size = default_fmt->fmt.meta.buffersize +
+						pde_info_pipe->pdi_max_size;
+		if (ctrl_type == CAM_SET_CTRL)
+			node->active_fmt.fmt.meta.buffersize =
+				pde_info_pipe->meta_cfg_size;
+	} else {
+		if (ctrl_type == CAM_SET_CTRL)
+			node->active_fmt.fmt.meta.buffersize =
+				default_fmt->fmt.meta.buffersize;
+	}
+
+	/* meta 0 */
+	node = &pipeline->vdev_nodes[MTK_RAW_META_OUT_0 - MTK_RAW_SINK_NUM];
+	desc = &node->desc;
+	default_fmt = &desc->fmts[desc->default_fmt_idx].vfmt;
+	if (!is_reset) {
+		pde_info_pipe->meta_0_size = default_fmt->fmt.meta.buffersize +
+						pde_info_pipe->pdo_max_size;
+		if (ctrl_type == CAM_SET_CTRL)
+			node->active_fmt.fmt.meta.buffersize = pde_info_pipe->meta_0_size;
+	} else {
+		if (ctrl_type == CAM_SET_CTRL)
+			node->active_fmt.fmt.meta.buffersize =
+				default_fmt->fmt.meta.buffersize;
+	}
+
+	if (!is_reset) {
+		dev_dbg(dev,
+			"%s:type[%s] pdo/pdi/offset/cfg_sz/0_sz:%d/%d/%d/%d/%d\n",
+			__func__, ctrl_type == CAM_SET_CTRL ? "SET" : "TRY",
+			pde_info_pipe->pdo_max_size, pde_info_pipe->pdi_max_size,
+			pde_info_pipe->pd_table_offset, pde_info_pipe->meta_cfg_size,
+			pde_info_pipe->meta_0_size);
+	} else {
+		memset(pde_info_pipe, 0, sizeof(*pde_info_pipe));
+		dev_dbg(dev, "%s:type[%s] reset pde\n",
+			__func__, ctrl_type == CAM_SET_CTRL ? "SET" : "TRY");
+	}
+
+	return 0;
 }
 
 static int mtk_raw_pde_set_ctrl(struct v4l2_ctrl *ctrl)
 {
-	struct mtk_raw_pipeline *pipeline;
-	struct mtk_raw_pde_config *pde_cfg;
-	struct mtk_cam_pde_info *pde_info_p;
-	struct device *dev;
-	int ret = 0;
-	struct mtk_cam_video_device *node;
-	struct mtk_cam_dev_node_desc *desc;
-	const struct v4l2_format *default_fmt;
+	return mtk_raw_pde_try_set_ctrl(ctrl, CAM_SET_CTRL);
+}
 
-	pipeline = mtk_cam_ctrl_handler_to_raw_pipeline(ctrl->handler);
-	pde_cfg = &pipeline->pde_config;
-	pde_info_p = ctrl->p_new.p;
-	dev = pipeline->raw->devs[pipeline->id];
-
-	node = &pipeline->vdev_nodes[MTK_RAW_META_IN - MTK_RAW_SINK_NUM];
-	desc = &node->desc;
-	default_fmt = &desc->fmts[desc->default_fmt_idx].vfmt;
-
-	switch (ctrl->id) {
-	case V4L2_CID_MTK_CAM_PDE_INFO:
-		if (!pde_info_p->pdo_max_size || !pde_info_p->pdi_max_size) {
-			dev_info(dev,
-				 "%s:pdo_max_sz(%d)/pdi_max_sz(%d) cannot be 0\n",
-				 __func__, pde_info_p->pdo_max_size,
-				 pde_info_p->pdi_max_size);
-			ret = -EINVAL;
-			break;
-		}
-
-		pde_cfg->pde_info.pdo_max_size = pde_info_p->pdo_max_size;
-		pde_cfg->pde_info.pdi_max_size = pde_info_p->pdi_max_size;
-		pde_cfg->pde_info.pd_table_offset =
-			default_fmt->fmt.meta.buffersize;
-		break;
-	default:
-		dev_info(dev, "%s(id:0x%x,val:%d) is not handled\n",
-			 __func__, ctrl->id, ctrl->val);
-		ret = -EINVAL;
-	}
-
-	return ret;
+static int mtk_raw_pde_try_ctrl(struct v4l2_ctrl *ctrl)
+{
+	return mtk_raw_pde_try_set_ctrl(ctrl, CAM_TRY_CTRL);
 }
 
 static const struct v4l2_ctrl_ops cam_pde_ctrl_ops = {
 	.g_volatile_ctrl = mtk_raw_pde_get_ctrl,
 	.s_ctrl = mtk_raw_pde_set_ctrl,
-	.try_ctrl = mtk_raw_pde_set_ctrl,
+	.try_ctrl = mtk_raw_pde_try_ctrl,
 };
 
 static const struct v4l2_ctrl_config hwn_limit = {
@@ -1109,12 +1194,13 @@ static const struct v4l2_ctrl_config cfg_pde_info = {
 	.id = V4L2_CID_MTK_CAM_PDE_INFO,
 	.name = "pde information",
 	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_VOLATILE,
+	.flags = V4L2_CTRL_FLAG_VOLATILE|V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
 	.min = 0,
 	.max = 0x1fffffff,
 	.step = 1,
 	.def = 0,
-	.dims = {sizeof_u32(struct mtk_cam_pde_info)},
+	/* CAM_TRY_CTRL + CAM_SET_CTRL */
+	.dims = {CAM_CTRL_NUM * sizeof_u32(struct mtk_cam_pde_info)},
 };
 
 static const struct v4l2_ctrl_config mtk_camsys_hw_mode = {
@@ -1125,7 +1211,7 @@ static const struct v4l2_ctrl_config mtk_camsys_hw_mode = {
 	.min = 0,
 	.max = 0x7FFFFFFF,
 	.step = 1,
-	.def = DEFAULT,
+	.def = HW_MODE_DEFAULT,
 };
 
 void trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
@@ -2559,7 +2645,7 @@ void raw_irq_handle_dma_err(struct mtk_raw_device *raw_dev, int dequeued_frame_s
 				       "RAWI_R2",
 				       dbg_RAWI_R2, ARRAY_SIZE(dbg_RAWI_R2));
 
-	if (raw_dev->pipeline->pde_config.pde_info.pd_table_offset) {
+	if (raw_dev->pipeline->pde_config.pde_info[CAM_SET_CTRL].pd_table_offset) {
 		dev_dbg_ratelimited(raw_dev->dev,
 				    "DMA_ERR:%x,PDI_R1:%x,PDO_R1:%x\n",
 			readl_relaxed(raw_dev->base + 0x4060),
@@ -2961,12 +3047,11 @@ static int raw_stagger_select(struct mtk_cam_ctx *ctx,
 		ctx_chk = &cam->ctxs[i];
 		if (ctx_chk != ctx && ctx_chk->streaming && mtk_cam_is_stagger(ctx_chk)) {
 			for (m = 0; m < STAGGER_MAX_STREAM_NUM; m++) {
-				mode = (pipe_hw_mode) ?
-					mtk_cam_get_stagger_path(pipe_hw_mode) :
-					stagger_order.stagger_select[m].mode_decision;
+				mode = stagger_order.stagger_select[m].mode_decision;
 				dev_info(cam->dev, "[%s:stagger check] i:%d/m:%d; mode:%d\n",
 				__func__, i, m, mode);
-				if (mode == ctx_chk->pipe->stagger_path) {
+				/* TODO: hw_mode or hw_mode_pending */
+				if (mode == ctx_chk->pipe->hw_mode) {
 					stagger_order_mask[m] = 1;
 					break;
 				}
@@ -2983,12 +3068,12 @@ static int raw_stagger_select(struct mtk_cam_ctx *ctx,
 	for (i = 0; i < stagger_ctx_num + 1; i++) {
 		if (stagger_order_mask[i] == 0) {
 			stagger_select = stagger_order.stagger_select[i];
-			result->stagger_path = (pipe_hw_mode) ?
-				mtk_cam_get_stagger_path(pipe_hw_mode) :
-				stagger_select.mode_decision;
-			dev_info(cam->dev, "[%s:plan:%d] raw_status 0x%x, stagger_select_raw_mask:0x%x mode:0x%x\n",
+			result->stagger_path = mtk_cam_get_stagger_path(
+				(pipe_hw_mode == HW_MODE_DEFAULT) ?
+				stagger_select.mode_decision : pipe_hw_mode);
+			dev_info(cam->dev, "[%s:plan:%d] raw_status 0x%x, stagger_select_raw_mask:0x%x hw mode:0x%llx\n",
 				__func__, i, raw_status, stagger_select.raw_select,
-				result->stagger_path);
+				mtk_cam_get_hw_mode(result->stagger_path));
 		}
 	}
 
@@ -3021,6 +3106,8 @@ int mtk_cam_raw_stagger_select(struct mtk_cam_ctx *ctx,
 				pipe->hw_mode,
 				&result);
 
+	ctx->pipe->hw_mode = mtk_cam_get_hw_mode(result.stagger_path);
+	ctx->pipe->hw_mode_pending = ctx->pipe->hw_mode;
 	ctx->pipe->stagger_path_pending = result.stagger_path;
 	ctx->pipe->stagger_path = ctx->pipe->stagger_path_pending;
 	pipe->enabled_raw |= result.enabled_raw;
@@ -3054,6 +3141,7 @@ static int mtk_cam_s_data_raw_stagger_select(struct mtk_cam_request_stream_data 
 				pipe->hw_mode,
 				result);
 
+	ctx->pipe->hw_mode_pending = mtk_cam_get_hw_mode(result->stagger_path);
 	ctx->pipe->stagger_path_pending = result->stagger_path;
 	s_raw_pipe_data->enabled_raw |= result->enabled_raw;
 
@@ -3197,6 +3285,10 @@ static int mtk_raw_sd_s_stream(struct v4l2_subdev *sd, int enable)
 		ctx->pipe = pipe;
 		ctx->used_raw_num++;
 		pipe->feature_active = pipe->user_res.raw_res.feature;
+
+		ctx->pipe->hw_mode = pipe->res_config.hw_mode;
+		ctx->pipe->hw_mode_pending = pipe->res_config.hw_mode;
+
 		for (i = 0; i < ARRAY_SIZE(pipe->vdev_nodes); i++) {
 			if (!pipe->vdev_nodes[i].enabled)
 				continue;
@@ -3212,9 +3304,9 @@ static int mtk_raw_sd_s_stream(struct v4l2_subdev *sd, int enable)
 		}
 	}
 
-	dev_info(raw->cam_dev, "%s:raw-%d: en %d, dev 0x%x dmas 0x%lx\n",
+	dev_info(raw->cam_dev, "%s:raw-%d: en %d, dev 0x%x dmas 0x%lx hw_mode %lld\n",
 		 __func__, pipe->id, enable, pipe->enabled_raw,
-		 pipe->enabled_dmas);
+		 pipe->enabled_dmas, ctx->pipe->hw_mode);
 
 	return 0;
 }
@@ -3323,7 +3415,7 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 		return false;
 	}
 
-	dev_dbg(sd->v4l2_dev->dev, "%s:sensor:%d/%d/%lld/%d/%d, raw:%lld/%d/%d/%d/%d/%d/%d/%d/%lld\n",
+	dev_dbg(sd->v4l2_dev->dev, "%s:sensor:%d/%d/%lld/%d/%d, raw:%lld/%d/%d/%d/%d/%d/%d/%d/%lld/%lld\n",
 		__func__,
 		res->sensor_res.hblank, res->sensor_res.vblank,
 		res->sensor_res.pixel_rate,	res->sensor_res.interval.denominator,
@@ -3331,7 +3423,7 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 		res->raw_res.feature, res->raw_res.bin, res->raw_res.path_sel,
 		res->raw_res.raw_max, res->raw_res.raw_min, res->raw_res.raw_used,
 		res->raw_res.strategy, res->raw_res.pixel_mode,
-		res->raw_res.throughput);
+		res->raw_res.throughput, res->raw_res.hw_mode);
 
 	return res;
 }
@@ -5729,11 +5821,10 @@ static void mtk_raw_pipeline_ctrl_setup(struct mtk_raw_pipeline *pipe)
 	pipe->feature_pending = mtk_feature.def;
 	pipe->sync_id = frame_sync_id.def;
 	pipe->sensor_mode_update = cfg_res_update.def;
-	pipe->pde_config.pde_info.pdo_max_size = cfg_pde_info.def;
-	pipe->pde_config.pde_info.pdi_max_size = cfg_pde_info.def;
-	pipe->pde_config.pde_info.pd_table_offset = cfg_pde_info.def;
+	memset(&pipe->pde_config, cfg_pde_info.def, sizeof(pipe->pde_config));
 	pipe->subdev.ctrl_handler = ctrl_hdlr;
 	pipe->hw_mode = mtk_camsys_hw_mode.def;
+	pipe->hw_mode_pending = mtk_camsys_hw_mode.def;
 }
 
 static int mtk_raw_pipeline_register(unsigned int id, struct device *dev,

@@ -25,6 +25,10 @@
 #include "gl_kal.h"
 #include "gl_wext.h"
 #include "precomp.h"
+#if (KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE) && \
+	(CFG_SUPPORT_CONTROL_PORT_OVER_NL80211 == 1)
+#include <linux/xarray.h>
+#endif
 #if KERNEL_VERSION(5, 16, 0) > LINUX_VERSION_CODE
 #include <stdarg.h>
 #endif
@@ -3387,7 +3391,7 @@ void kalIndicateStatusAndComplete(struct GLUE_INFO *prGlueInfo,
 		do {
 			uint8_t aucSsid[PARAM_MAX_LEN_SSID + 1] = {0};
 
-			kalStrnCpy(aucSsid, prCurrBssid->rSsid.aucSsid,
+			kalMemCopy(aucSsid, prCurrBssid->rSsid.aucSsid,
 				sizeof(aucSsid) - 1);
 			aucSsid[sizeof(aucSsid) - 1] = '\0';
 
@@ -14698,7 +14702,7 @@ void kalScanReqLog(struct cfg80211_scan_request *request)
 
 		if (len == 0)
 			continue;
-		kalStrnCpy(ssid, request->ssids[i].ssid, sizeof(ssid) - 1);
+		kalMemCopy(ssid, request->ssids[i].ssid, sizeof(ssid) - 1);
 		ssid[sizeof(ssid) - 1] = '\0';
 		pos += kalSnprintf(pos, end - pos, " %s", ssid);
 	}
@@ -15306,9 +15310,6 @@ void setTimeParameter(
 {
 	int8_t aucKey[WLAN_CFG_VALUE_LEN_MAX];
 	int8_t aucValue[WLAN_CFG_VALUE_LEN_MAX];
-	uint16_t u2CpyLen = kal_min_t(uint16_t,
-		WLAN_CFG_VALUE_LEN_MAX,
-		CHIP_CONFIG_RESP_SIZE);
 
 	kalMemZero(aucValue, sizeof(aucValue));
 	kalMemZero(aucKey, sizeof(aucKey));
@@ -15321,8 +15322,8 @@ void setTimeParameter(
 	prChipConfigInfo->ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	prChipConfigInfo->u2MsgSize = kalStrnLen(aucValue,
 						   WLAN_CFG_VALUE_LEN_MAX);
-	kalStrnCpy(prChipConfigInfo->aucCmd, aucValue,
-		   u2CpyLen);
+	strscpy(prChipConfigInfo->aucCmd, aucValue,
+		sizeof(prChipConfigInfo->aucCmd));
 }
 
 static uint32_t kalSyncTimeToFwViaCmd(struct ADAPTER *prAdapter,
@@ -20929,6 +20930,109 @@ void kalSetPcieGen(struct ADAPTER *prAdapter)
 }
 #endif /* CFG_SUPPORT_PCIE_GEN_SWITCH */
 
+#if (KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE) && \
+	(CFG_SUPPORT_CONTROL_PORT_OVER_NL80211 == 1)
+/*
+ * skb->cb has no room for another u64 without displacing packet metadata.
+ * Keep a 32-bit lookup token in the skb and the complete caller-owned cookie
+ * in this xarray until nicTxFillMsduInfo() moves it into MSDU_INFO::u8Cookie.
+ */
+static DEFINE_XARRAY(rControlPortCookies);
+
+void kalControlPortCookieClear(uint32_t u4Token)
+{
+	uint64_t *pu8Cookie;
+
+	if (!u4Token)
+		return;
+
+	pu8Cookie = xa_erase(&rControlPortCookies, u4Token);
+	kfree(pu8Cookie);
+}
+
+static void kalControlPortCookieDestructor(struct sk_buff *prSkb)
+{
+	kalControlPortCookieClear(GLUE_GET_PKT_TX_COOKIE(prSkb));
+}
+
+int kalControlPortCookieStore(struct sk_buff *prSkb, uint64_t u8Cookie)
+{
+	uint64_t *pu8Cookie;
+	uint32_t u4Token = 0;
+	int ret;
+
+	if (!u8Cookie) {
+		GLUE_SET_PKT_TX_COOKIE(prSkb, 0);
+		return 0;
+	}
+
+	/* This skb is allocated locally and must not have another owner. */
+	if (prSkb->destructor) {
+		DBGLOG(TX, ERROR, "control-port skb already has a destructor\n");
+		return -EINVAL;
+	}
+
+	pu8Cookie = kmalloc(sizeof(*pu8Cookie), GFP_KERNEL);
+	if (!pu8Cookie)
+		return -ENOMEM;
+	*pu8Cookie = u8Cookie;
+
+	ret = xa_alloc(&rControlPortCookies, &u4Token, pu8Cookie,
+		       XA_LIMIT(1, U32_MAX), GFP_KERNEL);
+	if (ret) {
+		kfree(pu8Cookie);
+		return ret;
+	}
+
+	GLUE_SET_PKT_TX_COOKIE(prSkb, u4Token);
+	prSkb->destructor = kalControlPortCookieDestructor;
+	return 0;
+}
+
+uint64_t kalControlPortCookieTake(void *pvPacket)
+{
+	struct sk_buff *prSkb = (struct sk_buff *)pvPacket;
+	uint64_t *pu8Cookie;
+	uint64_t u8Cookie;
+	uint32_t u4Token = GLUE_GET_PKT_TX_COOKIE(prSkb);
+
+	if (!u4Token)
+		return 0;
+
+	/* The MSDU owns the cookie after this point; avoid a destructor erase. */
+	prSkb->destructor = NULL;
+	pu8Cookie = xa_erase(&rControlPortCookies, u4Token);
+	if (!pu8Cookie) {
+		DBGLOG(TX, ERROR, "missing control-port cookie token=%u\n",
+		       u4Token);
+		return 0;
+	}
+
+	u8Cookie = *pu8Cookie;
+	kfree(pu8Cookie);
+	GLUE_SET_PKT_TX_COOKIE(prSkb, 0);
+	return u8Cookie;
+}
+
+void kalControlPortCookieUninit(void)
+{
+	uint64_t *pu8Cookie;
+	unsigned long ulToken;
+
+	/* No new control-port TX is possible after glUnregisterBus(). */
+	for (;;) {
+		ulToken = 0;
+		pu8Cookie = xa_find(&rControlPortCookies, &ulToken, U32_MAX,
+				    XA_PRESENT);
+		if (!pu8Cookie)
+			break;
+		pu8Cookie = xa_erase(&rControlPortCookies, ulToken);
+		kfree(pu8Cookie);
+	}
+	xa_destroy(&rControlPortCookies);
+}
+#endif
+
 void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo,
 	enum ENUM_TX_RESULT_CODE rTxDoneStatus)
@@ -20944,6 +21048,13 @@ void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter,
 
 	if (!prAdapter || !prMsduInfo)
 		return;
+
+#if KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE
+	u8Cookie = prMsduInfo->u8Cookie;
+	/* Zero means that cfg80211 did not request a TX-status report. */
+	if (!u8Cookie)
+		return;
+#endif
 
 	u4TxHeadRoomSize = wlanGetTxNeededHeadRoom(prAdapter);
 	prNetDev = wlanGetNetDev(prAdapter->prGlueInfo,
@@ -20965,7 +21076,9 @@ void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter,
 		return;
 	}
 
+#if KERNEL_VERSION(7, 3, 0) > CFG80211_VERSION_CODE
 	u8Cookie = (uint64_t)GLUE_GET_PKT_TX_COOKIE(prMsduInfo->prPacket);
+#endif
 	pucData += u4TxHeadRoomSize;
 	u4Len = kalQueryPacketLength(prMsduInfo->prPacket) - u4TxHeadRoomSize;
 

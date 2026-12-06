@@ -100,9 +100,11 @@ enum hdr_scenario_id {
 };
 
 enum hardware_mode_id {
-	DEFAULT			= 0,
-	ON_THE_FLY		= 1,
-	DCIF			= 2,
+	HW_MODE_DEFAULT			= 0,
+	HW_MODE_ON_THE_FLY		= 1,
+	HW_MODE_DIRECT_COUPLED	= 2,
+	HW_MODE_OFFLINE			= 3,
+	HW_MODE_M2M				= 4,
 };
 
 /* enum for pads of raw pipeline */
@@ -140,7 +142,7 @@ enum {
 };
 
 /* max(pdi_table1, pdi_table2, ...) */
-#define RAW_STATS_CFG_VARIOUS_SIZE ALIGN(0x7500, SZ_1K)
+#define RAW_STATS_CFG_VARIOUS_SIZE ALIGN(0x10000, SZ_1K)
 
 #define MTK_RAW_TOTAL_NODES (MTK_RAW_PIPELINE_PADS_NUM - MTK_RAW_SINK_NUM)
 
@@ -175,7 +177,7 @@ struct mtk_cam_ctx;
  */
 
 struct mtk_raw_pde_config {
-	struct mtk_cam_pde_info pde_info;
+	struct mtk_cam_pde_info pde_info[CAM_CTRL_NUM];
 };
 
 struct mtk_cam_resource_config {
@@ -203,6 +205,7 @@ struct mtk_cam_resource_config {
 	/* sink fmt adjusted according resource used*/
 	struct v4l2_mbus_framefmt sink_fmt;
 	u32 enable_hsf_raw;
+	u32 hw_mode;
 };
 
 /* exposure for m-stream */
@@ -267,6 +270,7 @@ struct mtk_raw_pipeline {
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
+	s64 hw_mode_pending;
 };
 
 struct mtk_raw_device {

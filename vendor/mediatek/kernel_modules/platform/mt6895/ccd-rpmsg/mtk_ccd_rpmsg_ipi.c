@@ -46,7 +46,7 @@ EXPORT_SYMBOL_GPL(ccd_ipi_unregister);
 
 int rpmsg_ccd_ipi_send(struct mtk_rpmsg_rproc_subdev *mtk_subdev,
 		       struct mtk_ccd_rpmsg_endpoint *mept,
-		       void *buf, unsigned int len, unsigned int wait)
+		       const void *buf, unsigned int len, unsigned int wait)
 {
 	struct mtk_ccd_params *ccd_params;
 	int ret = 0;

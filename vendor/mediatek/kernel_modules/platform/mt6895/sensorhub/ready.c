@@ -6,7 +6,6 @@
 #define pr_fmt(fmt) "sensor_ready " fmt
 
 #include <linux/spinlock.h>
-#include <linux/module.h>
 #include <linux/workqueue.h>
 
 #include "scp.h"
@@ -18,9 +17,6 @@ static DEFINE_SPINLOCK(sensor_ready_lock);
 static bool scp_platform_ready;
 static bool scp_sensor_ready;
 static bool sensor_ready;
-static bool readiness_timed_out;
-module_param(readiness_timed_out, bool, 0444);
-MODULE_PARM_DESC(readiness_timed_out, "Sensor READY acknowledgement timed out; diagnostic does not reset the shared SCP");
 static BLOCKING_NOTIFIER_HEAD(sensor_ready_notifier_head);
 static struct workqueue_struct *sensor_ready_workqueue;
 static struct work_struct sensor_ready_work;
@@ -127,8 +123,8 @@ static void sensor_rescure_work_fn(struct work_struct *work)
 
 	spin_lock_irqsave(&sensor_ready_lock, flags);
 	if (scp_platform_ready && !scp_sensor_ready) {
-		readiness_timed_out = true;
-		pr_err("sensor READY acknowledgement timed out; shared SCP left running for diagnosis\n");
+		pr_alert("rescure sensor by scp reset due to no ready ack\n");
+		scp_wdt_reset(0);
 	}
 	spin_unlock_irqrestore(&sensor_ready_lock, flags);
 }

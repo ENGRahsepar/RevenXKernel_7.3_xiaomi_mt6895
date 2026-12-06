@@ -382,8 +382,6 @@ static void mdw_mem_dma_unbind(void *session, struct mdw_mem *m)
 }
 
 static struct dma_buf_ops mdw_dmabuf_ops = {
-	/* Core caches one DMA mapping per attachment until detach. */
-	.cache_sgt_mapping = true,
 	.attach = mdw_dmabuf_attach,
 	.detach = mdw_dmabuf_detach,
 	.map_dma_buf = mdw_dmabuf_map_dma,

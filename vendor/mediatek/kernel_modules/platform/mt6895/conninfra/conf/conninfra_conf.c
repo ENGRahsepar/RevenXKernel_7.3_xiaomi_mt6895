@@ -365,7 +365,7 @@ static int conf_parse_string(const struct parse_data *data,
 	}
 	memset(buffer, '\0', sizeof(char) * (size + 1));
 
-	strncpy(buffer, pos, size);
+	memcpy(buffer, pos, size);
 	str->data = buffer;
 	str->size = size;
 
@@ -393,7 +393,7 @@ static char *conf_write_string(const struct parse_data *data)
 		return NULL;
 
 	memset(value, '\0', str_size);
-	strncpy(value, str->data, str->size);
+	memcpy(value, str->data, str->size);
 
 	return value;
 }

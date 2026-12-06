@@ -139,6 +139,8 @@ dev_dbg(kbdev->dev, "%s\n", __func__);
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_2);
 
+	gpufreq_set_timestamp();
+
 	/* set a flag to enable GPU DVFS */
 	mtk_common_pm_mfg_active();
 
@@ -154,11 +156,13 @@ dev_dbg(kbdev->dev, "%s\n", __func__);
 #endif
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_5);
-	return 2;
+	return 0;
 }
 
 static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
 {
+	int ret;
+
 dev_dbg(kbdev->dev, "%s\n", __func__);
 	if (mtk_common_gpufreq_bringup())
 		return;
@@ -187,6 +191,14 @@ dev_dbg(kbdev->dev, "%s\n", __func__);
 
 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_9);
 
+	/* check MFG bus if idle */
+	ret = gpufreq_check_bus_idle();
+	if (ret) {
+		KBASE_PLATFORM_LOGE("MFG bus idle check failed: %d", ret);
+		return;
+	}
+
+	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_A);
 
 	/* on,off/ SWCG(BG3D)/ MTCMOS/ BUCK */
 	if (gpufreq_power_control(GPU_PWR_OFF) < 0) {
@@ -194,7 +206,7 @@ dev_dbg(kbdev->dev, "%s\n", __func__);
 		return;
 	}
 
-	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_A);
+	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_B);
 }
 
 static int pm_callback_power_on(struct kbase_device *kbdev)

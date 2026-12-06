@@ -674,7 +674,7 @@ static int cfm_ioc_sku_hw_name_hdlr(unsigned long usr_arg)
 		return -EOPNOTSUPP;
 	}
 
-	strncpy(data.name, hw_name, sizeof(hw_name) - 1);
+	strscpy(data.name, hw_name, sizeof(data.name));
 	data.name[sizeof(data.name) - 1] = 0;
 	data.len = strlen(data.name);
 
@@ -1089,6 +1089,7 @@ module_init(connfem_mod_init);
 module_exit(connfem_mod_exit);
 
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");
 MODULE_DESCRIPTION("Connsys FEM (Front-End-Module) Driver");
 MODULE_AUTHOR("Dennis Lin <dennis.lin@mediatek.com>");
 MODULE_AUTHOR("Brad Chou <brad.chou@mediatek.com>");

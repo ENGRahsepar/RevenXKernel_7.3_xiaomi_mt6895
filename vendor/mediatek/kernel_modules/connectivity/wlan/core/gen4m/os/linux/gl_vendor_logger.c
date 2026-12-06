@@ -316,12 +316,7 @@ static int logger_start_logging(
 {
 	RING_DBGLOG(SA, INFO, "[Enter]\n");
 
-	if (kalStrLen(ring_name) < LOGGER_RING_NAME_MAX)
-		kalStrnCpy(gLoggerDev->name, ring_name,
-			kalStrLen(ring_name) + 1);
-	else
-		kalStrnCpy(gLoggerDev->name, ring_name,
-			LOGGER_RING_NAME_MAX - 1);
+	strscpy(gLoggerDev->name, ring_name, sizeof(gLoggerDev->name));
 
 	gLoggerDev->log_level = log_level;
 	gLoggerDev->flags = flags;
@@ -385,8 +380,9 @@ int logger_work_uninit(struct GLUE_INFO *prGlueInfo)
 static int logger_get_ring_status(struct logger_ring_status *ring_status)
 {
 	if (ring_status) {
-		kalStrnCpy(ring_status->name, LOGGER_RING_NAME,
-			LOGGER_RING_NAME_MAX);
+		kalMemZero(ring_status->name, sizeof(ring_status->name));
+		strscpy(ring_status->name, LOGGER_RING_NAME,
+			sizeof(ring_status->name));
 		ring_status->ring_id = 1;
 		ring_status->ring_buffer_byte_size
 			= logger_get_buf_size(&gLoggerDev->iRing);

@@ -16,7 +16,9 @@
 #define MBps_to_icc(x)	((x) * 1000)
 #define GBps_to_icc(x)	((x) * 1000 * 1000)
 #define bps_to_icc(x)	(1)
+#ifndef kbps_to_icc
 #define kbps_to_icc(x)	((x) / 8 + ((x) % 8 ? 1 : 0))
+#endif
 #define Mbps_to_icc(x)	((x) * 1000 / 8)
 #define Gbps_to_icc(x)	((x) * 1000 * 1000 / 8)
 

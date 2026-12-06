@@ -1047,3 +1047,4 @@ module_platform_driver(pmic_lvsys_notify_driver);
 MODULE_AUTHOR("Jeter Chen <Jeter.Chen@mediatek.com>");
 MODULE_DESCRIPTION("MTK pmic lvsys notify driver");
 MODULE_LICENSE("GPL");
+MODULE_IMPORT_NS("IIO_CONSUMER");

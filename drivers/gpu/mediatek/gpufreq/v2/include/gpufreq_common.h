@@ -104,6 +104,8 @@ unsigned int __gpufreq_get_dvfs_state(void);
 unsigned int __gpufreq_get_shader_present(void);
 int __gpufreq_power_control(enum gpufreq_power_state power);
 int __gpufreq_active_sleep_control(enum gpufreq_power_state power);
+void __gpufreq_set_timestamp(void);
+int __gpufreq_check_bus_idle(void);
 void __gpufreq_dump_external_status(char *log_buf, int *log_len, int log_size);
 void __gpufreq_dump_internal_status(char *log_buf, int *log_len, int log_size);
 void __gpufreq_dump_shared_status(char *log_buf, int *log_len, int log_size);

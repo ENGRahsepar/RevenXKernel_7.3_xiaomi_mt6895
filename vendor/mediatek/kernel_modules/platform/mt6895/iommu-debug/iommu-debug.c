@@ -11,7 +11,7 @@
 #include <linux/bitfield.h>
 #include <linux/bits.h>
 #include <linux/iova.h>
-#include <linux/io-pgtable-arm.h>
+#include "arm-lpae-debug.h"
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/of_platform.h>
@@ -1330,7 +1330,6 @@ static int io_pgtable_visit(struct arm_lpae_io_pgtable *data,
 			    arm_lpae_iopte *ptep, int lvl)
 {
 	struct io_pgtable *iop = &data->iop;
-	struct io_pgtable_cfg *cfg = &iop->cfg;
 	arm_lpae_iopte pte = READ_ONCE(*ptep);
 	struct io_pgtable_walk_common *walker = walk_data->data;
 	bool is_leaf, is_table;
@@ -1340,14 +1339,8 @@ static int io_pgtable_visit(struct arm_lpae_io_pgtable *data,
 	if (ret)
 		return ret;
 
-	if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL) {
-		/* Visitng invalid tables as it still have enteries. */
-		is_table = pte && iopte_table(pte | ARM_LPAE_PTE_VALID, lvl);
-		is_leaf = pte && iopte_leaf(pte | ARM_LPAE_PTE_VALID, lvl, iop->fmt);
-	} else {
-		is_table = iopte_table(pte, lvl);
-		is_leaf = iopte_leaf(pte, lvl, iop->fmt);
-	}
+	is_table = iopte_table(pte, lvl);
+	is_leaf = iopte_leaf(pte, lvl, iop->fmt);
 
 	if (is_leaf) {
 		if (walker->visit_leaf)
@@ -2413,16 +2406,16 @@ static void mtk_iommu_trace_init(struct mtk_m4u_data *data)
 {
 	int total_size = IOMMU_EVENT_COUNT_MAX * sizeof(struct iommu_event_t);
 
-	strncpy(event_mgr[IOMMU_ALLOC].name, "alloc", 10);
-	strncpy(event_mgr[IOMMU_FREE].name, "free", 10);
-	strncpy(event_mgr[IOMMU_MAP].name, "map", 10);
-	strncpy(event_mgr[IOMMU_UNMAP].name, "unmap", 10);
-	strncpy(event_mgr[IOMMU_SYNC].name, "sync", 10);
-	strncpy(event_mgr[IOMMU_UNSYNC].name, "unsync", 10);
-	strncpy(event_mgr[IOMMU_SUSPEND].name, "suspend", 10);
-	strncpy(event_mgr[IOMMU_RESUME].name, "resume", 10);
-	strncpy(event_mgr[IOMMU_POWER_ON].name, "pwr_on", 10);
-	strncpy(event_mgr[IOMMU_POWER_OFF].name, "pwr_off", 10);
+	strscpy(event_mgr[IOMMU_ALLOC].name, "alloc", 10);
+	strscpy(event_mgr[IOMMU_FREE].name, "free", 10);
+	strscpy(event_mgr[IOMMU_MAP].name, "map", 10);
+	strscpy(event_mgr[IOMMU_UNMAP].name, "unmap", 10);
+	strscpy(event_mgr[IOMMU_SYNC].name, "sync", 10);
+	strscpy(event_mgr[IOMMU_UNSYNC].name, "unsync", 10);
+	strscpy(event_mgr[IOMMU_SUSPEND].name, "suspend", 10);
+	strscpy(event_mgr[IOMMU_RESUME].name, "resume", 10);
+	strscpy(event_mgr[IOMMU_POWER_ON].name, "pwr_on", 10);
+	strscpy(event_mgr[IOMMU_POWER_OFF].name, "pwr_off", 10);
 	event_mgr[IOMMU_ALLOC].dump_trace = 1;
 	event_mgr[IOMMU_FREE].dump_trace = 1;
 	event_mgr[IOMMU_SYNC].dump_trace = 1;

@@ -9,9 +9,10 @@
 #define pr_fmt(fmt) "[blocktag][fuse]" fmt
 
 #include "blocktag-fuse-trace.h"
+#include <linux/cgroup.h>
 #include <linux/tracepoint.h>
 #include <linux/smp.h>
-#include <fuse_i.h>
+#include <fuse_dev_i.h>
 
 static struct {
 	const char *name;

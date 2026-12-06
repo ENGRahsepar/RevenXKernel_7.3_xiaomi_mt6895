@@ -73,6 +73,8 @@ struct engine_requests {
 };
 
 signed int dpe_init_ring_ctl(struct ring_ctrl *rctl);
+signed int dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size);
+signed int dpe_init_frame(struct frame *frame);
 signed int dpe_init_request(struct request_dpe *req);
 signed int dpe_set_frame_data(struct frame *f, void *engine);
 signed int dpe_register_requests_isp6(struct engine_requests *eng, size_t size);

@@ -124,6 +124,7 @@ struct mtk_ipi_device  {
 int mtk_ipi_device_register(struct mtk_ipi_device *ipidev,
 		struct platform_device *pdev, struct mtk_mbox_device *mbox,
 		unsigned int ipi_chan_count);
+void mtk_ipi_device_unregister(struct mtk_ipi_device *ipidev);
 int mtk_ipi_device_reset(struct mtk_ipi_device *ipidev);
 
 int mtk_ipi_register(struct mtk_ipi_device *ipidev, int ipi_id,

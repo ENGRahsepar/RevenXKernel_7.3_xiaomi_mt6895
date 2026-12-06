@@ -72,6 +72,8 @@ struct engine_requests {
 };
 
 signed int mfb_init_ring_ctl(struct ring_ctrl *rctl);
+signed int mfb_set_ring_size(struct ring_ctrl *rctl, unsigned int size);
+signed int mfb_init_frame(struct frame *frame);
 signed int mfb_init_request(struct request_mfb *req);
 signed int mfb_set_frame_data(struct frame *f, void *engine);
 signed int mfb_register_requests(struct engine_requests *eng, size_t size);

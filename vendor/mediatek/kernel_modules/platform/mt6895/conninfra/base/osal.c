@@ -93,14 +93,18 @@ int osal_strncmp(const char *dst, const char *src, unsigned int len)
 	return strncmp(dst, src, len);
 }
 
-char *osal_strcpy(char *dst, const char *src)
-{
-	return strncpy(dst, src, strlen(src)+1);
-}
-
 char *osal_strncpy(char *dst, const char *src, unsigned int len)
 {
-	return strncpy(dst, src, len);
+	size_t copy_len = strnlen(src, len);
+
+	memset(dst, 0, len);
+	memcpy(dst, src, copy_len);
+	return dst;
+}
+
+char *osal_strcpy(char *dst, const char *src)
+{
+	return osal_strncpy(dst, src, strlen(src) + 1);
 }
 
 char *osal_strcat(char *dst, const char *src)

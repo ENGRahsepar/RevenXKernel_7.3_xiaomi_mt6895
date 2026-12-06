@@ -6502,7 +6502,7 @@ void nicRXDataModeConfig(struct ADAPTER *prAdapter)
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
 	rChipConfigInfo.u2MsgSize = strLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
+	kalMemCopy(rChipConfigInfo.aucCmd, cmd, strLen);
 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
 }

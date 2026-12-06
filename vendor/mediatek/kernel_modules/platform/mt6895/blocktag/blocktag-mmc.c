@@ -106,7 +106,8 @@ static void btag_mmc_pidlog_insert(struct mtk_blocktag *btag, struct mmc_data *d
 		if (!first)
 			continue;
 		while (remaining) {
-			struct page *page = nth_page(first, offset >> PAGE_SHIFT);
+			struct page *page = pfn_to_page(page_to_pfn(first) +
+				(offset >> PAGE_SHIFT));
 			unsigned int bytes = min_t(unsigned int, remaining,
 				PAGE_SIZE - (offset & (PAGE_SIZE - 1)));
 			short pid = mtk_btag_page_pidlog_get(page);

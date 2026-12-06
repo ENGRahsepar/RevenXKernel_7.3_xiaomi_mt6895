@@ -292,8 +292,8 @@ static uint32_t tasarSendSetChipCmd(struct ADAPTER *prAdapter, char *pcCommand)
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rChipConfigInfo.u2MsgSize = u4CmdLen;
 
-	kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand,
-		CHIP_CONFIG_RESP_SIZE - 1);
+	strscpy(rChipConfigInfo.aucCmd, pcCommand,
+		sizeof(rChipConfigInfo.aucCmd));
 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 	DBGLOG(RLM, INFO, "[TAS] cmd :%s\n", rChipConfigInfo.aucCmd);
 

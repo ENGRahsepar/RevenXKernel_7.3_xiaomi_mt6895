@@ -52,17 +52,7 @@ extern struct rb_node *rb_prev(const struct rb_node *);
 /*
  * This function returns the first node (in sort order) of the tree.
  */
-static inline struct rb_node *rb_first(const struct rb_root *root)
-{
-	struct rb_node	*n;
-
-	n = root->rb_node;
-	if (!n)
-		return NULL;
-	while (n->rb_left)
-		n = n->rb_left;
-	return n;
-}
+extern struct rb_node *rb_first(const struct rb_root *root);
 
 /*
  * This function returns the last node (in sort order) of the tree.

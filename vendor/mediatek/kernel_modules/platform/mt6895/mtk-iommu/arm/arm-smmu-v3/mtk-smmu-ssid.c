@@ -251,8 +251,8 @@ static struct iommu_domain *__iommu_domain_alloc(const struct iommu_ops *ops,
 		return ops->blocked_domain;
 	else if (type & __IOMMU_DOMAIN_PAGING && ops->domain_alloc_paging)
 		domain = ops->domain_alloc_paging(dev);
-	else if (ops->domain_alloc)
-		domain = ops->domain_alloc(alloc_type);
+	else if (type & __IOMMU_DOMAIN_PAGING && ops->domain_alloc_paging_flags)
+		domain = ops->domain_alloc_paging_flags(dev, 0, NULL);
 	else
 		return ERR_PTR(-EOPNOTSUPP);
 
@@ -263,9 +263,6 @@ static struct iommu_domain *__iommu_domain_alloc(const struct iommu_ops *ops,
 
 	domain->type = type;
 	domain->owner = ops;
-
-	if (!domain->pgsize_bitmap)
-		domain->pgsize_bitmap = ops->pgsize_bitmap;
 
 	if (!domain->ops)
 		domain->ops = ops->default_domain_ops;

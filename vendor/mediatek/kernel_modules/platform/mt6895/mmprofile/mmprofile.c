@@ -132,7 +132,7 @@ struct mmprofile_meta_datablock_t {
 static int bmmprofile_init_buffer;
 static DEFINE_MUTEX(mmprofile_buffer_init_mutex);
 static DEFINE_MUTEX(mmprofile_regtable_mutex);
-static DEFINE_MUTEX(mmprofile_meta_buffer_mutex);
+static __maybe_unused DEFINE_MUTEX(mmprofile_meta_buffer_mutex);
 static struct mmprofile_event_t *p_mmprofile_ring_buffer;
 #if IS_ENABLED(CONFIG_MTK_MMPROFILE_DEBUG)
 static unsigned char *p_mmprofile_meta_buffer;
@@ -667,7 +667,7 @@ static int mmprofile_get_event_name(mmp_event event, char *name, size_t *size)
 		}
 
 		for (i = info_cnt_used - 1; i >= 0; i--) {
-			strncpy(&name[actual_len], event_info[i]->name,
+			strscpy(&name[actual_len], event_info[i]->name,
 				strlen(event_info[i]->name) + 1);
 			actual_len += strlen(event_info[i]->name);
 			if (i > 0) {
@@ -711,7 +711,7 @@ static int mmprofile_config_event(mmp_event event, char *name,
 		mutex_unlock(&mmprofile_regtable_mutex);
 		return 0;
 	}
-	strncpy(p_regtable->event_info.name, name,
+	strscpy(p_regtable->event_info.name, name,
 		MMPROFILE_EVENT_NAME_MAX_LEN);
 	p_regtable->event_info.name[MMPROFILE_EVENT_NAME_MAX_LEN] = 0;
 	p_regtable->event_info.parent_id = parent;
@@ -1130,7 +1130,7 @@ mmp_event mmprofile_register_event(mmp_event parent, const char *name)
 			MMPROFILE_EVENT_NAME_MAX_LEN);
 		p_regtable->event_info.name[MMPROFILE_EVENT_NAME_MAX_LEN] = 0;
 	} else
-		strncpy(p_regtable->event_info.name, name, strlen(name) + 1);
+		strscpy(p_regtable->event_info.name, name, strlen(name) + 1);
 	p_regtable->event_info.parent_id = parent;
 	list_add_tail(&(p_regtable->list), &(mmprofile_regtable.list));
 	mmprofile_globals.event_state[index] = 0;
@@ -1305,7 +1305,7 @@ long mmprofile_log_meta_string_ex(mmp_event event, enum mmp_log_type type,
 	meta_data.p_data = vmalloc(meta_data.size);
 	if (!meta_data.p_data)
 		return -1;
-	strncpy((char *)meta_data.p_data, str, strlen(str) + 1);
+	strscpy((char *)meta_data.p_data, str, strlen(str) + 1);
 	ret = mmprofile_log_meta(event, type, &meta_data);
 	vfree(meta_data.p_data);
 

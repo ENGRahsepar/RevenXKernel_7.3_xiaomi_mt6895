@@ -230,8 +230,7 @@ void wlanImageSectionGetCompressFwInfo(struct ADAPTER
 		       prTailer->chip_info,
 		       prTailer->eco_code, prTailer->feature_set);
 		kalMemZero(aucBuf, 32);
-		kalStrnCpy(aucBuf, prTailer->ram_version,
-			   sizeof(aucBuf) - 1);
+		strscpy(aucBuf, prTailer->ram_version, sizeof(aucBuf));
 		DBGLOG(INIT, DEBUG, "date[%s] version[%s]\n",
 		       prTailer->ram_built_date, aucBuf);
 	}
@@ -269,13 +268,13 @@ void wlanImageSectionGetPatchInfo(struct ADAPTER
 
 	/* Dump image information */
 	kalMemZero(aucBuffer, 32);
-	kalStrnCpy(aucBuffer, prPatchFormat->aucPlatform, 4);
+	kalMemCopy(aucBuffer, prPatchFormat->aucPlatform, 4);
 	DBGLOG(INIT, DEBUG,
 	       "PATCH INFO: platform[%s] HW/SW ver[0x%04X] ver[0x%04X]\n",
 	       aucBuffer, prPatchFormat->u4SwHwVersion,
 	       prPatchFormat->u4PatchVersion);
 
-	kalStrnCpy(aucBuffer, prPatchFormat->aucBuildDate, 16);
+	kalMemCopy(aucBuffer, prPatchFormat->aucBuildDate, 16);
 	DBGLOG(INIT, DEBUG, "date[%s]\n", aucBuffer);
 
 	/* Backup to FW version info */
@@ -324,14 +323,14 @@ uint32_t wlanGetPatchInfoAndDownloadV2(struct ADAPTER
 	kalMemZero(aucBuffer, 32);
 	kalMemZero(patchInfoBuffer, PATCH_INFO_BUF_LENGTH);
 
-	kalStrnCpy(aucBuffer, prPatchFormat->aucPlatform, 4);
+	kalMemCopy(aucBuffer, prPatchFormat->aucPlatform, 4);
 	i4Offset += kalSnprintf(patchInfoBuffer + i4Offset,
 		   PATCH_INFO_BUF_LENGTH - i4Offset,
 		   "platform[%s] HW/SW ver[0x%04X] ver[0x%04X] ",
 		   aucBuffer, prPatchFormat->u4SwHwVersion,
 		   prPatchFormat->u4PatchVersion);
 
-	kalStrnCpy(aucBuffer, prPatchFormat->aucBuildDate,
+	kalMemCopy(aucBuffer, prPatchFormat->aucBuildDate,
 		   kalStrnLen(prPatchFormat->aucBuildDate, 16));
 	i4Offset += kalSnprintf(patchInfoBuffer + i4Offset,
 		   PATCH_INFO_BUF_LENGTH - i4Offset,
@@ -2690,13 +2689,13 @@ uint32_t wlanImageSectionGetBtPatchInfo(struct ADAPTER *prAdapter,
 
 	/* Dump image information */
 	kalMemZero(aucBuffer, 32);
-	kalStrnCpy(aucBuffer, prPatchFormat->aucPlatform, 4);
+	kalMemCopy(aucBuffer, prPatchFormat->aucPlatform, 4);
 	DBGLOG(INIT, DEBUG,
 	       "PATCH INFO: platform[%s] HW/SW ver[0x%04X] ver[0x%04X]\n",
 	       aucBuffer, prPatchFormat->u4SwHwVersion,
 	       prPatchFormat->u4PatchVersion);
 
-	kalStrnCpy(aucBuffer, prPatchFormat->aucBuildDate, 16);
+	kalMemCopy(aucBuffer, prPatchFormat->aucBuildDate, 16);
 	DBGLOG(INIT, DEBUG, "date[%s]\n", aucBuffer);
 
 	if (prPatchFormat->u4PatchVersion != PATCH_VERSION_MAGIC_NUM) {

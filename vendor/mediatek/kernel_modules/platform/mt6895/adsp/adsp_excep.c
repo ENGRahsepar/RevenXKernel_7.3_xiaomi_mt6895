@@ -454,7 +454,7 @@ EXPORT_SYMBOL(get_adsp_aee_buffer);
  * sysfs bin_attribute node
  */
 static ssize_t adsp_dump_show(struct file *filep, struct kobject *kobj,
-				struct bin_attribute *attr,
+				const struct bin_attribute *attr,
 				char *buf, loff_t offset, size_t size)
 {
 	ssize_t n = 0;
@@ -478,7 +478,7 @@ static ssize_t adsp_dump_show(struct file *filep, struct kobject *kobj,
 }
 
 static ssize_t adsp_dump_ke_show(struct file *filep, struct kobject *kobj,
-				struct bin_attribute *attr,
+				const struct bin_attribute *attr,
 				char *buf, loff_t offset, size_t size)
 {
 	unsigned long tmp[2];
@@ -511,7 +511,7 @@ static ssize_t adsp_dump_ke_show(struct file *filep, struct kobject *kobj,
 }
 
 static ssize_t adsp_dump_log_show(struct file *filep, struct kobject *kobj,
-				struct bin_attribute *attr,
+				const struct bin_attribute *attr,
 				char *buf, loff_t offset, size_t size)
 {
 	ssize_t n = 0;
@@ -573,7 +573,7 @@ static inline ssize_t suppress_ee_store(struct device *dev,
 }
 DEVICE_ATTR_WO(suppress_ee);
 
-static struct bin_attribute *adsp_excep_bin_attrs[] = {
+static const struct bin_attribute * const adsp_excep_bin_attrs[] = {
 	&bin_attr_adsp_dump,
 	&bin_attr_adsp_dump_ke,
 	&bin_attr_adsp_dump_log,

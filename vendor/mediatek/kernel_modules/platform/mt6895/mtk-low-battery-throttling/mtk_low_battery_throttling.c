@@ -1206,7 +1206,8 @@ static int __used pt_check_power_off(void)
 
 	if (pt_power_off_cnt >= 4) {
 		pr_info("Powering off by PT.\n");
-		hw_protection_shutdown("Power Off by PT", 10000);
+		__hw_protection_trigger("Power Off by PT", 10000,
+			HWPROT_ACT_SHUTDOWN);
 	}
 
 	return ret;

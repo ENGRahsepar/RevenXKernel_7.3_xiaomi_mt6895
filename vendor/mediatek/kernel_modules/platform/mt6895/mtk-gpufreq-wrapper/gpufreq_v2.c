@@ -619,6 +619,39 @@ unsigned int gpufreq_get_shader_present(void)
 EXPORT_SYMBOL(gpufreq_get_shader_present);
 
 /***********************************************************************************
+ * Function Name      : gpufreq_set_timestamp
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : -
+ * Description        : Set timestamp for clGetEventProfilingInfo
+ ***********************************************************************************/
+void gpufreq_set_timestamp(void)
+{
+	if (gpufreq_fp && gpufreq_fp->set_timestamp)
+		gpufreq_fp->set_timestamp();
+	else
+		GPUFREQ_LOGE("null gpufreq platform function pointer (ENOENT)");
+}
+EXPORT_SYMBOL(gpufreq_set_timestamp);
+
+/***********************************************************************************
+ * Function Name      : gpufreq_check_bus_idle
+ * Inputs             : -
+ * Outputs            : -
+ * Returns            : 0 on idle, negative errno on failure
+ * Description        : Check bus idle before GPU power-off
+ ***********************************************************************************/
+int gpufreq_check_bus_idle(void)
+{
+	if (gpufreq_fp && gpufreq_fp->check_bus_idle)
+		return gpufreq_fp->check_bus_idle();
+
+	GPUFREQ_LOGE("null gpufreq platform function pointer (ENOENT)");
+	return -ENODEV;
+}
+EXPORT_SYMBOL(gpufreq_check_bus_idle);
+
+/***********************************************************************************
  * Function Name      : gpufreq_get_segment_id
  * Inputs             : -
  * Outputs            : -

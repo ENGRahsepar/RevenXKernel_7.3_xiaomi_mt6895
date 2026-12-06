@@ -1358,6 +1358,27 @@ static int s_enable_seamless_switch(struct adaptor_ctx *ctx, void *arg)
 
 	return 0;
 }
+
+static int s_lock_setting_work_queue(struct adaptor_ctx *ctx, void *arg)
+{
+	u32 *lock = arg;
+	union feature_para para;
+	u32 len;
+
+	para.u32[0] = *lock;
+
+	if (*lock) {
+		subdrv_call(ctx, feature_control,
+			XIAOMI_FEATURE_LOCK_SETTING_WORK_QUEUE,
+			para.u8, &len);
+	} else {
+		subdrv_call(ctx, feature_control,
+			XIAOMI_FEATURE_UNLOCK_SETTING_WORK_QUEUE,
+			para.u8, &len);
+	}
+
+	return 0;
+}
 #endif
 
 struct ioctl_entry {
@@ -1418,6 +1439,7 @@ static const struct ioctl_entry ioctl_list[] = {
 	{VIDIOC_MTK_S_TG, s_tg},
 #ifdef __XIAOMI_CAMERA__
 	{VIDIOC_XIAOMI_S_ENABLE_SEAMLESS_SWITCH, s_enable_seamless_switch},
+	{VIDIOC_XIAOMI_S_LOCK_SETTING_WORK_QUEUE, s_lock_setting_work_queue},
 #endif
 };
 

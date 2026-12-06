@@ -1,5 +1,6 @@
 # common part
 ccflags-y += -I$(srctree)/drivers/devfreq/
+ccflags-y += -I$(srctree)/drivers
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/soc/mediatek/
 ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include
 ccflags-y += -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/apusys/debug/

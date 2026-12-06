@@ -1,7 +1,8 @@
 # Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
 LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
-obj-m += iommu_secure.o
+obj-m += iommu_secure.o smmu-secure.o
 iommu_secure-y := iommu-secure.o
+CFLAGS_smmu-secure.o += $(CFLAGS_iommu-secure.o)
 obj-m += iommu_debug.o
 iommu_debug-y := iommu-debug.o mtk-smmu-ela.o
 obj-m += mtk_iommu_util.o
@@ -12,4 +13,4 @@ CFLAGS_mtk-smmu-ela.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/iommu -iquote$(XAG
 CFLAGS_mtk-iommu-util.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/iommu -iquote$(XAGA_ROOT)/drivers/misc/mediatek/iommu -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/iommu -I$(XAGA_ROOT)/drivers/iommu/arm/arm-smmu-v3
 
 # Device module selection.
-obj-m := mtk_iommu_util.o iommu_debug.o iommu_secure.o
+obj-m := mtk_iommu_util.o iommu_debug.o iommu_secure.o smmu-secure.o

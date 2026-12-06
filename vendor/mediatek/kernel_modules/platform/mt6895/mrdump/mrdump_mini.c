@@ -235,7 +235,8 @@ static noinline void fill_note(struct elf_note *note, const char *name,
 	note->n_namesz = namesz;
 	note->n_type = type;
 	note->n_descsz = sz;
-	strncpy(n_name, name, note->n_namesz);
+	memset(n_name, 0, note->n_namesz);
+	strscpy(n_name, name, note->n_namesz);
 }
 
 static void fill_note_L(struct elf_note *note, const char *name, int type,
@@ -267,12 +268,14 @@ static int fill_psinfo(struct elf_prpsinfo *psinfo)
 {
 	unsigned int i;
 
-	strncpy(psinfo->pr_psargs, "proc_cmdline", ELF_PRARGSZ - 1);
+	memset(psinfo->pr_psargs, 0, sizeof(psinfo->pr_psargs));
+	strscpy(psinfo->pr_psargs, "proc_cmdline", sizeof(psinfo->pr_psargs));
 	for (i = 0; i < ELF_PRARGSZ - 1; i++)
 		if (psinfo->pr_psargs[i] == 0)
 			psinfo->pr_psargs[i] = ' ';
 	psinfo->pr_psargs[ELF_PRARGSZ - 1] = 0;
-	strncpy(psinfo->pr_fname, "vmlinux", sizeof(psinfo->pr_fname));
+	memset(psinfo->pr_fname, 0, sizeof(psinfo->pr_fname));
+	strscpy(psinfo->pr_fname, "vmlinux", sizeof(psinfo->pr_fname));
 	return 0;
 }
 
@@ -1010,6 +1013,17 @@ int mini_rdump_reserve_memory(struct reserved_mem *rmem)
 	return 0;
 }
 
+static int mini_rdump_reserve_memory_node_init(unsigned long fdt_node,
+		struct reserved_mem *rmem)
+{
+	(void)fdt_node;
+	return mini_rdump_reserve_memory(rmem);
+}
+
+static const struct reserved_mem_ops mini_rdump_reserve_memory_ops = {
+	.node_init = mini_rdump_reserve_memory_node_init,
+};
+
 RESERVEDMEM_OF_DECLARE(reserve_memory_minirdump, "mediatek,minirdump",
-		       mini_rdump_reserve_memory);
+		       &mini_rdump_reserve_memory_ops);
 MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");

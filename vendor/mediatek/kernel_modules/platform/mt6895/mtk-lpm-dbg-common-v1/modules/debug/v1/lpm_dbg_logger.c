@@ -161,14 +161,19 @@ struct notifier_block lpm_idle_save_sleep_info_nb = {
 	.notifier_call = lpm_idle_save_sleep_info_nb_func,
 };
 
-static void lpm_suspend_save_sleep_info_func(void)
+static void lpm_suspend_save_sleep_info_func(void *data)
 {
+	(void)data;
 	if (_lpm_dbg_plat_ops.lpm_save_sleep_info)
 		_lpm_dbg_plat_ops.lpm_save_sleep_info();
 }
 
-static struct syscore_ops lpm_suspend_save_sleep_info_syscore_ops = {
+static const struct syscore_ops lpm_suspend_save_sleep_info_syscore_ops = {
 	.resume = lpm_suspend_save_sleep_info_func,
+};
+
+static struct syscore lpm_suspend_save_sleep_info_syscore = {
+	.ops = &lpm_suspend_save_sleep_info_syscore_ops,
 };
 
 static int lpm_log_timer_func(unsigned long long dur, void *priv)
@@ -313,7 +318,7 @@ int lpm_logger_init(void)
  ret=lpm_timer_init(&lpm_log_timer.tm,LPM_TIMER_REPEAT);if(ret)goto fail;logger_timer_ready=true;
  lpm_timer_interval_update(&lpm_log_timer.tm,LPM_LOG_DEFAULT_MS);
  ret=spm_cond_init();if(ret)goto fail;
- register_syscore_ops(&lpm_suspend_save_sleep_info_syscore_ops);logger_syscore=true;
+ register_syscore(&lpm_suspend_save_sleep_info_syscore);logger_syscore=true;
  lpm_timer_start(&lpm_log_timer.tm);return 0;
 fail:lpm_logger_deinit();return ret;
 }
@@ -321,7 +326,7 @@ EXPORT_SYMBOL(lpm_logger_init);
 void lpm_logger_deinit(void)
 {
  unsigned int i;
- if(logger_syscore){unregister_syscore_ops(&lpm_suspend_save_sleep_info_syscore_ops);logger_syscore=false;}
+ if(logger_syscore){unregister_syscore(&lpm_suspend_save_sleep_info_syscore);logger_syscore=false;}
  if(logger_nb_registered){lpm_notifier_unregister(&lpm_logger_nb);logger_nb_registered=false;}
  if(logger_save_registered){lpm_notifier_unregister(&lpm_idle_save_sleep_info_nb);logger_save_registered=false;}
  if(logger_timer_ready){timer_shutdown_sync(&lpm_log_timer.tm.tm);logger_timer_ready=false;}

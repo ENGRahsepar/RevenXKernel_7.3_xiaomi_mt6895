@@ -323,22 +323,10 @@ int set_gbe_boost_list(char *proc_name,
 		goto out;
 	}
 
-	if (!strncpy(
-				new_gbe_boost_list->process_name,
-				proc_name, 16)) {
-		kfree(new_gbe_boost_list);
-		retval = -ENOMEM;
-		goto out;
-	}
+	strscpy(new_gbe_boost_list->process_name, proc_name, 16);
 	new_gbe_boost_list->process_name[15] = '\0';
 
-	if (!strncpy(
-				new_gbe_boost_list->thread_name,
-				thrd_name, 16)) {
-		kfree(new_gbe_boost_list);
-		retval = -ENOMEM;
-		goto out;
-	}
+	strscpy(new_gbe_boost_list->thread_name, thrd_name, 16);
 	new_gbe_boost_list->thread_name[15] = '\0';
 
 	new_gbe_boost_list->runtime_thrs = runtime_thrs;

@@ -41,45 +41,47 @@ static struct ufs_hw_queue *ufs_mtk_mcq_req_to_hwq(struct ufs_hba *hba,
 	return hctx ? &hba->uhq[hctx->queue_num] : NULL;
 }
 
-void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+void ufs_mtk_btag_send_command(struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
-	struct scsi_cmnd *cmd = lrbp->cmd;
+	struct request *rq;
 	struct ufs_hw_queue *hq;
 	__u16 qid = 0;
 
-	if (!host->btag || atomic_read(&host->skip_btag) ||
+	if (!cmd || !host->btag || atomic_read(&host->skip_btag) ||
 	    !ufs_mtk_is_data_cmd(cmd))
 		return;
 
+	rq = scsi_cmd_to_rq(cmd);
 	if (hba->mcq_enabled) {
-		hq = ufs_mtk_mcq_req_to_hwq(hba, scsi_cmd_to_rq(cmd));
+		hq = ufs_mtk_mcq_req_to_hwq(hba, rq);
 		if (!hq)
 			return;
 		qid = hq->id;
 	}
-	mtk_btag_ufs_send_command(host->btag, lrbp->task_tag, qid, cmd);
+	mtk_btag_ufs_send_command(host->btag, rq->tag, qid, cmd);
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_send_command);
 
-void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct ufshcd_lrb *lrbp)
+void ufs_mtk_btag_compl_command(struct ufs_hba *hba, struct scsi_cmnd *cmd)
 {
 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
-	struct scsi_cmnd *cmd = lrbp->cmd;
+	struct request *rq;
 	struct ufs_hw_queue *hq;
 	__u16 qid = 0;
 
-	if (!host->btag || atomic_read(&host->skip_btag) ||
+	if (!cmd || !host->btag || atomic_read(&host->skip_btag) ||
 	    !ufs_mtk_is_data_cmd(cmd))
 		return;
 
+	rq = scsi_cmd_to_rq(cmd);
 	if (hba->mcq_enabled) {
-		hq = ufs_mtk_mcq_req_to_hwq(hba, scsi_cmd_to_rq(cmd));
+		hq = ufs_mtk_mcq_req_to_hwq(hba, rq);
 		if (!hq)
 			return;
 		qid = hq->id;
 	}
-	mtk_btag_ufs_transfer_req_compl(host->btag, lrbp->task_tag, qid);
+	mtk_btag_ufs_transfer_req_compl(host->btag, rq->tag, qid);
 }
 EXPORT_SYMBOL_GPL(ufs_mtk_btag_compl_command);
 

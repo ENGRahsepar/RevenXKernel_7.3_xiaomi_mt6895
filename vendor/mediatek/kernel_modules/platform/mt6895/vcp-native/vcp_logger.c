@@ -753,7 +753,7 @@ static void vcp_logger_notify_ws(struct work_struct *ws)
  *****************************************************************************/
 int vcp_logger_init(phys_addr_t start, phys_addr_t limit)
 {
-	int last_ofs;
+	int last_ofs, ret;
 
 	/*init wait queue*/
 	init_waitqueue_head(&vcp_A_logwait);
@@ -770,6 +770,10 @@ int vcp_logger_init(phys_addr_t start, phys_addr_t limit)
 	/* plz fix origial ptr to phys_addr flow */
 	VCP_A_log_ctl = (struct log_ctrl_s *) (u32) start;
 #endif
+	if (!VCP_A_log_ctl) {
+		ret = -EINVAL;
+		goto error;
+	}
 	VCP_A_log_ctl->base = PLT_LOG_ENABLE; /* magic */
 	VCP_A_log_ctl->enable = 0;
 	VCP_A_log_ctl->size = sizeof(*VCP_A_log_ctl);
@@ -792,6 +796,7 @@ int vcp_logger_init(phys_addr_t start, phys_addr_t limit)
 	if (last_ofs >= limit) {
 		pr_notice("[VCP]:%s() initial fail, last_ofs=%u, limit=%u\n",
 			__func__, last_ofs, (unsigned int) limit);
+		ret = -EINVAL;
 		goto error;
 	}
 
@@ -800,20 +805,27 @@ int vcp_logger_init(phys_addr_t start, phys_addr_t limit)
 	if (!vcp_A_last_log) {
 		/* Allocate one more byte for the NULL character. */
 		vcp_A_last_log = vmalloc(last_log_info.vcp_log_buf_maxlen + 1);
+		if (!vcp_A_last_log) {
+			ret = -ENOMEM;
+			goto error;
+		}
 	}
 
 	/* register logger ctrl IPI */
-	mtk_ipi_register(&vcp_ipidev, IPI_IN_LOGGER_CTRL,
+	ret = mtk_ipi_register(&vcp_ipidev, IPI_IN_LOGGER_CTRL,
 			(void *)vcp_logger_ctrl_handler, NULL,
 			&msg_vcp_logger_ctrl);
+	if (ret) {
+		if (ret > 0)
+			ret = -EIO;
+		goto error;
+	}
 
 	return last_ofs;
 
 error:
-	vcp_A_logger_inited = 0;
-	VCP_A_log_ctl = NULL;
-	VCP_A_buf_info = NULL;
-	return -1;
+	vcp_logger_cleanup();
+	return ret;
 }
 
 void vcp_logger_uninit(void)
@@ -824,6 +836,13 @@ void vcp_logger_uninit(void)
 	vcp_A_last_log = NULL;
 	if (tmp)
 		vfree(tmp);
+}
+
+void vcp_logger_cleanup(void)
+{
+	vcp_logger_uninit();
+	VCP_A_log_ctl = NULL;
+	VCP_A_buf_info = NULL;
 }
 
 const struct file_operations vcp_A_log_file_ops = {

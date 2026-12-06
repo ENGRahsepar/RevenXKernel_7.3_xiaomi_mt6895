@@ -1,4 +1,5 @@
 # Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
+ccflags-y += -DCONFIG_TARGET_PRODUCT_XAGA=1
 LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
 obj-m += snd-soc-tfa98xx.o
 snd-soc-tfa98xx-y := src/tfa98xx.o src/tfa_container.o src/tfa_dsp.o src/tfa_init.o

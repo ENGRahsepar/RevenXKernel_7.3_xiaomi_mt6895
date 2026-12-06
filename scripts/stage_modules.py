@@ -23,7 +23,6 @@ if profile not in ("native", "aristotle"):
     raise SystemExit("XAGA_VCP_FIRMWARE must be native or aristotle")
 names = (root / "modules.xaga").read_text().splitlines()
 replacements = {
-    "vcp_native.ko": ["vcp.ko"],
     "vcp_native_bridge.ko": [],
     "mtk-vcodec-dec-v2.ko": ["mtk-vcodec-dec.ko"],
     "mtk-vcodec-enc-v2.ko": ["mtk-vcodec-enc.ko"],
@@ -31,11 +30,17 @@ replacements = {
 }
 if profile == "aristotle":
     names = [item for name in names for item in replacements.get(name, [name])]
+vcp_sources = {
+    "native": out / "vendor-modules/vcp-native/vcp.ko",
+    "aristotle": out / "vendor-modules/vcp-modern/vcp.ko",
+}
 staged = []
 for name in names:
     found = candidates.get(key(name), [])
     external = [p for p in found if p.is_relative_to(out / "vendor-modules")]
     found = external or found
+    if name == "vcp.ko":
+        found = [p for p in found if p == vcp_sources[profile]]
     if len(found) != 1:
         raise SystemExit(f"Expected one build result for {name}, found {found}")
     staged.append((found[0], dest / name))
@@ -43,7 +48,14 @@ for name in names:
 image = out / "kernel" / "arch/arm64/boot/Image.gz"
 if not image.is_file():
     raise SystemExit(f"Missing kernel image: {image}")
-for name in set(replacements) | {n for values in replacements.values() for n in values}:
+obsolete = {
+    "vcp_native.ko",
+    "mtk_cam_isp.ko",
+    "mtk_cam_plat_util.ko",
+    "mtk_cam_plat_mt6895.ko",
+    "mtk_ipesys_me.ko",
+}
+for name in obsolete | set(replacements) | {n for values in replacements.values() for n in values}:
     if name not in names:
         (dest / name).unlink(missing_ok=True)
 for source, target in staged:

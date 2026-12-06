@@ -563,7 +563,7 @@ static void mtk_vcodec_sync_log(struct mtk_vcodec_dev *dev,
 			mtk_v4l2_debug(8, "replace old key: %s, value: %s -> %s\n",
 				pram->param_key, pram->param_val, param_val);
 			memset(pram->param_val, 0x00, LOG_PARAM_INFO_SIZE);
-			strncpy(pram->param_val, param_val, LOG_PARAM_INFO_SIZE - 1);
+			strscpy(pram->param_val, param_val, LOG_PARAM_INFO_SIZE);
 			mutex_unlock(plist_mutex);
 			return;
 		}
@@ -571,8 +571,8 @@ static void mtk_vcodec_sync_log(struct mtk_vcodec_dev *dev,
 
 	// cannot find, add new
 	pram = kzalloc(sizeof(*pram), GFP_KERNEL);
-	strncpy(pram->param_key, param_key, LOG_PARAM_INFO_SIZE - 1);
-	strncpy(pram->param_val, param_val, LOG_PARAM_INFO_SIZE - 1);
+	strscpy(pram->param_key, param_key, LOG_PARAM_INFO_SIZE);
+	strscpy(pram->param_val, param_val, LOG_PARAM_INFO_SIZE);
 	mtk_v4l2_debug(8, "add new key: %s, value: %s\n",
 		pram->param_key, pram->param_val);
 	list_add(&pram->list, plist);
@@ -675,14 +675,14 @@ void mtk_vcodec_set_log(struct mtk_vcodec_dev *dev, const char *val,
 
 	mtk_v4l2_debug(0, "val: %s, log_index: %d", val, log_index);
 
-	strncpy(log, val, LOG_PROPERTY_SIZE - 1);
+	strscpy(log, val, LOG_PROPERTY_SIZE);
 	temp = log;
 	for (token = strsep(&temp, "\n\r ");
 	     token != NULL && argc < MAX_SUPPORTED_LOG_PARAMS_COUNT * 2;
 	     token = strsep(&temp, "\n\r ")) {
 		if (strlen(token) == 0)
 			continue;
-		strncpy(argv[argc], token, LOG_PARAM_INFO_SIZE);
+		strscpy(argv[argc], token, LOG_PARAM_INFO_SIZE);
 		argv[argc][LOG_PARAM_INFO_SIZE - 1] = '\0';
 		argc++;
 	}

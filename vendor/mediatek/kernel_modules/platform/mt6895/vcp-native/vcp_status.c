@@ -24,8 +24,6 @@ EXPORT_SYMBOL_GPL(mmup_enable_count);
 
 void vcp_set_fp(struct vcp_status_fp *fp)
 {
-	if (!fp)
-		return;
 	vcp_fp = fp;
 }
 EXPORT_SYMBOL_GPL(vcp_set_fp);

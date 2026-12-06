@@ -3065,6 +3065,14 @@ void kalRxWorkSchedule(struct GLUE_INFO *pr);
 void kalSetPcieGen(struct ADAPTER *prAdapter);
 #endif /* CFG_SUPPORT_PCIE_GEN_SWITCH */
 
+#if (KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE) && \
+	(CFG_SUPPORT_CONTROL_PORT_OVER_NL80211 == 1)
+int kalControlPortCookieStore(struct sk_buff *prSkb, uint64_t u8Cookie);
+uint64_t kalControlPortCookieTake(void *pvPacket);
+void kalControlPortCookieClear(uint32_t u4Token);
+void kalControlPortCookieUninit(void);
+#endif
+
 void kalIndicateControlPortTxStatus(struct ADAPTER *prAdapter,
 	struct MSDU_INFO *prMsduInfo,
 	enum ENUM_TX_RESULT_CODE rTxDoneStatus);

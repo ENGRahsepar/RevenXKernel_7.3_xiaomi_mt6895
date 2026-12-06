@@ -5557,6 +5557,7 @@ static int prepare_all_csg_suspension(struct kbase_device *kbdev)
 {
 	int ret = 0;
 	u32 i;
+	struct kbase_gpu_id_props *gpu_id = &kbdev->gpu_props.gpu_id;
 
 	/* Wait for all pending slot state transitions to complete */
 	for (i = 0; i != kbdev->csf.global_iface.group_num; ++i) {
@@ -5579,6 +5580,20 @@ static int prepare_all_csg_suspension(struct kbase_device *kbdev)
 				return -ENODEV;
 			}
 		}
+	}
+
+	if (gpu_id->arch_id >= GPU_ID_ARCH_MAKE(14, 10, 0)) {
+		if (kbdev->csf.firmware_hctl_core_pwr)
+			kbase_hwcnt_context_disable(kbdev->hwcnt_gpu_ctx);
+
+#if IS_ENABLED(CONFIG_MALI_CORESIGHT)
+		kbase_debug_coresight_csf_state_request(kbdev, KBASE_DEBUG_CORESIGHT_CSF_DISABLED);
+		if (!kbase_debug_coresight_csf_state_wait(kbdev,
+							  KBASE_DEBUG_CORESIGHT_CSF_DISABLED)) {
+			dev_err(kbdev->dev, "Timeout waiting for CoreSight to be disabled");
+			ret = -ETIME;
+		}
+#endif /* IS_ENABLED(CONFIG_MALI_CORESIGHT) */
 	}
 
 	return ret;
@@ -5822,7 +5837,7 @@ static int scheduler_suspend_gls(struct kbase_device *kbdev, bool system_suspend
 		if (unlikely(kbase_csf_firmware_soi_disable_on_scheduler_suspend(kbdev))) {
 			dev_dbg(kbdev->dev,
 				"Aborting scheduler suspension due to SoI not being disabled");
-			goto out;
+			goto out_revert_all_csg_suspension_preparation;
 		}
 	}
 
@@ -5876,7 +5891,8 @@ out_activate_pm:
 		scheduler_pm_active_handle_suspend(kbdev, KBASE_PM_SUSPEND_HANDLER_ALWAYS_INCREASE,
 						   false);
 	}
-
+out_revert_all_csg_suspension_preparation:
+	kbase_csf_scheduler_revert_all_csg_suspension_preparation(kbdev);
 out:
 	if (!gls_succeeded) {
 
@@ -6748,6 +6764,29 @@ static void schedule_on_tick(struct kbase_device *kbdev)
 exit_no_schedule_unlock:
 	mutex_unlock(&scheduler->lock);
 	kbase_reset_gpu_allow(kbdev);
+}
+
+int kbase_csf_scheduler_revert_all_csg_suspension_preparation(struct kbase_device *kbdev)
+{
+	int ret = 0;
+
+	struct kbase_gpu_id_props *gpu_id = &kbdev->gpu_props.gpu_id;
+
+	if (gpu_id->arch_id >= GPU_ID_ARCH_MAKE(14, 8, 0)) {
+#if IS_ENABLED(CONFIG_MALI_CORESIGHT)
+		kbase_debug_coresight_csf_state_request(kbdev, KBASE_DEBUG_CORESIGHT_CSF_ENABLED);
+		if (!kbase_debug_coresight_csf_state_wait(kbdev,
+							  KBASE_DEBUG_CORESIGHT_CSF_ENABLED)) {
+			dev_err(kbdev->dev, "Timeout waiting for CoreSight to be re-enabled");
+			ret = -ETIME;
+		}
+#endif /* IS_ENABLED(CONFIG_MALI_CORESIGHT) */
+
+		if (kbdev->csf.firmware_hctl_core_pwr)
+			kbase_hwcnt_context_enable(kbdev->hwcnt_gpu_ctx);
+	}
+
+	return ret;
 }
 
 bool kbase_csf_scheduler_check_gls_success(struct kbase_device *kbdev)

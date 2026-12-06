@@ -9,7 +9,7 @@
  * Author: Will Deacon <will.deacon@arm.com>
  */
 
-#include <linux/io-pgtable-arm.h>
+#include "arm-lpae-private.h"
 
 #include <linux/sizes.h>
 #include <linux/types.h>
@@ -66,10 +66,7 @@ static inline int arm_lpae_max_entries(int i, struct arm_lpae_io_pgtable *data)
 static void __arm_lpae_clear_pte(arm_lpae_iopte *ptep, struct io_pgtable_cfg *cfg, int num_entries)
 {
 	for (int i = 0; i < num_entries; i++)
-		if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL)
-			ptep[i] &= ~ARM_LPAE_PTE_VALID;
-		else
-			ptep[i] = 0;
+		ptep[i] = 0;
 
 	if (!cfg->coherent_walk && num_entries)
 		__arm_lpae_sync_pte(ptep, num_entries, cfg);
@@ -378,7 +375,8 @@ static int arm_lpae_map_pages(struct io_pgtable_ops *ops, unsigned long iova,
 }
 
 void __arm_lpae_free_pgtable(struct arm_lpae_io_pgtable *data, int lvl,
-			     arm_lpae_iopte *ptep)
+			     arm_lpae_iopte *ptep,
+			     struct iommu_iotlb_gather *gather)
 {
 	arm_lpae_iopte *start, *end;
 	unsigned long table_size;
@@ -395,14 +393,15 @@ void __arm_lpae_free_pgtable(struct arm_lpae_io_pgtable *data, int lvl,
 		arm_lpae_iopte pte = *ptep++;
 
 		if (iopte_leaf(pte, lvl, data->iop.fmt)) {
-			io_pgtable_free_leaf(&data->iop, iopte_to_paddr(pte, data),
-					     ARM_LPAE_BLOCK_SIZE(lvl, data));
+			io_pgtable_put_pages(&data->iop, iopte_to_paddr(pte, data),
+					     ARM_LPAE_BLOCK_SIZE(lvl, data), gather);
 			continue;
 		}
 
 		/* Only leaf entries at the last level */
 		if ((lvl != ARM_LPAE_MAX_LEVELS - 1) && iopte_valid(pte))
-			__arm_lpae_free_pgtable(data, lvl + 1, iopte_deref(pte, data));
+			__arm_lpae_free_pgtable(data, lvl + 1, iopte_deref(pte, data),
+						gather);
 	}
 
 	__arm_lpae_free_pages(start, table_size, &data->iop.cfg, data->iop.cookie);
@@ -516,12 +515,8 @@ static size_t __arm_lpae_unmap(struct arm_lpae_io_pgtable *data,
 				io_pgtable_tlb_flush_walk(iop, iova + i * size, size,
 							  ARM_LPAE_GRANULE(data));
 
-				/* Now clear the pte of the table as it's about to be freed. */
-				if (iop->cfg.quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL)
-					ptep[i] = 0;
-
 				__arm_lpae_free_pgtable(data, lvl + 1,
-							iopte_deref(pte, data));
+							iopte_deref(pte, data), gather);
 			}
 		}
 
@@ -588,8 +583,7 @@ struct iova_to_phys_data {
 static int visit_iova_to_phys(struct io_pgtable_walk_data *walk_data, int lvl,
 			      arm_lpae_iopte *ptep, size_t size)
 {
-	struct io_pgtable_walk_common *walker = walk_data->data;
-	struct iova_to_phys_data *data = walker->data;
+	struct iova_to_phys_data *data = walk_data->data;
 
 	data->pte = *ptep;
 	data->lvl = lvl;
@@ -601,11 +595,9 @@ static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
 {
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct iova_to_phys_data d;
-	struct io_pgtable_walk_common walker = {
-		.data = &d,
-	};
 	struct io_pgtable_walk_data walk_data = {
-		.data = &walker,
+		.iop = &data->iop,
+		.data = &d,
 		.visit = visit_iova_to_phys,
 		.addr = iova,
 		.end = iova + 1,
@@ -623,23 +615,22 @@ static phys_addr_t arm_lpae_iova_to_phys(struct io_pgtable_ops *ops,
 static int visit_pgtable_walk(struct io_pgtable_walk_data *walk_data, int lvl,
 			      arm_lpae_iopte *ptep, size_t size)
 {
-	struct io_pgtable_walk_common *walker = walk_data->data;
-	struct arm_lpae_io_pgtable_walk_data *data = walker->data;
+	struct arm_lpae_io_pgtable_walk_data *data = walk_data->data;
 
 	data->ptes[lvl] = *ptep;
-	data->level = lvl + 1;
 	return 0;
 }
 
 static int arm_lpae_pgtable_walk(struct io_pgtable_ops *ops, unsigned long iova,
-				 size_t size, struct io_pgtable_walk_common *walker)
+				 void *wd)
 {
 	struct arm_lpae_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct io_pgtable_walk_data walk_data = {
-		.data = walker,
+		.iop = &data->iop,
+		.data = wd,
 		.visit = visit_pgtable_walk,
 		.addr = iova,
-		.end = iova + size,
+		.end = iova + 1,
 	};
 
 	return __arm_lpae_iopte_walk(data, &walk_data, data->pgd, data->start_level);
@@ -650,34 +641,20 @@ static int io_pgtable_visit(struct arm_lpae_io_pgtable *data,
 			    arm_lpae_iopte *ptep, int lvl)
 {
 	struct io_pgtable *iop = &data->iop;
-	struct io_pgtable_cfg *cfg = &iop->cfg;
 	arm_lpae_iopte pte = READ_ONCE(*ptep);
-	struct io_pgtable_walk_common *walker = walk_data->data;
-	bool is_leaf, is_table;
-
 	size_t size = ARM_LPAE_BLOCK_SIZE(lvl, data);
 	int ret = walk_data->visit(walk_data, lvl, ptep, size);
+
 	if (ret)
 		return ret;
 
-	if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL) {
-		/* Visitng invalid tables as it still have enteries. */
-		is_table = pte && iopte_table(pte | ARM_LPAE_PTE_VALID, lvl);
-		is_leaf = pte && iopte_leaf(pte | ARM_LPAE_PTE_VALID, lvl, iop->fmt);
-	} else {
-		is_table = iopte_table(pte, lvl);
-		is_leaf = iopte_leaf(pte, lvl, iop->fmt);
-	}
-
-	if (is_leaf) {
-		if (walker->visit_leaf)
-			walker->visit_leaf(iopte_to_paddr(pte, data), size, walker, ptep);
+	if (iopte_leaf(pte, lvl, iop->fmt)) {
 		walk_data->addr += size;
 		return 0;
 	}
 
 	/* Don't fail the walk if one entry is invalid, just skip over it */
-	if (!is_table) {
+	if (!iopte_table(pte, lvl)) {
 		walk_data->addr += size;
 		return 0;
 	}
@@ -804,8 +781,7 @@ int arm_lpae_init_pgtable_s1(struct io_pgtable_cfg *cfg,
 	if (cfg->quirks & ~(IO_PGTABLE_QUIRK_ARM_NS |
 			    IO_PGTABLE_QUIRK_ARM_TTBR1 |
 			    IO_PGTABLE_QUIRK_ARM_OUTER_WBWA |
-			    IO_PGTABLE_QUIRK_ARM_HD |
-			    IO_PGTABLE_QUIRK_UNMAP_INVAL))
+			    IO_PGTABLE_QUIRK_ARM_HD))
 		return -EINVAL;
 
 	ret = arm_lpae_init_pgtable(cfg, data);

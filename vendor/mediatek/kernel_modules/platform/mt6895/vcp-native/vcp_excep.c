@@ -568,7 +568,7 @@ void vcp_aed(enum VCP_RESET_TYPE type, enum vcp_core_id id)
 
 
 static ssize_t vcp_A_dump_show(struct file *filep,
-		struct kobject *kobj, struct bin_attribute *attr,
+		struct kobject *kobj, const struct bin_attribute *attr,
 		char *buf, loff_t offset, size_t size)
 {
 	unsigned int length = 0;
@@ -628,26 +628,26 @@ int vcp_excep_init(void)
 	/* alloc dump memory */
 	vcp_dump.detail_buff = vmalloc(VCP_AED_STR_LEN);
 	if (!vcp_dump.detail_buff)
-		return -1;
+		goto err_nomem;
 
 	/* vcp_status_reg init */
 	c0_m = vmalloc(sizeof(struct vcp_status_reg));
 	if (!c0_m)
-		return -1;
+		goto err_nomem;
 	if (vcpreg.twohart) {
 		c0_t1_m = vmalloc(sizeof(struct vcp_status_reg));
 		if (!c0_t1_m)
-			return -1;
+			goto err_nomem;
 	}
 	if (vcpreg.core_nums == 2) {
 		c1_m = vmalloc(sizeof(struct vcp_status_reg));
 		if (!c1_m)
-			return -1;
+			goto err_nomem;
 	}
 	if (vcpreg.core_nums == 2 && vcpreg.twohart) {
 		c1_t1_m = vmalloc(sizeof(struct vcp_status_reg));
 		if (!c1_t1_m)
-			return -1;
+			goto err_nomem;
 	}
 	/* vcp_do_tbufdump init, because tbuf is different between rv33/rv55 */
 	if (vcpreg.twohart)
@@ -661,6 +661,10 @@ int vcp_excep_init(void)
 	vcp_ee_enable = 0;
 
 	return 0;
+
+err_nomem:
+	vcp_excep_cleanup();
+	return -ENOMEM;
 }
 
 
@@ -685,6 +689,16 @@ void vcp_ram_dump_init(void)
 void vcp_excep_cleanup(void)
 {
 	vfree(vcp_dump.detail_buff);
+	vcp_dump.detail_buff = NULL;
+	vfree(c0_m);
+	c0_m = NULL;
+	vfree(c0_t1_m);
+	c0_t1_m = NULL;
+	vfree(c1_m);
+	c1_m = NULL;
+	vfree(c1_t1_m);
+	c1_t1_m = NULL;
+	vcp_do_tbufdump = NULL;
 	vcp_A_task_context_addr = 0;
 
 	pr_debug("[VCP] %s ends\n", __func__);

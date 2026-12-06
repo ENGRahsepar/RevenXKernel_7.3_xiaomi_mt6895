@@ -36,6 +36,8 @@ Do not debug Android/zygote failures by changing unrelated userspace or security
 - [ ] Complete cfg80211 `wireless_dev`, `radio_idx`, ROC `rx_addr`, radar link ID, and caller-owned 64-bit control-port cookie migration.
 - [ ] Validate the effective DTB, all module aliases/dependencies, and actual package contents before any device test.
 
+Current validation reached final vendor modpost in `vendor-modules-085.log`; gen4m and Mali composite modules linked in pass 084. `kernel-009.log` rebuilt the kernel and 148 in-tree modules with singular clock/pinctrl providers, and `kernel-010.log` also completed after the initial camera inventory edits. The artifact audit then proved that no camera outputs had been produced, so three narrow top-level camera descents were added. `kernel-011.log` now exposes the actual restored-camera provider include/prototype work; that build is not yet successful. Namespace imports are applied, while the remaining modpost undefined symbols and camera compile fixes are still pending. No complete vendor build, final symbol closure, package validation, or runtime claim is made.
+
 The build worktree is `/home/akali/Documents/RevenX-android18-7.3`. Linux 7.3 Kbuild rejects paths containing spaces, so the original `Default Project` worktree path could not be used. The original 5.10 source remains in place and clean.
 
 ## Phase 0 — source integration
@@ -77,6 +79,7 @@ Required API audits identified from the xaga 7.3 reference:
 - [ ] Preserve the validated EoT/pixclk, SPR-compatible, virtual-route, and guarded AFBC behavior.
 - [ ] Audit PMIF managed bulk clocks, IRQ properties, optional IRQ registration, and error propagation.
 - [ ] Preserve real UFS supplies, reset-supplier defer, UFS clocks, and the UFS0 power domain; do not restore direct-probe or stub workarounds.
+- [ ] Port the real MediaTek SMMUv3/bypass-S1 provider to Linux 7.3, including domain allocation/nesting, attach/PASID lifetime, implementation hooks, and ARM LPAE allocator compatibility. Do not enable the old provider unchanged or hide DRM's `iommu_dev_disable_feature` dependency with a stub.
 - [ ] Qualify and build the real tinysys SCMI provider and mailbox cleanup paths; handle absent providers and negative IRQs correctly.
 - [ ] Audit parent PLL ownership and SCPSYS power-domain references before using any `clk_ignore_unused` or always-on workaround.
 - [ ] Preserve LK calibration/devinfo handoff and review ramoops/WDT reset evidence capture without changing normal device security settings.
@@ -89,7 +92,15 @@ Gate: kernel and DTB build cleanly, UFS/PMIC/SCPSYS/mailbox/SCMI/DSI sources hav
 - [ ] GPU/GPUEB: retain r54 UK 1.38, native memory layout, MFG ownership, DVFS, and Vulkan 1.3 ABI.
 - [ ] Connectivity: conninfra bounded handshake, NVRAM/probe ordering, gen4m cfg80211 API, and power-on races.
 - [ ] Audio: deferred ASoC card instantiation, TFA98xx control creation, routing, microphone/MTKAIF lifetime.
-- [ ] Camera/VCP: bounded GCE waits, native sensor set, request-format preservation, CCD session IOVA, codec buffer semantics, and PDAF paths.
+- [ ] Camera/VCP: bounded GCE waits, all six native sensor variants, request-format preservation, CCD session IOVA, codec buffer semantics, PDAF paths, camera EEPROM, imaging/ISP pipelines, and userspace camera behavior.
+  - Restore the R54 ISP6S/camera-memory modules and exact artifact names; restore resource `hw_mode`, SET/TRY PDE controls, metadata sizing, and the small sensor-lock ioctl without dropping valid 7.3 subdev-state adaptations.
+  - Restore the HM2 EEPROM layout and S5K4H7 CUSTOM1 2460×1844 dimensions; retain the other five sensor implementations where the R54 comparison found no substantive regression.
+- [ ] Fingerprint/FOD: native fingerprint driver, panel/FOD coordination, SPI/TEE dependencies, wakeup sources, and Android fingerprint HAL behavior.
+  - Restore the Goodix R54 key-event numeric order and `GF_KEY_POWER`/`KEY_POWER` mapping without changing the retained IRQ-wakeup, netlink, and early-display-resume paths.
+- [ ] Hardware codecs: video encoder/decoder modules, VCP firmware and IPI, IOMMU/reserved-memory layout, buffer lifetime, and userspace media encoding/decoding behavior.
+  - Restore the complete R54 codec control ABI, native VCP suspend/INIT/STOP state handling, and real initialization/probe-deferral error propagation; do not treat a linked VCP bridge or codec module as proof of runtime encode/decode support.
+
+The source-level comparison and prioritized evidence are in `../camera-fingerprint-codec-audit.md`. No camera HAL, fingerprint HAL, or hardware codec runtime claim is made.
 - [ ] Charging, USB, modem/IMS, Bluetooth, sensors, and xaga/xagapro variants.
 - [ ] Consumer/device-specific I/O: IR blaster, NFC, 3.5 mm headset/headphone jack detection and audio routing, 144 Hz and every advertised panel mode, touch, haptics, buttons, LEDs, and accessory detection. Compare each effective driver, DT node, firmware/interface, and userspace-visible name with working R54 rather than assuming the larger platform modules cover them.
 

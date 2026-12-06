@@ -120,11 +120,8 @@ mali_kbase-y := mali_kbase_as_fault_debugfs.o \
 	platform/mtk_platform_common/mtk_mfg_counter.o \
 	platform/mtk_platform_common/mtk_platform_common.o \
 	platform/mtk_platform_common/mtk_platform_debug_dump_fw_analysis.o \
-	platform/mtk_platform_common/mtk_platform_devfreq_governor.o \
-	platform/mtk_platform_common/mtk_platform_devfreq_thermal.o \
 	mali_kbase_pbha_debugfs.o \
 	csf/mali_kbase_debug_csf_fault.o \
-	ipa/mali_kbase_ipa_debugfs.o \
 	mali_kbase_fence_ops.o \
 	mali_kbase_sync_file.o \
 	mali_kbase_sync_common.o \
@@ -133,11 +130,6 @@ mali_kbase-y := mali_kbase_as_fault_debugfs.o \
 	csf/mali_kbase_csf_firmware.o \
 	csf/mali_kbase_csf_fw_io.o \
 	hw_access/backend/mali_kbase_hw_access_real_hw.o \
-	backend/gpu/mali_kbase_devfreq.o \
-	ipa/mali_kbase_ipa_simple.o \
-	ipa/mali_kbase_ipa.o \
-	ipa/backend/mali_kbase_ipa_counter_csf.o \
-	ipa/backend/mali_kbase_ipa_counter_common_csf.o \
 	platform/mtk_platform_common/mtk_platform_debug_dump_csg.o \
 	platform/mtk_platform_common/mtk_platform_debug_dump_cpu.o \
 	platform/mtk_platform_common/mtk_platform_debug_dump_kcpu.o \
@@ -155,6 +147,14 @@ mali_kbase-y := mali_kbase_as_fault_debugfs.o \
 	platform/mtk_platform_common/mtk_platform_memtrack.o \
 	platform/mtk_platform_common/mtk_platform_diagnosis_mode.o \
 	platform/mtk_platform_common/mtk_platform_logbuffer.o
+mali_kbase-$(CONFIG_MALI_DEVFREQ) += backend/gpu/mali_kbase_devfreq.o
+mali_kbase-$(CONFIG_MALI_DEVFREQ) += ipa/mali_kbase_ipa_simple.o
+mali_kbase-$(CONFIG_MALI_DEVFREQ) += ipa/mali_kbase_ipa.o
+mali_kbase-$(CONFIG_MALI_DEVFREQ) += ipa/backend/mali_kbase_ipa_counter_csf.o
+mali_kbase-$(CONFIG_MALI_DEVFREQ) += ipa/backend/mali_kbase_ipa_counter_common_csf.o
+mali_kbase-$(CONFIG_MALI_DEVFREQ) += ipa/mali_kbase_ipa_debugfs.o
+mali_kbase-$(CONFIG_MALI_MTK_DEVFREQ_GOVERNOR) += platform/mtk_platform_common/mtk_platform_devfreq_governor.o
+mali_kbase-$(CONFIG_MALI_MTK_DEVFREQ_THERMAL) += platform/mtk_platform_common/mtk_platform_devfreq_thermal.o
 ccflags-y += -I$(srctree)/drivers/devfreq \
 	-Wall \
 	-Werror \

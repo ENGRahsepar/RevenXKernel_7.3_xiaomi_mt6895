@@ -1723,7 +1723,8 @@ kalP2PGOStationUpdate(struct GLUE_INFO *prGlueInfo,
 	prP2pGlueInfo = prGlueInfo->prP2PInfo[ucRoleIndex];
 
 	if ((prP2pGlueInfo == NULL) ||
-	    (prP2pGlueInfo->aprRoleHandler == NULL)) {
+	    (prP2pGlueInfo->aprRoleHandler == NULL) ||
+	    (prP2pGlueInfo->aprRoleHandler->ieee80211_ptr == NULL)) {
 		/* This case may occur when the usb is unplugged */
 		return;
 	}
@@ -1791,7 +1792,7 @@ kalP2PGOStationUpdate(struct GLUE_INFO *prGlueInfo,
 #endif
 #endif
 
-		cfg80211_new_sta(prP2pGlueInfo->aprRoleHandler,
+		cfg80211_new_sta(prP2pGlueInfo->aprRoleHandler->ieee80211_ptr,
 			aucBssid,
 			&rStationInfo, GFP_KERNEL);
 	} else {
@@ -1820,7 +1821,7 @@ kalP2PGOStationUpdate(struct GLUE_INFO *prGlueInfo,
 #endif
 #endif
 
-			cfg80211_del_sta(prP2pGlueInfo->aprRoleHandler,
+			cfg80211_del_sta(prP2pGlueInfo->aprRoleHandler->ieee80211_ptr,
 					 aucBssid, GFP_KERNEL);
 		}
 #if CFG_STAINFO_FEATURE

@@ -2142,7 +2142,7 @@ static struct snd_soc_dapm_context *snd_soc_codec_get_dapm(struct snd_soc_codec 
 static void tfa98xx_add_widgets(struct tfa98xx *tfa98xx)
 {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
-	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(tfa98xx->component);
+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(tfa98xx->component);
 #else
 	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(tfa98xx->codec);
 #endif
@@ -3084,7 +3084,7 @@ static int tfa98xx_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	/* Supported mode: regular I2S, slave, or PDM */
 	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
 	case SND_SOC_DAIFMT_I2S:
-		if ((fmt & SND_SOC_DAIFMT_MASTER_MASK) != SND_SOC_DAIFMT_CBS_CFS) {
+		if ((fmt & SND_SOC_DAIFMT_MASTER_MASK) != SND_SOC_DAIFMT_CBC_CFC) {
 			dev_err(codec->dev, "Invalid Codec master mode\n");
 			return -EINVAL;
 		}
@@ -3349,6 +3349,7 @@ static const struct snd_soc_dai_ops tfa98xx_dai_ops = {
 	.set_tdm_slot = tfa98xx_set_tdm_slot,
 	.hw_params = tfa98xx_hw_params,
 	.mute_stream = tfa98xx_mute,
+	.no_capture_mute = 1,
 };
 
 static struct snd_soc_dai_driver tfa98xx_dai[] = {
@@ -3583,7 +3584,7 @@ static int tfa98xx_parse_dt(struct device *dev, struct tfa98xx *tfa98xx,
 }
 
 static ssize_t tfa98xx_reg_write(struct file *filp, struct kobject *kobj,
-	struct bin_attribute *bin_attr,
+	const struct bin_attribute *bin_attr,
 	char *buf, loff_t off, size_t count)
 {
 	struct device *dev = container_of(kobj, struct device, kobj);
@@ -3600,7 +3601,7 @@ static ssize_t tfa98xx_reg_write(struct file *filp, struct kobject *kobj,
 }
 
 static ssize_t tfa98xx_rw_write(struct file *filp, struct kobject *kobj,
-	struct bin_attribute *bin_attr,
+	const struct bin_attribute *bin_attr,
 	char *buf, loff_t off, size_t count)
 {
 	struct device *dev = container_of(kobj, struct device, kobj);
@@ -3636,7 +3637,7 @@ retry:
 }
 
 static ssize_t tfa98xx_rw_read(struct file *filp, struct kobject *kobj,
-	struct bin_attribute *bin_attr,
+	const struct bin_attribute *bin_attr,
 	char *buf, loff_t off, size_t count)
 {
 	struct device *dev = container_of(kobj, struct device, kobj);

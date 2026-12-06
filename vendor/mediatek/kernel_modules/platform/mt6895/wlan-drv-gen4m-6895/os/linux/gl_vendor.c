@@ -920,7 +920,7 @@ int mtk_cfg80211_vendor_iw_cmd(struct wiphy *wiphy,
 		goto error;
 	}
 
-	kalStrnCpy(cmd, data, sizeof(cmd) - 1);
+	strscpy(cmd, data, sizeof(cmd));
 	wlanCfgParseArgument(cmd, &i4Argc, apcArgv);
 	if (i4Argc < 1) {
 		i4BytesWritten = -EFAULT;
@@ -1176,7 +1176,7 @@ int mtk_cfg80211_vendor_iw_cmd_driver(struct wiphy *wiphy,
 	if (data == NULL || !data_len || !prGlueInfo)
 		return -EINVAL;
 
-	kalStrnCpy(cmd, data, sizeof(cmd) - 1);
+	strscpy(cmd, data, sizeof(cmd));
 	i4BytesWritten =
 		priv_driver_cmds(prGlueInfo, prNetDev, cmd, sizeof(cmd));
 
@@ -1247,8 +1247,8 @@ int mtk_cfg80211_vendor_set_dtim_param(struct wiphy *wiphy,
 	kalMemZero(&rChipConfigInfo, sizeof(rChipConfigInfo));
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
 	rChipConfigInfo.u2MsgSize = len;
-	kalStrnCpy(rChipConfigInfo.aucCmd, str,
-		   CHIP_CONFIG_RESP_SIZE - 1);
+	strscpy(rChipConfigInfo.aucCmd, str,
+		sizeof(rChipConfigInfo.aucCmd));
 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 
 	rStatus = kalIoctl(prAdapter->prGlueInfo, wlanoidSetChipConfig,
@@ -1367,9 +1367,8 @@ int mtk_cfg80211_vendor_set_scan_param(struct wiphy *wiphy,
 	kalMemZero(&rChipConfigInfo, sizeof(rChipConfigInfo));
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rChipConfigInfo.u2MsgSize = len;
-	kalStrnCpy(rChipConfigInfo.aucCmd, str,
-		(STR_SIZE < CHIP_CONFIG_RESP_SIZE) ?
-		STR_SIZE : CHIP_CONFIG_RESP_SIZE);
+	strscpy(rChipConfigInfo.aucCmd, str,
+		sizeof(rChipConfigInfo.aucCmd));
 
 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 

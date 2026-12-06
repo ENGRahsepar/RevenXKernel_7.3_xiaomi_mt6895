@@ -6655,9 +6655,9 @@ static signed int DIP_open(
 	/*  */
 	for (i = 0; i < IRQ_USER_NUM_MAX; i++) {
 		FirstUnusedIrqUserKey = 1;
-		strncpy((void *)IrqUserKey_UserInfo[i].userName,
+		strscpy((void *)IrqUserKey_UserInfo[i].userName,
 			"DefaultUserNametoAllocMem",
-			USERKEY_STR_LEN);
+			sizeof(IrqUserKey_UserInfo[i].userName));
 		IrqUserKey_UserInfo[i].userKey = -1;
 	}
 	/*  */
@@ -6882,9 +6882,9 @@ static signed int DIP_release(
 	/*      */
 	for (i = 0; i < IRQ_USER_NUM_MAX; i++) {
 		FirstUnusedIrqUserKey = 1;
-		strncpy((void *)IrqUserKey_UserInfo[i].userName,
+		strscpy((void *)IrqUserKey_UserInfo[i].userName,
 			"DefaultUserNametoAllocMem",
-			USERKEY_STR_LEN);
+			sizeof(IrqUserKey_UserInfo[i].userName));
 		IrqUserKey_UserInfo[i].userKey = -1;
 	}
 	/* mutex_lock(&gDipMutex); */  /* Protect the Multi Process */
@@ -7139,10 +7139,10 @@ static void DIP_add_device_link(struct platform_device *pDev)
 
 	if (mtk_larb > mtk_larbs) {
 		larb_num = mtk_larb;
-		strncpy(mtk_larb_str, "mediatek,larb", 14);
+		strscpy(mtk_larb_str, "mediatek,larb", sizeof(mtk_larb_str));
 		} else {
 		larb_num = mtk_larbs;
-		strncpy(mtk_larb_str, "mediatek,larbs", 15);
+		strscpy(mtk_larb_str, "mediatek,larbs", sizeof(mtk_larb_str));
 		}
 
 		LOG_INF("WPE larb_num: %d; (%d, %d)\n", larb_num, mtk_larb, mtk_larbs);

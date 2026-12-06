@@ -299,6 +299,7 @@ struct ufs_mtk_host {
 	int clk_scale_mode;
 	atomic_t clkscale_control;
 	atomic_t skip_btag;
+	atomic_t scsi_block_reqs_cnt;
 	atomic_t dbg_tp_unregister;
 	atomic_t irq_affinity_boost;
 	u16 ref_clk_ungating_wait_us;

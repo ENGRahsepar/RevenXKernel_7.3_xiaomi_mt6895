@@ -2874,8 +2874,8 @@ static int ser_dbgfs_fw_assert(void *data, uint64_t val)
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rChipConfigInfo.u2MsgSize = kalStrnLen("assert", CHIP_CONFIG_RESP_SIZE);
-	kalStrnCpy(rChipConfigInfo.aucCmd,
-		   "assert", CHIP_CONFIG_RESP_SIZE - 1);
+	strscpy(rChipConfigInfo.aucCmd, "assert",
+		sizeof(rChipConfigInfo.aucCmd));
 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
 
 	kalIoctl(wifi_rst.prGlueInfo, wlanoidSetChipConfig,

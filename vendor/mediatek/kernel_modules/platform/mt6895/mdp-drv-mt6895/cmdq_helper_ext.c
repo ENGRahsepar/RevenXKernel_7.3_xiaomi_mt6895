@@ -4,6 +4,7 @@
  */
 
 #include <linux/kernel.h>
+#include <linux/hex.h>
 #include <linux/memblock.h>
 #include <linux/memory.h>
 #include <linux/workqueue.h>
@@ -58,7 +59,7 @@ struct cmdq_cmd_struct {
 /* mutex and spinlock in core, first define first lock */
 static DEFINE_MUTEX(cmdq_clock_mutex);
 static DEFINE_MUTEX(cmdq_handle_list_mutex);
-static DEFINE_MUTEX(cmdq_routine_mutex);
+static __maybe_unused DEFINE_MUTEX(cmdq_routine_mutex);
 static DEFINE_MUTEX(cmdq_thread_mutex);
 static DEFINE_MUTEX(cmdq_inst_check_mutex);
 

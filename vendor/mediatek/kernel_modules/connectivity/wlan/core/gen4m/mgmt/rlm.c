@@ -10106,7 +10106,8 @@ uint32_t rlmUpdateStbcSetting(struct ADAPTER *prAdapter,
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
 	rChipConfigInfo.u2MsgSize = strLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
+	strscpy(rChipConfigInfo.aucCmd, cmd,
+		sizeof(rChipConfigInfo.aucCmd));
 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
 		sizeof(rChipConfigInfo), &strOutLen, FALSE);
 
@@ -11640,7 +11641,8 @@ void rlmSyncAntCtrl(struct ADAPTER *prAdapter, uint8_t txNss, uint8_t rxNss)
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
 	rChipConfigInfo.u2MsgSize = strLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
+	strscpy(rChipConfigInfo.aucCmd, cmd,
+		sizeof(rChipConfigInfo.aucCmd));
 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
 
@@ -11674,7 +11676,8 @@ void rlmSyncSapAntCtrl(struct ADAPTER *prAdapter,
 
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
 	rChipConfigInfo.u2MsgSize = strLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
+	strscpy(rChipConfigInfo.aucCmd, cmd,
+		sizeof(rChipConfigInfo.aucCmd));
 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
 

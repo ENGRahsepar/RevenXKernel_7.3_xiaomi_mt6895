@@ -5152,7 +5152,8 @@ void rsnDumpWTBL(struct ADAPTER *prAdapter)
 		"Trigger WTBL Dump to FW: %s, strlen=%d", cmd, strLen);
 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
 	rChipConfigInfo.u2MsgSize = strLen;
-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
+	strscpy(rChipConfigInfo.aucCmd, cmd,
+		sizeof(rChipConfigInfo.aucCmd));
 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
 }

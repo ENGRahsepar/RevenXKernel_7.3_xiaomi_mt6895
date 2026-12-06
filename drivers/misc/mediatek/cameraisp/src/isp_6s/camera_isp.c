@@ -35,7 +35,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/suspend.h>
 
-#include <soc/mediatek/smi.h>
+#include <mediatek/soc/mediatek/smi.h>
 #include <soc/mediatek/mmdvfs_v3.h>
 
 /* MET: define to enable MET */
@@ -1652,15 +1652,15 @@ static void ISP_DumpDebugData(enum ISP_IRQ_TYPE_ENUM module, unsigned int debug_
 	switch (module) {
 	case ISP_IRQ_TYPE_INT_CAM_A_ST:
 		innerRegModule = ISP_CAM_A_INNER_IDX;
-		strncpy(cam, "CAM_A", sizeof("CAM_A"));
+		strscpy(cam, "CAM_A", sizeof(cam));
 		break;
 	case ISP_IRQ_TYPE_INT_CAM_B_ST:
 		innerRegModule = ISP_CAM_B_INNER_IDX;
-		strncpy(cam, "CAM_B", sizeof("CAM_B"));
+		strscpy(cam, "CAM_B", sizeof(cam));
 		break;
 	case ISP_IRQ_TYPE_INT_CAM_C_ST:
 		innerRegModule = ISP_CAM_C_INNER_IDX;
-		strncpy(cam, "CAM_C", sizeof("CAM_C"));
+		strscpy(cam, "CAM_C", sizeof(cam));
 		break;
 	default:
 		LOG_NOTICE("unsupported module:0x%x\n", module);
@@ -1897,17 +1897,17 @@ static void ISP_DumpDmaDeepDbg(enum ISP_IRQ_TYPE_ENUM module, unsigned int ErrSt
 	case ISP_IRQ_TYPE_INT_CAM_A_ST:
 		regModule = ISP_CAM_A_IDX;
 		innerRegModule = ISP_CAM_A_INNER_IDX;
-		strncpy(cam, "CAM_A", sizeof("CAM_A"));
+		strscpy(cam, "CAM_A", sizeof(cam));
 		break;
 	case ISP_IRQ_TYPE_INT_CAM_B_ST:
 		regModule = ISP_CAM_B_IDX;
 		innerRegModule = ISP_CAM_B_INNER_IDX;
-		strncpy(cam, "CAM_B", sizeof("CAM_B"));
+		strscpy(cam, "CAM_B", sizeof(cam));
 		break;
 	case ISP_IRQ_TYPE_INT_CAM_C_ST:
 		regModule = ISP_CAM_C_IDX;
 		innerRegModule = ISP_CAM_C_INNER_IDX;
-		strncpy(cam, "CAM_C", sizeof("CAM_C"));
+		strscpy(cam, "CAM_C", sizeof(cam));
 		break;
 	default:
 		LOG_NOTICE("unsupported module:0x%x\n", module);
@@ -3644,8 +3644,8 @@ static int ISP_REGISTER_IRQ_USERKEY(char *userName)
 			memset((void *)IrqUserKey_UserInfo[i].userName, 0,
 			       sizeof(IrqUserKey_UserInfo[i].userName));
 
-			strncpy((void *)IrqUserKey_UserInfo[i].userName,
-				userName, USERKEY_STR_LEN - 1);
+			strscpy((void *)IrqUserKey_UserInfo[i].userName,
+				userName, sizeof(IrqUserKey_UserInfo[i].userName));
 
 			IrqUserKey_UserInfo[i].userKey = FirstUnusedIrqUserKey;
 			key = FirstUnusedIrqUserKey;
@@ -4150,15 +4150,15 @@ static inline void ISP_StopHW(unsigned int module)
 	/* wait TG idle */
 	switch (module) {
 	case ISP_CAM_A_IDX:
-		strncpy(moduleName, "CAMA", 5);
+		strscpy(moduleName, "CAMA", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAM_A_ST;
 		break;
 	case ISP_CAM_B_IDX:
-		strncpy(moduleName, "CAMB", 5);
+		strscpy(moduleName, "CAMB", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAM_B_ST;
 		break;
 	case ISP_CAM_C_IDX:
-		strncpy(moduleName, "CAMC", 5);
+		strscpy(moduleName, "CAMC", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAM_C_ST;
 		break;
 	default:
@@ -4313,35 +4313,35 @@ static inline void ISP_StopSVHW(unsigned int module)
 	/* wait TG idle */
 	switch (module) {
 	case ISP_CAMSV0_IDX:
-		strncpy(moduleName, "CAMSV0", 7);
+		strscpy(moduleName, "CAMSV0", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_0_ST;
 		break;
 	case ISP_CAMSV1_IDX:
-		strncpy(moduleName, "CAMSV1", 7);
+		strscpy(moduleName, "CAMSV1", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_1_ST;
 		break;
 	case ISP_CAMSV2_IDX:
-		strncpy(moduleName, "CAMSV2", 7);
+		strscpy(moduleName, "CAMSV2", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_2_ST;
 		break;
 	case ISP_CAMSV3_IDX:
-		strncpy(moduleName, "CAMSV3", 7);
+		strscpy(moduleName, "CAMSV3", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_3_ST;
 		break;
 	case ISP_CAMSV4_IDX:
-		strncpy(moduleName, "CAMSV4", 7);
+		strscpy(moduleName, "CAMSV4", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_4_ST;
 		break;
 	case ISP_CAMSV5_IDX:
-		strncpy(moduleName, "CAMSV5", 7);
+		strscpy(moduleName, "CAMSV5", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_5_ST;
 		break;
 	case ISP_CAMSV6_IDX:
-		strncpy(moduleName, "CAMSV6", 7);
+		strscpy(moduleName, "CAMSV6", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_6_ST;
 		break;
 	case ISP_CAMSV7_IDX:
-		strncpy(moduleName, "CAMSV7", 7);
+		strscpy(moduleName, "CAMSV7", sizeof(moduleName));
 		waitirq.Type = ISP_IRQ_TYPE_INT_CAMSV_7_ST;
 		break;
 	default:
@@ -6275,8 +6275,9 @@ static int ISP_open(struct inode *pInode, struct file *pFile)
 		FirstUnusedIrqUserKey = 1;
 
 		spin_lock(&SpinLock_UserKey);
-		strncpy((void *)IrqUserKey_UserInfo[i].userName,
-			"DefaultUserNametoAllocMem", USERKEY_STR_LEN);
+		strscpy((void *)IrqUserKey_UserInfo[i].userName,
+			"DefaultUserNametoAllocMem",
+			sizeof(IrqUserKey_UserInfo[i].userName));
 
 		IrqUserKey_UserInfo[i].userKey = -1;
 		spin_unlock(&SpinLock_UserKey);
@@ -6479,8 +6480,9 @@ static int ISP_release(struct inode *pInode, struct file *pFile)
 		FirstUnusedIrqUserKey = 1;
 
 		spin_lock(&SpinLock_UserKey);
-		strncpy((void *)IrqUserKey_UserInfo[i].userName,
-			"DefaultUserNametoAllocMem", USERKEY_STR_LEN);
+		strscpy((void *)IrqUserKey_UserInfo[i].userName,
+			"DefaultUserNametoAllocMem",
+			sizeof(IrqUserKey_UserInfo[i].userName));
 		IrqUserKey_UserInfo[i].userKey = -1;
 		spin_unlock(&SpinLock_UserKey);
 	}
@@ -6721,10 +6723,10 @@ static void ISP_add_device_link(struct platform_device *pDev)
 
 	if (mtk_larb > mtk_larbs) {
 		larb_num = mtk_larb;
-		strncpy(mtk_larb_str, "mediatek,larb", 14);
+		strscpy(mtk_larb_str, "mediatek,larb", sizeof(mtk_larb_str));
 	} else {
 		larb_num = mtk_larbs;
-		strncpy(mtk_larb_str, "mediatek,larbs", 15);
+		strscpy(mtk_larb_str, "mediatek,larbs", sizeof(mtk_larb_str));
 	}
 
 	LOG_INF("larb_num: %d; (%d, %d)\n", larb_num, mtk_larb, mtk_larbs);

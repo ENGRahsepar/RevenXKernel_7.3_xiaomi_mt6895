@@ -916,11 +916,12 @@ int mtk_p2p_cfg80211_del_iface(struct wiphy *wiphy, struct wireless_dev *wdev)
 }
 
 int mtk_p2p_cfg80211_add_key(struct wiphy *wiphy,
-		 struct net_device *ndev, int link_id,
+		 struct wireless_dev *wdev, int link_id,
 		 u8 key_index, bool pairwise,
 		 const u8 *mac_addr,
 		 struct key_params *params)
 {
+	struct net_device *ndev = wdev->netdev;
 	struct GLUE_INFO *prGlueInfo = NULL;
 #if (CFG_SUPPORT_802_11BE_MLO == 1)
 	struct NETDEV_PRIVATE_GLUE_INFO *prNetDevPrivate;
@@ -1109,13 +1110,14 @@ link_chosed:
 }
 
 int mtk_p2p_cfg80211_get_key(struct wiphy *wiphy,
-		struct net_device *ndev, int link_id,
+		struct wireless_dev *wdev, int link_id,
 		u8 key_index,
 		bool pairwise,
 		const u8 *mac_addr, void *cookie,
 		void (*callback)
 			(void *cookie, struct key_params *))
 {
+	struct net_device *ndev = wdev->netdev;
 	struct GLUE_INFO *prGlueInfo = NULL;
 	struct BSS_INFO *prBssInfo;
 	uint8_t ucRoleIdx = 0, ucBssIdx = 0;
@@ -1189,9 +1191,10 @@ exit:
 }
 
 int mtk_p2p_cfg80211_del_key(struct wiphy *wiphy,
-		struct net_device *ndev, int link_id,
+		struct wireless_dev *wdev, int link_id,
 		u8 key_index, bool pairwise, const u8 *mac_addr)
 {
+	struct net_device *ndev = wdev->netdev;
 	struct GLUE_INFO *prGlueInfo = NULL;
 #if (CFG_SUPPORT_802_11BE_MLO == 1)
 	struct NETDEV_PRIVATE_GLUE_INFO *prNetDevPrivate;
@@ -1355,17 +1358,18 @@ mtk_p2p_cfg80211_set_default_key(struct wiphy *wiphy,
  */
 /*---------------------------------------------------------------------------*/
 int mtk_p2p_cfg80211_set_mgmt_key(struct wiphy *wiphy,
-		struct net_device *dev, int link_id, u8 key_index)
+		struct wireless_dev *wdev, int link_id, u8 key_index)
 {
 	DBGLOG(RSN, INFO, "%s link_id=%d, key_index=%u\n",
-		dev->name, link_id, key_index);
+		wdev->netdev->name, link_id, key_index);
 	return 0;
 }
 
 int mtk_p2p_cfg80211_set_beacon_key(struct wiphy *wiphy,
-		struct net_device *dev, int link_id, u8 key_index)
+		struct wireless_dev *wdev, int link_id, u8 key_index)
 {
 #if (CFG_SUPPORT_SAP_BCN_PROT == 1)
+	struct net_device *dev = wdev->netdev;
 	struct GLUE_INFO *prGlueInfo;
 	struct PARAM_BEACON_KEY rBcnKeyInfo;
 	uint32_t rStatus, u4BufLen = 0;
@@ -1401,7 +1405,7 @@ int mtk_p2p_cfg80211_set_beacon_key(struct wiphy *wiphy,
 
 #if KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
 int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy,
-	struct net_device *ndev,
+	struct wireless_dev *wdev,
 	const u8 *mac, struct station_info *sinfo)
 #else
 int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy,
@@ -1409,6 +1413,9 @@ int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy,
 	u8 *mac, struct station_info *sinfo)
 #endif
 {
+#if KERNEL_VERSION(3, 16, 0) <= CFG80211_VERSION_CODE
+	struct net_device *ndev = wdev->netdev;
+#endif
 	int32_t i4RetRslt = -EINVAL;
 	int32_t i4Rssi = 0;
 	uint8_t ucRoleIdx = 0;
@@ -1806,7 +1813,8 @@ void mtk_p2p_cfg80211_abort_scan(struct wiphy *wiphy,
 			rStatus);
 }
 
-int mtk_p2p_cfg80211_set_wiphy_params(struct wiphy *wiphy, u32 changed)
+int mtk_p2p_cfg80211_set_wiphy_params(struct wiphy *wiphy, int radio_idx,
+				      u32 changed)
 {
 	int32_t i4Rslt = -EINVAL;
 	struct GLUE_INFO *prGlueInfo = NULL;
@@ -1886,7 +1894,7 @@ int mtk_p2p_cfg80211_leave_ibss(struct wiphy *wiphy, struct net_device *dev)
 }
 
 int mtk_p2p_cfg80211_set_txpower(struct wiphy *wiphy,
-		struct wireless_dev *wdev,
+		struct wireless_dev *wdev, int radio_idx,
 		enum nl80211_tx_power_setting type, int mbm)
 {
 	struct GLUE_INFO *prGlueInfo = NULL;
@@ -1902,7 +1910,8 @@ int mtk_p2p_cfg80211_set_txpower(struct wiphy *wiphy,
 }
 
 int mtk_p2p_cfg80211_get_txpower(struct wiphy *wiphy,
-		struct wireless_dev *wdev, int *dbm)
+		struct wireless_dev *wdev, int radio_idx,
+		unsigned int link_id, int *dbm)
 {
 	struct GLUE_INFO *prGlueInfo = NULL;
 
@@ -2143,16 +2152,23 @@ int mtk_p2p_cfg80211_start_ap(struct wiphy *wiphy,
 		i4Written += kalSnprintf(aucLogBuf + i4Written,
 					 LOG_BUFFER_SIZE - i4Written,
 					 " ht[%d] vht[%d]",
+#if KERNEL_VERSION(7, 3, 0) <= CFG80211_VERSION_CODE
+					 settings->beacon.ht_required,
+					 settings->beacon.vht_required);
+#else
 					 settings->ht_required,
 					 settings->vht_required);
 #endif
-#if KERNEL_VERSION(5, 8, 0) <= CFG80211_VERSION_CODE
+#endif
+#if (KERNEL_VERSION(5, 8, 0) <= CFG80211_VERSION_CODE) && \
+	(KERNEL_VERSION(7, 3, 0) > CFG80211_VERSION_CODE)
 		i4Written += kalSnprintf(aucLogBuf + i4Written,
 					 LOG_BUFFER_SIZE - i4Written,
 					 " he[%d]",
 					 settings->he_required);
 #endif
-#if KERNEL_VERSION(5, 11, 0) <= CFG80211_VERSION_CODE
+#if (KERNEL_VERSION(5, 11, 0) <= CFG80211_VERSION_CODE) && \
+	(KERNEL_VERSION(7, 3, 0) > CFG80211_VERSION_CODE)
 		i4Written += kalSnprintf(aucLogBuf + i4Written,
 					 LOG_BUFFER_SIZE - i4Written,
 					 " sae_h2e[%d]",
@@ -2512,7 +2528,7 @@ exit:
 static int mtk_p2p_cfg80211_start_radar_detection_impl(struct wiphy *wiphy,
 		struct net_device *dev,
 		struct cfg80211_chan_def *chandef,
-		unsigned int cac_time_ms)
+		unsigned int cac_time_ms, int link_id)
 {
 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *) NULL;
 	int32_t i4Rslt = -EINVAL;
@@ -2526,7 +2542,8 @@ static int mtk_p2p_cfg80211_start_radar_detection_impl(struct wiphy *wiphy,
 
 		P2P_WIPHY_PRIV(wiphy, prGlueInfo);
 
-		if (mtk_Netdev_To_RoleIdx(prGlueInfo, dev, &ucRoleIdx) < 0)
+		if (__mtk_Netdev_To_RoleIdx(prGlueInfo, dev, link_id,
+					    &ucRoleIdx) < 0)
 			break;
 
 		i4Rslt = kalP2pFuncPreStartRdd(
@@ -2543,10 +2560,11 @@ static int mtk_p2p_cfg80211_start_radar_detection_impl(struct wiphy *wiphy,
 #if KERNEL_VERSION(3, 15, 0) <= CFG80211_VERSION_CODE
 int mtk_p2p_cfg80211_start_radar_detection(struct wiphy *wiphy,
 		struct net_device *dev,
-		struct cfg80211_chan_def *chandef, unsigned int cac_time_ms)
+		struct cfg80211_chan_def *chandef, unsigned int cac_time_ms,
+		int link_id)
 {
 	return mtk_p2p_cfg80211_start_radar_detection_impl(
-			wiphy, dev, chandef, cac_time_ms);
+			wiphy, dev, chandef, cac_time_ms, link_id);
 }
 #else
 int mtk_p2p_cfg80211_start_radar_detection(struct wiphy *wiphy,
@@ -2554,7 +2572,7 @@ int mtk_p2p_cfg80211_start_radar_detection(struct wiphy *wiphy,
 		struct cfg80211_chan_def *chandef)
 {
 	return mtk_p2p_cfg80211_start_radar_detection_impl(
-			wiphy, dev, chandef, IEEE80211_DFS_MIN_CAC_TIME_MS);
+			wiphy, dev, chandef, IEEE80211_DFS_MIN_CAC_TIME_MS, -1);
 }
 #endif
 
@@ -3086,7 +3104,7 @@ int mtk_p2p_cfg80211_disassoc(struct wiphy *wiphy,
 int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
 		struct wireless_dev *wdev,
 		struct ieee80211_channel *chan,
-		unsigned int duration, u64 *cookie)
+		unsigned int duration, u64 *cookie, const u8 *rx_addr)
 {
 	int32_t i4Rslt = -EINVAL;
 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *) NULL;
@@ -3096,6 +3114,10 @@ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
 		(struct MSG_P2P_CHNL_REQUEST *) NULL;
 
 	DBGLOG(P2P, TRACE, "mtk_p2p_cfg80211_remain_on_channel\n");
+
+	/* ROC address filtering is not implemented or advertised by gen4m. */
+	if (rx_addr)
+		return -EOPNOTSUPP;
 
 	do {
 		if ((wiphy == NULL) ||
@@ -3603,10 +3625,11 @@ int mtk_p2p_cfg80211_change_bss(struct wiphy *wiphy,
 
 int mtk_p2p_cfg80211_change_station(
 	struct wiphy *wiphy,
-	struct net_device *ndev,
+	struct wireless_dev *wdev,
 	const u8 *mac,
 	struct station_parameters *params)
 {
+	struct net_device *ndev = wdev->netdev;
 	struct GLUE_INFO *prGlueInfo = NULL;
 	struct BSS_INFO *prBssInfo;
 	uint8_t ucBssIndex = 0;
@@ -3639,9 +3662,10 @@ int mtk_p2p_cfg80211_change_station(
 
 int mtk_p2p_cfg80211_add_station(
 	struct wiphy *wiphy,
-	struct net_device *ndev,
+	struct wireless_dev *wdev,
 	const u8 *mac)
 {
+	struct net_device *ndev = wdev->netdev;
 	struct GLUE_INFO *prGlueInfo = NULL;
 	struct BSS_INFO *prBssInfo;
 	uint8_t ucBssIndex = 0;
@@ -3676,9 +3700,10 @@ int mtk_p2p_cfg80211_add_station(
 #if KERNEL_VERSION(3, 19, 0) <= CFG80211_VERSION_CODE
 static const u8 bcast_addr[ETH_ALEN] = { 0xff, 0xff, 0xff, 0xff, 0xff, 0xff };
 int mtk_p2p_cfg80211_del_station(struct wiphy *wiphy,
-		struct net_device *dev,
+		struct wireless_dev *wdev,
 		struct station_del_parameters *params)
 {
+	struct net_device *dev = wdev->netdev;
 #if (CFG_SUPPORT_802_11BE_MLO == 1)
 	struct NETDEV_PRIVATE_GLUE_INFO *prNetDevPrivate;
 	struct MLD_BSS_INFO *prMldBss;

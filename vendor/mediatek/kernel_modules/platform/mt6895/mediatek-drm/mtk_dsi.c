@@ -6834,8 +6834,6 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
 		mtk_dsi_gce_event_cfg(dsi, &dsi->ddp_comp, NULL);
 
 	if (dsi->output_en) {
-		DDPMSG("%s: LK handoff fast path, DSI timing/DSC/panel setup skipped\n",
-		       __func__);
 #ifdef CONFIG_MI_DISP_NOTIFIER
 		if (!new_doze_state) {
 			blank = MI_DISP_DPMS_ON;
@@ -19501,17 +19499,6 @@ static const struct of_device_id mtk_dsi_of_match[] = {
 	{},
 };
 
-static bool mtk_dsi_lk_panel_ready(struct mtk_dsi *dsi)
-{
-	/* Other SoCs and panels without state reporting retain their old route. */
-	if (dsi->driver_data != &mt6895_dsi_driver_data || dsi->is_slave)
-		return true;
-	if (!dsi->panel || !dsi->ext || !dsi->ext->funcs ||
-	    !dsi->ext->funcs->get_panel_initialized)
-		return true;
-	return dsi->ext->funcs->get_panel_initialized(dsi->panel);
-}
-
 static int mtk_dsi_probe(struct platform_device *pdev)
 {
 	struct mtk_dsi *dsi;
@@ -19524,7 +19511,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int comp_id;
 	int ret;
 	unsigned int alias;
-	bool lk_panel_ready;
 
 	DDPINFO("%s+\n", __func__);
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
@@ -19714,11 +19700,10 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	init_waitqueue_head(&dsi->irq_wait_queue);
 
 	pm_runtime_enable(dev);
-	lk_panel_ready = mtk_dsi_lk_panel_ready(dsi);
 
 #ifndef CONFIG_MTK_DISP_NO_LK
 	/* set ccf reference cnt = 1 */
-	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL && lk_panel_ready)
+	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL)
 		pm_runtime_get_sync(dev);
 #endif
 
@@ -19727,9 +19712,9 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	alias = mtk_ddp_comp_get_alias(dsi->ddp_comp.id);
 	/* use atag information check which display enable in LK */
 	/* Assume DSI0 enable already in LK */
-	if (lk_panel_ready && (mtk_disp_num_from_atag() & BIT(alias) ||
+	if (mtk_disp_num_from_atag() & BIT(alias) ||
 		(mtk_disp_num_from_atag() == 0 &&
-		dsi->ddp_comp.id == DDP_COMPONENT_DSI0) || dsi->is_slave)) {
+		dsi->ddp_comp.id == DDP_COMPONENT_DSI0) || dsi->is_slave) {
 #ifndef CONFIG_MTK_DISP_NO_LK
 		if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL) {
 			phy_power_on(dsi->phy);

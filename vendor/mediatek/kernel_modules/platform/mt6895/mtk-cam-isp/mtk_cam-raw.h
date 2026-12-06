@@ -201,6 +201,7 @@ struct mtk_cam_resource_config {
 	u32 frz_enable;
 	u32 frz_ratio;
 	u32 tgo_pxl_mode;
+	u32 tgo_pxl_mode_before_raw;
 	u32 raw_path;
 	/* sink fmt adjusted according resource used*/
 	struct v4l2_mbus_framefmt sink_fmt;
@@ -309,6 +310,9 @@ struct mtk_raw_device {
 	atomic_t vf_en;
 	u32 stagger_en;
 	int overrun_debug_dump_cnt;
+
+	/* larb */
+	struct platform_device *larb_pdev;
 };
 
 struct mtk_yuv_device {
@@ -321,6 +325,7 @@ struct mtk_yuv_device {
 #ifdef CONFIG_PM_SLEEP
 	struct notifier_block pm_notifier;
 #endif
+	struct platform_device *larb_pdev;
 };
 
 /* AE information */

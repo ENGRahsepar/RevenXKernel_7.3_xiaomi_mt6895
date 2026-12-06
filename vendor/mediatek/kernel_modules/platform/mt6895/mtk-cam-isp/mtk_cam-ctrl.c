@@ -356,6 +356,8 @@ static void mtk_cam_stream_on(struct mtk_raw_device *raw_dev,
 		hw_scen = mtk_raw_get_hdr_scen_id(ctx);
 	else if (mtk_cam_is_with_w_channel(ctx))
 		hw_scen = (1 << MTKCAM_SV_SPECIAL_SCENARIO_ADDITIONAL_RAW);
+	else if (mtk_cam_hw_is_dc(ctx))
+		hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER);
 
 	spin_lock(&ctx->streaming_lock);
 	if (ctx->streaming) {
@@ -407,13 +409,15 @@ int mtk_cam_sensor_switch_start_hw(struct mtk_cam_ctx *ctx,
 	struct mtk_cam_device *cam = ctx->cam;
 	struct mtk_raw_device *raw_dev;
 	struct device *dev;
-	int i, j, ret;
+	int i, j, ret = 0;
 	int tgo_pxl_mode;
 	int feature_first_req;
-	int exp_no;
+	int exp_no = 1;
 
 	if (ctx->used_raw_num) {
-		tgo_pxl_mode = ctx->pipe->res_config.tgo_pxl_mode;
+		tgo_pxl_mode = (mtk_cam_hw_is_dc(ctx) && !mtk_cam_is_stagger(ctx)) ?
+			ctx->pipe->res_config.tgo_pxl_mode_before_raw :
+			ctx->pipe->res_config.tgo_pxl_mode;
 
 	dev = mtk_cam_find_raw_dev(cam, ctx->used_raw_dev);
 	if (!dev) {
@@ -528,6 +532,28 @@ int mtk_cam_sensor_switch_start_hw(struct mtk_cam_ctx *ctx,
 				break;
 			}
 		}
+	} else if (exp_no == 1 && mtk_cam_hw_is_dc(ctx)) {
+		int used_pipes, sv_pipe_idx, raw_idx;
+		int src_pad_idx = PAD_SRC_RAW0;
+
+		used_pipes = ctx->pipe->enabled_raw;
+		raw_idx = raw_dev->id;
+		for (i = MTKCAM_SUBDEV_CAMSV_START; i < MTKCAM_SUBDEV_CAMSV_END; i++) {
+			sv_pipe_idx = i - MTKCAM_SUBDEV_CAMSV_START;
+			if ((cam->sv.pipelines[sv_pipe_idx].hw_cap &
+			     (1 << (CAMSV_EXP_ORDER_SHIFT +
+				    mtk_cam_dc_last_camsv(raw_idx)))) == 0)
+				continue;
+
+			if (used_pipes & (1 << i)) {
+				mtk_cam_call_seninf_set_pixelmode(ctx, ctx->seninf,
+					src_pad_idx, tgo_pxl_mode);
+				mtk_cam_seninf_set_camtg(s_data->seninf_old, src_pad_idx, 0xFF);
+				mtk_cam_seninf_set_camtg(s_data->seninf_new, src_pad_idx,
+					cam->sv.pipelines[sv_pipe_idx].cammux_id);
+				break;
+			}
+		}
 	}
 
 	/*set cam mux camtg and pixel mode*/
@@ -585,8 +611,9 @@ int mtk_cam_sensor_switch_start_hw(struct mtk_cam_ctx *ctx,
 //			mtk_cam_seninf_set_camtg(s_data->seninf_old,
 //						 PAD_SRC_RAW0, 0xFF);
 
-			mtk_cam_seninf_set_camtg(s_data->seninf_new, PAD_SRC_RAW0,
-						 PipeIDtoTGIDX(raw_dev->id));
+			if (!(exp_no == 1 && mtk_cam_hw_is_dc(ctx)))
+				mtk_cam_seninf_set_camtg(s_data->seninf_new, PAD_SRC_RAW0,
+							 PipeIDtoTGIDX(raw_dev->id));
 		}
 	}
 
@@ -2598,6 +2625,19 @@ static bool hdr_apply_cq_at_first_sof(struct mtk_raw_device *raw_dev,
 	return true;
 }
 
+static void mtk_camsys_check_sv_rcnt(struct mtk_camsv_device *camsv_dev)
+{
+	int fbc = mtk_cam_sv_fbc(camsv_dev);
+
+	dev_dbg(camsv_dev->dev, "[%s] camsv %d fbc %d", __func__,
+		camsv_dev->id, fbc);
+
+	while (fbc < 2) {
+		mtk_cam_sv_write_rcnt_sv_dev(camsv_dev);
+		fbc++;
+	}
+}
+
 static void mtk_camsys_raw_frame_start(struct mtk_raw_device *raw_dev,
 				       struct mtk_cam_ctx *ctx,
 				       struct mtk_camsys_irq_info *irq_info)
@@ -4399,6 +4439,16 @@ static int mtk_camsys_event_handle_raw(struct mtk_cam_device *cam,
 		} else {
 			mtk_camsys_raw_frame_start(raw_dev, ctx, irq_info);
 		}
+
+		if (mtk_cam_hw_is_dc(ctx) && !mtk_cam_is_stagger(ctx)) {
+			struct mtk_camsv_device *camsv_dev_first_exp =
+				get_hdr_sv_dev(ctx, 0);
+
+			if (camsv_dev_first_exp)
+				mtk_camsys_check_sv_rcnt(camsv_dev_first_exp);
+			else
+				dev_info(raw_dev->dev, "camsv of first exp not found\n");
+		}
 	}
 
 	return 0;
@@ -4462,8 +4512,11 @@ static int mtk_camsys_event_handle_camsv(struct mtk_cam_device *cam,
 	int sv_dev_index;
 	unsigned int stream_id;
 	unsigned int seq;
+	bool bDcif;
 
 	camsv_dev = dev_get_drvdata(cam->sv.devs[engine_id]);
+	bDcif = camsv_dev->pipeline->hw_scen &
+		(1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER);
 	if (camsv_dev->pipeline->hw_scen &
 	    MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
 		struct mtk_raw_pipeline *pipeline = &cam->raw
@@ -4479,7 +4532,8 @@ static int mtk_camsys_event_handle_camsv(struct mtk_cam_device *cam,
 
 		// first exposure camsv's SOF
 		if (irq_info->irq_type & (1 << CAMSYS_IRQ_FRAME_START)) {
-			if (camsv_dev->pipeline->exp_order == 0) {
+			if ((!bDcif || mtk_cam_is_stagger(ctx)) &&
+			    camsv_dev->pipeline->exp_order == 0) {
 				if (ctx->pipe->stagger_path == STAGGER_DCIF) {
 					raw_dev->sof_count = irq_info->frame_idx_inner;
 					dev_dbg(camsv_dev->dev, "dcif/offline stagger raw sof:%llu\n",

@@ -330,6 +330,134 @@
 			compatible = "mediatek,clk-disable-unused";
 			clocks = <0x29 0x00>;
 		};
+
+		disable-unused-pd-ufs0_shutdown {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x02>;
+		};
+
+		disable-unused-pd-audio {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x04>;
+			#set-syscore-device;
+		};
+
+		disable-unused-pd-adsp_top_dormant {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x05>;
+			#set-syscore-device;
+		};
+
+		disable-unused-pd-adsp_infra {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x03>;
+			#set-syscore-device;
+		};
+
+		disable-unused-pd-isp_main {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x08>;
+		};
+
+		disable-unused-pd-isp_dip1 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x09>;
+		};
+
+		disable-unused-pd-isp_ipe {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x0a>;
+		};
+
+		disable-unused-pd-isp_vcore {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x07>;
+		};
+
+		disable-unused-pd-vde0 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x15>;
+		};
+
+		disable-unused-pd-vde1 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x16>;
+		};
+
+		disable-unused-pd-ven0 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x17>;
+		};
+
+		disable-unused-pd-ven1 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x18>;
+		};
+
+		disable-unused-pd-cam_main {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x0c>;
+		};
+
+		disable-unused-pd-cam_mraw {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x0d>;
+		};
+
+		disable-unused-pd-cam_suba {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x0e>;
+		};
+
+		disable-unused-pd-cam_subb {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x0f>;
+		};
+
+		disable-unused-pd-cam_subc {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x10>;
+		};
+
+		disable-unused-pd-cam_vcore {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x0b>;
+		};
+
+		disable-unused-pd-mdp0 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x11>;
+		};
+
+		disable-unused-pd-mdp1 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x12>;
+		};
+
+		disable-unused-pd-disp {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x13>;
+		};
+
+		disable-unused-pd-disp1 {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x14>;
+		};
+
+		disable-unused-pd-mm_infra {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x06>;
+		};
+
+		disable-unused-pd-mm_proc_dormant {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x19>;
+		};
+
+		disable-unused-pd-dp_tx {
+			compatible = "mediatek,scpsys-disable-unused";
+			power-domains = <&scpsys 0x1a>;
+		};
 	};
 
 	clkchk {

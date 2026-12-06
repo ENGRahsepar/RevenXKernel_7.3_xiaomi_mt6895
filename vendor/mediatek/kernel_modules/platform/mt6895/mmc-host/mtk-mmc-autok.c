@@ -1,0 +1,1 @@
+../../../../../../drivers/mmc/host/mtk-mmc-autok.c

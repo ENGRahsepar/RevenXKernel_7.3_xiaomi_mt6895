@@ -1,11 +1,12 @@
 # Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
 LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
-obj-m += rpmb.o
+obj-m += rpmb.o rpmb-mtk.o
 rpmb-y := core.o
 CFLAGS_core.o += -I$(XAGA_ROOT)/drivers/char/rpmb -iquote$(XAGA_ROOT)/drivers/char/rpmb -I$(XAGA_ROOT)/drivers/char/rpmb/drrpmb_gp/public -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -D__CHECK_ENDIAN
+CFLAGS_rpmb-mtk.o += -I$(XAGA_ROOT)/drivers/char/rpmb -iquote$(XAGA_ROOT)/drivers/char/rpmb -I$(XAGA_ROOT)/drivers/char/rpmb/drrpmb_gp/public -I$(XAGA_ROOT)/drivers/tee/gud/$(CONFIG_TRUSTONIC_TEE_VERSION)/MobiCoreDriver/public -I$(XAGA_ROOT)/drivers/ufs -I$(XAGA_ROOT)/drivers/ufs/vendor -I$(XAGA_ROOT)/drivers/mmc -I$(XAGA_ROOT)/drivers/mmc/host -I$(XAGA_ROOT)/drivers/mmc/core -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -D__CHECK_ENDIAN
 
 # Device module selection.
-obj-m := rpmb.o
+obj-m := rpmb.o rpmb-mtk.o
 
 # Per-object platform compilation context.
 CFLAGS_core.o += -D__CHECK_ENDIAN

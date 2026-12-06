@@ -50,11 +50,11 @@ The update must preserve:
 - the guarded RGB888 AFBC correction;
 - the active legacy Infinity X HWC adapter;
 - r54 UK 1.38 and Vulkan 1.3 compatibility;
-- dependency-closed normal/recovery module manifests;
+- dependency-closed normal/recovery module manifests, including stock-normal reachability and the 14 audited recovery-first supplements;
 - vanilla/rooted variant separation and the no-MGLRU requirement;
 - regenerated `xaga_defconfig` state before every source build target, with singular pinned clock/pinctrl providers and no stale `MALI_DEVFREQ` selection;
 - R54 MTK-owned GPU DVFS and a bounded, error-reporting MT6895 bus-idle check rather than an unbounded power-off wait.
 
 `CONFIG_LRU_GEN`, `CONFIG_LRU_GEN_ENABLED`, and `CONFIG_LRU_GEN_WALKS_MMU` remain disabled in the xaga configuration. MGLRU-specific Android vendor-hook exports are excluded; unrelated Android and RevenX hooks remain intact. New Android 7.3 defaults must not silently re-enable MGLRU.
 
-Compilation, symbol checks, package verification, and local Infinity image rehearsal are required before this branch can be considered a test candidate. No device boot claim is implied by an upstream version bump, and no flash or release is performed without explicit user confirmation.
+Compilation, symbol checks, package verification, and local Infinity image rehearsal are required before this branch can be considered a test candidate. `validate-009.log` now satisfies those local gates with 371 staged modules, 362 normal and 356 recovery symbol checks, stock-normal coverage, and no device writes. No device boot claim is implied by an upstream version bump or these local results, and no flash or release is performed without explicit user confirmation.

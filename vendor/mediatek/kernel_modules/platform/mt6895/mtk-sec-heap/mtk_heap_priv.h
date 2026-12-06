@@ -157,6 +157,18 @@ int mtk_dmabuf_release_register_notifier(struct notifier_block *nb);
 
 int mtk_dma_heap_config_parse(struct device *dev, struct mtk_dma_heap_config *heap_config);
 
+/* Internal interface between system_heap.ko and mtk_mm_heap.ko. */
+extern const struct dma_buf_ops mtk_mm_heap_buf_ops;
+struct dma_buf *system_heap_do_allocate(struct dma_heap *heap,
+					unsigned long len,
+					u32 fd_flags,
+					u64 heap_flags,
+					bool uncached,
+					const struct dma_buf_ops *ops);
+int mtk_heap_create(const char *name, const struct dma_heap_ops *ops,
+		    bool uncached, bool pool, bool ready);
+int mtk_system_heap_post_mm_init(const struct dma_heap_ops *mm_heap_ops);
+
 const char **mtk_refill_heap_names(void);
 
 void heap_monitor_init(void);

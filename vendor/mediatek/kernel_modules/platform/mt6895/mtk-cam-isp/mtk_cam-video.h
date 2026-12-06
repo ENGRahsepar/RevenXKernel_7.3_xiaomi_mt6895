@@ -124,6 +124,8 @@ struct mtk_cam_video_device {
 	struct v4l2_format active_fmt;
 	/* use first 4 elements of reserved field of v4l2_pix_format_mplane as request fd */
 	struct v4l2_format pending_fmt;
+	/* Sensor-sized RAWI buffer format used by normal direct-coupled mode. */
+	struct v4l2_format sink_fmt_for_dc_rawi;
 	/* use first elements of reserved field of v4l2_selection as request fd*/
 	struct v4l2_selection pending_crop;
 	/* Serializes vb2 queue and video device operations */
@@ -205,6 +207,8 @@ int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
 
 int mtk_cam_vidioc_g_meta_fmt(struct file *file, void *fh,
 			      struct v4l2_format *f);
+
+int mtk_cam_dmao_xsize(int w, unsigned int ipi_fmt, int pixel_mode_shift);
 
 /* Utility functions to convert format enum */
 unsigned int mtk_cam_get_sensor_pixel_id(unsigned int fmt);

@@ -35,6 +35,7 @@
 #include <linux/seq_file.h>
 
 MODULE_IMPORT_NS("DMA_BUF");
+MODULE_IMPORT_NS("DMA_BUF_HEAP");
 
 #ifdef IOMMU_TEST_EN
 
@@ -46,23 +47,6 @@ MODULE_IMPORT_NS("DMA_BUF");
 #include "../../../iommu/arm/arm-smmu-v3/arm-smmu-v3.h"
 
 #define SECURE_HANDLE_TEST
-
-#define DEFINE_PROC_ATTRIBUTE(__fops, __get, __set, __fmt)		  \
-static int __fops ## _open(struct inode *inode, struct file *file)	  \
-{									  \
-	struct inode local_inode = *inode;				  \
-									  \
-	local_inode.i_private = pde_data(inode);			  \
-	__simple_attr_check_format(__fmt, 0ull);			  \
-	return simple_attr_open(&local_inode, file, __get, __set, __fmt); \
-}									  \
-static const struct proc_ops __fops = {					  \
-	.proc_open	 = __fops ## _open,				  \
-	.proc_release    = simple_attr_release,				  \
-	.proc_read	 = simple_attr_read,				  \
-	.proc_write	 = simple_attr_write,				  \
-	.proc_lseek	 = generic_file_llseek,				  \
-}									  \
 
 enum DMABUF_HEAP {
 	TEST_REQ_SVP_REGION = 0, /* 0x0 normal region */

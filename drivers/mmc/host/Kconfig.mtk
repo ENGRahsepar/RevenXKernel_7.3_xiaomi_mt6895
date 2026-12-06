@@ -36,6 +36,15 @@ config DEVICE_MODULES_MMC_MTK_PRO
 
 	  If unsure, say N.
 
+config DEVICE_MODULES_MMC_AUTOK
+	tristate "MediaTek SD/MMC Card Auto Calibration support"
+	depends on DEVICE_MODULES_MMC_MTK_PRO
+	help
+	  This selects the MediaTek(R) Secure digital and Multimedia card
+	  Online Tune Interface. If you have a controller with this interface,
+	  say Y or M here.
+	  If unsure, say N.
+
 config DEVICE_MODULES_MMC_CQHCI
 	tristate "Command Queue Host Controller Interface support"
 	depends on HAS_DMA

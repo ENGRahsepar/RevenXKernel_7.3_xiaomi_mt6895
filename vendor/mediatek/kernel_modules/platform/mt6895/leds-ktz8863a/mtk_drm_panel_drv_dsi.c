@@ -4,6 +4,7 @@
  */
 
 #include <linux/sched.h>
+#include <linux/fb.h>
 #include "mtk_drm_panel_drv.h"
 
 #ifdef CONFIG_MTK_ROUND_CORNER_SUPPORT
@@ -2739,8 +2740,8 @@ static int mtk_drm_lcm_probe(struct mipi_dsi_device *dsi_dev)
 	ctx_dsi->current_mode = dsi_params->default_mode;
 	spin_lock_init(&ctx_dsi->lock);
 
-	drm_panel_init(&ctx_dsi->panel, dev,
-			&lcm_drm_funcs, DRM_MODE_CONNECTOR_DSI);
+	ctx_dsi->panel.dev = dev;
+	ctx_dsi->panel.funcs = &lcm_drm_funcs;
 	drm_panel_add(&ctx_dsi->panel);
 
 	ret = mipi_dsi_attach(dsi_dev);

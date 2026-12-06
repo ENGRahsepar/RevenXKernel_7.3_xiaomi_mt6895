@@ -46,6 +46,7 @@
 #include "sec_osal.h"
 #include "sec_mod.h"
 #include "sec_boot_lib.h"
+#include "sec_clk.h"
 #include "sec_version.h"
 
 #define MOD                         "MASP"
@@ -62,6 +63,7 @@ static struct sec_mod sec = { 0 };
 static struct cdev sec_dev;
 static struct class *sec_class;
 static struct device *sec_device;
+void __iomem *hacc_base;
 static const struct of_device_id masp_of_ids[] = {
 	{.compatible = "mediatek,masp",},
 	{}
@@ -129,39 +131,6 @@ static const struct proc_ops sec_proc_rid_fops = {
 };
 
 /**************************************************************************
- * get and show SOC ID from dts node
- **************************************************************************/
-static int sec_proc_soc_id_show(struct seq_file *m, void *v)
-{
-	unsigned int i = 0;
-
-	if (m == NULL)
-		return -EINVAL;
-
-	if (v == NULL)
-		return -EINVAL;
-
-	seq_printf(m, "SOC_ID: ");
-	for (i = 0; i < NUM_SOC_ID_IN_BYTES; i++)
-		seq_printf(m, "%02x", g_soc_id[i]);
-	seq_printf(m, "\n");
-
-	return 0;
-}
-
-static int sec_proc_soc_id_open(struct inode *inode, struct file *file)
-{
-	return single_open(file, sec_proc_soc_id_show, NULL);
-}
-
-static const struct proc_ops sec_proc_soc_id_fops = {
-	.proc_open = sec_proc_soc_id_open,
-	.proc_read = seq_read,
-	.proc_lseek = seq_lseek,
-	.proc_release = seq_release,
-};
-
-/**************************************************************************
  *  set_dmverity_reboot eio flag
  **************************************************************************/
 // notify_call function
@@ -193,10 +162,22 @@ MODULE_PARM_DESC(recovery_done,
 static int sec_init(struct platform_device *dev)
 {
 	int ret = 0;
-	dev_t id = {0};
-	struct proc_dir_entry *entry = NULL;
+	dev_t id;
 
 	pr_debug("[%s] %s (%d)\n", SEC_DEV_NAME, __func__, ret);
+
+	hacc_base = of_iomap(dev->dev.of_node, 0);
+	if (!hacc_base) {
+		pr_notice("[%s] hacc register remapping failed\n",
+			  SEC_DEV_NAME);
+		return -ENXIO;
+	}
+
+	ret = sec_clk_enable(dev);
+	if (ret) {
+		pr_notice("[%s] Cannot get hacc clock\n", SEC_DEV_NAME);
+		return ret;
+	}
 
 	id = MKDEV(SEC_MAJOR, 0);
 	ret = register_chrdev_region(id, 1, SEC_DEV_NAME);
@@ -207,68 +188,44 @@ static int sec_init(struct platform_device *dev)
 	}
 
 	sec_class = class_create(SEC_DEV_NAME);
-	if (IS_ERR(sec_class)) {
-		ret = PTR_ERR(sec_class);
+	if (sec_class == NULL) {
 		pr_notice("[%s] Create class failed(0x%x)\n",
 			  SEC_DEV_NAME,
 			  ret);
-		goto err_chedev;
+		ret = -1;
+		return ret;
 	}
 
 	cdev_init(&sec_dev, &sec_fops);
 	sec_dev.owner = THIS_MODULE;
 
 	ret = cdev_add(&sec_dev, id, 1);
-	if (ret) {
-		pr_notice("[%s] Cdev_add Failed (0x%x)\n",
-			SEC_DEV_NAME,
-			ret);
-		goto err_class;
-	}
+	if (ret < 0)
+		goto exit;
 
 	sec_device = device_create(sec_class, NULL, id, NULL, SEC_DEV_NAME);
-	if (IS_ERR(sec_device)) {
-		ret = PTR_ERR(sec_device);
+	if (sec_class == NULL) {
 		pr_notice("[%s] Create device failed(0x%x)\n",
 			  SEC_DEV_NAME,
 			  ret);
-		goto err_cdev;
+		class_destroy(sec_class);
+		ret = -1;
+		return ret;
 	}
 
 	sec.id = id;
 	sec.init = 1;
 	spin_lock_init(&sec.lock);
 
-	entry = proc_create("rid", 0444, NULL, &sec_proc_rid_fops);
+	proc_create("rid", 0444, NULL, &sec_proc_rid_fops);
 
-	if (!entry) {
-		ret = -ENOMEM;
-		pr_notice("[%s] Create /proc/rid failed(0x%x)\n",
-			  SEC_DEV_NAME,
-			  ret);
-		goto err_device;
+exit:
+	if (ret != 0) {
+		device_destroy(sec_class, id);
+		class_destroy(sec_class);
+		unregister_chrdev_region(id, 1);
+		memset(&sec, 0, sizeof(sec));
 	}
-
-	entry = proc_create("soc_id", 0444, NULL, &sec_proc_soc_id_fops);
-	if (!entry) {
-		ret = -ENOMEM;
-		pr_notice("[%s] Create /proc/soc_id failed(0x%x)\n",
-			  SEC_DEV_NAME,
-			  ret);
-		goto err_device;
-	}
-
-	return ret;
-
-err_device:
-	device_destroy(sec_class, id);
-err_cdev:
-	cdev_del(&sec_dev);
-err_class:
-	class_destroy(sec_class);
-err_chedev:
-	unregister_chrdev_region(id, 1);
-	memset(&sec, 0, sizeof(sec));
 
 	return ret;
 }
@@ -280,9 +237,7 @@ err_chedev:
 static void sec_exit(void)
 {
 	remove_proc_entry("rid", NULL);
-	device_destroy(sec_class, sec.id);
 	cdev_del(&sec_dev);
-	class_destroy(sec_class);
 	unregister_chrdev_region(sec.id, 1);
 	memset(&sec, 0, sizeof(sec));
 
@@ -292,7 +247,7 @@ static void sec_exit(void)
 /**************************************************************************
  *  MASP PLATFORM DRIVER WRAPPER, FOR BUILD-IN SEQUENCE
  **************************************************************************/
-int masp_probe(struct platform_device *dev)
+static int masp_probe(struct platform_device *dev)
 {
 	int ret = 0;
 
@@ -301,7 +256,7 @@ int masp_probe(struct platform_device *dev)
 }
 
 
-void masp_remove(struct platform_device *dev)
+static void masp_remove(struct platform_device *dev)
 {
 	sec_exit();
 }
@@ -326,15 +281,16 @@ static int __init masp_get_from_dts(void)
 	if (!np_chosen) {
 
 		np_chosen = of_find_node_by_path("/chosen@0");
-		if (!np_chosen)
+		if (!np_chosen) {
 			return 1;
+		}
 	}
 
 	tags = (struct masp_tag *)
 			of_get_property(np_chosen, "atag,masp", NULL);
 
 
-	if (!tags)
+	if(!tags)
 		return 1;
 
 	g_rom_info_sbc_attr = tags->rom_info_sbc_attr;
@@ -348,8 +304,6 @@ static int __init masp_get_from_dts(void)
 		g_crypto_seed[i] = tags->crypto_seed[i];
 	for (i = 0; i < NUM_SBC_PUBK_HASH; i++)
 		g_sbc_pubk_hash[i] = tags->sbc_pubk_hash[i];
-	for (i = 0; i < NUM_SOC_ID_IN_BYTES; i++)
-		g_soc_id[i] = tags->soc_id[i];
 
 	return 0;
 }

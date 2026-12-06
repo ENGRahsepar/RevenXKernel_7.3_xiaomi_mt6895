@@ -56,6 +56,7 @@ obj-$(CONFIG_XILINX_SDFEC)	+= xilinx_sdfec.o
 obj-$(CONFIG_NTSYNC)		+= ntsync.o
 obj-$(CONFIG_HI6421V600_IRQ)	+= hi6421v600-irq.o
 obj-$(CONFIG_OPEN_DICE)		+= open-dice.o
+obj-$(CONFIG_MTK_SECURITY_SW_SUPPORT)	+= mediatek/masp/
 obj-$(CONFIG_MTK_CAMERA_ISP_SUPPORT)	+= mediatek/cameraisp/
 obj-$(CONFIG_MTK_CAMERA_MEM_SUPPORT)	+= mediatek/camera_mem/
 obj-$(CONFIG_MTK_CAM_TIMESYNC)	+= mediatek/cam_timesync/

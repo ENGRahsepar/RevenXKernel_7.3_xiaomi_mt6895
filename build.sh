@@ -22,13 +22,14 @@ KERNEL_OUT="$OUT_DIR/kernel"
 MODULES_SRC="$XAGA_ROOT/vendor/mediatek/kernel_modules/platform/mt6895"
 MODULES_OUT="$OUT_DIR/vendor-modules"
 args=(-C "$XAGA_ROOT" O="$KERNEL_OUT" HOSTCC='clang -std=gnu11' HOSTCXX=clang++ LOCALVERSION="$LOCALVERSION" DEVICE_MODULES_PATH="$XAGA_ROOT" DEVICE_MODULES_REL_DIR="$XAGA_ROOT" MTK_PLATFORM=mt6895)
-if [[ ! -f "$KERNEL_OUT/.config" ]]; then
-    make "${args[@]}" xaga_defconfig
-fi
 case "${1:-all}" in
     config) make "${args[@]}" xaga_defconfig ;;
-    prepare) make "${args[@]}" -j"$JOBS" olddefconfig modules_prepare ;;
+    prepare)
+        make "${args[@]}" xaga_defconfig
+        make "${args[@]}" -j"$JOBS" modules_prepare
+        ;;
     kernel)
+        make "${args[@]}" xaga_defconfig
         extra_symbols=()
         [[ -s "$MODULES_OUT/Module.symvers" ]] && \
             extra_symbols=(KBUILD_EXTRA_SYMBOLS="$MODULES_OUT/Module.symvers")
@@ -36,6 +37,7 @@ case "${1:-all}" in
         ;;
     modules)
         [[ -s "$KERNEL_OUT/Module.symvers" ]] || { echo 'Build the kernel first: ./build.sh kernel' >&2; exit 1; }
+        make "${args[@]}" xaga_defconfig
         make "${args[@]}" -j"$JOBS" modules_prepare
         mkdir -p "$MODULES_OUT"
         if [[ ! -f "$MODULES_OUT/.auto.conf" ]] || \

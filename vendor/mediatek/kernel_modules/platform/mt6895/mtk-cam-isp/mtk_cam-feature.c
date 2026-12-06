@@ -185,3 +185,16 @@ int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
 
 	return res;
 }
+
+bool mtk_cam_hw_is_dc(struct mtk_cam_ctx *ctx)
+{
+	if (!ctx->used_raw_num)
+		return false;
+
+	return mtk_cam_hw_mode_is_dc(ctx->pipe->hw_mode_pending);
+}
+
+bool mtk_cam_is_srt(int hw_mode)
+{
+	return hw_mode == HW_MODE_DIRECT_COUPLED;
+}

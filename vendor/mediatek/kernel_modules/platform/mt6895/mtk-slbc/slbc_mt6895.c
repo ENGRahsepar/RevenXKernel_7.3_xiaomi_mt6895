@@ -1043,16 +1043,18 @@ static int slbc_probe(struct platform_device *pdev)
 	cpu_latency_qos_add_request(&slbc_qos_request,
 			PM_QOS_DEFAULT_VALUE);
 
+	/* Standalone IPI reaches SRAM through the common exported wrappers. */
+	slbc_register_common_ops(&common_ops);
 	if (slbc_enable) {
 		ret = slbc_sspm_enable(slbc_enable);
 		if (ret) {
 			slbc_enable = 0;
 			cpu_latency_qos_remove_request(&slbc_qos_request);
+			slbc_unregister_common_ops(&common_ops);
 			return ret;
 		}
 	}
 	slbc_register_ipi_ops(&ipi_ops);
-	slbc_register_common_ops(&common_ops);
 
 	return 0;
 }

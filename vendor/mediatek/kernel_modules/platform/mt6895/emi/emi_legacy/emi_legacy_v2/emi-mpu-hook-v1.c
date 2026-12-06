@@ -93,12 +93,12 @@ static __init int emi_mpu_mt6983_init(void)
 
 	ret = mtk_emimpu_isr_hook_register(emi_mpu_isr_hook);
 	if (ret)
-		pr_info("Failed to register the EMI MPU ISR hook function\n");
+		pr_err("Failed to register the EMI MPU ISR hook function\n");
 
-	return 0;
+	return ret;
 }
 
 module_init(emi_mpu_mt6983_init);
 
 MODULE_DESCRIPTION("MediaTek EMI MPU MT6983 Driver");
-MODULE_LICENSE("GPL");
+MODULE_LICENSE("GPL v2");

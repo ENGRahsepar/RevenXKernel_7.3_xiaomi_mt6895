@@ -1099,6 +1099,13 @@ int mtk_cam_sv_top_config(
 			CAMSV_DCIF_SET, ENABLE_OUTPUT_CQ_START_SIGNAL, 0);
 	}
 
+	/* R54 clears the VF chain source for normal direct-coupled input. */
+	if ((dev->pipeline->hw_scen &
+	     (1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER)) &&
+	    !mtk_cam_feature_is_stagger(dev->cam->raw.pipelines[
+		dev->pipeline->master_pipe_id].feature_active))
+		CAMSV_WRITE_BITS(dev->base + REG_CAMSV_MISC, CAMSV_MISC, VF_SRC, 0);
+
 	/* fmt sel */
 	CAMSV_WRITE_REG(dev->base + REG_CAMSV_FMT_SEL,
 		mtk_cam_sv_format_sel(cfg_in_param->fmt));
@@ -1425,13 +1432,16 @@ int mtk_cam_sv_enquehwbuf(
 
 int mtk_cam_sv_write_rcnt(struct mtk_cam_ctx *ctx, unsigned int pipe_id)
 {
-	int ret = 0;
-	union CAMSV_TOP_FBC_CNT_SET reg;
 	struct device *dev_sv;
-	struct mtk_camsv_device *camsv_dev;
 
 	dev_sv = ctx->cam->sv.devs[pipe_id - MTKCAM_SUBDEV_CAMSV_START];
-	camsv_dev = dev_get_drvdata(dev_sv);
+	return mtk_cam_sv_write_rcnt_sv_dev(dev_get_drvdata(dev_sv));
+}
+
+int mtk_cam_sv_write_rcnt_sv_dev(struct mtk_camsv_device *camsv_dev)
+{
+	int ret = 0;
+	union CAMSV_TOP_FBC_CNT_SET reg;
 
 	reg.Raw = 0;
 	reg.Bits.RCNT_INC1 = 1;
@@ -1513,6 +1523,14 @@ int mtk_cam_sv_setup_cfg_info(struct mtk_camsv_device *dev,
 	}
 
 	return ret;
+}
+
+int mtk_cam_sv_fbc(struct mtk_camsv_device *dev)
+{
+	unsigned int fbc_imgo_ctl2 =
+		CAMSV_READ_REG(dev->base + REG_CAMSV_FBC_IMGO_CTL2);
+
+	return (fbc_imgo_ctl2 & 0x1FF0000) >> 16;
 }
 
 int mtk_cam_find_sv_dev_index(
@@ -1779,6 +1797,7 @@ int mtk_cam_sv_dev_config(
 	unsigned int i;
 	int ret, pad_idx;
 	int cfg_pixel_mode = pixelmode;
+	bool normal_dc = mtk_cam_hw_is_dc(ctx) && !mtk_cam_is_stagger(ctx);
 
 	if (hw_scen & MTK_CAMSV_SUPPORTED_SPECIAL_HW_SCENARIO) {
 		if (hw_scen & (1 << MTKCAM_SV_SPECIAL_SCENARIO_ADDITIONAL_RAW)) {
@@ -1786,14 +1805,21 @@ int mtk_cam_sv_dev_config(
 				MTK_RAW_MAIN_STREAM_SV_1_OUT - MTK_RAW_SINK_NUM].active_fmt;
 			pad_idx = PAD_SRC_RAW_W0;
 			mf = &ctx->pipe->cfg[MTK_RAW_SINK].mbus_fmt;
+		} else if (normal_dc &&
+			   (hw_scen & (1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER))) {
+			img_fmt = &ctx->pipe->vdev_nodes[MTK_RAW_SINK - MTK_RAW_SINK_BEGIN]
+				.sink_fmt_for_dc_rawi;
+			pad_idx = PAD_SRC_RAW0;
+			mf = &ctx->pipe->cfg[MTK_RAW_SINK].mbus_fmt;
 		} else {
 			img_fmt = &ctx->pipe->vdev_nodes[MTK_RAW_MAIN_STREAM_OUT - MTK_RAW_SINK_NUM]
 				.active_fmt;
 			pad_idx = PAD_SRC_RAW0;
 			mf = &ctx->pipe->cfg[MTK_RAW_SINK].mbus_fmt;
 		}
-		/* Use pixmode from raw pad */
-		mtk_cam_seninf_get_pixelmode(ctx->seninf, pad_idx, &cfg_pixel_mode);
+		/* Normal DC uses the R54 eight-pixel argument before SENINF is updated. */
+		if (!normal_dc)
+			mtk_cam_seninf_get_pixelmode(ctx->seninf, pad_idx, &cfg_pixel_mode);
 	} else {
 		img_fmt = &ctx->sv_pipe[idx]
 			->vdev_nodes[MTK_CAMSV_MAIN_STREAM_OUT-MTK_CAMSV_SINK_NUM].active_fmt;

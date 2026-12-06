@@ -49,6 +49,7 @@ image = out / "kernel" / "arch/arm64/boot/Image.gz"
 if not image.is_file():
     raise SystemExit(f"Missing kernel image: {image}")
 obsolete = {
+    "mtk-slbc-mt6895.ko",
     "vcp_native.ko",
     "mtk_cam_isp.ko",
     "mtk_cam_plat_util.ko",

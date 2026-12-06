@@ -1,0 +1,1 @@
+../../../../../../drivers/misc/mediatek/typec/mux/ps5170.c

@@ -8,11 +8,9 @@ This document describes source and local-image validation only. RevenX has not y
 
 ## Android 18 / 7.3 port status
 
-The compatibility design below is inherited from the RevenX 6.12.119 baseline. Every reference to completed builds, 316 modules, module counts, symbol checks, DTBO merging, and local image rehearsal is **historical 6.12 build evidence**, not a 7.3 validation result. The 6.12 tree itself is unbooted and has known display/GPU failures and repeated Android userspace restarts; it is not a hardware-behavior reference. The working 5.10.274/R54 implementation is authoritative for hardware and userspace compatibility. These checks must be repeated after the Android 7.3 source merge and driver adaptation. No 7.3 device boot or runtime compatibility is claimed.
+The compatibility design below retains the RevenX 6.12.119 baseline's userspace constraints, but earlier references to 316 modules and completed local checks were historical 6.12 evidence. The current 7.3 results are independently rebuilt: `kernel-028.log` produced 163 in-tree modules, `vendor-modules-060.log` staged 371 unique modules, and `validate-009.log` passed package, normal/recovery symbol, stock-normal coverage, and no-flash Infinity rehearsal checks. The 6.12 tree remains unbooted and is not a hardware-behavior reference; working 5.10.274/R54 remains authoritative. No 7.3 device boot or runtime compatibility is claimed.
 
-The same native-firmware, r54 UK 1.38, Vulkan 1.3, camera, guarded AFBC, legacy HWC, and no-MGLRU requirements remain mandatory for 7.3. `kernel-009.log` rebuilt the 7.3 kernel and 148 in-tree modules with a fresh xaga configuration, no duplicate in-tree clock/pinctrl providers, and Arm `MALI_DEVFREQ` disabled. Full vendor modpost, DTB, package, image, and runtime validation remain pending.
-
-Targeted 7.3 builds have produced `st21nfc.ko`, `st54spi.ko`, `mtk_irtx_pwm.ko`, and the singular `mtk-pwm.ko` provider. R54 SPI delay behavior and the R54 IR character-device ABI are preserved. Gen4m and Mali composite modules linked in `vendor-modules-084.log`; camera EEPROM/sensor and hardware-codec corrective sources also compiled. `vendor-modules-085.log` reached final modpost but still requires namespace and undefined-symbol corrections. This is compile/link evidence only; NFC, secure-element, IR transmit, WLAN, GPU, camera, codec, and Android service behavior still require device validation.
+The same native-firmware, r54 UK 1.38, Vulkan 1.3, camera, guarded AFBC, legacy HWC, and no-MGLRU requirements remain mandatory for 7.3. The fresh xaga configuration has no duplicate in-tree clock/pinctrl providers and keeps Arm `MALI_DEVFREQ` disabled. R54 SPI delay behavior, the R54 IR character-device ABI, gen4m/Mali linkage, native VCP/codec paths, and the restored camera EEPROM/sensor interfaces are build-validated. NFC, secure-element, IR transmit, WLAN, GPU, camera, codec, and Android service behavior still require device validation.
 
 ## Native xaga compatibility changes
 
@@ -39,7 +37,7 @@ RevenX selects the six native xaga sensors used by the validated configuration:
 - `xagagc02m1_mipi_raw`
 - `xagaov02b10_mipi_raw`
 
-The HM2 driver comes from the native source shared by the validated 5.10 tree and BkaNeko's 6.12 reference, with only the required fallthrough annotation and 64-bit log-format correction. It is built through the active pinned `vendor/mediatek/kernel_modules/platform/mt6895/imgsensor` module, not merely added to the legacy reference copy. The R54 HM2 EEPROM layout has also been restored and appears in the actual nine-layout `camera-eeprom` compile command; S5K4H7 CUSTOM1 is restored to 2460×1844. Legacy ISP/memory artifact restoration is still being compiled and is not covered by the sensor composite link. No MiuiCamera APK or vendor camera experiment is part of this work. Camera preview, EEPROM reads, CUSTOM1 allocation, legacy ISP interfaces, and every sensor variant still require device validation.
+The HM2 driver comes from the native source shared by the validated 5.10 tree and BkaNeko's 6.12 reference, with only the required fallthrough annotation and 64-bit log-format correction. It is built through the active pinned `vendor/mediatek/kernel_modules/platform/mt6895/imgsensor` module, not merely added to the legacy reference copy. The R54 HM2 EEPROM layout is present in the actual nine-layout `camera-eeprom` build; S5K4H7 CUSTOM1 is restored to 2460×1844. Legacy ISP/memory artifacts are built and packaged. NORMAL one-exposure direct-coupled mode also restores the R54 RAWI_5 format, CAMSV allocation/routing, frame sync, buffer lifetime, PDE reset, and QoS paths without changing imgsys/HCP or userspace ioctl layouts. No MiuiCamera APK or vendor camera experiment is part of this work. Camera preview, NORMAL direct-coupled captures, EEPROM reads, CUSTOM1 allocation, legacy ISP interfaces, and every sensor variant still require device validation.
 
 ### Legacy Composer/HWC ABI
 
@@ -65,18 +63,16 @@ RevenX preserves the r54p1-11eac0 kernel driver with UK version 1.38 and Infinit
 The RevenX builder:
 
 - builds with `JOBS=8` and isolated toolchain/libelf inputs;
-- packages all 316 modules with 6.12 vermagic;
-- resolves the explicit 5.10-to-6.12 xaga module aliases;
+- packages all 371 source-selected modules with 7.3.0-RevenX vermagic;
+- resolves only the explicit audited xaga module aliases;
 - derives separate normal-boot and recovery first-stage lists from the complete depmod graph;
-- includes all shared providers needed by vendor_dlkm;
-- preserves audited non-symbol MediaTek probe dependencies;
-- currently installs 169 vendor_boot files and 147 vendor_dlkm files.
+- includes all shared providers needed by vendor_dlkm and preserves 14 audited normal-first-stage supplements that recovery-first union staging would otherwise suppress;
+- preserves audited non-symbol MediaTek probe dependencies and checks stock-normal reachability in addition to symbol resolution;
+- installs 215 vendor_boot files and 156 vendor_dlkm files with no physical overlap.
 
-Both normal and recovery symbol checks pass with zero unresolved or ordering errors using combined in-tree and external-vendor `Module.symvers` data.
+`validate-009.log` reports zero unresolved or ordering errors for 362 normal and 356 recovery modules using combined in-tree and external-vendor `Module.symvers` data. Stock-normal coverage passes for all 174 stock entries, and independent layout checks confirm every supplement's singular placement and required provider order.
 
-The stock Infinity DTBO contains one 78,417-byte overlay at offset 64. It merges successfully with the 6.12 base. Packaging retains the original DTBO bytes and uses the RevenX DTB as the vendor_boot base.
-
-A local no-flash rehearsal successfully repacked Infinity's actual boot, vendor_boot, and vendor_dlkm images. The platform vendor ramdisk contains the shared first-stage modules; the recovery fragment has no `lib/modules` and is correctly left unchanged. The rehearsed vendor_dlkm EROFS image is smaller than the original image. Infinity's top-level vbmeta already sets the hashtree-disabled flag; no broad new AVB-disable step has been added. Boot, vendor_boot, and DTBO hash descriptors and the device's unlocked/verification state must still be checked at the controlled test.
+The stock Infinity DTBO contains one 78,417-byte overlay at offset 64. Packaging retains the original DTBO bytes and uses the RevenX DTB as the vendor_boot base. The local no-flash rehearsal successfully repacked Infinity's actual boot, vendor_boot, and vendor_dlkm images. The platform vendor ramdisk contains the shared first-stage modules; the recovery fragment has no `lib/modules` and is correctly left unchanged. The rehearsed vendor_dlkm EROFS image is smaller than the original image. Infinity's top-level vbmeta already sets the hashtree-disabled flag; no broad new AVB-disable step has been added. Boot, vendor_boot, and DTBO hash descriptors and the device's unlocked/verification state must still be checked at the controlled test.
 
 ## Open runtime compatibility items
 

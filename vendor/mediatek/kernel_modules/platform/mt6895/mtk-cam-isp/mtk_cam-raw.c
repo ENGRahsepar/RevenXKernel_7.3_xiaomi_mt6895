@@ -75,6 +75,13 @@ MODULE_PARM_DESC(debug_dump_fbc, "debug: dump fbc");
 #define FRZ_PXLMODE_THRES		71
 #define MHz		1000000
 #define MTK_CAMSYS_PROC_DEFAULT_PIXELMODE 2
+#define DC_DEFAULT_CAMSV_PIXELMODE	8
+
+#define MTK_RAW_H_LATENCY		36
+#define MTK_RAW_W_OVERHEAD_SINGLE	3
+#define MTK_RAW_W_OVERHEAD_2_RAW	5
+#define MTK_RAW_W_OVERHEAD_3_RAW	10
+
 #define DC_SUPPORT_RAW_FEATURE_MASK	\
 	(STAGGER_2_EXPOSURE_LE_SE | STAGGER_2_EXPOSURE_SE_LE)
 
@@ -227,7 +234,7 @@ static const struct v4l2_mbus_framefmt mfmt_default = {
 
 static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 				  struct mtk_cam_resource_config *res,
-				  s64 pixel_rate, int res_plan,
+				  s64 pixel_rate, int res_plan, int fps,
 				  int in_w, int in_h, int *out_w, int *out_h);
 
 static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
@@ -434,6 +441,7 @@ int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 		pipeline->res_config.raw_num_used = 1;
 		pipeline->res_config.bin_enable = 0;
 		pipeline->res_config.tgo_pxl_mode = 1;
+		pipeline->res_config.tgo_pxl_mode_before_raw = 1;
 		pipeline->res_config.raw_path = 0;
 		pipeline->res_config.hwn_limit_min = 1;
 		pipeline->res_config.raw_feature = res_user->raw_res.feature;
@@ -503,7 +511,7 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 			 struct v4l2_mbus_framefmt *sink_fmt)
 {
 	s64 prate = 0;
-	int width, height;
+	int width, height, fps;
 	struct device *dev = pipeline->raw->devs[pipeline->id];
 
 	res_cfg->bin_limit = res_user->raw_res.bin; /* 1: force bin on */
@@ -542,6 +550,10 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 					 res_user->sensor_res.interval.denominator,
 					 res_user->sensor_res.interval.numerator,
 					 res_user->sensor_res.pixel_rate);
+
+	fps = res_user->sensor_res.interval.denominator;
+	do_div(fps, res_user->sensor_res.interval.numerator);
+
 	/*worst case throughput prepare for stagger dynamic switch exposure num*/
 	if (mtk_cam_feature_is_stagger(res_cfg->raw_feature)) {
 		if (mtk_cam_feature_is_2_exposure(res_cfg->raw_feature)) {
@@ -560,7 +572,7 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 	}
 	mtk_raw_resource_calc(dev_get_drvdata(pipeline->raw->cam_dev),
 			      res_cfg, prate,
-			      res_cfg->res_plan, sink_fmt->width,
+			      res_cfg->res_plan, fps, sink_fmt->width,
 			      sink_fmt->height, &width, &height);
 
 	if (res_user->raw_res.bin && !res_cfg->bin_enable) {
@@ -1633,6 +1645,10 @@ void enable_tg_db(struct mtk_raw_device *dev, int en)
 static void init_dma_threshold(struct mtk_raw_device *dev)
 {
 	struct mtk_cam_device *cam_dev;
+	struct mtk_yuv_device *yuv_dev;
+	bool is_srt = mtk_cam_is_srt(dev->pipeline->hw_mode) &&
+		!mtk_cam_feature_is_stagger(dev->pipeline->feature_active);
+	unsigned int raw_urgent, yuv_urgent;
 
 	cam_dev = dev->cam;
 
@@ -1689,7 +1705,41 @@ static void init_dma_threshold(struct mtk_raw_device *dev)
 	set_fifo_threshold(dev->base + REG_PDI_R1_BASE);
 	set_fifo_threshold(dev->base + REG_AAI_R1_BASE);
 	set_fifo_threshold(dev->base + REG_CACI_R1_BASE);
+	if (is_srt)
+		set_fifo_threshold(dev->base + REG_RAWI_R5_BASE);
 	set_fifo_threshold(dev->base + REG_RAWI_R6_BASE);
+
+	if (is_srt) {
+		yuv_dev = get_yuv_dev(dev);
+		dev_info(dev->dev, "%s: SRT:%d\n", __func__, is_srt);
+
+		writel_relaxed(CAMSV_1_WDMA_PORT, cam_dev->base + REG_HALT1_EN);
+		writel_relaxed(CAMSV_2_WDMA_PORT, cam_dev->base + REG_HALT2_EN);
+
+		switch (dev->id) {
+		case MTKCAM_SUBDEV_RAW_0:
+			raw_urgent = REG_HALT5_EN;
+			yuv_urgent = REG_HALT6_EN;
+			break;
+		case MTKCAM_SUBDEV_RAW_1:
+			raw_urgent = REG_HALT7_EN;
+			yuv_urgent = REG_HALT8_EN;
+			break;
+		case MTKCAM_SUBDEV_RAW_2:
+			raw_urgent = REG_HALT9_EN;
+			yuv_urgent = REG_HALT10_EN;
+			break;
+		default:
+			dev_info(dev->dev, "%s: unknown raw id %d\n", __func__, dev->id);
+			return;
+		}
+
+		writel_relaxed(0x0, cam_dev->base + raw_urgent);
+		writel_relaxed(0x0, cam_dev->base + yuv_urgent);
+		mtk_smi_larb_ultra_dis(&dev->larb_pdev->dev, true);
+		mtk_smi_larb_ultra_dis(&yuv_dev->larb_pdev->dev, true);
+		return;
+	}
 
 	writel_relaxed(0x1, cam_dev->base + REG_HALT1_EN);
 	writel_relaxed(0x1, cam_dev->base + REG_HALT2_EN);
@@ -2061,6 +2111,36 @@ void stream_on(struct mtk_raw_device *dev, int on)
 	}
 }
 
+static int mtk_raw_required_freq_chk(int twin_en, int fps,
+		int width, int height, int pixel_mode, int clk_frq)
+{
+	u64 require = 0, require_percent = 0;
+	u64 capable = clk_frq;
+
+	capable *= pixel_mode;
+	require = width * (height + MTK_RAW_H_LATENCY) * fps;
+	require_percent = require;
+	do_div(require_percent, 100);
+
+	switch (twin_en) {
+	case 1:
+		require += require_percent * MTK_RAW_W_OVERHEAD_2_RAW;
+		break;
+	case 2:
+		require += require_percent * MTK_RAW_W_OVERHEAD_3_RAW;
+		break;
+	default:
+		require += require_percent * MTK_RAW_W_OVERHEAD_SINGLE;
+		break;
+	}
+
+	pr_debug("%s: twin %d fps %d w %d h %d pxl_mode %d clk %d\n",
+		 __func__, twin_en, fps, width, height, pixel_mode, clk_frq);
+	pr_debug("%s: require %llu, capable %llu\n", __func__, require, capable);
+
+	return capable < require ? -1 : 0;
+}
+
 static int mtk_raw_linebuf_chk(bool b_twin, bool b_bin, bool b_frz, bool b_qbn,
 			       bool b_cbn, int tg_x, int *frz_ratio)
 {
@@ -2116,6 +2196,22 @@ static int mtk_raw_pixelmode_calc(int rawpxl, int b_twin, bool b_bin,
 	return pixelmode;
 }
 
+static inline int mtk_pixelmode_val(int pxl_mode)
+{
+	switch (pxl_mode) {
+	case 1:
+		return 0;
+	case 2:
+		return 1;
+	case 4:
+		return 2;
+	case 8:
+		return 3;
+	default:
+		return 0;
+	}
+}
+
 static void mtk_raw_update_debug_param(struct mtk_cam_device *cam,
 				       struct mtk_cam_resource_config *res,
 				       int *clk_idx)
@@ -2141,6 +2237,7 @@ static void mtk_raw_update_debug_param(struct mtk_cam_device *cam,
 		dev_info(cam->dev, "DEBUG: force debug_pixel_mode (log2): %d\n",
 			 debug_pixel_mode);
 		res->tgo_pxl_mode = debug_pixel_mode;
+		res->tgo_pxl_mode_before_raw = debug_pixel_mode;
 	}
 
 	if (debug_clk_idx >= 0) {
@@ -2171,19 +2268,21 @@ static bool is_cbn_en(int bin_flag)
 
 static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 				  struct mtk_cam_resource_config *res,
-				  s64 pixel_rate, int res_plan,
+				  s64 pixel_rate, int res_plan, int fps,
 				  int in_w, int in_h, int *out_w, int *out_h)
 {
 	struct mtk_camsys_dvfs *clk = &cam->camsys_ctrl.dvfs_info;
 	u64 eq_throughput = clk->clklv[0];
 	int res_step_type = 0;
 	int tgo_pxl_mode = 1;
+	int tgo_pxl_mode_before_raw = 1;
 	int pixel_mode[MTK_CAMSYS_RES_STEP_NUM] = {0};
 	int bin_temp = 0, frz_temp = 0, hwn_temp = 0;
 	int bin_en = 0, frz_en = 0, twin_en = 0, clk_cur = 0;
 	int idx = 0, clk_res = 0, idx_res = 0;
 	bool res_found = false;
 	int lb_chk_res = -1;
+	int required_freq_chk_res = -1;
 	int frz_ratio = 100;
 	int p;
 
@@ -2253,7 +2352,25 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 					res->frz_limit < FRZ_PXLMODE_THRES
 					? res->frz_limit : FRZ_PXLMODE_THRES;
 		}
-		if (res->raw_feature & MTK_CAM_FEATURE_TIMESHARE_MASK) {
+		if (res->hw_mode == HW_MODE_DIRECT_COUPLED &&
+		    !mtk_cam_feature_is_stagger(res->raw_feature)) {
+			tgo_pxl_mode = mtk_raw_pixelmode_calc(MTK_CAMSYS_PROC_DEFAULT_PIXELMODE,
+				twin_en, bin_en, frz_en, res->frz_ratio);
+			pixel_mode[idx] = tgo_pxl_mode;
+			required_freq_chk_res = mtk_raw_required_freq_chk(
+				twin_en, fps, in_w, in_h, tgo_pxl_mode, clk->clklv[clk_cur]);
+
+			if (lb_chk_res == LB_CHECK_OK && !res_found &&
+			    required_freq_chk_res == 0) {
+				res->bin_enable = bin_en;
+				res->frz_enable = frz_en;
+				res->raw_num_used = twin_en + 1;
+				clk_res = clk_cur;
+				idx_res = idx;
+				res->clk_target = clk->clklv[clk_res];
+				res_found = true;
+			}
+		} else if (res->raw_feature & MTK_CAM_FEATURE_TIMESHARE_MASK) {
 			tgo_pxl_mode = mtk_raw_pixelmode_calc(MTK_CAMSYS_PROC_DEFAULT_PIXELMODE,
 					twin_en, bin_en, frz_en, res->frz_ratio);
 			pixel_mode[idx] = tgo_pxl_mode;
@@ -2299,22 +2416,10 @@ static bool mtk_raw_resource_calc(struct mtk_cam_device *cam,
 	}
 
 	tgo_pxl_mode = pixel_mode[idx_res];
-	switch (tgo_pxl_mode) {
-	case 1:
-		res->tgo_pxl_mode = 0;
-		break;
-	case 2:
-		res->tgo_pxl_mode = 1;
-		break;
-	case 4:
-		res->tgo_pxl_mode = 2;
-		break;
-	case 8:
-		res->tgo_pxl_mode = 3;
-		break;
-	default:
-		break;
-	}
+	res->tgo_pxl_mode = mtk_pixelmode_val(tgo_pxl_mode);
+	tgo_pxl_mode_before_raw = (res->hw_mode == HW_MODE_DIRECT_COUPLED) ?
+		DC_DEFAULT_CAMSV_PIXELMODE : tgo_pxl_mode;
+	res->tgo_pxl_mode_before_raw = mtk_pixelmode_val(tgo_pxl_mode_before_raw);
 
 	mtk_raw_update_debug_param(cam, res, &clk_res);
 
@@ -2458,7 +2563,9 @@ static irqreturn_t mtk_irq_raw(int irq, void *data)
 		raw_dev->overrun_debug_dump_cnt = 0;
 	}
 	/* Frame start */
-	if (irq_status & SOF_INT_ST) {
+	if ((irq_status & SOF_INT_ST) ||
+	    ((irq_status & DCIF_SUB_SOF_INT_EN) &&
+	     !mtk_cam_feature_is_stagger(raw_dev->pipeline->feature_active))) {
 		irq_info.irq_type |= 1 << CAMSYS_IRQ_FRAME_START;
 
 		raw_dev->cur_vsync_idx = 0;
@@ -2947,6 +3054,7 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 					pdev->dev.of_node, "mediatek,larbs", NULL);
 	dev_info(dev, "larb_num:%d\n", larbs);
 
+	raw->larb_pdev = NULL;
 	for (i = 0; i < larbs; i++) {
 		larb_node = of_parse_phandle(
 					pdev->dev.of_node, "mediatek,larbs", i);
@@ -2967,6 +3075,8 @@ static int mtk_raw_of_probe(struct platform_device *pdev,
 						DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
 		if (!link)
 			dev_info(dev, "unable to link smi larb%d\n", i);
+		else
+			raw->larb_pdev = larb_pdev;
 	}
 
 #ifdef CONFIG_PM_SLEEP
@@ -3850,6 +3960,48 @@ int mtk_raw_try_pad_fmt(struct v4l2_subdev *sd,
 	return 0;
 }
 
+static unsigned int mtk_cam_get_rawi_sensor_pixel_fmt(unsigned int fmt)
+{
+	switch (fmt & SENSOR_FMT_MASK) {
+	case MEDIA_BUS_FMT_SBGGR8_1X8:
+		return V4L2_PIX_FMT_SBGGR8;
+	case MEDIA_BUS_FMT_SGBRG8_1X8:
+		return V4L2_PIX_FMT_SGBRG8;
+	case MEDIA_BUS_FMT_SGRBG8_1X8:
+		return V4L2_PIX_FMT_SGRBG8;
+	case MEDIA_BUS_FMT_SRGGB8_1X8:
+		return V4L2_PIX_FMT_SRGGB8;
+	case MEDIA_BUS_FMT_SBGGR10_1X10:
+		return V4L2_PIX_FMT_MTISP_SBGGR10;
+	case MEDIA_BUS_FMT_SGBRG10_1X10:
+		return V4L2_PIX_FMT_MTISP_SGBRG10;
+	case MEDIA_BUS_FMT_SGRBG10_1X10:
+		return V4L2_PIX_FMT_MTISP_SGRBG10;
+	case MEDIA_BUS_FMT_SRGGB10_1X10:
+		return V4L2_PIX_FMT_MTISP_SGRBG10;
+	case MEDIA_BUS_FMT_SBGGR12_1X12:
+		return V4L2_PIX_FMT_MTISP_SBGGR12;
+	case MEDIA_BUS_FMT_SGBRG12_1X12:
+		return V4L2_PIX_FMT_MTISP_SGBRG12;
+	case MEDIA_BUS_FMT_SGRBG12_1X12:
+		return V4L2_PIX_FMT_MTISP_SGRBG12;
+	case MEDIA_BUS_FMT_SRGGB12_1X12:
+		return V4L2_PIX_FMT_MTISP_SRGGB12;
+	case MEDIA_BUS_FMT_SBGGR14_1X14:
+		return V4L2_PIX_FMT_MTISP_SBGGR14;
+	case MEDIA_BUS_FMT_SGBRG14_1X14:
+		return V4L2_PIX_FMT_MTISP_SGBRG14;
+	case MEDIA_BUS_FMT_SGRBG14_1X14:
+		return V4L2_PIX_FMT_MTISP_SGRBG14;
+	case MEDIA_BUS_FMT_SRGGB14_1X14:
+		return V4L2_PIX_FMT_MTISP_SRGGB14;
+	default:
+		break;
+	}
+
+	return V4L2_PIX_FMT_MTISP_SBGGR14;
+}
+
 static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_state *cfg,
 				struct v4l2_subdev_format *fmt,
@@ -3859,6 +4011,7 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 		container_of(sd, struct mtk_raw_pipeline, subdev);
 	struct mtk_raw *raw = pipe->raw;
 	struct v4l2_mbus_framefmt *mf;
+	unsigned int sink_ipi_fmt = MTKCAM_IPI_IMG_FMT_UNKNOWN;
 
 	if (!sd || !fmt) {
 		dev_dbg(raw->cam_dev, "%s: Required sd(%p), fmt(%p)\n",
@@ -3895,6 +4048,24 @@ static int mtk_raw_call_set_fmt(struct v4l2_subdev *sd,
 		struct v4l2_format *img_fmt;
 
 		if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
+			img_fmt = &pipe->vdev_nodes[MTK_RAW_SINK].sink_fmt_for_dc_rawi;
+			img_fmt->fmt.pix_mp.width = mf->width;
+			img_fmt->fmt.pix_mp.height = mf->height;
+
+			sink_ipi_fmt = mtk_cam_get_sensor_fmt(mf->code);
+			if (sink_ipi_fmt == MTKCAM_IPI_IMG_FMT_UNKNOWN) {
+				dev_info(raw->cam_dev, "%s: sink_ipi_fmt not found\n", __func__);
+				sink_ipi_fmt = MTKCAM_IPI_IMG_FMT_BAYER14;
+			}
+
+			img_fmt->fmt.pix_mp.pixelformat =
+				mtk_cam_get_rawi_sensor_pixel_fmt(mf->code);
+			img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline =
+				mtk_cam_dmao_xsize(mf->width, sink_ipi_fmt, 3);
+			img_fmt->fmt.pix_mp.plane_fmt[0].sizeimage =
+				img_fmt->fmt.pix_mp.plane_fmt[0].bytesperline *
+				img_fmt->fmt.pix_mp.height;
+
 			img_fmt = &pipe->vdev_nodes[MTK_RAW_SINK].pending_fmt;
 			img_fmt->fmt.pix_mp.width = mf->width;
 			img_fmt->fmt.pix_mp.height = mf->height;
@@ -4039,12 +4210,16 @@ unsigned int mtk_raw_get_hdr_scen_id(
 	unsigned int hw_scen =
 		(1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER);
 
-	if (ctx->pipe->stagger_path == STAGGER_ON_THE_FLY)
-		hw_scen = (1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER);
-	else if (ctx->pipe->stagger_path == STAGGER_DCIF)
+	if (mtk_cam_is_stagger(ctx)) {
+		if (ctx->pipe->stagger_path == STAGGER_ON_THE_FLY)
+			hw_scen = (1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER);
+		else if (ctx->pipe->stagger_path == STAGGER_DCIF)
+			hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER);
+		else if (ctx->pipe->stagger_path == STAGGER_OFFLINE)
+			hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER);
+	} else if (mtk_cam_hw_is_dc(ctx)) {
 		hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER);
-	else if (ctx->pipe->stagger_path == STAGGER_OFFLINE)
-		hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER);
+	}
 
 	return hw_scen;
 }
@@ -6365,6 +6540,7 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 					pdev->dev.of_node, "mediatek,larbs", NULL);
 	dev_info(dev, "larb_num:%d\n", larbs);
 
+	drvdata->larb_pdev = NULL;
 	for (i = 0; i < larbs; i++) {
 		larb_node = of_parse_phandle(
 					pdev->dev.of_node, "mediatek,larbs", i);
@@ -6385,6 +6561,8 @@ static int mtk_yuv_of_probe(struct platform_device *pdev,
 						DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
 		if (!link)
 			dev_info(dev, "unable to link smi larb%d\n", i);
+		else
+			drvdata->larb_pdev = larb_pdev;
 	}
 
 #ifdef CONFIG_PM_SLEEP

@@ -2,7 +2,7 @@
 
 ## Status
 
-This branch is a **work in progress**. The exact Android 6.12.119-to-7.3.0 upstream delta has been applied to the stable RevenX 6.12.119 tree with a three-way merge. All 24 merge conflicts are resolved. The 7.3 kernel and 148 in-tree modules now compile with `JOBS=8`; vendor-module adaptation, packaging, and device validation remain separate gates. No 7.3 boot or release claim is made.
+This branch is a **work in progress**. The exact Android 6.12.119-to-7.3.0 upstream delta has been applied to the stable RevenX 6.12.119 tree with a three-way merge. All 24 merge conflicts are resolved. `kernel-028.log` built the 7.3 kernel and 163 in-tree modules with `JOBS=8`; `vendor-modules-060.log` staged 371 unique modules, and `validate-009.log` passed package, normal/recovery symbol, stock-coverage, and no-flash rehearsal checks. Device boot and hardware validation remain separate open gates. No 7.3 boot or release claim is made.
 
 The original 5.10.274 R54 branch and the published RevenX 6.12 branch remain unchanged. The source-merge checkpoint is `b590f4f34a8a`; the initial successful kernel build is based on `22a0ed0a21ed`, followed by the Kconfig warning cleanup `38fdad2d3661`.
 
@@ -27,16 +27,16 @@ Do not debug Android/zygote failures by changing unrelated userspace or security
 - [x] Restore pinned `st21nfc.ko` and `st54spi.ko`, preserve R54 SPI delay behavior with the 7.3 `spi_delay` API, and verify both modules with a targeted JOBS=8 build.
 - [x] Restore the R54 `mt_irtx` character-device implementation and stock `mtk_irtx_pwm.ko`, add the missing public PWM declarations, and pass targeted modpost with the real `mtk-pwm.ko` provider symbols.
 - [ ] Validate NFC, secure-element, IR transmit, and their Android services on device; targeted compilation does not establish probing or runtime behavior.
-- [ ] Restore `ccci_md_clk`, `ccci_rtc`, `ccci_fsm_scp`, and `mac80211` to the staged inventory with complete dependencies.
-- [ ] Preserve stock `wmt_chrdev_wifi.ko` and `gps_drv.ko` filenames and RC-managed BT/WLAN/GPS load ordering; make unresolved first-stage seeds fatal.
-- [ ] Rebaseline modem, gen4m, conninfra, and BT sources from working 5.10 instead of accepting the larger unbooted 6.12 stacks.
-- [ ] Restore R54 Mali PM/core-mask/CSG behavior and make the Arm-devfreq versus MTK DVFS policy path coherent.
-- [ ] Remove the unvalidated synthetic boot-mode, LK framebuffer remapping, and first-enable experiments from the first display candidate.
-- [ ] Restore sensor FOD/AOD/NONUI wakeups, READY recovery, and stock BT built-in configuration.
-- [ ] Complete cfg80211 `wireless_dev`, `radio_idx`, ROC `rx_addr`, radar link ID, and caller-owned 64-bit control-port cookie migration.
-- [ ] Validate the effective DTB, all module aliases/dependencies, and actual package contents before any device test.
+- [x] Restore `ccci_md_clk`, `ccci_rtc`, `ccci_fsm_scp`, and `mac80211` to the staged inventory with complete dependencies, including the real `libarc4` provider.
+- [x] Preserve stock `wmt_chrdev_wifi.ko` and `gps_drv.ko` filenames and RC-managed BT/WLAN/GPS load ordering; make unresolved first-stage seeds fatal.
+- [x] Rebaseline modem, gen4m, conninfra, and BT sources from working 5.10 instead of accepting the larger unbooted 6.12 stacks.
+- [x] Restore R54 Mali PM/core-mask/CSG behavior and make the Arm-devfreq versus MTK DVFS policy path coherent.
+- [x] Remove the unvalidated synthetic boot-mode, LK framebuffer remapping, and first-enable experiments from the first display candidate.
+- [x] Restore sensor FOD/AOD/NONUI wakeups, READY recovery, and stock BT built-in configuration.
+- [x] Complete cfg80211 `wireless_dev`, `radio_idx`, ROC `rx_addr`, radar link ID, and caller-owned 64-bit control-port cookie migration.
+- [x] Validate the effective DTB, all module aliases/dependencies, stock-normal coverage, and actual package contents before any device test.
 
-Current validation reached final vendor modpost in `vendor-modules-085.log`; gen4m and Mali composite modules linked in pass 084. `kernel-009.log` rebuilt the kernel and 148 in-tree modules with singular clock/pinctrl providers, and `kernel-010.log` also completed after the initial camera inventory edits. The artifact audit then proved that no camera outputs had been produced, so three narrow top-level camera descents were added. `kernel-011.log` now exposes the actual restored-camera provider include/prototype work; that build is not yet successful. Namespace imports are applied, while the remaining modpost undefined symbols and camera compile fixes are still pending. No complete vendor build, final symbol closure, package validation, or runtime claim is made.
+Current validation completed the matched kernel/external symbol bootstrap and all source-selected outputs. `kernel-028.log` and `vendor-modules-060.log` have no unresolved-symbol or missing-namespace failures. Focused audits cover the five display seeds, four MMC/CQHCI modules, 14 platform modules, the four-module SLBC split, the `system_heap`/`mtk_mm_heap` shared-engine split, RPMB/MASP, and the three power/EMI outputs. `dtbs-006.log` retains identical warning classes/counts while adding all 25 R54 power-domain contracts. `validate-009.log` passes 362 normal and 356 recovery symbol checks with zero errors, verifies all 174 stock-normal entries, and completes the no-flash Infinity rehearsal. These results supersede the earlier incomplete `kernel-009`/`vendor-modules-085` state; runtime validation has not started.
 
 The build worktree is `/home/akali/Documents/RevenX-android18-7.3`. Linux 7.3 Kbuild rejects paths containing spaces, so the original `Default Project` worktree path could not be used. The original 5.10 source remains in place and clean.
 
@@ -56,10 +56,10 @@ Conflict policy: retain RevenX/xaga changes where they are still required, prefe
 
 - [x] Run the builder input check with the verified native firmware profile.
 - [x] Generate a fresh xaga configuration and explicitly disable MGLRU after new Android defaults are applied.
-- [x] Build the kernel with `JOBS=8`; `kernel-008.log` produced `7.3.0-RevenX`, `Image.gz`, `Module.symvers`, and 148 in-tree modules.
-- [ ] Build all vendor modules and the xaga DTB.
-- [ ] Restore any required build fixes for out-of-tree `O=` module builds, including `$(src)` path handling and non-recursive DTB rules.
-- [ ] Audit the active vendor `tinysys-scmi` and `mtk-mbox-mailbox` Kbuild modules. Do not add duplicate in-tree modules or use a stub. Qualify private SCMI headers, propagate provider errors, clean up protocol registration on remove, and retain OF aliases/module unregister support.
+- [x] Build the kernel with `JOBS=8`; `kernel-028.log` produced `7.3.0-RevenX`, `Image.gz`, `Module.symvers`, and 163 in-tree modules.
+- [x] Build all source-selected vendor modules and the xaga DTB; `vendor-modules-060.log` staged 371 unique modules and `dtbs-006.log` generated the 403,910-byte DTB.
+- [x] Restore required build fixes for out-of-tree `O=` module builds, including `$(src)` path handling and non-recursive DTB rules.
+- [x] Audit the active vendor `tinysys-scmi` and `mtk-mbox-mailbox` Kbuild modules without duplicate in-tree modules or stubs. Private SCMI headers, provider-error propagation, remove cleanup, and OF aliases/module unregister support are retained.
 
 Required API audits identified from the xaga 7.3 reference:
 
@@ -108,12 +108,12 @@ Apply fixes only after source evidence or captured failures justify them. Mainli
 
 ## Phase 4 — packaging and controlled validation
 
-- [ ] Regenerate the actual module inventory and update explicit aliases only after filename review.
-- [ ] Derive dependency-closed normal-boot and recovery manifests from the complete module graph.
-- [ ] Validate both symbol suites using combined in-tree and external-vendor `Module.symvers` data.
-- [ ] Package with the existing AnyKernel3 layout and matching native GPUEB/VCP/SSPM images.
-- [ ] Run the no-flash Infinity boot, vendor_boot, vendor_dlkm, DTBO, and identity rehearsal.
-- [ ] Inspect archive contents, hashes, module counts, vermagic, and VNL security flags.
+- [x] Regenerate the actual module inventory and update explicit aliases only after filename review.
+- [x] Derive dependency-closed normal-boot and recovery manifests from the complete module graph, including 14 audited normal-first-stage supplements.
+- [x] Validate both symbol suites using combined in-tree and external-vendor `Module.symvers` data; also require stock-normal reachability so recovery-first union staging cannot hide normal omissions.
+- [x] Package with the existing AnyKernel3 layout and matching native GPUEB/VCP/SSPM images.
+- [x] Run the no-flash Infinity boot, vendor_boot, vendor_dlkm, DTBO, and identity rehearsal.
+- [x] Inspect archive contents, hashes, module counts, vermagic, and VNL security flags.
 - [ ] Flash only after explicit user confirmation, verified backups, and a rollback path; test recovery before normal Android.
 - [ ] Collect read-only device evidence and validate display (including 144 Hz), GPU, touch, camera, charging, speaker/3.5 mm headset audio, IR blaster, NFC, connectivity, IMS, sensors, suspend/resume, and recovery. Compilation alone cannot establish a bug-free or fully working kernel.
 

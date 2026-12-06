@@ -18,6 +18,7 @@ filegroup(
     srcs = glob([
 	"**/Makefile",
 	"asfv3/Makefile.sec",
+	"asfv3/Makefile.hacc",
 	"**/*.c",
 	"asfv3/src/*.c",
 	"asfv3/inc/*.h"
@@ -27,8 +28,13 @@ filegroup(
 define_mgk_ddk_ko(
     name = "sec",
     srcs = [
+        "asfv3/hacc/hacc_export.c",
+        "asfv3/hacc/hacc_hk.c",
+        "asfv3/hacc/hacc_lib.c",
+        "asfv3/hacc/hacc_sk.c",
         "asfv3/sec/sec_ao.c",
         "asfv3/sec/sec_boot_core.c",
+        "asfv3/sec/sec_clk.c",
         "asfv3/sec/sec_lib.c",
         "asfv3/sec/sec_mod.c",
         "asfv3/sec/sec_mod_core.c",

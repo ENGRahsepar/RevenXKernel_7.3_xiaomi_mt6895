@@ -14,7 +14,7 @@ RevenX is an independent kernel project for the Xiaomi Redmi Note 11T Pro / POCO
 
 The branch preserves the 5.10 development ancestry and applies Android's 6.12.119-to-7.3.0 delta with a three-way merge. The unbooted 6.12 port is used only to identify API changes. The working 5.10.274/R54 source is authoritative for drivers, hardware behavior, userspace interfaces, firmware, and validation; no 6.12 display/GPU behavior is presumed correct.
 
-**This is an unvalidated development branch.** Source merging and driver adaptation do not constitute a successful build, boot, or hardware validation. Do not treat the inherited 6.12 validation results as evidence for 7.3.
+**This is a device-unvalidated development branch.** Successful compilation, modpost, dependency checks, packaging, and local image rehearsal do not constitute a device boot or hardware validation. Do not treat inherited 6.12 results as evidence for 7.3.
 
 ## RevenX goals
 
@@ -43,7 +43,7 @@ JOBS=8 ./build.sh all
 JOBS=8 ./build.sh validate
 ```
 
-The builder uses AOSP Clang and isolated `kernel-build-tools` libelf headers/libraries. The existing xaga AnyKernel3 layout is retained, including `Image.zst`, dependency-ordered module archives, the xaga DTB, the stock Infinity DTBO, and the matching native firmware profile. Package names, module counts, and validation results for 7.3 will be recorded only after a successful 7.3 build.
+The builder uses AOSP Clang and isolated `kernel-build-tools` libelf headers/libraries. The existing xaga AnyKernel3 layout is retained, including `Image.zst`, dependency-ordered module archives, the xaga DTB, the stock Infinity DTBO, and the matching native firmware profile. Current 7.3 artifact counts and `validate-009` results are recorded below; they are local validation evidence, not a device-boot claim.
 
 No package is flashed and no release is published automatically.
 
@@ -51,34 +51,24 @@ No package is flashed and no release is published automatically.
 
 Established for 7.3 through 2026-12-06:
 
-- `xaga_defconfig` is regenerated before source build targets; MGLRU, VNL serial-debug options, duplicate in-tree clock/pinctrl providers, and Arm `MALI_DEVFREQ` are disabled
-- Kernel and 148 in-tree modules compiled with `JOBS=8` in `kernel-009.log`
-- `7.3.0-RevenX` `Image.gz` (17,663,901 bytes) and corrected `Module.symvers` generated successfully
-- Pinned NFC `st21nfc.ko` and `st54spi.ko` built successfully with R54 userspace-requested SPI timing preserved through the 7.3 `spi_delay` API
-- R54-compatible `mtk_irtx_pwm.ko` and its singular `mtk-pwm.ko` provider built; the duplicate IR output selection was removed
-- Gen4m and Mali composite modules linked in `vendor-modules-084.log`; camera EEPROM/sensor and hardware-codec corrective sources also compiled
-- `vendor-modules-085.log` reached final modpost. Namespace imports and the last undefined-symbol corrections are still required before a complete vendor build can be claimed
+- `xaga_defconfig` is regenerated before source build targets; MGLRU, VNL serial-debug options, duplicate in-tree clock/pinctrl providers, and Arm `MALI_DEVFREQ` are disabled.
+- `kernel-028.log` compiled `7.3.0-RevenX` and 163 in-tree modules with `JOBS=8`; in-tree modpost completed without unresolved symbols.
+- `vendor-modules-060.log` completed external modpost and staged 371 unique source-selected modules with matched in-tree/external symbol data.
+- The R54 MMC/CQHCI, platform, display-seed, heap, SLBC, RPMB/MASP, EMI/CQDMA, and power-domain restorations passed their focused artifact, export, dependency, and uniqueness checks. The heap and SLBC splits do not use stubs, aliases, duplicate exports, or duplicate platform providers.
+- `dtbs-006.log` generated the 403,910-byte `xaga.dtb` with all 25 R54 unused-power-domain nodes. Its SHA-256 is `ecff4971dd5e0bd825c757f6590ff81541113e239ae8b8b584c8ef1893760d10`; DTS warning classes and counts are unchanged from `dtbs-005.log` and remain visible for review.
+- `validate-009.log` created `RevenX-7.3.0-VNL-AnyKernel3.zip` and passed normal and recovery symbol/order checks with 362 and 356 modules respectively, each with zero errors. Stock-normal coverage passed for all 174 stock entries, including the 14 audited normal-first-stage supplements.
+- The ZIP passes integrity testing and the local Infinity boot/vendor_boot/vendor_dlkm rehearsal. The package contains 215 vendor_boot and 156 vendor_dlkm module files with no physical overlap. DTB, kernel, and native firmware payloads were verified without writing device images or partitions.
+- Candidate ZIP SHA-256: `618b0accfd3294340e5b8debe519130589b4c3498a1a929bc4a1260eb09d6dc6`.
 
-Compilation and composite linking do not prove userspace probing, SPI/PWM operation, Android ConsumerIR/NFC functionality, WLAN interoperability, GPU operation, or camera/codec HAL compatibility. Full vendor modpost, packaging, and device validation are still in progress.
+These are build, dependency, package, and local-image results only. No 7.3 device has been flashed or booted. They do not establish display/GPU operation, normal non-stagger direct-coupled camera behavior, RPMB I/O, CQDMA binding, or any other hardware compatibility. The restored CQDMA module retains R54's `mediatek,mt6765-cqdma` match, which does not bind the xaga `mediatek,cqdma` node; no unproven match-table change is hidden by the package checks.
 
-Inherited from the 6.12 baseline, but **not yet established for 7.3**:
+Still required:
 
-- Kernel and 316-module compilation
-- Device-tree compilation and stock DTBO merge
-- Dependency-closed normal-boot and recovery module manifests
-- AnyKernel3 package creation and archive-integrity verification
-- Normal-boot and recovery symbol/order checks
-- Local boot, vendor_boot, and vendor_dlkm repack rehearsal
+- Controlled device boot and read-only validation of display (including 144 Hz), GPU, touch, fingerprint/FOD, camera, charging, speaker/3.5 mm audio, IR, NFC, sensors, modem/IMS, Wi-Fi, Bluetooth, hardware codecs, and recovery.
+- Runtime heap allocation/IOMMU, SLBC SCMI/SRAM, RPMB/TEE health, power-domain cleanup, suspend/resume, and normal-versus-recovery probe checks. Do not use destructive RPMB writes or fault injection as validation shortcuts.
+- Separate rooted-variant integration and validation only after VNL is stable.
 
-Still required for this branch:
-
-- Complete remaining vendor-driver API adaptation, vendor-module builds, and DTB generation
-- Updated module inventory, aliases, dependency graph, and symbol validation
-- Local Infinity X image rehearsal with 7.3 artifacts
-- Controlled device boot and hardware validation, including display, GPU, charging, touch, camera, audio, modem/IMS, Wi-Fi, Bluetooth, and recovery
-- Separate rooted-variant integration and validation only after VNL is stable
-
-**Do not treat a successful build as proof of AOSP boot compatibility.** Nothing should be flashed without explicit user confirmation and a verified rollback path.
+**Do not treat a successful build or rehearsal as proof of AOSP boot compatibility.** Nothing should be flashed without explicit user confirmation and a verified rollback path.
 
 ## Credits and attribution
 

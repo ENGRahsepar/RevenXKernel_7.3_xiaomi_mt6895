@@ -1272,7 +1272,8 @@ static int mtk_mm_heap_dma_buf_end_cpu_access_partial(struct dma_buf *dmabuf,
 	return 0;
 }
 
-static const struct dma_buf_ops mtk_mm_heap_buf_ops = {
+/* Keep the exported MM identity in system_heap.ko to avoid a reverse dependency. */
+const struct dma_buf_ops mtk_mm_heap_buf_ops = {
 	.attach = system_heap_attach,
 	.detach = system_heap_detach,
 	.map_dma_buf = mtk_mm_heap_map_dma_buf,
@@ -1288,6 +1289,7 @@ static const struct dma_buf_ops mtk_mm_heap_buf_ops = {
 	.release = mtk_mm_heap_dma_buf_release,
 	.get_flags = system_heap_dma_buf_get_flags,
 };
+EXPORT_SYMBOL_GPL(mtk_mm_heap_buf_ops);
 
 static const struct dma_buf_ops system_heap_buf_ops = {
 	.attach = system_heap_attach,
@@ -1353,12 +1355,12 @@ static bool mtk_heap_ready(const struct mtk_heap_priv_info *priv)
 	return priv && smp_load_acquire(&priv->ready);
 }
 
-static struct dma_buf *system_heap_do_allocate(struct dma_heap *heap,
-					       unsigned long len,
-					       u32 fd_flags,
-					       u64 heap_flags,
-					       bool uncached,
-					       const struct dma_buf_ops *ops)
+struct dma_buf *system_heap_do_allocate(struct dma_heap *heap,
+					unsigned long len,
+					u32 fd_flags,
+					u64 heap_flags,
+					bool uncached,
+					const struct dma_buf_ops *ops)
 {
 	struct system_heap_buffer *buffer;
 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
@@ -1552,6 +1554,7 @@ free_buffer:
 	DMABUF_TRACE_END();
 	return ERR_PTR(ret);
 }
+EXPORT_SYMBOL_GPL(system_heap_do_allocate);
 
 static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
 					    unsigned long len,
@@ -1565,18 +1568,6 @@ static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
 				       &system_heap_buf_ops);
 }
 
-static struct dma_buf *mtk_mm_heap_allocate(struct dma_heap *heap,
-					    unsigned long len,
-					    u32 fd_flags,
-					    u64 heap_flags)
-{
-	struct mtk_heap_priv_info *heap_priv = dma_heap_get_drvdata(heap);
-
-	return system_heap_do_allocate(heap, len, fd_flags, heap_flags,
-				       heap_priv ? heap_priv->uncached : false,
-				       &mtk_mm_heap_buf_ops);
-}
-
 static struct dma_buf *mtk_slc_heap_allocate(struct dma_heap *heap,
 					    unsigned long len,
 					    u32 fd_flags,
@@ -1588,10 +1579,6 @@ static struct dma_buf *mtk_slc_heap_allocate(struct dma_heap *heap,
 
 static const struct dma_heap_ops system_heap_ops = {
 	.allocate = system_heap_allocate,
-};
-
-static const struct dma_heap_ops mtk_mm_heap_ops = {
-	.allocate = mtk_mm_heap_allocate,
 };
 
 static const struct dma_heap_ops mtk_slc_heap_ops = {
@@ -1695,8 +1682,8 @@ static int set_heap_dev_dma(struct device *heap_dev)
 	return 0;
 }
 
-static int mtk_heap_create(const char *name, const struct dma_heap_ops *ops,
-			   bool uncached, bool pool, bool ready)
+int mtk_heap_create(const char *name, const struct dma_heap_ops *ops,
+		    bool uncached, bool pool, bool ready)
 {
 	struct dma_heap_export_info exp_info = {};
 	struct mtk_heap_priv_info *heap_priv;
@@ -1781,6 +1768,7 @@ published_error:
 	pr_err("%s: heap %s partially registered, error %d\n", __func__, name, ret);
 	return ret;
 }
+EXPORT_SYMBOL_GPL(mtk_heap_create);
 
 int mtk_dma_heap_config_parse(struct device *dev, struct mtk_dma_heap_config *heap_config)
 {
@@ -1827,14 +1815,21 @@ int mtk_dma_heap_config_parse(struct device *dev, struct mtk_dma_heap_config *he
 }
 EXPORT_SYMBOL_GPL(mtk_dma_heap_config_parse);
 
+static const struct dma_heap_ops *mtk_mm_config_heap_ops;
+
 static int mtk_mm_coherent_heap_create(struct mtk_dma_heap_config *heap_config)
 {
+	const struct dma_heap_ops *mm_heap_ops;
 	struct mtk_heap_priv_info *coh_heap_priv;
 	struct mtk_heap_priv_info *heap_priv;
 	struct dma_heap *coh_heap = NULL;
 	struct dma_heap *heap;
 	int ret = -EPROBE_DEFER;
 
+	/* post_mm_init publishes permanent ops before driver registration. */
+	mm_heap_ops = smp_load_acquire(&mtk_mm_config_heap_ops);
+	if (!mm_heap_ops)
+		return ret;
 	heap = dma_heap_find("mtk_mm");
 	if (!heap)
 		return ret;
@@ -1842,7 +1837,7 @@ static int mtk_mm_coherent_heap_create(struct mtk_dma_heap_config *heap_config)
 	if (!mtk_heap_ready(heap_priv) ||
 	    !heap_priv->page_pools)
 		goto out;
-	ret = mtk_heap_create(heap_config->heap_name, &mtk_mm_heap_ops,
+	ret = mtk_heap_create(heap_config->heap_name, mm_heap_ops,
 			      false, false, false);
 	if (ret)
 		goto out;
@@ -1961,6 +1956,36 @@ static struct notifier_block mtk_nor_dmabuf_release_notifier_nb = {
 };
 #endif
 
+/*
+ * Complete the former aggregate initialization after mtk_mm_heap.ko has added
+ * its heaps. The ops argument avoids a system_heap -> mtk_mm_heap dependency.
+ */
+int mtk_system_heap_post_mm_init(const struct dma_heap_ops *mm_heap_ops)
+{
+	int ret;
+
+	if (!mm_heap_ops || !mm_heap_ops->allocate)
+		return -EINVAL;
+	/* Heaps are permanent, so their config ops can be published only once. */
+	if (smp_load_acquire(&mtk_mm_config_heap_ops))
+		return -EEXIST;
+
+	/* Publish the permanent ops before registering coherent-heap probes. */
+	smp_store_release(&mtk_mm_config_heap_ops, mm_heap_ops);
+	ret = platform_driver_register(&mtk_dma_heap_config_driver);
+	if (ret < 0) {
+		pr_info("%s fail to register mtk_slc heap: %d\n", __func__, ret);
+		/* Published heap callbacks and background workers remain live. */
+	}
+
+	mtk_cache_pool_init();
+#if IS_ENABLED(CONFIG_HYPER_VM_UOS)
+	mtk_dmabuf_release_register_notifier(&mtk_nor_dmabuf_release_notifier_nb);
+#endif
+	return 0;
+}
+EXPORT_SYMBOL_GPL(mtk_system_heap_post_mm_init);
+
 static int mtk_system_heap_create(void)
 {
 	int ret;
@@ -1982,20 +2007,8 @@ static int mtk_system_heap_create(void)
 	ret = mtk_heap_create("system", &system_heap_ops, true, true, true);
 	if (ret)
 		pr_err("system heaps incomplete: %d\n", ret);
-	ret = mtk_heap_create("mtk_mm", &mtk_mm_heap_ops, true, true, true);
-	if (ret)
-		pr_err("multimedia heaps incomplete: %d\n", ret);
 
-	ret = platform_driver_register(&mtk_dma_heap_config_driver);
-	if (ret < 0) {
-		pr_info("%s fail to register mtk_slc heap: %d\n", __func__, ret);
-		/* Published heap callbacks and background workers remain live. */
-	}
-
-	mtk_cache_pool_init();
-#if IS_ENABLED(CONFIG_HYPER_VM_UOS)
-	mtk_dmabuf_release_register_notifier(&mtk_nor_dmabuf_release_notifier_nb);
-#endif
+	/* mtk_mm_heap.ko performs MM registration and the ordered post-init. */
 	return 0;
 }
 

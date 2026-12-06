@@ -10,4 +10,4 @@ CFLAGS_leds-mtk-pwm.o += -I$(XAGA_ROOT)/drivers/leds -iquote$(XAGA_ROOT)/drivers
 CFLAGS_regulator-vibrator.o += -I$(XAGA_ROOT)/drivers/leds -iquote$(XAGA_ROOT)/drivers/leds -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi
 
 # Device module selection.
-obj-m := leds-mtk.o
+obj-m := leds-mtk.o leds-mtk-pwm.o regulator-vibrator.o

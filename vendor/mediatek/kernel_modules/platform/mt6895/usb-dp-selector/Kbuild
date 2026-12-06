@@ -1,4 +1,8 @@
+LINUXINCLUDE := -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+
 obj-m += usb_dp_selector.o
+obj-m += ps5170.o
+CFLAGS_ps5170.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/typec/mux -iquote$(XAGA_ROOT)/drivers/misc/mediatek/typec/mux -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/mtu3 -I$(XAGA_ROOT)/drivers/usb/mtu3 -I$(srctree)/drivers/usb/typec -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/typec/tcpc/inc -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi
 
 # Device module selection.
-obj-m := usb_dp_selector.o
+obj-m := usb_dp_selector.o ps5170.o

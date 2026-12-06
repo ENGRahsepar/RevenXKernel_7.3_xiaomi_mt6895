@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0
+ccflags-y += -I$(srctree)/drivers/gpu/drm/mediatek/mediatek_v2
+obj-m := ledtrig-backlight-drm.o

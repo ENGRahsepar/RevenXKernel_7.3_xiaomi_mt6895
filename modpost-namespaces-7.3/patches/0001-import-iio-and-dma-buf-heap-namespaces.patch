@@ -1,0 +1,132 @@
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/mtk-battery-manager.c b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/mtk-battery-manager.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/mtk-battery-manager.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/mtk-battery-manager.c
+@@ -2126,3 +2126,4 @@
+ MODULE_AUTHOR("Wy Chuang<Wy.Chuang@mediatek.com>");
+ MODULE_DESCRIPTION("MTK Battery Manager");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/mtk_charger.c b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/mtk_charger.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/mtk_charger.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/mtk_charger.c
+@@ -9827,3 +9827,4 @@
+ MODULE_AUTHOR("wy.chuang <wy.chuang@mediatek.com>");
+ MODULE_DESCRIPTION("MTK Charger Driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/mt6375-charger.c b/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/mt6375-charger.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/mt6375-charger.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/mt6375-charger.c
+@@ -3396,3 +3396,4 @@
+ MODULE_AUTHOR("ShuFan Lee <shufan_lee@richtek.com>");
+ MODULE_DESCRIPTION("MT6375 Charger Driver");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/ccci_auxadc.c b/vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/ccci_auxadc.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/ccci_auxadc.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/ccci_auxadc.c
+@@ -150,3 +150,4 @@
+ MODULE_AUTHOR("ccci");
+ MODULE_DESCRIPTION("ccci auxadc driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c
+@@ -1356,4 +1356,5 @@
+ module_init(mtk_sec_heap_init);
+ module_exit(mtk_sec_heap_exit);
+ MODULE_IMPORT_NS("DMA_BUF");
++MODULE_IMPORT_NS("DMA_BUF_HEAP");
+ MODULE_LICENSE("GPL v2");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c
+@@ -2165,3 +2165,4 @@
+ /* Global DMA heaps and their shared pools have kernel lifetime. */
+ MODULE_LICENSE("GPL");
+ MODULE_IMPORT_NS("DMA_BUF");
++MODULE_IMPORT_NS("DMA_BUF_HEAP");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c b/vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c
+@@ -4254,3 +4254,4 @@
+ MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
+ MODULE_DESCRIPTION("MediaTek MT6375 Fuel Gauge Driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c
+@@ -734,3 +734,4 @@
+ MODULE_AUTHOR("Wen Su <Wen.Su@mediatek.com>");
+ MODULE_DESCRIPTION("MTK dynamic loading throttling driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c b/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c
+@@ -1347,3 +1347,4 @@
+ MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
+ MODULE_DESCRIPTION("MT6375/MT6379/MT6720 AUXADC Driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c b/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c
+@@ -7325,3 +7325,4 @@
+ MODULE_AUTHOR("Eason Yen <eason.yen@mediatek.com>");
+ MODULE_AUTHOR("Shane Chien <shane.chien@mediatek.com>");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c b/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
+@@ -3480,3 +3480,4 @@
+ MODULE_DESCRIPTION("MT6368 ALSA SoC accdet driver");
+ MODULE_AUTHOR("Argus Lin <argus.lin@mediatek.com>");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/pmic_temp.c b/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/pmic_temp.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/pmic_temp.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/pmic_temp.c
+@@ -1042,3 +1042,4 @@
+ MODULE_AUTHOR("Henry Huang <henry.huang@mediatek.com>");
+ MODULE_DESCRIPTION("Mediatek pmic temp sensor driver");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/board_temp.c b/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/board_temp.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/board_temp.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/board_temp.c
+@@ -453,3 +453,4 @@
+ MODULE_AUTHOR("Shun-Yao Yang <brian-sy.yang@mediatek.com>");
+ MODULE_DESCRIPTION("Mediatek on board NTC driver via TIA HW");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/adapter-class/tcpc_mt6375.c b/vendor/mediatek/kernel_modules/platform/mt6895/adapter-class/tcpc_mt6375.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/adapter-class/tcpc_mt6375.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/adapter-class/tcpc_mt6375.c
+@@ -2721,3 +2721,4 @@
+ MODULE_DESCRIPTION("MT6375 USB Type-C Port Controller Interface Driver");
+ MODULE_VERSION("1.0.3");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/pmic_lvsys_notify.c b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/pmic_lvsys_notify.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/pmic_lvsys_notify.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/pmic_lvsys_notify.c
+@@ -1047,3 +1047,4 @@
+ MODULE_AUTHOR("Jeter Chen <Jeter.Chen@mediatek.com>");
+ MODULE_DESCRIPTION("MTK pmic lvsys notify driver");
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c b/vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c
+@@ -1089,6 +1089,7 @@
+ module_exit(connfem_mod_exit);
+ 
+ MODULE_LICENSE("GPL");
++MODULE_IMPORT_NS("IIO_CONSUMER");
+ MODULE_DESCRIPTION("Connsys FEM (Front-End-Module) Driver");
+ MODULE_AUTHOR("Dennis Lin <dennis.lin@mediatek.com>");
+ MODULE_AUTHOR("Brad Chou <brad.chou@mediatek.com>");

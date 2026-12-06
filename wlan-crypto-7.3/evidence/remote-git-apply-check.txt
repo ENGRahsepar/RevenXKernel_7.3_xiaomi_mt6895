@@ -1,0 +1,1 @@
+PASS: remote git apply --check --whitespace=error (read-only; 24 paths)

@@ -1,0 +1,745 @@
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-mt6368.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/mt6895-mt6368/mt6895-mt6368.c
+index 9e5effc..9f7941e 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-mt6368.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/mt6895-mt6368/mt6895-mt6368.c
+@@ -7,19 +7,20 @@
+  */
+ 
+ #include <linux/module.h>
++#include <linux/i2c.h>
+ #include <linux/pm_runtime.h>
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+ 
+-#include "../common/mtk-afe-platform-driver.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-platform-driver.h"
+ #include "mt6895-afe-common.h"
+ #include "mt6895-afe-clk.h"
+ #include "mt6895-afe-gpio.h"
+-#include "../../codecs/mt6368.h"
++#include <mt6368.h>
+ #if IS_ENABLED(CONFIG_SND_SOC_MT6368_ACCDET)
+-#include "../../codecs/mt6368-accdet.h"
++#include <mt6368-accdet.h>
+ #endif
+-#include "../common/mtk-sp-spk-amp.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-sp-spk-amp.h"
+ /*
+  * if need additional control for the ext spk amp that is connected
+  * after Lineout Buffer / HP Buffer on the codec, put the control in
+@@ -31,13 +32,7 @@ static const char *const mt6895_spk_type_str[] = {MTK_SPK_NOT_SMARTPA_STR,
+ 						  MTK_SPK_RICHTEK_RT5509_STR,
+ 						  MTK_SPK_MEDIATEK_MT6660_STR,
+ 						  MTK_SPK_RICHTEK_RT5512_STR,
+-#if IS_ENABLED(CONFIG_SND_SMARTPA_AW882XX) || IS_ENABLED(CONFIG_SND_SMARTPA_AW882XX_V11)
+-						  MTK_SPK_GOODIX_TFA98XX_STR,
+-						  MTK_SPK_AW_AW882XX_STR};
+-#else
+ 						  MTK_SPK_GOODIX_TFA98XX_STR};
+-#endif
+-
+ static const char *const
+ 	mt6895_spk_i2s_type_str[] = {MTK_SPK_I2S_0_STR,
+ 				     MTK_SPK_I2S_1_STR,
+@@ -92,7 +87,7 @@ static int mt6895_mt6368_spk_amp_event(struct snd_soc_dapm_widget *w,
+ 					int event)
+ {
+ 	struct snd_soc_dapm_context *dapm = w->dapm;
+-	struct snd_soc_card *card = dapm->card;
++	struct snd_soc_card *card = snd_soc_dapm_to_card(dapm);
+ 
+ 	dev_info(card->dev, "%s(), event %d\n", __func__, event);
+ 
+@@ -141,7 +136,7 @@ static int mt6895_mt6368_i2s_hw_params(struct snd_pcm_substream *substream,
+ 	unsigned int rate = params_rate(params);
+ 	unsigned int mclk_fs_ratio = 128;
+ 	unsigned int mclk_fs = rate * mclk_fs_ratio;
+-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 
+ 	return snd_soc_dai_set_sysclk(cpu_dai,
+ 				      0, mclk_fs, SND_SOC_CLOCK_OUT);
+@@ -332,7 +327,7 @@ static int mt6895_mt6368_init(struct snd_soc_pcm_runtime *rtd)
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	struct snd_soc_component *codec_component =
+ 		snd_soc_rtdcom_lookup(rtd, CODEC_MT6368_NAME);
+-	struct snd_soc_dapm_context *dapm = &rtd->card->dapm;
++	struct snd_soc_dapm_context *dapm = snd_soc_card_to_dapm(rtd->card);
+ 	struct mt6368_codec_ops ops;
+ 
+ 	/* set dc component callback function for codec */
+@@ -714,10 +709,6 @@ SND_SOC_DAILINK_DEFS(dspfast,
+ 	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_fast_dai")),
+ 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+ 	DAILINK_COMP_ARRAY(COMP_PLATFORM("snd_audio_dsp")));
+-SND_SOC_DAILINK_DEFS(dspspatializer,
+-	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_spatializer_dai")),
+-	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+-	DAILINK_COMP_ARRAY(COMP_PLATFORM("snd_audio_dsp")));
+ SND_SOC_DAILINK_DEFS(dspplayback,
+ 	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_Playback_dai")),
+ 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+@@ -764,7 +755,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback1),
+ 	},
+ 	{
+@@ -773,7 +764,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback12),
+ 	},
+ 	{
+@@ -782,7 +773,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback2),
+ 	},
+ 	{
+@@ -791,7 +782,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback3),
+ 	},
+ 	{
+@@ -800,7 +791,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback4),
+ 	},
+ 	{
+@@ -809,7 +800,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback5),
+ 	},
+ 	{
+@@ -818,7 +809,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback6),
+ 	},
+ 	{
+@@ -827,7 +818,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback7),
+ 	},
+ 	{
+@@ -836,7 +827,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback8),
+ 	},
+ 	{
+@@ -845,7 +836,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback9),
+ 	},
+ 	{
+@@ -854,7 +845,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture1),
+ 	},
+ 	{
+@@ -863,7 +854,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture2),
+ 	},
+ 	{
+@@ -872,7 +863,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture3),
+ 	},
+ 	{
+@@ -881,7 +872,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture4),
+ 	},
+ 	{
+@@ -890,7 +881,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture5),
+ 	},
+ 	{
+@@ -899,7 +890,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture6),
+ 	},
+ 	{
+@@ -908,7 +899,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture7),
+ 	},
+ 	{
+@@ -917,7 +908,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture8),
+ 	},
+ 	{
+@@ -926,7 +917,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture_mono_1),
+ 	},
+ 	{
+@@ -935,7 +926,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture_mono_2),
+ 	},
+ 	{
+@@ -944,7 +935,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture_mono_3),
+ 	},
+ 	{
+@@ -953,7 +944,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback_hdmi),
+ 	},
+ 	{
+@@ -962,8 +953,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_lpbk),
+ 	},
+@@ -973,8 +964,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_fm),
+ 	},
+@@ -984,8 +975,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_speech),
+ 	},
+@@ -995,8 +986,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_sph_echo_ref),
+ 	},
+@@ -1006,8 +997,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_spk_init),
+ 	},
+@@ -1017,7 +1008,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_adda_dl_i2s_out),
+ 	},
+@@ -1027,8 +1018,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src1),
+ 	},
+@@ -1038,8 +1029,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src_bargein),
+ 	},
+@@ -1047,8 +1038,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "Primary Codec",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.init = mt6895_mt6368_init,
+ 		SND_SOC_DAILINK_REG(adda),
+@@ -1056,32 +1047,32 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "Primary Codec CH34",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(adda_ch34),
+ 	},
+ 	{
+ 		.name = "AP_DMIC",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(ap_dmic),
+ 	},
+ 	{
+ 		.name = "AP_DMIC_CH34",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(ap_dmic_ch34),
+ 	},
+ 	{
+ 		.name = "I2S0",
+-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
++		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.ignore_pmdown_time = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+@@ -1089,33 +1080,33 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	},
+ 	{
+ 		.name = "I2S1",
+-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
++		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+ 		SND_SOC_DAILINK_REG(i2s1),
+ 	},
+ 	{
+ 		.name = "I2S2",
+-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
++		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+ 		SND_SOC_DAILINK_REG(i2s2),
+ 	},
+ 	{
+ 		.name = "I2S3",
+-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
++		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		.ignore_pmdown_time = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+@@ -1123,11 +1114,11 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	},
+ 	{
+ 		.name = "I2S5",
+-		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS
++		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBC_CFC
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+ 		SND_SOC_DAILINK_REG(i2s5),
+@@ -1135,62 +1126,62 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "HW Gain 1",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_gain1),
+ 	},
+ 	{
+ 		.name = "HW Gain 2",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_gain2),
+ 	},
+ 	{
+ 		.name = "HW_SRC_1",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_src1),
+ 	},
+ 	{
+ 		.name = "HW_SRC_2",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_src2),
+ 	},
+ 	{
+ 		.name = "CONNSYS_I2S",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(connsys_i2s),
+ 	},
+ 	{
+ 		.name = "PCM 1",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(pcm1),
+ 	},
+ 	{
+ 		.name = "PCM 2",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(pcm2),
+ 	},
+ 	{
+ 		.name = "TDM_DPTX",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(tdm_dptx),
+ 	},
+@@ -1199,35 +1190,35 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "Hostless_UL1",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul1),
+ 	},
+ 	{
+ 		.name = "Hostless_UL2",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul2),
+ 	},
+ 	{
+ 		.name = "Hostless_UL3",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul3),
+ 	},
+ 	{
+ 		.name = "Hostless_UL6",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul6),
+ 	},
+ 	{
+ 		.name = "Hostless_DSP_DL",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_dsp_dl),
+ 	},
+@@ -1237,7 +1228,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_hw_gain_aaudio),
+ 	},
+@@ -1247,8 +1238,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src_aaudio),
+ 	},
+@@ -1306,11 +1297,6 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.stream_name = "DSP_Playback_Fast",
+ 		SND_SOC_DAILINK_REG(dspfast),
+ 	},
+-	{
+-		.name = "DSP_Playback_Spatializer",
+-		.stream_name = "DSP_Playback_Spatializer",
+-		SND_SOC_DAILINK_REG(dspspatializer),
+-	},
+ 	{
+ 		.name = "DSP_Playback_Playback",
+ 		.stream_name = "DSP_Playback_Playback",
+@@ -1373,15 +1359,70 @@ static struct snd_soc_card mt6895_mt6368_soc_card = {
+ 	.num_dapm_routes = ARRAY_SIZE(mt6895_mt6368_routes),
+ };
+ 
++/* ASoC now shares snd_soc_dummy_dlc for COMP_DUMMY().  The native
++ * speaker selector writes codec descriptors, so give each probe private
++ * link/component storage before invoking it.  Never edit the shared dummy.
++ */
++static int mt6895_copy_links(struct device *dev, struct snd_soc_card *card)
++{
++	struct snd_soc_dai_link *link;
++	int i;
++
++	card->dai_link = devm_kmemdup(dev, card->dai_link,
++			card->num_links * sizeof(*card->dai_link), GFP_KERNEL);
++	if (!card->dai_link)
++		return -ENOMEM;
++
++	for_each_card_prelinks(card, i, link) {
++		if (link->codecs) {
++			const struct snd_soc_dai_link_component *source = link->codecs;
++
++			if (!link->num_codecs) {
++				source = &snd_soc_dummy_dlc;
++				link->num_codecs = 1;
++			}
++			link->codecs = devm_kmemdup(dev, source,
++				link->num_codecs * sizeof(*source), GFP_KERNEL);
++			if (!link->codecs)
++				return -ENOMEM;
++		}
++		if (link->num_platforms) {
++			link->platforms = devm_kmemdup(dev, link->platforms,
++				link->num_platforms * sizeof(*link->platforms), GFP_KERNEL);
++			if (!link->platforms)
++				return -ENOMEM;
++		}
++	}
++	return 0;
++}
++
++static void mt6895_put_node(void *node)
++{
++	of_node_put(node);
++}
++
++static void mt6895_put_codecs(void *link)
++{
++	snd_soc_of_put_dai_link_codecs(link);
++}
++
+ static int mt6895_mt6368_dev_probe(struct platform_device *pdev)
+ {
+-	struct snd_soc_card *card = &mt6895_mt6368_soc_card;
++	struct snd_soc_card *card;
+ 	struct device_node *platform_node, *spk_node;
+ 	int ret, i;
+ 	struct snd_soc_dai_link *dai_link;
+ 
+ 	dev_info(&pdev->dev, "%s()\n", __func__);
+ 
++	card = devm_kmemdup(&pdev->dev, &mt6895_mt6368_soc_card,
++			 sizeof(*card), GFP_KERNEL);
++	if (!card)
++		return -ENOMEM;
++	ret = mt6895_copy_links(&pdev->dev, card);
++	if (ret)
++		return ret;
++
+ 	/* update speaker type */
+ 	ret = mtk_spk_update_info(card, pdev);
+ 	if (ret) {
+@@ -1398,6 +1439,10 @@ static int mt6895_mt6368_dev_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
++	ret = devm_add_action_or_reset(&pdev->dev, mt6895_put_node, platform_node);
++	if (ret)
++		return ret;
++
+ 	/* get speaker codec node */
+ 	spk_node = of_get_child_by_name(pdev->dev.of_node,
+ 					"mediatek,speaker-codec");
+@@ -1405,10 +1450,13 @@ static int mt6895_mt6368_dev_probe(struct platform_device *pdev)
+ 		dev_err(&pdev->dev,
+ 			"spk_node of_get_child_by_name fail\n");
+ 		//return -EINVAL;
+-	} else {
+-            dev_err(&pdev->dev,
+-                "FEYNMAN spk_node of_get_child_by_name OK\n");
+-    }
++	}
++
++	if (spk_node) {
++		ret = devm_add_action_or_reset(&pdev->dev, mt6895_put_node, spk_node);
++		if (ret)
++			return ret;
++	}
+ 
+ 	for_each_card_prelinks(card, i, dai_link) {
+ 		if (!dai_link->platforms->name)
+@@ -1420,16 +1468,22 @@ static int mt6895_mt6368_dev_probe(struct platform_device *pdev)
+ 			if (ret < 0) {
+ 				dev_err(&pdev->dev,
+ 					"Speaker Codec get_dai_link fail: %d\n", ret);
+-				return -EINVAL;
++				return ret;
+ 			}
++			ret = devm_add_action_or_reset(&pdev->dev, mt6895_put_codecs, dai_link);
++			if (ret)
++				return ret;
+ 		} else if (!strcmp(dai_link->name, "Speaker Codec Ref")) {
+ 			ret = snd_soc_of_get_dai_link_codecs(
+ 						&pdev->dev, spk_node, dai_link);
+ 			if (ret < 0) {
+ 				dev_err(&pdev->dev,
+ 					"Speaker Codec Ref get_dai_link fail: %d\n", ret);
+-				return -EINVAL;
++				return ret;
+ 			}
++			ret = devm_add_action_or_reset(&pdev->dev, mt6895_put_codecs, dai_link);
++			if (ret)
++				return ret;
+ 		}
+ 	}
+ 

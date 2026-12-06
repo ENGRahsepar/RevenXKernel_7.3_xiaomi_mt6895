@@ -1,0 +1,6 @@
+PASS: Kbuild selects exactly seven present provider objects; all seven local clang syntax logs have no errors.
+PASS: removed ops members are absent; flags/nesting and old_domain/old PASID paths use current 7.3 signatures.
+PASS: selected external provider contains exactly one direct bypass-S1 wrapper, byte-identical to the core reference.
+PASS: allocator uses current walk/put_pages/init-fns/page-allocation APIs with a private complete LPAE type header.
+PASS: associated source include and MSI declaration blockers are addressed.
+PASS: source-level audit found no duplicate external function definitions across 85 selected definitions (not a substitute for linking).

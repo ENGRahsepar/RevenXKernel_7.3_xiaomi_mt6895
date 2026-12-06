@@ -1,0 +1,20 @@
+UFS 7.3 static validation (no compile/build)
+==========================================
+1. Pristine input SHA-256:
+ff9518f2911613a2415bd1d3e2bfb4af867f16253059783358033caf679a933b  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-mediatek.c.orig
+31062d89913f5bfcc03c155b077725b398fd659e2241e3922d907e70f07b030d  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-mediatek.h.orig
+bd7fa6b9c42112f17b4696eb96f1f00f6bda7de978f619232fbc62d2cc3cd324  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-mediatek-dbg.c.orig
+PASS: patch dry-run applies cleanly to the three pristine inputs.
+PASS: patch reconstruction is byte-identical to all resolved copies.
+PASS: no whitespace errors in any of the three diffs.
+PASS: none of the removed fields/quirks remain in the resolved C files.
+PASS: trace types, command-based hooks, PMC policy, negotiation, RTT callback, and R54 5 ms delay are present.
+2. Resolved output and patch SHA-256:
+39ef23a8c51ab4b8464c052cdb1ccc93e58f6117b8a29ec12fb8fa3b924557b0  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-mediatek.c
+7ad53ed976bf4b1b9c25f336e6efec228a0007ab508ac73cafa0519dc4fd230d  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-mediatek.h
+d786054a496c469d1c442c4d39df2616add225fbe70f680b14061e0362c22abc  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-mediatek-dbg.c
+276ad4c475f196284ab552bfc5155378eba61a12072ca04d043df335221db04a  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/ufs-7.3-fixes.patch
+3. Diagnostic log SHA-256:
+8e4f7826d21afb7efc22f43e42ff5af5116500a3761c87cc105d593d29e5dccf  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/evidence/vendor-modules-059.log
+4763e34d2898b4da224d18f359d8cabe2ef2d0f3d4b0332a9f6b654d16940888  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-fixes/evidence/vendor-modules-060.log
+RESULT: all requested static checks passed; no build was attempted.

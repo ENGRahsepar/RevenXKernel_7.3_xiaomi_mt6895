@@ -1,0 +1,421 @@
+commit c2cae7e902b50153787bf9ee03cfe4c3729404cb
+Author:     Hecheng Yu <kde-yyds@qq.com>
+AuthorDate: Wed Nov 25 21:48:48 2026 +0800
+Commit:     Hecheng Yu <kde-yyds@qq.com>
+CommitDate: Wed Nov 25 21:48:48 2026 +0800
+
+    wifi: mtk: gen4m: take the pre-assigned cfg80211 cookie by value
+    
+    7.3 converted the remain_on_channel/mgmt_tx cookie output parameter into
+    an input: cfg80211 now allocates the cookie (cfg80211_assign_cookie())
+    and passes it by value, so drivers must not overwrite it - the frame TX
+    status event has to carry the same cookie userspace got back.
+    
+    Adapt the gen4m glue (and its internal ROC/mgmt_tx helpers) accordingly,
+    and pick up the new rx_addr argument of remain_on_channel.
+
+diff --git a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_cfg80211.c b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_cfg80211.c
+index 0b14550509c9..c2fdd16f11e0 100644
+--- a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_cfg80211.c
++++ b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_cfg80211.c
+@@ -2493,7 +2493,7 @@ void mtk_cfg80211_mgmt_frame_register(IN struct wiphy *wiphy,
+ int mtk_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		   struct wireless_dev *wdev,
+ 		   struct ieee80211_channel *chan, unsigned int duration,
+-		   u64 *cookie)
++		   u64 cookie)
+ {
+ 	struct GLUE_INFO *prGlueInfo = NULL;
+ 	int32_t i4Rslt = -EINVAL;
+@@ -2504,8 +2504,7 @@ int mtk_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 	do {
+ 		if ((wiphy == NULL)
+ 		    || (wdev == NULL)
+-		    || (chan == NULL)
+-		    || (cookie == NULL)) {
++		    || (chan == NULL)) {
+ 			break;
+ 		}
+ 
+@@ -2516,7 +2515,6 @@ int mtk_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		if (!IS_BSS_INDEX_VALID(ucBssIndex))
+ 			return -EINVAL;
+ 
+-		*cookie = prGlueInfo->u8Cookie++;
+ 
+ 		prMsgChnlReq = cnmMemAlloc(prGlueInfo->prAdapter,
+ 			   RAM_TYPE_MSG, sizeof(struct MSG_REMAIN_ON_CHANNEL));
+@@ -2529,7 +2527,7 @@ int mtk_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 
+ 		prMsgChnlReq->rMsgHdr.eMsgId =
+ 			MID_MNY_AIS_REMAIN_ON_CHANNEL;
+-		prMsgChnlReq->u8Cookie = *cookie;
++		prMsgChnlReq->u8Cookie = cookie;
+ 		prMsgChnlReq->u4DurationMs = duration;
+ 		prMsgChnlReq->eReqType = CH_REQ_TYPE_ROC;
+ 		prMsgChnlReq->ucChannelNum = nicFreq2ChannelNum(
+@@ -2627,7 +2625,7 @@ int mtk_cfg80211_cancel_remain_on_channel(
+ int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev, struct ieee80211_channel *chan,
+ 		bool offchan, unsigned int wait, const u8 *buf, size_t len,
+-		bool no_cck, bool dont_wait_for_ack, u64 *cookie)
++		bool no_cck, bool dont_wait_for_ack, u64 cookie)
+ {
+ 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *) NULL;
+ 	int32_t i4Rslt = -EINVAL;
+@@ -2638,13 +2636,12 @@ int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 	uint64_t *pu8GlCookie = (uint64_t *) NULL;
+ 
+ 	do {
+-		if ((wiphy == NULL) || (wdev == NULL) || (cookie == NULL))
++		if ((wiphy == NULL) || (wdev == NULL))
+ 			break;
+ 
+ 		WIPHY_PRIV(wiphy, prGlueInfo);
+ 		ASSERT(prGlueInfo);
+ 
+-		*cookie = prGlueInfo->u8Cookie++;
+ 
+ 		prMsgTxReq = cnmMemAlloc(prGlueInfo->prAdapter,
+ 				RAM_TYPE_MSG,
+@@ -2692,7 +2689,7 @@ int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 			break;
+ 		}
+ 
+-		prMsgTxReq->u8Cookie = *cookie;
++		prMsgTxReq->u8Cookie = cookie;
+ 		prMsgTxReq->rMsgHdr.eMsgId = MID_MNY_AIS_MGMT_TX;
+ 		prMsgTxReq->ucBssIdx = wlanGetBssIdx(wdev->netdev);
+ 
+@@ -2708,7 +2705,7 @@ int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 
+ 		kalMemCopy(pucFrameBuf, buf, len);
+ 
+-		*pu8GlCookie = *cookie;
++		*pu8GlCookie = cookie;
+ 
+ 		prMgmtFrame->u2FrameLength = len;
+ 		prMgmtFrame->ucBssIndex = wlanGetBssIdx(wdev->netdev);
+@@ -2761,7 +2758,7 @@ int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 			struct wireless_dev *wdev,
+ 			struct cfg80211_mgmt_tx_params *params,
+-			u64 *cookie)
++			u64 cookie)
+ {
+ 	if (params == NULL)
+ 		return -EINVAL;
+@@ -2774,7 +2771,7 @@ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev, struct ieee80211_channel *channel,
+ 		bool offchan, unsigned int wait, const u8 *buf, size_t len,
+-		bool no_cck, bool dont_wait_for_ack, u64 *cookie)
++		bool no_cck, bool dont_wait_for_ack, u64 cookie)
+ {
+ 	return _mtk_cfg80211_mgmt_tx(wiphy, wdev, channel, offchan, wait, buf,
+ 			len, no_cck, dont_wait_for_ack, cookie);
+@@ -7575,7 +7572,7 @@ int mtk_cfg_assoc(struct wiphy *wiphy,
+ int mtk_cfg_remain_on_channel(struct wiphy *wiphy,
+ 			      struct wireless_dev *wdev,
+ 			      struct ieee80211_channel *chan,
+-			      unsigned int duration, u64 *cookie,
++			      unsigned int duration, u64 cookie,
+ 			      const u8 *rx_addr)
+ {
+ 	struct GLUE_INFO *prGlueInfo = NULL;
+@@ -7621,12 +7618,12 @@ int mtk_cfg_cancel_remain_on_channel(struct wiphy *wiphy,
+ #if KERNEL_VERSION(3, 14, 0) <= CFG80211_VERSION_CODE
+ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    struct wireless_dev *wdev,
+-		    struct cfg80211_mgmt_tx_params *params, u64 *cookie)
++		    struct cfg80211_mgmt_tx_params *params, u64 cookie)
+ #else
+ int mtk_cfg_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 		struct ieee80211_channel *channel, bool offchan,
+ 		unsigned int wait, const u8 *buf, size_t len, bool no_cck,
+-		bool dont_wait_for_ack, u64 *cookie)
++		bool dont_wait_for_ack, u64 cookie)
+ #endif
+ {
+ 	struct GLUE_INFO *prGlueInfo = NULL;
+diff --git a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_p2p_cfg80211.c b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_p2p_cfg80211.c
+index 97fd7350e332..d4a51ab4c5e3 100644
+--- a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_p2p_cfg80211.c
++++ b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/gl_p2p_cfg80211.c
+@@ -2288,7 +2288,7 @@ int mtk_p2p_cfg80211_disassoc(struct wiphy *wiphy, struct net_device *dev,
+ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 				       struct wireless_dev *wdev,
+ 				       struct ieee80211_channel *chan,
+-				       unsigned int duration, u64 *cookie)
++				       unsigned int duration, u64 cookie)
+ {
+ 	int32_t i4Rslt = -EINVAL;
+ 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *)NULL;
+@@ -2302,7 +2302,7 @@ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 	do {
+ 		if ((wiphy == NULL) ||
+ 		    /* (dev == NULL) || */
+-		    (chan == NULL) || (cookie == NULL)) {
++		    (chan == NULL)) {
+ 			break;
+ 		}
+ 
+@@ -2310,7 +2310,6 @@ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 
+ 		prGlueP2pDevInfo = prGlueInfo->prP2PDevInfo;
+ 
+-		*cookie = prGlueP2pDevInfo->u8Cookie++;
+ 
+ 		prMsgChnlReq = cnmMemAlloc(prGlueInfo->prAdapter, RAM_TYPE_MSG,
+ 					   sizeof(struct MSG_P2P_CHNL_REQUEST));
+@@ -2321,10 +2320,10 @@ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		}
+ 
+ 		DBGLOG(P2P, INFO, "Remain on channel, cookie: 0x%llx\n",
+-		       *cookie);
++		       cookie);
+ 
+ 		prMsgChnlReq->rMsgHdr.eMsgId = MID_MNY_P2P_CHNL_REQ;
+-		prMsgChnlReq->u8Cookie = *cookie;
++		prMsgChnlReq->u8Cookie = cookie;
+ 		prMsgChnlReq->u4Duration = duration;
+ 		prMsgChnlReq->eChnlReqType = CH_REQ_TYPE_ROC;
+ 
+@@ -2390,7 +2389,7 @@ int mtk_p2p_cfg80211_cancel_remain_on_channel(struct wiphy *wiphy,
+ int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 			      struct ieee80211_channel *chan, bool offchan,
+ 			      unsigned int wait, const u8 *buf, size_t len,
+-			      bool no_cck, bool dont_wait_for_ack, u64 *cookie)
++			      bool no_cck, bool dont_wait_for_ack, u64 cookie)
+ {
+ 	struct GLUE_INFO *prGlueInfo = (struct GLUE_INFO *)NULL;
+ 	int32_t i4Rslt = -EINVAL;
+@@ -2403,7 +2402,7 @@ int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 	struct net_device *dev = NULL;
+ 
+ 	do {
+-		if ((wiphy == NULL) || (wdev == NULL) || (cookie == NULL))
++		if ((wiphy == NULL) || (wdev == NULL))
+ 			break;
+ 
+ 		P2P_WIPHY_PRIV(wiphy, prGlueInfo);
+@@ -2424,7 +2423,6 @@ int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 			}
+ 		}
+ 
+-		*cookie = prGlueInfo->prP2PDevInfo->u8Cookie++;
+ 
+ 		prMsgTxReq = cnmMemAlloc(prGlueInfo->prAdapter, RAM_TYPE_MSG,
+ 					 sizeof(struct MSG_MGMT_TX_REQUEST));
+@@ -2473,7 +2471,7 @@ int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 			break;
+ 		}
+ 
+-		prMsgTxReq->u8Cookie = *cookie;
++		prMsgTxReq->u8Cookie = cookie;
+ 		prMsgTxReq->rMsgHdr.eMsgId = MID_MNY_P2P_MGMT_TX;
+ 		prMsgTxReq->ucBssIdx = ucBssIdx;
+ 
+@@ -2487,7 +2485,7 @@ int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 
+ 		kalMemCopy(pucFrameBuf, buf, len);
+ 
+-		*pu8GlCookie = *cookie;
++		*pu8GlCookie = cookie;
+ 
+ 		prMgmtFrame->u2FrameLength = len;
+ 
+@@ -2524,7 +2522,7 @@ int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ #if KERNEL_VERSION(3, 14, 0) <= CFG80211_VERSION_CODE
+ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 			     struct cfg80211_mgmt_tx_params *params,
+-			     u64 *cookie)
++			     u64 cookie)
+ {
+ 	if (params == NULL)
+ 		return -EINVAL;
+@@ -2539,7 +2537,7 @@ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 			     struct ieee80211_channel *chan, bool offchan,
+ 			     unsigned int wait, const u8 *buf, size_t len,
+-			     bool no_cck, bool dont_wait_for_ack, u64 *cookie)
++			     bool no_cck, bool dont_wait_for_ack, u64 cookie)
+ {
+ 	return _mtk_p2p_cfg80211_mgmt_tx(wiphy, wdev, chan, offchan, wait, buf,
+ 					 len, no_cck, dont_wait_for_ack,
+diff --git a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_cfg80211.h b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_cfg80211.h
+index 23ce1937f524..3a3f70e32734 100644
+--- a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_cfg80211.h
++++ b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_cfg80211.h
+@@ -314,7 +314,7 @@ int mtk_cfg80211_set_rekey_data(struct wiphy *wiphy,
+ 
+ int mtk_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev, struct ieee80211_channel *chan,
+-		unsigned int duration, u64 *cookie);
++		unsigned int duration, u64 cookie);
+ 
+ int mtk_cfg80211_cancel_remain_on_channel(
+ 	struct wiphy *wiphy, struct wireless_dev *wdev, u64 cookie);
+@@ -323,14 +323,14 @@ int mtk_cfg80211_cancel_remain_on_channel(
+ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 			 struct wireless_dev *wdev,
+ 			 struct cfg80211_mgmt_tx_params *params,
+-			 u64 *cookie);
++			 u64 cookie);
+ #else
+ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 			 struct wireless_dev *wdev,
+ 			 struct ieee80211_channel *channel, bool offscan,
+ 			 unsigned int wait,
+ 			 const u8 *buf, size_t len, bool no_cck,
+-			 bool dont_wait_for_ack, u64 *cookie);
++			 bool dont_wait_for_ack, u64 cookie);
+ #endif
+ 
+ void mtk_cfg80211_mgmt_frame_register(IN struct wiphy *wiphy,
+@@ -665,7 +665,7 @@ int mtk_cfg_remain_on_channel(struct wiphy *wiphy,
+ 			      struct wireless_dev *wdev,
+ 			      struct ieee80211_channel *chan,
+ 			      unsigned int duration,
+-			      u64 *cookie, const u8 *rx_addr);
++			      u64 cookie, const u8 *rx_addr);
+ int mtk_cfg_cancel_remain_on_channel(struct wiphy *wiphy,
+ 				     struct wireless_dev *wdev, u64 cookie);
+ uint16_t cfg80211_get_non_wfa_vendor_ie(
+@@ -676,7 +676,7 @@ uint16_t cfg80211_get_non_wfa_vendor_ie(
+ #if KERNEL_VERSION(3, 14, 0) <= CFG80211_VERSION_CODE
+ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    struct wireless_dev *wdev,
+-		    struct cfg80211_mgmt_tx_params *params, u64 *cookie);
++		    struct cfg80211_mgmt_tx_params *params, u64 cookie);
+ #else
+ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    struct wireless_dev *wdev,
+@@ -684,7 +684,7 @@ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    unsigned int wait,
+ 		    const u8 *buf, size_t len, bool no_cck,
+ 		    bool dont_wait_for_ack,
+-		    u64 *cookie);
++		    u64 cookie);
+ #endif
+ void mtk_cfg_mgmt_frame_register(struct wiphy *wiphy,
+ 				 struct wireless_dev *wdev,
+diff --git a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_p2p_ioctl.h b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_p2p_ioctl.h
+index 94ebf49fea77..d5c8664d2ce7 100644
+--- a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_p2p_ioctl.h
++++ b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/linux/include/gl_p2p_ioctl.h
+@@ -457,7 +457,7 @@ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev,
+ 		struct ieee80211_channel *chan,
+ 		unsigned int duration,
+-		u64 *cookie);
++		u64 cookie);
+ 
+ int mtk_p2p_cfg80211_cancel_remain_on_channel(
+ 		struct wiphy *wiphy,
+@@ -514,7 +514,7 @@ int mtk_p2p_cfg80211_change_beacon(struct wiphy *wiphy,
+ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev,
+ 		struct cfg80211_mgmt_tx_params *params,
+-		u64 *cookie);
++		u64 cookie);
+ #else
+ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev,
+@@ -525,7 +525,7 @@ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		size_t len,
+ 		bool no_cck,
+ 		bool dont_wait_for_ack,
+-		u64 *cookie);
++		u64 cookie);
+ #endif
+ 
+ int mtk_p2p_cfg80211_add_station(
+diff --git a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_cfg80211.h b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_cfg80211.h
+index cf29502ef302..9ec29cc671e5 100644
+--- a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_cfg80211.h
++++ b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_cfg80211.h
+@@ -298,7 +298,7 @@ int mtk_cfg80211_set_rekey_data(struct wiphy *wiphy,
+ 
+ int mtk_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev, struct ieee80211_channel *chan,
+-		unsigned int duration, u64 *cookie);
++		unsigned int duration, u64 cookie);
+ 
+ int mtk_cfg80211_cancel_remain_on_channel(
+ 	struct wiphy *wiphy, struct wireless_dev *wdev, u64 cookie);
+@@ -306,14 +306,14 @@ int mtk_cfg80211_cancel_remain_on_channel(
+ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 			 struct wireless_dev *wdev,
+ 			 struct cfg80211_mgmt_tx_params *params,
+-			 u64 *cookie);
++			 u64 cookie);
+ #else
+ int mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 			 struct wireless_dev *wdev,
+ 			 struct ieee80211_channel *channel, bool offscan,
+ 			 unsigned int wait,
+ 			 const u8 *buf, size_t len, bool no_cck,
+-			 bool dont_wait_for_ack, u64 *cookie);
++			 bool dont_wait_for_ack, u64 cookie);
+ #endif
+ 
+ void mtk_cfg80211_mgmt_frame_register(IN struct wiphy *wiphy,
+@@ -641,7 +641,7 @@ int mtk_cfg_remain_on_channel(struct wiphy *wiphy,
+ 			      struct wireless_dev *wdev,
+ 			      struct ieee80211_channel *chan,
+ 			      unsigned int duration,
+-			      u64 *cookie);
++			      u64 cookie);
+ int mtk_cfg_cancel_remain_on_channel(struct wiphy *wiphy,
+ 				     struct wireless_dev *wdev, u64 cookie);
+ uint16_t cfg80211_get_non_wfa_vendor_ie(struct GLUE_INFO
+@@ -650,7 +650,7 @@ uint16_t cfg80211_get_non_wfa_vendor_ie(struct GLUE_INFO
+ #if KERNEL_VERSION(3, 14, 0) <= CFG80211_VERSION_CODE
+ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    struct wireless_dev *wdev,
+-		    struct cfg80211_mgmt_tx_params *params, u64 *cookie);
++		    struct cfg80211_mgmt_tx_params *params, u64 cookie);
+ #else
+ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    struct wireless_dev *wdev,
+@@ -658,7 +658,7 @@ int mtk_cfg_mgmt_tx(struct wiphy *wiphy,
+ 		    unsigned int wait,
+ 		    const u8 *buf, size_t len, bool no_cck,
+ 		    bool dont_wait_for_ack,
+-		    u64 *cookie);
++		    u64 cookie);
+ #endif
+ void mtk_cfg_mgmt_frame_register(struct wiphy *wiphy,
+ 				 struct wireless_dev *wdev,
+diff --git a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_p2p_ioctl.h b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_p2p_ioctl.h
+index 87d2f32af9c9..6f3c7524e4b1 100644
+--- a/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_p2p_ioctl.h
++++ b/drivers/misc/mediatek/connectivity/wlan_drv_gen4m/os/none/include/gl_p2p_ioctl.h
+@@ -455,7 +455,7 @@ int mtk_p2p_cfg80211_remain_on_channel(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev,
+ 		struct ieee80211_channel *chan,
+ 		unsigned int duration,
+-		u64 *cookie);
++		u64 cookie);
+ 
+ int mtk_p2p_cfg80211_cancel_remain_on_channel(
+ 		struct wiphy *wiphy,
+@@ -512,7 +512,7 @@ int mtk_p2p_cfg80211_change_beacon(struct wiphy *wiphy,
+ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev,
+ 		struct cfg80211_mgmt_tx_params *params,
+-		u64 *cookie);
++		u64 cookie);
+ #else
+ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		struct wireless_dev *wdev,
+@@ -523,7 +523,7 @@ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+ 		size_t len,
+ 		bool no_cck,
+ 		bool dont_wait_for_ack,
+-		u64 *cookie);
++		u64 cookie);
+ #endif
+ 
+ #if KERNEL_VERSION(3, 19, 0) <= CFG80211_VERSION_CODE

@@ -1,0 +1,16 @@
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/mtk-battery-manager.c
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/mtk_charger.c
+vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/mt6375-charger.c
+vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/ccci_auxadc.c
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c
+vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c
+vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c
+vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
+vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/pmic_temp.c
+vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/board_temp.c
+vendor/mediatek/kernel_modules/platform/mt6895/adapter-class/tcpc_mt6375.c
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/pmic_lvsys_notify.c
+vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c

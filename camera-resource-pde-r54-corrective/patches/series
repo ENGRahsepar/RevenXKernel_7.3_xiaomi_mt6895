@@ -1,0 +1,3 @@
+0001-camera-resource-pde-r54.patch
+# 0002 is independent and optional; apply only when the small sensor ioctl ABI is desired.
+0002-sensor-lock-setting-work-queue-r54.patch

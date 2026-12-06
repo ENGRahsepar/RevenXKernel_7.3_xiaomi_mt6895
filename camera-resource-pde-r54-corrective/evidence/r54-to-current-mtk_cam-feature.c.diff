@@ -1,0 +1,43 @@
+--- r54-reference/drivers/media/platform/mtk-isp/camsys/isp7_1/cam/mtk_cam-feature.c	2026-08-24 23:36:47.000000000 +0000
++++ pristine/vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-feature.c	2026-12-04 18:46:14.000000000 +0000
+@@ -185,40 +185,3 @@
+ 
+ 	return res;
+ }
+-
+-bool mtk_cam_hw_is_otf(struct mtk_cam_ctx *ctx)
+-{
+-	if (!ctx->used_raw_num)
+-		return false;
+-
+-	return mtk_cam_hw_mode_is_otf(ctx->pipe->hw_mode_pending);
+-}
+-
+-bool mtk_cam_hw_is_dc(struct mtk_cam_ctx *ctx)
+-{
+-	if (!ctx->used_raw_num)
+-		return false;
+-
+-	return mtk_cam_hw_mode_is_dc(ctx->pipe->hw_mode_pending);
+-}
+-
+-bool mtk_cam_hw_is_offline(struct mtk_cam_ctx *ctx)
+-{
+-	if (!ctx->used_raw_num)
+-		return false;
+-
+-	return mtk_cam_hw_mode_is_offline(ctx->pipe->hw_mode_pending);
+-}
+-
+-bool mtk_cam_hw_is_m2m(struct mtk_cam_ctx *ctx)
+-{
+-	if (!ctx->used_raw_num)
+-		return false;
+-
+-	return mtk_cam_hw_mode_is_m2m(ctx->pipe->hw_mode_pending);
+-}
+-
+-bool mtk_cam_is_srt(int hw_mode)
+-{
+-	return hw_mode == HW_MODE_DIRECT_COUPLED;
+-}

@@ -1,0 +1,31 @@
+Static source validation only; no compilation or runtime claim.
+
+Refresh table (clock is kHz; refresh = clock * 1000 / (htotal * vtotal)):
+
+| Panel | Mode | Clock | H total | V total | Calculated Hz | DRM rounded | R54/current match |
+|---|---:|---:|---:|---:|---:|---:|---|
+| panel-l16-36-02-0b-dsc-vdo | 30 | 326941 | 1430 | 7621 | 30.000009 | 30 | exact |
+| panel-l16-36-02-0b-dsc-vdo | 48 | 326933 | 1430 | 4763 | 48.000100 | 48 | exact |
+| panel-l16-36-02-0b-dsc-vdo | 50 | 326898 | 1430 | 4572 | 50.000000 | 50 | exact |
+| panel-l16-36-02-0b-dsc-vdo | 60 | 326898 | 1430 | 3810 | 60.000000 | 60 | exact |
+| panel-l16-36-02-0b-dsc-vdo | 90 | 326898 | 1430 | 2540 | 90.000000 | 90 | exact |
+| panel-l16-36-02-0b-dsc-vdo | 120 | 375514 | 1232 | 2540 | 120.000128 | 120 | exact |
+| panel-l16-36-02-0b-dsc-vdo | 144 | 414040 | 1132 | 2540 | 143.999889 | 144 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 30 | 326941 | 1430 | 7621 | 30.000009 | 30 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 48 | 326933 | 1430 | 4763 | 48.000100 | 48 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 50 | 326898 | 1430 | 4572 | 50.000000 | 50 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 60 | 326898 | 1430 | 3810 | 60.000000 | 60 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 90 | 326898 | 1430 | 2540 | 90.000000 | 90 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 120 | 375514 | 1232 | 2540 | 120.000128 | 120 | exact |
+| panel-l16-42-02-0a-dsc-vdo | 144 | 414040 | 1132 | 2540 | 143.999889 | 144 | exact |
+
+All seven modes (30/48/50/60/90/120/144), all ext_params blocks, mode advertisement,
+parameter selection, and 90/120/144 DCS switching are unchanged from R54 in both panels.
+The resolved copies only restore the R54 no-EoT bit using the 7.3 NO_EOT_PACKET name.
+
+PASS: removed both contradictory direction overrides from all 16 R54-duplex links.
+PASS: restored ACCDET efuse offset correction, R54 headset key codes, and the XAGA Type-C analog-audio jack/notifier with the 7.3 four-argument jack API.
+PASS: restored TFA no_capture_mute and enabled the XAGA profile/speaker-switch/calibration-address branches in the pinned module Kbuild.
+PASS: modules.xaga advertises all checked codec/AFE/machine/headset/TFA/L16 modules.
+PASS: the xaga display DT fragment is text-equivalent to R54; the flattened xaga.dts retains both panel bindings, ACCDET phandle linkage, and TFA 0x34/0x35 addresses.
+PASS: confirmed that neither checked current defconfig supplies CONFIG_TARGET_PRODUCT_XAGA to the pinned audio modules.

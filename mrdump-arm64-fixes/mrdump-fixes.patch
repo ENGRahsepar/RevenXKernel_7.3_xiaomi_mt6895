@@ -1,0 +1,46 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_arm64.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_arm64.c
+@@ -32,9 +32,10 @@
+ 
+ void mrdump_arch_fill_machdesc(struct mrdump_machdesc *machdesc_p)
+ {
+-	machdesc_p->master_page_table = read_sysreg(ttbr1_el1) & ~(TTBR_ASID_MASK | TTBR_CNP_BIT);
+-	machdesc_p->tcr_el1_t1sz = (uint64_t)(read_sysreg(tcr_el1) & TCR_T1SZ_MASK)
+-		>> TCR_T1SZ_OFFSET;
++	machdesc_p->master_page_table = read_sysreg(ttbr1_el1) &
++		~(TTBRx_EL1_ASID_MASK | TTBRx_EL1_CnP);
++	machdesc_p->tcr_el1_t1sz = (uint64_t)(read_sysreg(tcr_el1) & TCR_EL1_T1SZ_MASK)
++		>> TCR_EL1_T1SZ_SHIFT;
+ 	machdesc_p->kernel_pac_mask = (uint64_t)system_supports_address_auth() ?
+ 		ptrauth_kernel_pac_mask() : 0;
+ #if defined(KIMAGE_VADDR)
+@@ -138,7 +139,7 @@
+ 	pr_info("sp : %016llx\n", sp);
+ 
+ 	if (system_uses_irq_prio_masking())
+-		pr_info("pmr_save: %08llx\n", regs->pmr_save);
++		pr_info("pmr: %08x\n", regs->pmr);
+ 
+ 	i = top_reg;
+ 
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_mini.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_mini.c
+@@ -1010,6 +1010,17 @@
+ 	return 0;
+ }
+ 
++static int mini_rdump_reserve_memory_node_init(unsigned long fdt_node,
++		struct reserved_mem *rmem)
++{
++	(void)fdt_node;
++	return mini_rdump_reserve_memory(rmem);
++}
++
++static const struct reserved_mem_ops mini_rdump_reserve_memory_ops = {
++	.node_init = mini_rdump_reserve_memory_node_init,
++};
++
+ RESERVEDMEM_OF_DECLARE(reserve_memory_minirdump, "mediatek,minirdump",
+-		       mini_rdump_reserve_memory);
++		       &mini_rdump_reserve_memory_ops);
+ MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");

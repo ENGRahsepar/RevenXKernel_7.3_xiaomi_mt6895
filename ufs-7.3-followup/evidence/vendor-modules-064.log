@@ -1,0 +1,653 @@
+[RevenX] Running modules with JOBS=8
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+#
+# No change to .config
+#
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek-dbg.o
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek.o
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek-sysfs.o
+  CC [M]  btif-drv/common/mtk_btif_exp.o
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek-mimic.o
+  CC [M]  bt-drv-6895/6895/btif/btmtk_dbg.o
+  CC [M]  connfem/connfem_api.o
+  CC [M]  connfem/connfem_cfg.o
+btif-drv/common/mtk_btif_exp.c:16:20: warning: no previous prototype for function 'btif_exp_srh_id' [-Wmissing-prototypes]
+   16 | struct _mtk_btif_ *btif_exp_srh_id(unsigned long u_id)
+      |                    ^
+btif-drv/common/mtk_btif_exp.c:16:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   16 | struct _mtk_btif_ *btif_exp_srh_id(unsigned long u_id)
+      | ^
+      | static 
+btif-drv/common/mtk_btif_exp.c:521:5: warning: no previous prototype for function 'btif_open_no_id' [-Wmissing-prototypes]
+  521 | int btif_open_no_id(void)
+      |     ^
+btif-drv/common/mtk_btif_exp.c:521:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  521 | int btif_open_no_id(void)
+      | ^
+      | static 
+btif-drv/common/mtk_btif_exp.c:536:5: warning: no previous prototype for function 'btif_close_no_id' [-Wmissing-prototypes]
+  536 | int btif_close_no_id(void)
+      |     ^
+btif-drv/common/mtk_btif_exp.c:536:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  536 | int btif_close_no_id(void)
+      | ^
+      | static 
+btif-drv/common/mtk_btif_exp.c:550:5: warning: no previous prototype for function 'btif_write_no_id' [-Wmissing-prototypes]
+  550 | int btif_write_no_id(const unsigned char *p_buf, unsigned int len)
+      |     ^
+btif-drv/common/mtk_btif_exp.c:550:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  550 | int btif_write_no_id(const unsigned char *p_buf, unsigned int len)
+      | ^
+      | static 
+btif-drv/common/mtk_btif_exp.c:571:5: warning: no previous prototype for function 'btif_dpidle_ctrl_no_id' [-Wmissing-prototypes]
+  571 | int btif_dpidle_ctrl_no_id(enum _ENUM_BTIF_DPIDLE_ en_flag)
+      |     ^
+btif-drv/common/mtk_btif_exp.c:571:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  571 | int btif_dpidle_ctrl_no_id(enum _ENUM_BTIF_DPIDLE_ en_flag)
+      | ^
+      | static 
+btif-drv/common/mtk_btif_exp.c:595:5: warning: no previous prototype for function 'btif_loopback_ctrl_no_id' [-Wmissing-prototypes]
+  595 | int btif_loopback_ctrl_no_id(enum _ENUM_BTIF_LPBK_MODE_ enable)
+      |     ^
+btif-drv/common/mtk_btif_exp.c:595:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  595 | int btif_loopback_ctrl_no_id(enum _ENUM_BTIF_LPBK_MODE_ enable)
+      | ^
+      | static 
+btif-drv/common/mtk_btif_exp.c:606:5: warning: no previous prototype for function 'btif_dbg_ctrl_no_id' [-Wmissing-prototypes]
+  606 | int btif_dbg_ctrl_no_id(enum _ENUM_BTIF_DBG_ID_ flag)
+      |     ^
+btif-drv/common/mtk_btif_exp.c:606:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  606 | int btif_dbg_ctrl_no_id(enum _ENUM_BTIF_DBG_ID_ flag)
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:49:2: error: expected identifier
+   49 |         RX_EYEMON_ENABLE                        = 0xF6,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:86:28: note: expanded from macro 'RX_EYEMON_ENABLE'
+   86 | #define RX_EYEMON_ENABLE                        0x00F6
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:50:2: error: expected identifier
+   50 |         RX_EYEMON_TIMING_STEPS                  = 0xF7,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:87:34: note: expanded from macro 'RX_EYEMON_TIMING_STEPS'
+   87 | #define RX_EYEMON_TIMING_STEPS                  0x00F7
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:51:2: error: expected identifier
+   51 |         RX_EYEMON_VOLTAGE_STEPS                 = 0xF8,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:88:35: note: expanded from macro 'RX_EYEMON_VOLTAGE_STEPS'
+   88 | #define RX_EYEMON_VOLTAGE_STEPS                 0x00F8
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:52:2: error: expected identifier
+   52 |         RX_EYEMON_TARGET_TEST_COUNT             = 0xF9,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:89:38: note: expanded from macro 'RX_EYEMON_TARGET_TEST_COUNT'
+   89 | #define RX_EYEMON_TARGET_TEST_COUNT             0x00F9
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:53:2: error: expected identifier
+   53 |         RX_EYEMON_TESTED_COUNT                  = 0xFA,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:90:34: note: expanded from macro 'RX_EYEMON_TESTED_COUNT'
+   90 | #define RX_EYEMON_TESTED_COUNT                  0x00FA
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:54:2: error: expected identifier
+   54 |         RX_EYEMON_ERROR_COUNT                   = 0xFB,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:91:33: note: expanded from macro 'RX_EYEMON_ERROR_COUNT'
+   91 | #define RX_EYEMON_ERROR_COUNT                   0x00FB
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:55:2: error: expected identifier
+   55 |         RX_EYEMON_START                         = 0xFC,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:92:28: note: expanded from macro 'RX_EYEMON_START'
+   92 | #define RX_EYEMON_START                         0x00FC
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:92:5: warning: no previous prototype for function 'eyemon_cmd_parameter_setting' [-Wmissing-prototypes]
+   92 | int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:92:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   92 | int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:107:5: warning: no previous prototype for function 'eyemon_dev_command' [-Wmissing-prototypes]
+  107 | int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:107:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  107 | int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:125:5: warning: no previous prototype for function 'eyemon_host_command' [-Wmissing-prototypes]
+  125 | int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:125:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  125 | int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:143:5: warning: no previous prototype for function 'eyemon_command' [-Wmissing-prototypes]
+  143 | int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:143:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  143 | int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:161:5: warning: no previous prototype for function 'eyemon_get_eye_index' [-Wmissing-prototypes]
+  161 | int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:161:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  161 | int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:192:5: warning: no previous prototype for function 'eyemon_scan' [-Wmissing-prototypes]
+  192 | int eyemon_scan(struct ufs_hba *hba, int lane, int host_device,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:192:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  192 | int eyemon_scan(struct ufs_hba *hba, int lane, int host_device,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:515:6: warning: no previous prototype for function 'eyemon_scan_show' [-Wmissing-prototypes]
+  515 | void eyemon_scan_show(struct ufs_hba *hba, char *out, ssize_t *size,
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:515:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  515 | void eyemon_scan_show(struct ufs_hba *hba, char *out, ssize_t *size,
+      | ^
+      | static 
+7 warnings and 7 errors generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: ufs-mediatek-dbg/ufs-mediatek-sysfs.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+  CC [M]  connfem/connfem_container.o
+ufs-mediatek-dbg/ufs-mediatek-mimic.c:88:32: error: no member named 'scsi_block_reqs_cnt' in 'struct ufs_hba'
+   88 |         if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
+      |                                  ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-mimic.c:94:30: error: no member named 'scsi_block_reqs_cnt' in 'struct ufs_hba'
+   94 |         if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
+      |                                ~~~  ^
+2 errors generated.
+  CC [M]  connfem/connfem_dt_parser.o
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: ufs-mediatek-dbg/ufs-mediatek-mimic.o] Error 1
+  CC [M]  connfem/connfem_epaelna.o
+ufs-mediatek-dbg/ufs-mediatek.c:1048:6: warning: no previous prototype for function 'ufs_mtk_trace_vh_check_int_errors' [-Wmissing-prototypes]
+ 1048 | void ufs_mtk_trace_vh_check_int_errors(void *data, struct ufs_hba *hba, bool queue_eh_work)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek.c:1048:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1048 | void ufs_mtk_trace_vh_check_int_errors(void *data, struct ufs_hba *hba, bool queue_eh_work)
+      | ^
+      | static 
+7 warnings generated.
+ufs-mediatek-dbg/ufs-mediatek.c:1815:6: warning: no previous prototype for function 'ufs_mtk_adjust_sync_length' [-Wmissing-prototypes]
+ 1815 | void ufs_mtk_adjust_sync_length(struct ufs_hba *hba)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek.c:1815:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1815 | void ufs_mtk_adjust_sync_length(struct ufs_hba *hba)
+      | ^
+      | static 
+  LD [M]  btif-drv/btif_drv.o
+  CC [M]  bt-drv-6895/6895/btif/btmtk_dbg_tp_evt_if.o
+In file included from bt-drv-6895/6895/btif/btmtk_dbg.c:14:
+In file included from /home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/include/btmtk_chip_if.h:16:
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/include/btif/btmtk_btif.h:507:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  507 |         strncpy(psm->wake_lock.name, "bt_psm", 6);
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/include/btif/btmtk_btif.h:507:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+bt-drv-6895/6895/btif/btmtk_dbg.c:140:6: warning: no previous prototype for function '_bt_dbg_reset_dump_buf' [-Wmissing-prototypes]
+  140 | void _bt_dbg_reset_dump_buf(void)
+      |      ^
+bt-drv-6895/6895/btif/btmtk_dbg.c:140:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  140 | void _bt_dbg_reset_dump_buf(void)
+      | ^
+      | static 
+bt-drv-6895/6895/btif/btmtk_dbg.c:449:5: warning: no previous prototype for function 'bt_dbg_DynamicAdjustTxPower_cb' [-Wmissing-prototypes]
+  449 | int bt_dbg_DynamicAdjustTxPower_cb(uint8_t *buf, int len)
+      |     ^
+bt-drv-6895/6895/btif/btmtk_dbg.c:449:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  449 | int bt_dbg_DynamicAdjustTxPower_cb(uint8_t *buf, int len)
+      | ^
+      | static 
+bt-drv-6895/6895/btif/btmtk_dbg.c:624:5: warning: no previous prototype for function 'bt_osal_strtol' [-Wmissing-prototypes]
+  624 | int bt_osal_strtol(const char *str, unsigned int adecimal, long *res)
+      |     ^
+bt-drv-6895/6895/btif/btmtk_dbg.c:624:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  624 | int bt_osal_strtol(const char *str, unsigned int adecimal, long *res)
+      | ^
+      | static 
+bt-drv-6895/6895/btif/btmtk_dbg.c:854:6: warning: no previous prototype for function 'bthost_debug_init' [-Wmissing-prototypes]
+  854 | void bthost_debug_init(void)
+      |      ^
+bt-drv-6895/6895/btif/btmtk_dbg.c:854:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  854 | void bthost_debug_init(void)
+      | ^
+      | static 
+bt-drv-6895/6895/btif/btmtk_dbg.c:905:6: warning: no previous prototype for function 'bthost_debug_save' [-Wmissing-prototypes]
+  905 | void bthost_debug_save(uint32_t id, uint32_t value, char* desc)
+      |      ^
+bt-drv-6895/6895/btif/btmtk_dbg.c:905:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  905 | void bthost_debug_save(uint32_t id, uint32_t value, char* desc)
+      | ^
+      | static 
+5 warnings and 1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: bt-drv-6895/6895/btif/btmtk_dbg.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:566:24: error: call to undeclared function 'scsi_cmd_to_rq'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  566 |                 struct request *rq = scsi_cmd_to_rq(cmd);
+      |                                      ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:566:19: error: incompatible integer to pointer conversion initializing 'struct request *' with an expression of type 'int' [-Wint-conversion]
+  566 |                 struct request *rq = scsi_cmd_to_rq(cmd);
+      |                                 ^    ~~~~~~~~~~~~~~~~~~~
+  CC [M]  conninfra/base/ring.o
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:630:28: error: call to undeclared function 'scsi_cmd_priv'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  630 |         struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
+      |                                   ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:630:21: error: incompatible integer to pointer conversion initializing 'struct ufshcd_lrb *' with an expression of type 'int' [-Wint-conversion]
+  630 |         struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
+      |                            ^      ~~~~~~~~~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:1604:5: warning: no previous prototype for function 'ufshcd_uic_backdoor' [-Wmissing-prototypes]
+ 1604 | int ufshcd_uic_backdoor(struct ufs_hba *hba, struct uic_command *uic_cmd)
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:1604:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1604 | int ufshcd_uic_backdoor(struct ufs_hba *hba, struct uic_command *uic_cmd)
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2435:6: warning: no previous prototype for function 'ufs_mtk_dbg_get_aee_buffer' [-Wmissing-prototypes]
+ 2435 | void ufs_mtk_dbg_get_aee_buffer(unsigned long *vaddr, unsigned long *size)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2435:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2435 | void ufs_mtk_dbg_get_aee_buffer(unsigned long *vaddr, unsigned long *size)
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2465:6: warning: no previous prototype for function 'ufs_mtk_dbg_get_aee_buffer1' [-Wmissing-prototypes]
+ 2465 | void ufs_mtk_dbg_get_aee_buffer1(unsigned long *vaddr, unsigned long *size)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2465:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2465 | void ufs_mtk_dbg_get_aee_buffer1(unsigned long *vaddr, unsigned long *size)
+      | ^
+      | static 
+3 warnings and 4 errors generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: ufs-mediatek-dbg/ufs-mediatek-dbg.o] Error 1
+  CC [M]  connfem/connfem_module.o
+  CC [M]  connfem/connfem_sku.o
+conninfra/base/ring.c:105:6: warning: no previous prototype for function '__ring_segment_prepare' [-Wmissing-prototypes]
+  105 | void __ring_segment_prepare(unsigned int from, unsigned int sz,
+      |      ^
+conninfra/base/ring.c:105:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  105 | void __ring_segment_prepare(unsigned int from, unsigned int sz,
+      | ^
+      | static 
+1 warning generated.
+  CC [M]  conninfra/base/osal.o
+connfem/connfem_epaelna.c:158:3: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  158 |                 strncpy(result.part_name[i], np->name,
+      |                 ^
+connfem/connfem_epaelna.c:158:3: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: connfem/connfem_epaelna.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+connfem/connfem_dt_parser.c:1550:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 1550 |         strncpy(flags.node_name, hw_name,
+      |         ^
+connfem/connfem_dt_parser.c:1550:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+  CC [M]  wmt-chrdev-wifi-connac2/wmt_cdev_wifi.o
+1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: connfem/connfem_dt_parser.o] Error 1
+  CC [M]  wmt-chrdev-wifi-connac2/wifi_pwr_on.o
+  CC [M]  conninfra/base/osal_dbg.o
+2 warnings generated.
+connfem/connfem_sku.c:963:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  963 |         strncpy(fem_info->name, np->name,
+      |         ^
+connfem/connfem_sku.c:963:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+1 error generated.
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: ufs-mediatek-dbg] Error 2
+make[3]: *** Waiting for unfinished jobs....
+  CC [M]  conninfra/base/msg_thread.o
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: connfem/connfem_sku.o] Error 1
+  CC [M]  conninfra/conf/conninfra_conf.o
+connfem/connfem_module.c:677:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  677 |         strncpy(data.name, hw_name, sizeof(hw_name) - 1);
+      |         ^
+connfem/connfem_module.c:677:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: connfem/connfem_module.o] Error 1
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: connfem] Error 2
+  CC [M]  conninfra/adaptor/conninfra_dev.o
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: bt-drv-6895] Error 2
+  CC [M]  conninfra/adaptor/conn_kern_adaptor.o
+wmt-chrdev-wifi-connac2/wifi_pwr_on.c:116:5: warning: no previous prototype for function 'mtk_wcn_wlan_unreg' [-Wmissing-prototypes]
+  116 | int mtk_wcn_wlan_unreg(void)
+      |     ^
+wmt-chrdev-wifi-connac2/wifi_pwr_on.c:116:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  116 | int mtk_wcn_wlan_unreg(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wifi_pwr_on.c:126:6: warning: no previous prototype for function 'kalSetOnoffEvent' [-Wmissing-prototypes]
+  126 | void kalSetOnoffEvent(enum ENUM_WLAN_OPID opId)
+      |      ^
+wmt-chrdev-wifi-connac2/wifi_pwr_on.c:126:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  126 | void kalSetOnoffEvent(enum ENUM_WLAN_OPID opId)
+      | ^
+      | static 
+conninfra/base/osal_dbg.c:14:6: warning: no previous prototype for function 'osal_dbg_common_exception_api' [-Wmissing-prototypes]
+   14 | void osal_dbg_common_exception_api(
+      |      ^
+conninfra/base/osal_dbg.c:14:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   14 | void osal_dbg_common_exception_api(
+      | ^
+      | static 
+2 warnings generated.
+1 warning generated.
+  CC [M]  conninfra/adaptor/connsyslog/fw_log_mcu.o
+  CC [M]  conninfra/adaptor/connsyslog/connsyslog_to_user.o
+conninfra/base/msg_thread.c:192:5: warning: no previous prototype for function 'msg_evt_put_op_to_free_queue' [-Wmissing-prototypes]
+  192 | int msg_evt_put_op_to_free_queue(struct msg_thread_ctx *ctx, struct msg_op *op)
+      |     ^
+conninfra/base/msg_thread.c:192:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  192 | int msg_evt_put_op_to_free_queue(struct msg_thread_ctx *ctx, struct msg_op *op)
+      | ^
+      | static 
+conninfra/conf/conninfra_conf.c:368:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  368 |         strncpy(buffer, pos, size);
+      |         ^
+conninfra/conf/conninfra_conf.c:368:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+conninfra/base/msg_thread.c:200:16: warning: no previous prototype for function 'msg_evt_get_free_op' [-Wmissing-prototypes]
+  200 | struct msg_op *msg_evt_get_free_op(struct msg_thread_ctx *ctx)
+      |                ^
+conninfra/base/msg_thread.c:200:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  200 | struct msg_op *msg_evt_get_free_op(struct msg_thread_ctx *ctx)
+      | ^
+      | static 
+conninfra/base/msg_thread.c:218:5: warning: no previous prototype for function 'msg_evt_put_op_to_active' [-Wmissing-prototypes]
+  218 | int msg_evt_put_op_to_active(struct msg_thread_ctx *ctx, struct msg_op *op)
+      |     ^
+conninfra/base/msg_thread.c:218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  218 | int msg_evt_put_op_to_active(struct msg_thread_ctx *ctx, struct msg_op *op)
+      | ^
+      | static 
+conninfra/base/msg_thread.c:438:6: warning: no previous prototype for function 'msg_op_history_save' [-Wmissing-prototypes]
+  438 | void msg_op_history_save(struct osal_op_history *log_history, struct msg_op *op)
+      |      ^
+conninfra/base/msg_thread.c:438:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  438 | void msg_op_history_save(struct osal_op_history *log_history, struct msg_op *op)
+      | ^
+      | static 
+conninfra/base/msg_thread.c:478:14: warning: no previous prototype for function 'msg_evt_wait_event_checker' [-Wmissing-prototypes]
+  478 | unsigned int msg_evt_wait_event_checker(P_OSAL_THREAD thread)
+      |              ^
+conninfra/base/msg_thread.c:478:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  478 | unsigned int msg_evt_wait_event_checker(P_OSAL_THREAD thread)
+      | ^
+      | static 
+conninfra/base/msg_thread.c:495:5: warning: no previous prototype for function 'msg_evt_set_current_op' [-Wmissing-prototypes]
+  495 | int msg_evt_set_current_op(struct msg_thread_ctx *ctx, struct msg_op *op)
+      |     ^
+conninfra/base/msg_thread.c:495:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  495 | int msg_evt_set_current_op(struct msg_thread_ctx *ctx, struct msg_op *op)
+      | ^
+      | static 
+conninfra/base/msg_thread.c:501:5: warning: no previous prototype for function 'msg_evt_opid_handler' [-Wmissing-prototypes]
+  501 | int msg_evt_opid_handler(struct msg_thread_ctx *ctx, struct msg_op_data *op)
+      |     ^
+conninfra/base/msg_thread.c:501:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  501 | int msg_evt_opid_handler(struct msg_thread_ctx *ctx, struct msg_op_data *op)
+      | ^
+      | static 
+1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: conninfra/conf/conninfra_conf.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+conninfra/base/osal.c:98:9: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+   98 |         return strncpy(dst, src, strlen(src)+1);
+      |                ^
+conninfra/base/osal.c:98:9: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+7 warnings generated.
+conninfra/base/osal.c:754:5: warning: no previous prototype for function '_osal_fifo_init' [-Wmissing-prototypes]
+  754 | int _osal_fifo_init(OSAL_FIFO *pFifo, unsigned char *buf, unsigned int size)
+      |     ^
+conninfra/base/osal.c:754:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  754 | int _osal_fifo_init(OSAL_FIFO *pFifo, unsigned char *buf, unsigned int size)
+      | ^
+      | static 
+conninfra/base/osal.c:788:5: warning: no previous prototype for function '_osal_fifo_deinit' [-Wmissing-prototypes]
+  788 | int _osal_fifo_deinit(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:788:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  788 | int _osal_fifo_deinit(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+conninfra/base/osal.c:806:5: warning: no previous prototype for function '_osal_fifo_size' [-Wmissing-prototypes]
+  806 | int _osal_fifo_size(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:806:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  806 | int _osal_fifo_size(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+conninfra/base/osal.c:826:5: warning: no previous prototype for function '_osal_fifo_avail_size' [-Wmissing-prototypes]
+  826 | int _osal_fifo_avail_size(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:826:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  826 | int _osal_fifo_avail_size(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+conninfra/base/osal.c:846:5: warning: no previous prototype for function '_osal_fifo_len' [-Wmissing-prototypes]
+  846 | int _osal_fifo_len(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:846:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  846 | int _osal_fifo_len(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+conninfra/base/osal.c:865:5: warning: no previous prototype for function '_osal_fifo_is_empty' [-Wmissing-prototypes]
+  865 | int _osal_fifo_is_empty(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:865:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  865 | int _osal_fifo_is_empty(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+conninfra/base/osal.c:884:5: warning: no previous prototype for function '_osal_fifo_is_full' [-Wmissing-prototypes]
+  884 | int _osal_fifo_is_full(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:884:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  884 | int _osal_fifo_is_full(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+conninfra/base/osal.c:903:5: warning: no previous prototype for function '_osal_fifo_data_in' [-Wmissing-prototypes]
+  903 | int _osal_fifo_data_in(OSAL_FIFO *pFifo, const void *buf, unsigned int len)
+      |     ^
+conninfra/base/osal.c:903:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  903 | int _osal_fifo_data_in(OSAL_FIFO *pFifo, const void *buf, unsigned int len)
+      | ^
+      | static 
+conninfra/base/osal.c:928:5: warning: no previous prototype for function '_osal_fifo_data_out' [-Wmissing-prototypes]
+  928 | int _osal_fifo_data_out(OSAL_FIFO *pFifo, void *buf, unsigned int len)
+      |     ^
+conninfra/base/osal.c:928:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  928 | int _osal_fifo_data_out(OSAL_FIFO *pFifo, void *buf, unsigned int len)
+      | ^
+      | static 
+conninfra/base/osal.c:953:5: warning: no previous prototype for function '_osal_fifo_reset' [-Wmissing-prototypes]
+  953 | int _osal_fifo_reset(OSAL_FIFO *pFifo)
+      |     ^
+conninfra/base/osal.c:953:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  953 | int _osal_fifo_reset(OSAL_FIFO *pFifo)
+      | ^
+      | static 
+10 warnings and 1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: conninfra/base/osal.o] Error 1
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:144:6: warning: no previous prototype for function 'register_set_p2p_mode_handler' [-Wmissing-prototypes]
+  144 | void register_set_p2p_mode_handler(set_p2p_mode handler)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:144:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  144 | void register_set_p2p_mode_handler(set_p2p_mode handler)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:152:6: warning: no previous prototype for function 'register_set_wifi_test_mode_fwdl_handler' [-Wmissing-prototypes]
+  152 | void register_set_wifi_test_mode_fwdl_handler(void (*handler)(const int))
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:152:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  152 | void register_set_wifi_test_mode_fwdl_handler(void (*handler)(const int))
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:160:6: warning: no previous prototype for function 'register_is_wifi_in_test_mode_handler' [-Wmissing-prototypes]
+  160 | void register_is_wifi_in_test_mode_handler(is_wifi_in_test_mode handler)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:160:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  160 | void register_is_wifi_in_test_mode_handler(is_wifi_in_test_mode handler)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:166:6: warning: no previous prototype for function 'update_driver_loaded_status' [-Wmissing-prototypes]
+  166 | void update_driver_loaded_status(uint8_t loaded)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:166:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  166 | void update_driver_loaded_status(uint8_t loaded)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:194:6: warning: no previous prototype for function 'set_low_latency_mode' [-Wmissing-prototypes]
+  194 | void set_low_latency_mode(const char *mode)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:194:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  194 | void set_low_latency_mode(const char *mode)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:200:10: warning: no previous prototype for function 'get_low_latency_mode' [-Wmissing-prototypes]
+  200 | uint32_t get_low_latency_mode(void)
+      |          ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:200:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  200 | uint32_t get_low_latency_mode(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:207:6: warning: no previous prototype for function 'set_wifi_standalone_log_mode' [-Wmissing-prototypes]
+  207 | void set_wifi_standalone_log_mode(const int mode)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:207:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  207 | void set_wifi_standalone_log_mode(const int mode)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:212:10: warning: no previous prototype for function 'get_wifi_standalone_log_mode' [-Wmissing-prototypes]
+  212 | uint32_t get_wifi_standalone_log_mode(void)
+      |          ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:212:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  212 | uint32_t get_wifi_standalone_log_mode(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:219:6: warning: no previous prototype for function 'update_driver_reset_status' [-Wmissing-prototypes]
+  219 | void update_driver_reset_status(uint8_t fgIsResetting)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:219:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  219 | void update_driver_reset_status(uint8_t fgIsResetting)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:225:9: warning: no previous prototype for function 'get_wifi_powered_status' [-Wmissing-prototypes]
+  225 | int32_t get_wifi_powered_status(void)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:225:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  225 | int32_t get_wifi_powered_status(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:231:9: warning: no previous prototype for function 'get_wifi_process_status' [-Wmissing-prototypes]
+  231 | int32_t get_wifi_process_status(void)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:231:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  231 | int32_t get_wifi_process_status(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:237:10: warning: no previous prototype for function 'is_wifi_process_idle' [-Wmissing-prototypes]
+  237 | u_int8_t is_wifi_process_idle(void)
+      |          ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:237:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  237 | u_int8_t is_wifi_process_idle(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:242:10: warning: no previous prototype for function 'is_wifi_process_off_ongoing' [-Wmissing-prototypes]
+  242 | u_int8_t is_wifi_process_off_ongoing(void)
+      |          ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  242 | u_int8_t is_wifi_process_off_ongoing(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:247:6: warning: no previous prototype for function 'update_pre_cal_status' [-Wmissing-prototypes]
+  247 | void update_pre_cal_status(uint8_t fgIsPreCal)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:247:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  247 | void update_pre_cal_status(uint8_t fgIsPreCal)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:259:6: warning: no previous prototype for function 'update_whole_chip_rst_status' [-Wmissing-prototypes]
+  259 | void update_whole_chip_rst_status(uint8_t fgIsWholeChipRst)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:259:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  259 | void update_whole_chip_rst_status(uint8_t fgIsWholeChipRst)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:265:9: warning: no previous prototype for function 'get_whole_chip_rst_status' [-Wmissing-prototypes]
+  265 | uint8_t get_whole_chip_rst_status(void)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:265:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  265 | uint8_t get_whole_chip_rst_status(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:273:9: warning: no previous prototype for function 'update_wr_mtx_down_up_status' [-Wmissing-prototypes]
+  273 | int32_t update_wr_mtx_down_up_status(uint8_t ucDownUp, uint8_t ucIsBlocking)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:273:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  273 | int32_t update_wr_mtx_down_up_status(uint8_t ucDownUp, uint8_t ucIsBlocking)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:301:6: warning: no previous prototype for function 'register_file_buf_handler' [-Wmissing-prototypes]
+  301 | void register_file_buf_handler(file_buf_handler handler, void *handler_ctx, uint8_t ucType)
+      |      ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:301:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  301 | void register_file_buf_handler(file_buf_handler handler, void *handler_ctx, uint8_t ucType)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:324:9: warning: no previous prototype for function 'wifi_reset_start' [-Wmissing-prototypes]
+  324 | int32_t wifi_reset_start(void)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:324:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  324 | int32_t wifi_reset_start(void)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:361:9: warning: no previous prototype for function 'wifi_reset_end' [-Wmissing-prototypes]
+  361 | int32_t wifi_reset_end(enum ENUM_RESET_STATUS status)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:361:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  361 | int32_t wifi_reset_end(enum ENUM_RESET_STATUS status)
+      | ^
+      | static 
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:667:9: warning: no previous prototype for function 'WIFI_write' [-Wmissing-prototypes]
+  667 | ssize_t WIFI_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
+      |         ^
+wmt-chrdev-wifi-connac2/wmt_cdev_wifi.c:667:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  667 | ssize_t WIFI_write(struct file *filp, const char __user *buf, size_t count, loff_t *f_pos)
+      | ^
+      | static 
+conninfra/adaptor/conn_kern_adaptor.c:190:5: warning: no previous prototype for function 'conn_kern_adaptor_init' [-Wmissing-prototypes]
+  190 | int conn_kern_adaptor_init(int (*dbg_handler)(int x, int y, int z, char *buf, int buf_sz))
+      |     ^
+conninfra/adaptor/conn_kern_adaptor.c:190:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  190 | int conn_kern_adaptor_init(int (*dbg_handler)(int x, int y, int z, char *buf, int buf_sz))
+      | ^
+      | static 
+conninfra/adaptor/conn_kern_adaptor.c:201:5: warning: no previous prototype for function 'conn_kern_adaptor_deinit' [-Wmissing-prototypes]
+  201 | int conn_kern_adaptor_deinit(void)
+      |     ^
+conninfra/adaptor/conn_kern_adaptor.c:201:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  201 | int conn_kern_adaptor_deinit(void)
+      | ^
+      | static 
+2 warnings generated.
+conninfra/adaptor/conninfra_dev.c:427:5: warning: no previous prototype for function 'conn_adaptor_kern_dbg_handler' [-Wmissing-prototypes]
+  427 | int conn_adaptor_kern_dbg_handler(int x, int y, int z, char* buf, int buf_sz)
+      |     ^
+conninfra/adaptor/conninfra_dev.c:427:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  427 | int conn_adaptor_kern_dbg_handler(int x, int y, int z, char* buf, int buf_sz)
+      | ^
+      | static 
+21 warnings generated.
+1 warning generated.
+  LD [M]  wmt-chrdev-wifi-connac2/wmt_chrdev_wifi_connac2.o
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: conninfra] Error 2
+make[2]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:2279: .] Error 2
+make[1]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'

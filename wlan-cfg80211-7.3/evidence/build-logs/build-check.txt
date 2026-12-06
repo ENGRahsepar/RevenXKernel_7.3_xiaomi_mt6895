@@ -1,0 +1,1 @@
+Usage: ./build.sh [config|prepare|kernel|modules|dtbs|all]

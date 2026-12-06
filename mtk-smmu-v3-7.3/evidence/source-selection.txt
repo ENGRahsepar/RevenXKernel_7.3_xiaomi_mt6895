@@ -1,0 +1,62 @@
+== External provider Kbuild ==
+# Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
+LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+obj-m += mtk_iommu.o
+CFLAGS_mtk_iommu.o += -I$(XAGA_ROOT)/drivers/iommu -iquote$(XAGA_ROOT)/drivers/iommu -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/misc/mediatek/iommu -I$(XAGA_ROOT)/drivers/iommu/arm/arm-smmu-v3 -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump  -I$(XAGA_ROOT)/drivers/misc/mediatek/smi -I$(XAGA_ROOT)/drivers/memory -I$(XAGA_ROOT)/drivers/misc/mediatek/mme -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/mminfra -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf/include -I$(XAGA_ROOT)/drivers/soc/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/rv -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/include -I$(XAGA_ROOT)/drivers/misc/mediatek/smi/virtio_smi -I$(XAGA_ROOT)/drivers/memory/mediatek -I$(XAGA_ROOT)/drivers/hooks/geniezone_vendor_hooks -I$(XAGA_ROOT)/drivers/misc/mediatek/trusted_mem
+
+# Device module selection.
+obj-m := mtk_iommu.o
+== Existing Bazel arm_smmu_v3 source list ==
+    name = "arm_smmu_v3",
+    srcs = [],
+    conditional_srcs = {
+        "CONFIG_DEVICE_MODULES_ARM_SMMU_V3": {
+            True: [
+                "arm-smmu-v3.c",
+                "arm-smmu-v3-common.c",
+                "arm-smmu-v3-impl.c",
+                "io-pgtable-arm-common.c",
+                "mtk-io-pgtable-arm.c",
+                "mtk-io-pgtable-arm.h",
+                "mtk-smmu-ssid.c",
+                "mtk-smmu-ssid.h",
+                "mtk-smmu-v3.c",
+	    ],
+            False: ["arm-smmu-v3-dummy.c"],
+        },
+    },
+    copts = [
+        "-I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/",
+        "-I$(srctree)/drivers/iommu/",
+    ],
+    header_deps = [
+        "//kernel_device_modules-{}/drivers/misc/mediatek/iommu:iommu_misc_headers".format(kernel_version),
+    ],
+    ko_deps = [
+        "//kernel_device_modules-{}/drivers/misc/mediatek/iommu:iommu_debug".format(kernel_version),
+        "//kernel_device_modules-{}/drivers/misc/mediatek/iommu:mtk_iommu_util".format(kernel_version),
+        "//kernel_device_modules-{}/drivers/misc/mediatek/iommu:smmu_secure".format(kernel_version),
+        "//kernel_device_modules-{}/drivers/misc/mediatek/smi:mtk-smi-dbg".format(kernel_version),
+    ],
+    out = "arm_smmu_v3.ko",
+)
+== Core MediaTek arm driver versus external copy ==
+ .../platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c}            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== Core MediaTek implementation versus external copy ==
+ .../mtk-iommu}/arm/arm-smmu-v3/mtk-smmu-v3.c       | 26 +---------------------
+ 1 file changed, 1 insertion(+), 25 deletions(-)
+== Actual 7.3 generic driver versus old MediaTek driver ==
+ .../{arm-smmu-v3.c => arm-smmu-v3-mtk.c}           | 3666 +++++++++++---------
+ 1 file changed, 1995 insertions(+), 1671 deletions(-)
+== Active configuration ==
+# CONFIG_ARM_SMMU_V3 is not set
+# CONFIG_ARM_SMMU_V3_PKVM_PV is not set
+# CONFIG_IOMMUFD is not set
+# CONFIG_ARM_SMMU_V3_PMU is not set
+CONFIG_DEVICE_MODULES_ARM_SMMU_V3=m
+CONFIG_DEVICE_MODULES_MTK_IOMMU=m
+CONFIG_DEVICE_MODULES_MTK_SMMU_V3_PMU=m
+CONFIG_DEVICE_MODULES_MTK_SMMU_V3_MPAM_MON=m
+== Existing provider artifacts ==
+none

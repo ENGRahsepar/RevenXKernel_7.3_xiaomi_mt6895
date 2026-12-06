@@ -1,0 +1,10 @@
+$ (cd pristine && git apply --check ../patches/0001-camera-resource-pde-r54.patch)
+PASS
+$ (cd pristine && git apply --check ../patches/0002-sensor-lock-setting-work-queue-r54.patch)
+PASS
+$ (cd resolved && git apply --check -R ../patches/0002-sensor-lock-setting-work-queue-r54.patch)
+PASS
+$ (cd resolved && git apply --check -R ../patches/0001-camera-resource-pde-r54.patch)
+PASS
+$ diff -qr resolved /tmp/opencode/camera-resource-pde-r54-validation
+PASS: actual application of both patches is byte-identical to resolved/

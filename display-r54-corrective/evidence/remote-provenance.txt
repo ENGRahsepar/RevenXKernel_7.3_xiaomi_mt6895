@@ -1,0 +1,51 @@
+READ-ONLY REMOTE PROVENANCE (final verification)
+baseline_repo=/home/akali/Documents/Default Project/android_kernel_xiaomi_mt6895
+baseline_branch=17.0-r54
+baseline_head=9598a04349e616806c487bc772b9ec61ebac25f7
+current_repo=/home/akali/Documents/RevenX-android18-7.3
+current_branch=revenx-main
+current_head=34544faf82043ffb7c5cd33bc25146008f38770a
+current_status_begin
+ M vendor/mediatek/kernel_modules/platform/mt6895/aee-aed/aed-main.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apu-top/2.5/common/apu-driver.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apu-top/Kbuild
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/debug/1.0/common/debug_drv.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/debug/apu_tags.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/mdla/utilities/mdla_profile.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/midware/2.0/ap/mdw_ap_rsc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/midware/2.0/ap/mdw_ap_tag.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/midware/2.0/mdw_mem_dma.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/util/apu_bmap.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_algo.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_hw.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_met.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_tag.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/blocktag/blocktag-core.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf_firmware.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_fence_ops.c
+MM vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_mem_migrate.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/cmdq_device.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/cmdq_helper_ext.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/mdp_common.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/mdp_fence.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dp.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_fbconsole.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_lowpower.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_writeback.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/desc/desc_s.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_arm64.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_control.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_helper.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_mini.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-smi-dbg/mtk-smi-dbg.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-spmi-pmic-adc/mtk-spmi-pmic-adc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/scp/scp_excep.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/scp/scp_logger.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/sspm-v3/sspm_timesync.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/tinysys.c
+?? drivers/devfreq/governor.h
+current_status_end
+target_unstaged_diff_begin
+target_unstaged_diff_end
+target_staged_diff_begin
+target_staged_diff_end

@@ -1,0 +1,164 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/platform/mt6895/mali_kbase_config_mt6895.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/platform/mt6895/mali_kbase_config_mt6895.c
+@@ -139,6 +139,8 @@
+ 
+ 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_2);
+ 
++	gpufreq_set_timestamp();
++
+ 	/* set a flag to enable GPU DVFS */
+ 	mtk_common_pm_mfg_active();
+ 
+@@ -154,7 +156,7 @@
+ #endif
+ 
+ 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_5);
+-	return 2;
++	return 0;
+ }
+ 
+ static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
+@@ -187,6 +189,10 @@
+ 
+ 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_9);
+ 
++	/* check MFG bus if idle */
++	gpufreq_check_bus_idle();
++
++	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_A);
+ 
+ 	/* on,off/ SWCG(BG3D)/ MTCMOS/ BUCK */
+ 	if (gpufreq_power_control(GPU_PWR_OFF) < 0) {
+@@ -194,7 +200,7 @@
+ 		return;
+ 	}
+ 
+-	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_A);
++	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_B);
+ }
+ 
+ static int pm_callback_power_on(struct kbase_device *kbdev)
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-mt6895/gpufreq_mt6895.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-mt6895/gpufreq_mt6895.c
+@@ -111,6 +111,8 @@
+ static DEFINE_MUTEX(gpufreq_lock);
+ 
+ static struct gpufreq_platform_fp platform_eb_fp = {
++	.set_timestamp = __gpufreq_set_timestamp,
++	.check_bus_idle = __gpufreq_check_bus_idle,
+ 	.dump_external_status = __gpufreq_dump_external_status,
+ 	.get_dyn_pgpu = __gpufreq_get_dyn_pgpu,
+ 	.get_dyn_pstack = __gpufreq_get_dyn_pstack,
+@@ -260,6 +262,39 @@
+ 	return GPUFREQ_EINVAL;
+ }
+ 
++void __gpufreq_set_timestamp(void)
++{
++	/* MFG_TIMESTAMP 0x13FBF130 [0] enable timestamp = 1'b1 */
++	/* MFG_TIMESTAMP 0x13FBF130 [1] timer from internal module = 1'b0 */
++	/* MFG_TIMESTAMP 0x13FBF130 [1] timer from soc = 1'b0 */
++	writel(0x00000003, g_mfg_top_base + 0x130);
++}
++
++void __gpufreq_check_bus_idle(void)
++{
++	u32 val = 0;
++
++	/* MFG_QCHANNEL_CON 0x13FBF0B4 [0] MFG_ACTIVE_SEL = 1'b1 */
++	val = readl(g_mfg_top_base + 0xB4);
++	val |= (1UL << 0);
++	writel(val, g_mfg_top_base + 0xB4);
++
++	/* MFG_DEBUG_SEL 0x13FBF170 [1:0] MFG_DEBUG_TOP_SEL = 2'b11 */
++	val = readl(g_mfg_top_base + 0x170);
++	val |= (1UL << 0);
++	val |= (1UL << 1);
++	writel(val, g_mfg_top_base + 0x170);
++
++	/*
++	 * polling MFG_DEBUG_TOP 0x13FBF178 [0] MFG_DEBUG_TOP
++	 * 0x0: bus idle
++	 * 0x1: bus busy
++	 */
++	do {
++		val = readl(g_mfg_top_base + 0x178);
++	} while (val & 0x1);
++}
++
+ void __gpufreq_dump_external_status(char *log_buf, int *log_len, int log_size)
+ {
+ 	u32 val = 0;
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-wrapper/gpufreq_v2.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-wrapper/gpufreq_v2.c
+@@ -619,6 +619,38 @@
+ EXPORT_SYMBOL(gpufreq_get_shader_present);
+ 
+ /***********************************************************************************
++ * Function Name      : gpufreq_set_timestamp
++ * Inputs             : -
++ * Outputs            : -
++ * Returns            : -
++ * Description        : Set timestamp for clGetEventProfilingInfo
++ ***********************************************************************************/
++void gpufreq_set_timestamp(void)
++{
++	if (gpufreq_fp && gpufreq_fp->set_timestamp)
++		gpufreq_fp->set_timestamp();
++	else
++		GPUFREQ_LOGE("null gpufreq platform function pointer (ENOENT)");
++}
++EXPORT_SYMBOL(gpufreq_set_timestamp);
++
++/***********************************************************************************
++ * Function Name      : gpufreq_check_bus_idle
++ * Inputs             : -
++ * Outputs            : -
++ * Returns            : -
++ * Description        : Check bus idle before GPU power-off
++ ***********************************************************************************/
++void gpufreq_check_bus_idle(void)
++{
++	if (gpufreq_fp && gpufreq_fp->check_bus_idle)
++		gpufreq_fp->check_bus_idle();
++	else
++		GPUFREQ_LOGE("null gpufreq platform function pointer (ENOENT)");
++}
++EXPORT_SYMBOL(gpufreq_check_bus_idle);
++
++/***********************************************************************************
+  * Function Name      : gpufreq_get_segment_id
+  * Inputs             : -
+  * Outputs            : -
+--- a/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_common.h
++++ b/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_common.h
+@@ -104,6 +104,8 @@
+ unsigned int __gpufreq_get_shader_present(void);
+ int __gpufreq_power_control(enum gpufreq_power_state power);
+ int __gpufreq_active_sleep_control(enum gpufreq_power_state power);
++void __gpufreq_set_timestamp(void);
++void __gpufreq_check_bus_idle(void);
+ void __gpufreq_dump_external_status(char *log_buf, int *log_len, int log_size);
+ void __gpufreq_dump_internal_status(char *log_buf, int *log_len, int log_size);
+ void __gpufreq_dump_shared_status(char *log_buf, int *log_len, int log_size);
+--- a/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h
++++ b/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h
+@@ -719,6 +719,9 @@
+ 	unsigned int (*get_dyn_pstack)(unsigned int freq, unsigned int volt);
+ 	int (*fix_target_oppidx_stack)(int oppidx);
+ 	int (*fix_custom_freq_volt_stack)(unsigned int freq, unsigned int volt);
++	/* MT6895 PM hooks; append to preserve existing callback offsets. */
++	void (*set_timestamp)(void);
++	void (*check_bus_idle)(void);
+ };
+ 
+ struct gpuppm_platform_fp {
+@@ -768,6 +771,8 @@
+ unsigned int gpufreq_get_power_state(void);
+ unsigned int gpufreq_get_dvfs_state(void);
+ unsigned int gpufreq_get_shader_present(void);
++void gpufreq_set_timestamp(void);
++void gpufreq_check_bus_idle(void);
+ unsigned int gpufreq_get_segment_id(void);
+ unsigned int gpufreq_get_checker_result(void);
+ void gpufreq_dump_infra_status(void);

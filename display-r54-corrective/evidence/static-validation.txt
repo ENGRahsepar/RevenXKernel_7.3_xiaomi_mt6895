@@ -1,0 +1,32 @@
+STATIC READ-ONLY VALIDATION; NO BUILD OR DEVICE TEST
+PASS: mtk_drm_crtc_first_enable == pre-78aa experiment: True
+PASS: mtk_drm_fb_gem_insert == pre-2e1c experiment: True
+PASS: mtk_drm_bind == pre-563e experiment: True
+PASS: legacy xaga_drm_ioctl is byte-identical before/after
+PASS: removed marker absent from resolved files: xaga_drm_publish_boot_mode
+PASS: removed marker absent from resolved files: lk_panel_ready
+PASS: removed marker absent from resolved files: lk_panel_prepared
+PASS: removed marker absent from resolved files: full_dsi_init
+PASS: removed marker absent from resolved files: RevenX: LK framebuffer
+PASS: removed marker absent from resolved files: iommu_map(domain, fb_base
+PASS: removed marker absent from resolved files: Power and prepare xaga
+PASS: removed marker absent from resolved files: Start xaga triggers
+PASS: removed marker absent from resolved files: Other SoCs retain the vendor trigger ordering
+PASS: native DSI handoff retained: mtk_disp_num_from_atag()
+PASS: native DSI handoff retained: dsi->output_en = true;
+PASS: native DSI handoff retained: dsi->panel->prepared = true;
+PASS: native DSI handoff retained: dsi->panel->enabled = true;
+PASS: native DSI handoff retained: pm_runtime_get_sync(dev);
+PASS: native dsi->output_en fast path retained
+PASS: panel-l16-36-02-0b-dsc-vdo.c: R54 EoT/prepared state restored; current raw GPIO parser retained
+PASS: panel-l16-42-02-0a-dsc-vdo.c: R54 EoT/prepared state restored; current raw GPIO parser retained
+PASS: effective MT6895 DSI data has no keep_hs_eotp override; panel EoT flags are required
+PASS: deliberately untouched by patch: vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_disp_ovl.c
+PASS: deliberately untouched by patch: vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_plane.c
+PASS: deliberately untouched by patch: drivers/gpu/drm/mediatek/mediatek_v2/xaga_hwc_abi.h
+PASS: deliberately untouched by patch: arch/arm64/boot/dts/mediatek/xaga.dts
+PASS: deliberately untouched by patch: arch/arm64/configs/xaga_defconfig
+PASS: deliberately untouched by patch: vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_fbconsole.c
+PASS: deliberately untouched by patch: vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_lowpower.c
+PASS: deliberately untouched by patch: vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_writeback.c
+ALL STATIC ASSERTIONS PASSED

@@ -1,0 +1,56 @@
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c b/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+@@ -149,7 +149,10 @@
+ 			sensor_type == SENSOR_TYPE_MOTION_DETECT ||
+ 			sensor_type == SENSOR_TYPE_IN_POCKET ||
+ 			sensor_type == SENSOR_TYPE_ANSWER_CALL ||
+-			sensor_type == SENSOR_TYPE_FLAT))
++			sensor_type == SENSOR_TYPE_FLAT ||
++			sensor_type == SENSOR_TYPE_FOD ||
++			sensor_type == SENSOR_TYPE_AOD ||
++			sensor_type == SENSOR_TYPE_NONUI))
+ 		return true;
+ 
+ 	return false;
+@@ -991,8 +994,6 @@
+ 		goto out_ready;
+ 	}
+ 
+-	/* Published SCP callbacks and worker threads retain this diagnostic owner. */
+-	__module_get(THIS_MODULE);
+ 	return 0;
+ 
+ out_ready:
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c b/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
+@@ -6,7 +6,6 @@
+ #define pr_fmt(fmt) "sensor_ready " fmt
+ 
+ #include <linux/spinlock.h>
+-#include <linux/module.h>
+ #include <linux/workqueue.h>
+ 
+ #include "scp.h"
+@@ -18,9 +17,6 @@
+ static bool scp_platform_ready;
+ static bool scp_sensor_ready;
+ static bool sensor_ready;
+-static bool readiness_timed_out;
+-module_param(readiness_timed_out, bool, 0444);
+-MODULE_PARM_DESC(readiness_timed_out, "Sensor READY acknowledgement timed out; diagnostic does not reset the shared SCP");
+ static BLOCKING_NOTIFIER_HEAD(sensor_ready_notifier_head);
+ static struct workqueue_struct *sensor_ready_workqueue;
+ static struct work_struct sensor_ready_work;
+@@ -127,8 +123,8 @@
+ 
+ 	spin_lock_irqsave(&sensor_ready_lock, flags);
+ 	if (scp_platform_ready && !scp_sensor_ready) {
+-		readiness_timed_out = true;
+-		pr_err("sensor READY acknowledgement timed out; shared SCP left running for diagnosis\n");
++		pr_alert("rescure sensor by scp reset due to no ready ack\n");
++		scp_wdt_reset(0);
+ 	}
+ 	spin_unlock_irqrestore(&sensor_ready_lock, flags);
+ }

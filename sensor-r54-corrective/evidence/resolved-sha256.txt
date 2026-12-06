@@ -1,0 +1,3 @@
+25a6525843f67093ffaab7e656762e90e2d516a0833cebc6ddd8e9e55c9feba6  /home/ubuntu/Projects/RevenX-android18-port/sensor-r54-corrective/resolved/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+81268904f32afbc946eedad6c5737c2f7cc7521878f664308a8c90e72107e7c0  /home/ubuntu/Projects/RevenX-android18-port/sensor-r54-corrective/resolved/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
+1ccabfb0da88f863707efc3265d7da0035eb91685fd1e1af9476469c7916ff90  /home/ubuntu/Projects/RevenX-android18-port/sensor-r54-corrective/sensor-r54-corrective.patch

@@ -1,0 +1,40 @@
+Tracked-tree legacy direct calls to shmem_file_setup(..., VM_NORESERVE)
+Source root: /home/akali/Documents/RevenX-android18-7.3
+Total: 32 calls in 18 regular files. Replace VM_NORESERVE with
+mk_vma_flags(VMA_NORESERVE_BIT) at each call that is part of the build.
+
+Named mt6895 target (2 calls):
+vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf.c:4269: "mali csf db"
+vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf.c:4334: "mali csf user_reg"
+
+Other duplicate/alternate Mali copies (30 calls):
+drivers/gpu/mediatek/gpu_mali/mali_avalon/a16w/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4253: "mali csf db"
+drivers/gpu/mediatek/gpu_mali/mali_avalon/a16w/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4318: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4269: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4334: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_jm/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3248: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_jm/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3314: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_porting/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4177: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/a16w_porting/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4242: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r44p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3416: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r44p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3476: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r44p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3454: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r44p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3514: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r46p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3240: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r46p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3300: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r47p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3242: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r47p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3302: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r48p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3637: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r48p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3703: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3680: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/mali-r49p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3746: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/r53p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4019: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_avalon/r53p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:4085: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_bifrost/mali-r48p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3157: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_bifrost/mali-r48p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3223: "mali csf user_reg"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_valhall/mali-r32p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3392: "mali csf"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_valhall/mali-r37p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3023: "mali csf"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_valhall/mali-r38p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3119: "mali csf"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_valhall/mali-r38p1/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3546: "mali csf"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_valhall/mali-r43p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3542: "mali csf db"
+vendor/mediatek/kernel_modules/gpu/gpu_mali/mali_valhall/mali-r43p0/drivers/gpu/arm/midgard/csf/mali_kbase_csf.c:3580: "mali csf user_reg"

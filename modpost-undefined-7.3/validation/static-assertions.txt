@@ -1,0 +1,5 @@
+PASS: only the two ready symbols change source; no AED, xaga_defconfig, or IOMMU files are modified.
+PASS: task_exec_state_get_dumpable body and RCU/READ_ONCE behavior are byte-identical; only export plumbing is added.
+PASS: out-of-line rb_first implementation is identical to the previous inline algorithm; one definition and one EXPORT_SYMBOL exist.
+PASS: rb_first is already declared in Android KMI data and is required by the binary-only XGF consumer.
+PASS: no unsafe IOMMU export-only or unported-provider enablement change is presented as resolved.

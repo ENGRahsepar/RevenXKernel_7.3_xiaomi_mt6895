@@ -1,0 +1,23 @@
+commit ee3aa86eb4b5fe120ddfa3c384348c9abf5ae22d
+Author:     akaliorg <alirahsepar199@gmail.com>
+AuthorDate: Mon Nov 30 19:45:40 2026 +0330
+Commit:     akaliorg <alirahsepar199@gmail.com>
+CommitDate: Mon Nov 30 19:45:40 2026 +0330
+
+    drm/mediatek: serialize boot mode with first enable
+
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+index d93a586d1940..86f5327a42ec 100644
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+@@ -12118,6 +12118,10 @@ static int mtk_drm_bind(struct device *dev)
+ 	if (ret < 0)
+ 		goto err_free;
+ 
++	/* First enable initializes the adopted mode and LK framebuffer. */
++	kthread_flush_work(private->lateinit.worker,
++			   &private->lateinit.work);
++
+ 	ret = xaga_drm_publish_boot_mode(drm);
+ 	if (ret)
+ 		DDPPR_ERR("RevenX: publish boot mode failed: %d\n", ret);

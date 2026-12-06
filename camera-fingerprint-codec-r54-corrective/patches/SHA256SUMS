@@ -1,0 +1,4 @@
+92c2a467f72624d8abfa8dd120bec90e386ce04a2248be1c919b1ef24e7855dd  patches/0001-camera-restore-r54-hm2-eeprom-and-s5k4h7-custom1.patch
+a86bd9ea8813460e3e68416338ec72cad44d0acaeac697e72076eee86eb476b7  patches/0002-goodix-restore-r54-key-and-navigation-abi.patch
+d172c7dc13517897ef06736f02c65a52ec7a64d3d4d42894c403d15cbfb5bd59  patches/0003-vcodec-restore-r54-vcp-state-semantics.patch
+58976bd6b367213cfce1dd9614b31049a510a794630e8f07dbe4b7ed8a1dba6a  patches/0004-vcodec-select-r54-userspace-uapi.patch

@@ -1,0 +1,28 @@
+$ patch --dry-run -p1 -d original < patches/0001-gen4m-crypto-7.3-namespace.patch
+checking file vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha256.h
+checking file vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384.h
+checking file vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384_i.h
+checking file vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha512_i.h
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha256.h
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384.h
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384_i.h
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha512_i.h
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/mgmt/fils.c
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nan/nan_sec.c
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha256.c
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384-internal.c
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384.c
+checking file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha512-internal.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/fils.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nan/nan_sec.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha256.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384-internal.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha512-internal.c
+$ git -C original apply --check --whitespace=error PATCH
+PASS: git apply check
+PASS: fresh local application matches resolved byte-for-byte

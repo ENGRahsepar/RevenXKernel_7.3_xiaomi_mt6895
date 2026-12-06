@@ -1,0 +1,10 @@
+a44549fd182a8c62120c8dc2452763ccfcadd580f4905961023085f01dfb9f2d  vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/Kbuild
+b911166b1e86baf2e277d03e9e63c6728734c9e81d408b374396c7ba4d866ae8  vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
+ca8558d3209efd433f35893f34a125db956a6919dda90735118eb090e54b26f8  vendor/mediatek/kernel_modules/platform/mt6895/mt6895-mt6368/mt6895-mt6368.c
+6222671392917130d3f1c40fb877a9091e3e22bdd1493aa9cbe2b82839ac7189  vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-pcm.c
+54a6b4dc4f0076c3c4cd809ce4ca277d6e1bb9674ac5349641ecb937fa1ef618  vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild
+29b50feb0b02364bc736f7f6d7149087c4dd42ba541526e48df96956344ec21a  vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c
+e430a597c68e5dfb59f41f7615fb4279ab86974aba8af8676a59e55f4897c92d  vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+6cd508877395717b82dd5256af50a6d43f5d86e9b77c338bae9eeccf84747e6d  vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+bfe0de1028ec7036c47718e5c6345eca1593c81edad142d6c68d3c8700edf9a1  arch/arm64/boot/dts/mediatek/xaga.dts
+a4583e9c04818a4a3391c6d5605fbf2374bfcf750e32d08fb58102e510012b6c  modules.xaga

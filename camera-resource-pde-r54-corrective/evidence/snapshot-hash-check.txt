@@ -1,0 +1,11 @@
+MATCH abf8ab732ade4d7617b6afa74c226422a40ef37539e91103e24d57624f0e0f4f legacy-mt6895-camera/drivers/media/platform/mtk-isp/mtk_camera-v4l2-controls.h
+MATCH 8a750bce150d212a8bd218abd7eedf1de666518e82995422a757e6d8169e039d legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/imgsensor-user.h
+MATCH 206f55ebf0518e91470e25ecda0bf02f4cc3eaa64e25968e42fceccdf4ed5d47 legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/kd_imgsensor_define_v4l2.h
+MATCH 3761f8c35efbe26907273ace558a58e6bf5cd3fc351fdcc17c51d674b508da6e vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-raw.c
+MATCH 02e969b4c0885f006989d749e63b2512b731c9fb943f8f452b1d751f7a9eb9fb vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-raw.h
+MATCH d210c57efb343dba59d7aefa92c28772358af37656276088551beb8d1176ad10 vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam.c
+MATCH 6b1b403b507f05396079a20d21131e2992d1a15c9371176e716941a587c086c3 vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-plat-mt6895.c
+MATCH 02e969b4c0885f006989d749e63b2512b731c9fb943f8f452b1d751f7a9eb9fb vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-plat-mt6895/mtk_cam-raw.h
+MATCH 6b1b403b507f05396079a20d21131e2992d1a15c9371176e716941a587c086c3 vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-plat-mt6895/mtk_cam-plat-mt6895.c
+MATCH 760f7c23083edf39ed367b715ca151b8420fde1f92dd4453c48f61fa605f6f2f vendor/mediatek/kernel_modules/platform/mt6895/imgsensor/adaptor-ioctl.c
+All 10 final remote target hashes match the local pristine snapshots; targeted remote status was empty.

@@ -1,0 +1,4 @@
+9fab2f96a02336c826cbe1e9f213e0e5527f89b4bd0ca6644358d1c84e4962b4  /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/patches/0001-mtk-smmu-v3-feature-provider-preparation.patch
+d9f640d22b0db61f0f37a4c9d917bbe80354c2bc7a2b00192deb18c696c0f686  /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/patches/0002-mtk-smmu-v3-7.3-domain-pasid.patch
+4cb7fa2fcba8441ebd3559d4fbd8276c3da0ceb1cb8537f3e4990b5a7ea6e9a7  /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/patches/0003-mtk-smmu-v3-7.3-associated-sources.patch
+8db02ca86bfb9761ded7c675cf2d63dd40fc4311a8bb591a5585372ca706ee05  /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/patches/0004-mtk-smmu-v3-7.3-kbuild.patch

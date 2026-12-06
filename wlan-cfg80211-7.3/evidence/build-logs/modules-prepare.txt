@@ -1,0 +1,15 @@
+make: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'
+make[1]: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel'
+  SYNC    include/config/auto.conf
+  UPD     /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/Makefile
+  HOSTCC  scripts/basic/fixdep
+clang: error: invalid linker name in argument '-fuse-ld=lld'
+make[4]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.host:114: scripts/basic/fixdep] Error 1
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:690: scripts_basic] Error 2
+make[2]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:922: include/config/auto.conf] Error 2
+make[2]: *** [include/config/auto.conf] Deleting file 'include/generated/rustc_cfg'
+make[2]: *** [include/config/auto.conf] Deleting file 'include/generated/autoconf.h'
+make[1]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'

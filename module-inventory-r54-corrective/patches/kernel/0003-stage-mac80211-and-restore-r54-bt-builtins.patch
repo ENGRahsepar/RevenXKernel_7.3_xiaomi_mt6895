@@ -1,0 +1,101 @@
+diff --git a/arch/arm64/configs/gki_defconfig b/arch/arm64/configs/gki_defconfig
+--- a/arch/arm64/configs/gki_defconfig
++++ b/arch/arm64/configs/gki_defconfig
+@@ -302,12 +302,12 @@
+ CONFIG_VIRTIO_VSOCKETS=m
+ CONFIG_CGROUP_NET_PRIO=y
+ CONFIG_CAN=m
+-CONFIG_BT=m
+-CONFIG_BT_RFCOMM=m
++CONFIG_BT=y
++CONFIG_BT_RFCOMM=y
+ CONFIG_BT_RFCOMM_TTY=y
+-CONFIG_BT_HIDP=m
+-CONFIG_BT_HCIBTSDIO=m
+-CONFIG_BT_HCIUART=m
++CONFIG_BT_HIDP=y
++CONFIG_BT_HCIBTSDIO=y
++CONFIG_BT_HCIUART=y
+ CONFIG_BT_HCIUART_LL=y
+ CONFIG_BT_HCIUART_BCM=y
+ CONFIG_BT_HCIUART_QCA=y
+@@ -317,7 +317,7 @@
+ # CONFIG_CFG80211_REQUIRE_SIGNED_REGDB is not set
+ CONFIG_CFG80211_REG_CELLULAR_HINTS=y
+ CONFIG_MAC80211=m
+-CONFIG_RFKILL=m
++CONFIG_RFKILL=y
+ CONFIG_NET_9P=m
+ CONFIG_NFC=m
+ CONFIG_NETDEV_ADDR_LIST_TEST=m
+diff --git a/arch/arm64/configs/xaga_defconfig b/arch/arm64/configs/xaga_defconfig
+--- a/arch/arm64/configs/xaga_defconfig
++++ b/arch/arm64/configs/xaga_defconfig
+@@ -1601,12 +1601,12 @@
+ CONFIG_CAN_GW=m
+ # CONFIG_CAN_J1939 is not set
+ # CONFIG_CAN_ISOTP is not set
+-CONFIG_BT=m
++CONFIG_BT=y
+ CONFIG_BT_BREDR=y
+-CONFIG_BT_RFCOMM=m
++CONFIG_BT_RFCOMM=y
+ CONFIG_BT_RFCOMM_TTY=y
+ # CONFIG_BT_BNEP is not set
+-CONFIG_BT_HIDP=m
++CONFIG_BT_HIDP=y
+ CONFIG_BT_LE=y
+ CONFIG_BT_LE_L2CAP_ECRED=y
+ # CONFIG_BT_6LOWPAN is not set
+@@ -1620,11 +1620,11 @@
+ #
+ # Bluetooth device drivers
+ #
+-CONFIG_BT_BCM=m
+-CONFIG_BT_QCA=m
++CONFIG_BT_BCM=y
++CONFIG_BT_QCA=y
+ # CONFIG_BT_HCIBTUSB is not set
+-CONFIG_BT_HCIBTSDIO=m
+-CONFIG_BT_HCIUART=m
++CONFIG_BT_HCIBTSDIO=y
++CONFIG_BT_HCIUART=y
+ CONFIG_BT_HCIUART_SERDEV=y
+ CONFIG_BT_HCIUART_H4=y
+ # CONFIG_BT_HCIUART_NOKIA is not set
+@@ -1685,7 +1685,7 @@
+ # CONFIG_MAC80211_MESSAGE_TRACING is not set
+ # CONFIG_MAC80211_DEBUG_MENU is not set
+ CONFIG_MAC80211_STA_HASH_MAX_SIZE=0
+-CONFIG_RFKILL=m
++CONFIG_RFKILL=y
+ CONFIG_RFKILL_LEDS=y
+ # CONFIG_RFKILL_INPUT is not set
+ # CONFIG_RFKILL_GPIO is not set
+diff --git a/modules.xaga b/modules.xaga
+--- a/modules.xaga
++++ b/modules.xaga
+@@ -9,7 +9,6 @@
+ audio_ipi.ko
+ backlight_cooling.ko
+ blocktag.ko
+-bluetooth.ko
+ board_temp.ko
+ bootprof.ko
+ bq28z610.ko
+@@ -101,6 +100,7 @@
+ leds-mtk-disp.ko
+ leds-mtk.ko
+ log_store.ko
++mac80211.ko
+ mali_kbase.ko
+ mcDrvModule.ko
+ mca_charge_mievent.ko
+@@ -252,7 +252,6 @@
+ pwm-mtk-disp.ko
+ reboot-mode.ko
+ reset-ti-syscon.ko
+-rfkill.ko
+ rpmb.ko
+ rps_perf.ko
+ rt5133_regulator.ko

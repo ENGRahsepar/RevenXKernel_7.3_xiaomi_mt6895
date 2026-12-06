@@ -1,0 +1,3 @@
+7c91811360145cad050a2d2c91294b13e99e98a6cbc5a3c7c7cae70eed6585c1  pristine/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/vcp_helper.c
+631a447175fbb66e856f2efcb06b0359a2444ca52a11e7b94ebbf5b091bc584c  resolved/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/vcp_helper.c
+4b7b82973f7f05777b87ddba03d604e2feb236407a8c0a94bdc115b89589a39d  patches/0001-vcp-dt-spelling-compatibility.patch

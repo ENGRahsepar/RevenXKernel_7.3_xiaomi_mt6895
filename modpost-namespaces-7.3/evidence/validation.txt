@@ -1,0 +1,24 @@
+PASS: 38/38 namespace errors map to 16/16 affected modules and 16 source files.
+PASS: exactly 16 one-line additions; 14 IIO_CONSUMER and 2 DMA_BUF_HEAP; no deletions.
+PASS: patch file list exactly equals module map and pristine/resolved snapshot list.
+PASS: pristine snapshot hashes exactly match current remote live files (uncommitted edits preserved).
+PASS: every edited main source includes linux/module.h; quoted 7.3 MODULE_IMPORT_NS form used.
+PASS: patch --dry-run -p1 succeeded (see patch-dry-run.txt).
+
+Per-module coverage:
+mtk-battery-manager/mtk_battery_manager.ko: IIO_CONSUMER <- devm_iio_channel_get
+mtk-charger-framework/mtk_charger_framework.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_processed
+mt6375-charger/mt6375-charger.ko: IIO_CONSUMER <- devm_iio_channel_get_all, devm_iio_channel_get, iio_read_channel_processed
+ccci-auxadc/ccci_auxadc.ko: IIO_CONSUMER <- iio_channel_get, iio_read_channel_raw, iio_read_channel_processed, iio_channel_release
+mtk-sec-heap/mtk_sec_heap.ko: DMA_BUF_HEAP <- dma_heap_get_name, dma_heap_add
+mtk-sec-heap/system_heap.ko: DMA_BUF_HEAP <- dma_heap_get_name, dma_heap_get_drvdata, dma_heap_add
+charger-class/mt6375-battery.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_processed, iio_read_channel_attribute
+mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_raw, iio_read_channel_attribute, iio_read_channel_processed
+mt6375-adc/mt6375-auxadc.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_processed
+mt6368-accdet/snd-soc-mt6368.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_raw
+mt6368-accdet/mt6368-accdet.ko: IIO_CONSUMER <- iio_read_channel_processed, devm_iio_channel_get
+backlight-cooling/pmic_temp.ko: IIO_CONSUMER <- iio_read_channel_processed, devm_iio_channel_get
+backlight-cooling/board_temp.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_raw
+adapter-class/tcpc_mt6375.ko: IIO_CONSUMER <- devm_iio_channel_get_all, iio_read_channel_processed
+mtk-low-battery-throttling/pmic_lvsys_notify.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_processed
+connfem/connfem.ko: IIO_CONSUMER <- devm_iio_channel_get, iio_read_channel_processed

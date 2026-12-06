@@ -1,0 +1,12 @@
+ .../platform/mtk-isp/mtk_camera-v4l2-controls.h    |   11 +
+ .../platform/mt6895/mtk-cam-isp/mtk_cam-raw.c      |  257 ++++++++++++++------
+ .../platform/mt6895/mtk-cam-isp/mtk_cam-raw.h      |   14 +
+ .../platform/mt6895/mtk-cam-isp/mtk_cam.c          |    3 
+ .../mt6895/mtk-cam-isp/mtk_cam-plat-mt6895.c       |    4 
+ .../mt6895/mtk-cam-plat-mt6895/mtk_cam-raw.h       |    2 
+ .../mtk-cam-plat-mt6895/mtk_cam-plat-mt6895.c      |    4 
+ 7 files changed, 201 insertions(+), 94 deletions(-)
+ .../misc/mediatek/imgsensor/inc/imgsensor-user.h   |    2 ++
+ .../imgsensor/inc/kd_imgsensor_define_v4l2.h       |    2 ++
+ .../platform/mt6895/imgsensor/adaptor-ioctl.c      |   22 ++++++++++++++++++++
+ 3 files changed, 26 insertions(+)

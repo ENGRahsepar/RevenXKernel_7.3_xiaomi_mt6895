@@ -1,0 +1,4 @@
+0001-camera-restore-r54-hm2-eeprom-and-s5k4h7-custom1.patch
+0002-goodix-restore-r54-key-and-navigation-abi.patch
+0003-vcodec-restore-r54-vcp-state-semantics.patch
+0004-vcodec-select-r54-userspace-uapi.patch

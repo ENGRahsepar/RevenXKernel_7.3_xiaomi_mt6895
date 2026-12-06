@@ -1,0 +1,57 @@
+--- a/arch/arm64/configs/xaga_defconfig
++++ b/arch/arm64/configs/xaga_defconfig
+@@ -10110,7 +10110,7 @@
+ # end of Platform specific options
+ 
+ CONFIG_MALI_CSF_SUPPORT=y
+-CONFIG_MALI_DEVFREQ=y
++# CONFIG_MALI_DEVFREQ is not set
+ CONFIG_MALI_MIDGARD_DVFS=y
+ CONFIG_MALI_GATOR_SUPPORT=y
+ # CONFIG_MALI_MIDGARD_ENABLE_TRACE is not set
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/Kbuild
+@@ -133,7 +133,6 @@
+ 	csf/mali_kbase_csf_firmware.o \
+ 	csf/mali_kbase_csf_fw_io.o \
+ 	hw_access/backend/mali_kbase_hw_access_real_hw.o \
+-	backend/gpu/mali_kbase_devfreq.o \
+ 	ipa/mali_kbase_ipa_simple.o \
+ 	ipa/mali_kbase_ipa.o \
+ 	ipa/backend/mali_kbase_ipa_counter_csf.o \
+@@ -155,6 +154,7 @@
+ 	platform/mtk_platform_common/mtk_platform_memtrack.o \
+ 	platform/mtk_platform_common/mtk_platform_diagnosis_mode.o \
+ 	platform/mtk_platform_common/mtk_platform_logbuffer.o
++mali_kbase-$(CONFIG_MALI_DEVFREQ) += backend/gpu/mali_kbase_devfreq.o
+ ccflags-y += -I$(srctree)/drivers/devfreq \
+ 	-Wall \
+ 	-Werror \
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/backend/gpu/mali_kbase_pm_ca.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/backend/gpu/mali_kbase_pm_ca.c
+@@ -210,6 +210,25 @@
+ }
+ KBASE_EXPORT_TEST_API(kbase_pm_ca_get_core_masks);
+ 
++#ifndef CONFIG_MALI_DEVFREQ
++/* devfreq is not built on this platform (no DT clock), but MTK's DVFS
++ * policy still requests core-mask changes through this symbol. */
++void kbase_devfreq_set_core_mask(struct kbase_device *kbdev, u64 core_mask)
++{
++	unsigned long flags;
++
++	if (core_mask == 0 ||
++	    (core_mask & kbdev->gpu_props.shader_present) != core_mask)
++		return;
++
++	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
++	kbase_pm_ca_set_core_mask(kbdev, PM_CA_COREMASK_TYPE_SYSFS,
++				  core_mask);
++	kbase_pm_update_state(kbdev);
++	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
++}
++#endif /* !CONFIG_MALI_DEVFREQ */
++
+ #ifdef CONFIG_MALI_DEVFREQ
+ void kbase_devfreq_set_core_mask(struct kbase_device *kbdev, u64 core_mask)
+ {

@@ -1,0 +1,86 @@
+NATIVE SCP RESET EVIDENCE (read-only)
+active_sensorhub_kbuild_selection
+# Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
+LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+obj-m += sensorhub.o
+sensorhub-y := tiny_crc8.o ready.o ipi_comm.o sensor_comm.o sensor_list.o transceiver.o share_memory.o timesync.o debug.o custom_cmd.o
+CFLAGS_tiny_crc8.o += -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub -iquote$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/hf-manager -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi
+CFLAGS_ready.o += -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub -iquote$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/hf-manager -I$(XAGA_ROOT)/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi
+active_scp_kbuild_selection
+# Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
+LINUXINCLUDE := -I$(src)/emi-include  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+obj-m += scp.o
+scp-y := scp_helper.o scp_excep.o scp_wrapper_ipi.o scp_irq.o scp_logger.o scp_l1c.o scp_scpctl.o scp_feature_table.o scp_awake.o scp_dvfs.o scp_hwvoter_dbg.o scp_native_memory.o
+CFLAGS_scp_helper.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -iquote$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG_DO
+19:obj-m := scp.o
+active_scp_helper_status_begin
+active_scp_helper_status_end
+current_scp_recovery_macro
+23:#define SCP_RECOVERY_SUPPORT             (1)
+r54_scp_recovery_macro
+27:#define SCP_RECOVERY_SUPPORT             (1)
+current_scp_reset_declaration
+212-
+213-/* APIs for reset scp */
+214:extern void scp_wdt_reset(int cpu_id);
+215-
+current_reset_function_sha256=0f3097d31c7725798727a1fb60a8a151e72ab9daefb501f6ddd287dc229ca28d
+r54_reset_function_sha256=0f3097d31c7725798727a1fb60a8a151e72ab9daefb501f6ddd287dc229ca28d
+current_reset_function_begin
+void scp_wdt_reset(int cpu_id)
+{
+#if SCP_RESERVED_MEM && IS_ENABLED(CONFIG_OF_RESERVED_MEM)
+	if (scpreg.secure_dump) {
+		switch (cpu_id) {
+		case 0:
+			scp_do_wdt_set(0);
+			break;
+		case 1:
+			scp_do_wdt_set(1);
+			break;
+		}
+	} else {
+#else
+	{
+#endif
+	switch (cpu_id) {
+	case 0:
+		writel(V_INSTANT_WDT, R_CORE0_WDT_CFG);
+		break;
+	case 1:
+		writel(V_INSTANT_WDT, R_CORE1_WDT_CFG);
+		break;
+	}
+	}
+}
+EXPORT_SYMBOL(scp_wdt_reset);
+current_reset_function_end
+r54_reset_function_begin
+void scp_wdt_reset(int cpu_id)
+{
+#if SCP_RESERVED_MEM && IS_ENABLED(CONFIG_OF_RESERVED_MEM)
+	if (scpreg.secure_dump) {
+		switch (cpu_id) {
+		case 0:
+			scp_do_wdt_set(0);
+			break;
+		case 1:
+			scp_do_wdt_set(1);
+			break;
+		}
+	} else {
+#else
+	{
+#endif
+	switch (cpu_id) {
+	case 0:
+		writel(V_INSTANT_WDT, R_CORE0_WDT_CFG);
+		break;
+	case 1:
+		writel(V_INSTANT_WDT, R_CORE1_WDT_CFG);
+		break;
+	}
+	}
+}
+EXPORT_SYMBOL(scp_wdt_reset);
+r54_reset_function_end

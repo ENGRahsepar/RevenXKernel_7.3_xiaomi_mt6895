@@ -1,0 +1,6 @@
+# Pinned R54-compatible MediaTek PWM IR transmitter.
+LINUXINCLUDE := -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+
+obj-m := mtk_irtx_pwm.o
+CFLAGS_mtk_irtx_pwm.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/include
+CFLAGS_mtk_irtx_pwm.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/pwm/pwm_v1/include

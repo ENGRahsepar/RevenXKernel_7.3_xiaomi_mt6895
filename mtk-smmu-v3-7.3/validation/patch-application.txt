@@ -1,0 +1,35 @@
+== 0001-mtk-smmu-v3-feature-provider-preparation.patch: dry run ==
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.c
+== 0001-mtk-smmu-v3-feature-provider-preparation.patch: apply ==
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.c
+== 0002-mtk-smmu-v3-7.3-domain-pasid.patch: dry run ==
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3-common.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-ssid.c
+== 0002-mtk-smmu-v3-7.3-domain-pasid.patch: apply ==
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.h
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3-common.h
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-ssid.c
+== 0003-mtk-smmu-v3-7.3-associated-sources.patch: dry run ==
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3-common.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.h
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-lpae-private.h
+== 0003-mtk-smmu-v3-7.3-associated-sources.patch: apply ==
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3-common.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3-impl.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.h
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-lpae-private.h
+== 0004-mtk-smmu-v3-7.3-kbuild.patch: dry run ==
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/Kbuild
+== 0004-mtk-smmu-v3-7.3-kbuild.patch: apply ==
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/Kbuild
+PASS: all four patches dry-run, apply, and match resolved exactly.

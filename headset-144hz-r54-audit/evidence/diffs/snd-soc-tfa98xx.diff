@@ -1,0 +1,1465 @@
+diff --git a/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild
+new file mode 100644
+index 0000000..7aa4ed4
+--- /dev/null
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild
+@@ -0,0 +1,17 @@
++# Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
++LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
++obj-m += snd-soc-tfa98xx.o
++snd-soc-tfa98xx-y := src/tfa98xx.o src/tfa_container.o src/tfa_dsp.o src/tfa_init.o
++CFLAGS_src/tfa98xx.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++CFLAGS_src/tfa_container.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++CFLAGS_src/tfa_dsp.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++CFLAGS_src/tfa_init.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++
++# Device module selection.
++obj-m := snd-soc-tfa98xx.o
++
++# Per-object platform compilation context.
++CFLAGS_src/tfa98xx.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++CFLAGS_src/tfa_dsp.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++CFLAGS_src/tfa_container.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
++CFLAGS_src/tfa_init.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1 -DDEBUG -DTFA_NON_DSP_SOLUTION
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/Makefile b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Makefile
+index 2ea081d..f9fab60 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/Makefile
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Makefile
+@@ -37,3 +37,4 @@ snd-soc-tfa98xx-objs += src/tfa_debug.o
+ endif
+ 
+ obj-$(CONFIG_SND_SOC_TFA9874) += snd-soc-tfa98xx.o
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/config.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/config.h
+index 2c4df9d..4d9fa7a 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/config.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/config.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -34,3 +34,4 @@
+ #endif
+ 
+ #endif /* __CONFIG_LINUX_KERNEL_INC__ */
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/dbgprint.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/dbgprint.h
+index 1fbd965..1400cbb 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/dbgprint.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/dbgprint.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -51,7 +51,7 @@
+ #   define DEBUG2(x...) _DEBUG(2,x)
+ #   define DEBUG3(x...) _DEBUG(3,x)
+ #   define ERRORMSG(x...) _ERRORMSG(x)
+-#	define PRINT(x...)	printk(x)
++#	define PRINT(x...)	printk(x) 
+ #   define PRINT_ERROR(x...) printk(KERN_INFO PREFIX " **ERROR** " x)
+ #   define PRINT_ASSERT(e)if ((e)) printk(KERN_ERR "PrintAssert:%s (%s:%d) error code:%d\n",__FUNCTION__,__FILE__,__LINE__, e)
+ 
+@@ -87,7 +87,7 @@
+ 							if((stream = freopen("tfa_tfa.txt", "ab+", stdout)) == NULL) exit(-1);	\
+ 							printf(__VA_ARGS__);												\
+ 							freopen( "CON", "ab+", stdout );										\
+-						}
++						} 
+ */
+ #	define PRINT_ERROR(...)	 fprintf(stderr,__VA_ARGS__)
+ #	define PRINT_FILE(file,...)	fprintf(file,__VA_ARGS__)
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa.h
+index cbde8e2..31653aa 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa1_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa1_tfafieldnames.h
+index 46dabb7..080a203 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa1_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa1_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: Tfa1_TfaFieldnames.h
+- *  This file was generated automatically on 03/20/2015 at 01:55:46 PM.
++ *  This file was generated automatically on 03/20/2015 at 01:55:46 PM. 
+  *  Source file: TFA9897N1B_I2C_list_URT_Source_v34.xls
+  */
+ #define TFA9897_I2CVERSION 34
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa2_tfafieldnames_N1C.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa2_tfafieldnames_N1C.h
+index 9a7a2ae..89d4c5e 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa2_tfafieldnames_N1C.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa2_tfafieldnames_N1C.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: Tfa98xx_TfaFieldnames.h
+- *  This file was generated automatically on 09/01/15 at 09:40:28.
++ *  This file was generated automatically on 09/01/15 at 09:40:28. 
+  *  Source file: TFA9888_N1C_I2C_regmap_V1.xlsx
+  */
+ #define TFA9888_I2CVERSION 18
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9873_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9873_tfafieldnames.h
+index 731b5a6..d07cd30 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9873_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9873_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9873_tfaFieldnames.h
+- *  This file was generated automatically on 10/21/19 at 17:03:34.
++ *  This file was generated automatically on 10/21/19 at 17:03:34. 
+  *  Source file: TFA9873_PRB4_N1A0_I2C_RegisterMap.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9873_tfafieldnames_B0.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9873_tfafieldnames_B0.h
+index eb13368..7afbb59 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9873_tfafieldnames_B0.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9873_tfafieldnames_B0.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9874_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9874_tfafieldnames.h
+index a6edaeb..6178c9e 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9874_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9874_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9874_tfaFieldnames_last.h
+- *  This file was generated automatically on 09/28/18 at 11:20:52.
++ *  This file was generated automatically on 09/28/18 at 11:20:52. 
+  *  Source file: TFA9874N1C0_DefaultI2CSettings.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9878_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9878_tfafieldnames.h
+index 658dd07..18e7477 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9878_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9878_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9878_tfaFieldnames.h
+- *  This file was generated automatically on 06/28/19 at 10:22:32.
++ *  This file was generated automatically on 06/28/19 at 10:22:32. 
+  *  Source file: TFA9878_PRB3_N1A1_DefaultI2CSettings.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9887_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9887_tfafieldnames.h
+index 39a47f8..85f4d9c 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9887_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9887_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: Tfa9887_TfaFieldnames.h
+- *  This file was generated automatically on 04/14/15 at 10:23:40.
++ *  This file was generated automatically on 04/14/15 at 10:23:40. 
+  *  Source file: TFA9897N1B_I2C_list_URT_source_v34_87Only.xls
+  */
+ #define TFA9887_I2CVERSION		34
+@@ -69,3 +69,4 @@
+    { 0x48e1, "ctrl_cs_ttrack[1:0]"},    /* sample & hold track time:                         , */\
+    { 0xffff,"Unknown bitfield enum" }    /* not found */\
+ };
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9890_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9890_tfafieldnames.h
+index 09123ba..bd2fba1 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9890_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9890_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: Tfa9890_TfaFieldnames.h
+- *  This file was generated automatically on 04/07/15 at 14:46:37.
++ *  This file was generated automatically on 04/07/15 at 14:46:37. 
+  *  Source file: TFA9897N1B_I2C_list_URT_source_v34_90Only.xls
+  */
+ #define TFA9890_I2CVERSION    34
+@@ -84,3 +84,4 @@
+    { 0x8f0f, "production_data6"},    /* (key1 protected)                                  , */\
+    { 0xffff,"Unknown bitfield enum" }    /* not found */\
+ };
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9891_genregs.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9891_genregs.h
+index e4b0529..5633166 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9891_genregs.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9891_genregs.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: Tfa98xx_genregs.h
+- *  This file was generated automatically on 07/01/15 at 10:25:08.
++ *  This file was generated automatically on 07/01/15 at 10:25:08. 
+  *  Source file: TFA9891_I2C_list_V11.xls
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9891_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9891_tfafieldnames.h
+index e877526..85b31bc 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9891_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9891_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9894_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9894_tfafieldnames.h
+index 8206760..900170e 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9894_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9894_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9894_tfaFieldnames_N1Last.h
+- *  This file was generated automatically on 09/28/18 at 11:24:56.
++ *  This file was generated automatically on 09/28/18 at 11:24:56. 
+  *  Source file: TFA9894_N1A1_I2C_RegisterMap.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9894_tfafieldnames_N2.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9894_tfafieldnames_N2.h
+index b540753..1be6ad1 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9894_tfafieldnames_N2.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9894_tfafieldnames_N2.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9894_tfaFieldnames_N2.h
+- *  This file was generated automatically on 09/28/18 at 12:19:41.
++ *  This file was generated automatically on 09/28/18 at 12:19:41. 
+  *  Source file: TFA9894_N2A1_I2C_RegisterMap.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9896_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9896_tfafieldnames.h
+index ddea1f3..6384da2 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9896_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9896_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9896_tfafieldnames.h
+- *  This file was generated automatically on 08/15/16 at 09:43:38.
++ *  This file was generated automatically on 08/15/16 at 09:43:38. 
+  *  Source file: TFA9896_N1B1_I2C_regmap_V16.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx.h
+index fa9ce9b..42f9c60 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -150,7 +150,7 @@ struct tfa98xx {
+ 	int power_gpio;
+ 	int irq_gpio;
+ 	int spk_sw_gpio;
+-	enum tfa_reset_polarity reset_polarity;
++	enum tfa_reset_polarity reset_polarity; 
+ 	struct list_head list;
+ 	struct tfa_device *tfa;
+ 	int vstep;
+@@ -177,7 +177,7 @@ struct tfa98xx {
+ 
+ 
+ /*for furture, we will move it to DTS to mark left and right channel*/
+-#if defined(CONFIG_TARGET_PRODUCT_PEARL) || defined(CONFIG_TARGET_PRODUCT_XAGA)
++#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+ #define TFA_LEFT_DEVICE_ADDRESS   (0x34)
+ #define TFA_RIGHT_DEVICE_ADDRESS  (0x35)
+ #else
+@@ -187,3 +187,4 @@ struct tfa98xx {
+ 
+ 
+ #endif /* __TFA98XX_INC__ */
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_ext.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_ext.h
+index 733b76d..5197aa9 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_ext.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_ext.h
+@@ -16,3 +16,4 @@ extern int tfa98xx_i2c_probe(struct i2c_client *i2c,
+ extern int tfa98xx_i2c_remove(struct i2c_client *i2c);
+ 
+ #endif /* __TFA98XX_EXT_INC__ */
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_genregs_N1C.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_genregs_N1C.h
+index 6548c3a..700d5a4 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_genregs_N1C.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_genregs_N1C.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: Tfa98xx_genregs.h
+- *  This file was generated automatically on 09/01/15 at 09:40:23.
++ *  This file was generated automatically on 09/01/15 at 09:40:23. 
+  *  Source file: TFA9888_N1C_I2C_regmap_V1.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_parameters.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_parameters.h
+index 70d8d4a..6f0335d 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_parameters.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_parameters.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -20,7 +20,7 @@
+ #define TFA98XXPARAMETERS_H_
+ 
+ //#include "config.h"
+-// workaround for Visual Studio:
++// workaround for Visual Studio: 
+ // fatal error C1083: Cannot open include file: 'config.h': No such file or directory
+ #ifdef __KERNEL__
+ #include <linux/types.h>
+@@ -111,10 +111,10 @@ typedef struct TfaDspMem {
+ */
+ typedef struct {
+ 	int a2;
+-	int a1;
+-	int b2;
+-	int b1;
+-	int b0;
++	int a1;	
++	int b2;	
++	int b1;	
++	int b0;	
+ }TfaBiquad_t;
+ 
+ typedef struct TfaBiquadOld {
+@@ -161,7 +161,7 @@ typedef struct TfaFilter {
+   float gain;
+ } TfaFilter_t ;  //8 * float + int32 + byte == 37
+ 
+-/*
++/* 
+  * biquad params for calculation
+ */
+ 
+@@ -432,9 +432,9 @@ typedef struct TfaVolumeStep2File {
+  */
+ typedef struct TfaVolumeStepMax2File {
+ 	TfaHeader_t hdr;
+-	uint8_t version[3];
++	uint8_t version[3]; 
+ 	uint8_t NrOfVsteps;
+-	uint8_t vstepsBin[];
++	uint8_t vstepsBin[]; 
+ }TfaVolumeStepMax2File_t;
+ 
+ /*
+@@ -443,9 +443,9 @@ typedef struct TfaVolumeStepMax2File {
+  * This can only be used to find the messagetype of the vstep (without header)
+  */
+ typedef struct TfaVolumeStepMax2_1File {
+-	uint8_t version[3];
++	uint8_t version[3]; 
+ 	uint8_t NrOfVsteps;
+-	uint8_t vstepsBin[];
++	uint8_t vstepsBin[]; 
+ }TfaVolumeStepMax2_1File_t;
+ 
+ struct TfaVolumeStepRegisterInfo {
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_tfafieldnames.h
+index 239f020..e1dd9e1 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa98xx_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9912_tfafieldnames.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9912_tfafieldnames.h
+index 86acde2..85e23b4 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa9912_tfafieldnames.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa9912_tfafieldnames.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -10,7 +10,7 @@
+ 
+ 
+ /** Filename: tfa9912_tfaFieldnames.h
+- *  This file was generated automatically on 09/28/18 at 12:00:21.
++ *  This file was generated automatically on 09/28/18 at 12:00:21. 
+  *  Source file: TFA9912_N1A_I2C_regmap_V1.43.xlsx
+  */
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_container.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_container.h
+index 95e918b..030f525 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_container.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_container.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_device.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_device.h
+index 003343b..c86e2c5 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_device.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_device.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -235,13 +235,13 @@ enum tfa_error tfa_dev_set_state(struct tfa_device *tfa, enum tfa_state state,in
+ enum tfa_state tfa_dev_get_state(struct tfa_device *tfa);
+ 
+ /**
+- * Deduce the width from machine driver and decide TDM setting to be
++ * Deduce the width from machine driver and decide TDM setting to be 
+  * programmed to the TFA amplifier dynamically
+  *  @param tfa struct = pointer to context of this device instance
+  *  @param width = parmeters read from top layer to decide the applicable TDM settings
+  *  @return tfa_error enum
+-    - 0 if the width received is correct (16/32/24)
+- *  - others if width received is not correct
++    - 0 if the width received is correct (16/32/24)     
++ *  - others if width received is not correct 
+  */
+ int tfa_dev_set_tdm_bitwidth(struct tfa_device *tfa, int width);
+ /*****************************************************************************/
+@@ -308,3 +308,4 @@ int tfa987x_irq_clear(struct tfa_device *tfa, int bit);
+ int tfa987x_irq_handle(struct tfa_device *tfa);
+ 
+ #endif /* __TFA_DEVICE_H__ */
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_dsp_fw.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_dsp_fw.h
+index 67a3121..6e9e0fe 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_dsp_fw.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_dsp_fw.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_ext.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_ext.h
+index 2e96818..690b4b4 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_ext.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_ext.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_internal.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_internal.h
+index d696520..39ecacf 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_internal.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_internal.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -30,3 +30,4 @@ TFA_INTERNAL enum Tfa98xx_Error tfa98xx_check_rpc_status(struct tfa_device *tfa,
+ TFA_INTERNAL enum Tfa98xx_Error tfa98xx_wait_result(struct tfa_device *tfa, int waitRetryCount);
+ 
+ #endif /* __TFA_INTERNAL_H__ */
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_service.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_service.h
+index c3369e7..2c61700 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/tfa_service.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa_service.h
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -14,7 +14,7 @@
+ #define TFA_SERVICE_H
+ 
+ //#include "config.h"
+-// workaround for Visual Studio:
++// workaround for Visual Studio: 
+ // fatal error C1083: Cannot open include file: 'config.h': No such file or directory
+ #ifdef __KERNEL__
+ #include <linux/types.h>
+@@ -84,11 +84,11 @@ extern "C" {
+ #define TFA72_ALGOPARAMETER_LENGTH_MONO		(3*183)
+ #define TFA72_ALGOPARAMETER_LENGTH_STEREO	(3*356)
+ #define TFA2_MBDRCPARAMETER_LENGTH			(3*152)	/* 154 is including the cmd-id */
+-#define TFA72_MBDRCPARAMETER_LENGTH			(3*98)
++#define TFA72_MBDRCPARAMETER_LENGTH			(3*98)	
+ #define TFA1_PRESET_LENGTH					87
+ #define TFA1_DRC_LENGTH						381		/* 127 words */
+ #define TFA2_FILTERCOEFSPARAMETER_LENGTH	(3*168) /* 170 is including the cmd-id */
+-#define TFA72_FILTERCOEFSPARAMETER_LENGTH	(3*156)
++#define TFA72_FILTERCOEFSPARAMETER_LENGTH	(3*156) 
+ 
+ /* Maximum number of retries for DSP result
+  * Keep this value low!
+@@ -143,7 +143,7 @@ enum Tfa98xx_Error {
+ 	Tfa98xx_Error_Other = 1000
+ };
+ 
+-/*
++/* 
+  * Type containing all the possible msg returns DSP can give
+  *  //TODO move to tfa_dsp_fw.h
+  */
+@@ -406,7 +406,7 @@ void tfa98xx_rev(int *major, int *minor, int *revision);
+ /*
+  * Return the feature bits from MTP and cnt file for comparison
+  */
+-enum Tfa98xx_Error
++enum Tfa98xx_Error 
+ tfa98xx_compare_features(struct tfa_device *tfa, int features_from_MTP[3], int features_from_cnt[3]);
+ 
+ /*
+@@ -448,7 +448,7 @@ enum Tfa98xx_Error tfa98xx_dsp_system_stable(struct tfa_device *tfa, int *ready)
+ 
+ enum Tfa98xx_Error tfa98xx_auto_copy_mtp_to_iic(struct tfa_device *tfa);
+ 
+-/**
++/** 
+  * check the state of the DSP coolflux
+  * @param tfa the device struct pointer
+  * @return the value of CFE
+@@ -461,7 +461,7 @@ int tfa_cf_enabled(struct tfa_device *tfa);
+  */
+ 
+ /**
+- * patch the ROM code of the DSP
++ * patch the ROM code of the DSP 
+  * @param tfa the device struct pointer
+  * @param patchLength the number of bytes of patchBytes
+  * @param patchBytes pointer to the bytes to patch
+@@ -470,33 +470,33 @@ enum Tfa98xx_Error tfa_dsp_patch(struct tfa_device *tfa,
+ 				 int patchLength,
+ 				 const unsigned char *patchBytes);
+ 
+-/**
++/** 
+  * load explicitly the speaker parameters in case of free speaker,
+- * or when using a saved speaker model
++ * or when using a saved speaker model 
+  */
+ enum Tfa98xx_Error tfa98xx_dsp_write_speaker_parameters(
+ 				struct tfa_device *tfa,
+ 				int length,
+ 				const unsigned char *pSpeakerBytes);
+ 
+-/**
+- * read the speaker parameters as used by the SpeakerBoost processing
++/** 
++ * read the speaker parameters as used by the SpeakerBoost processing 
+  */
+ enum Tfa98xx_Error tfa98xx_dsp_read_speaker_parameters(
+ 				struct tfa_device *tfa,
+ 				int length,
+ 				unsigned char *pSpeakerBytes);
+ 
+-/**
+- * read the current status of the DSP, typically used for development,
+- * not essential to be used in a product
++/** 
++ * read the current status of the DSP, typically used for development, 
++ * not essential to be used in a product                               
+  */
+ enum Tfa98xx_Error tfa98xx_dsp_get_state_info(
+-				struct tfa_device *tfa,
++				struct tfa_device *tfa, 
+ 				unsigned char bytes[],
+ 				unsigned int *statesize);
+ 
+-/**
++/** 
+  * Check whether the DSP supports DRC
+  * pbSupportDrc=1 when DSP supports DRC,
+  * pbSupportDrc=0 when DSP doesn't support it
+@@ -507,47 +507,47 @@ enum Tfa98xx_Error tfa98xx_dsp_support_drc(struct tfa_device *tfa,
+ enum Tfa98xx_Error
+ tfa98xx_dsp_support_framework(struct tfa_device *tfa, int *pbSupportFramework);
+ 
+-/**
+- * read the speaker excursion model as used by SpeakerBoost processing
++/** 
++ * read the speaker excursion model as used by SpeakerBoost processing 
+  */
+ enum Tfa98xx_Error tfa98xx_dsp_read_excursion_model(
+ 				struct tfa_device *tfa,
+ 				int length,
+ 				unsigned char *pSpeakerBytes);
+ 
+-/**
+- * load all the parameters for a preset from a file
++/** 
++ * load all the parameters for a preset from a file 
+  */
+ enum Tfa98xx_Error tfa98xx_dsp_write_preset(struct tfa_device *tfa,
+ 				       int length, const unsigned char
+ 				       *pPresetBytes);
+ 
+-/**
+- * wrapper for dsp_msg that adds opcode and only writes
++/** 
++ * wrapper for dsp_msg that adds opcode and only writes 
+  */
+ enum Tfa98xx_Error tfa_dsp_cmd_id_write(struct tfa_device *tfa,
+ 			   unsigned char module_id,
+ 			   unsigned char param_id, int num_bytes,
+                            const unsigned char data[]);
+ 
+-/**
+- * wrapper for dsp_msg that writes opcode and reads back the data
++/** 
++ * wrapper for dsp_msg that writes opcode and reads back the data 
+  */
+ enum Tfa98xx_Error tfa_dsp_cmd_id_write_read(struct tfa_device *tfa,
+ 			   unsigned char module_id,
+ 			   unsigned char param_id, int num_bytes,
+                            unsigned char data[]);
+ 
+-/**
+- * wrapper for dsp_msg that adds opcode and 3 bytes required for coefs
++/** 
++ * wrapper for dsp_msg that adds opcode and 3 bytes required for coefs 
+  */
+ enum Tfa98xx_Error tfa_dsp_cmd_id_coefs(struct tfa_device *tfa,
+ 			   unsigned char module_id,
+ 			   unsigned char param_id, int num_bytes,
+ 			   unsigned char data[]);
+ 
+-/**
+- * wrapper for dsp_msg that adds opcode and 3 bytes required for MBDrcDynamics
++/** 
++ * wrapper for dsp_msg that adds opcode and 3 bytes required for MBDrcDynamics 
+  */
+ enum Tfa98xx_Error tfa_dsp_cmd_id_MBDrc_dynamics(struct tfa_device *tfa,
+ 			   unsigned char module_id,
+@@ -691,8 +691,8 @@ enum Tfa98xx_Error tfa98xx_write_data(struct tfa_device *tfa,
+ 				  const unsigned char data[]);
+ 
+ enum Tfa98xx_Error tfa98xx_write_raw(struct tfa_device *tfa,
+-				  int num_bytes,
+-				  const unsigned char data[]);
++		  	  	  int num_bytes,
++		  	  	  const unsigned char data[]);
+ 
+ /* support for converting error codes into text */
+ const char *tfa98xx_get_error_string(enum Tfa98xx_Error error);
+@@ -709,8 +709,8 @@ void tfa98xx_convert_data2bytes(int num_data, const int data[],
+ 			       unsigned char bytes[]);
+ 
+ /**
+- * convert memory bytes to signed 24 bit integers
+- * input:  bytes contains "num_bytes" byte elements
++ * convert memory bytes to signed 24 bit integers  
++ * input:  bytes contains "num_bytes" byte elements 
+  * output: data contains "num_bytes/3" int24 elements
+  * @param num_bytes length of the input data array
+  * @param bytes input data as unsigned char array
+@@ -815,7 +815,7 @@ enum Tfa98xx_Error tfa_dsp_msg_read(struct tfa_device *tfa,int length, unsigned
+ int tfa_set_bf(struct tfa_device *tfa, const uint16_t bf, const uint16_t value);
+ int tfa_set_bf_volatile(struct tfa_device *tfa, const uint16_t bf, const uint16_t value);
+ 
+-/**
++/** 
+  * Get the value of a given bitfield
+  * @param tfa the device struct pointer
+  * @param bf the value indicating which bitfield
+@@ -826,7 +826,7 @@ int tfa_get_bf(struct tfa_device *tfa, const uint16_t bf);
+  * Set the value of a given bitfield
+  * @param bf the value indicating which bitfield
+  * @param bf_value the value of the bitfield
+- * @param p_reg_value a pointer to the register where to write the bitfield value
++ * @param p_reg_value a pointer to the register where to write the bitfield value 
+  */
+ int tfa_set_bf_value(const uint16_t bf, const uint16_t bf_value, uint16_t *p_reg_value);
+ 
+@@ -835,35 +835,35 @@ int tfa_write_reg(struct tfa_device *tfa, const uint16_t bf, const uint16_t reg_
+ int tfa_read_reg(struct tfa_device *tfa, const uint16_t bf);
+ 
+ /* bitfield */
+-/**
++/** 
+  * get the datasheet or bitfield name corresponding to the bitfield number
+  * @param num is the number for which to get the bitfield name
+  * @param rev is the device type
+  */
+ char *tfaContBfName(uint16_t num, unsigned short rev);
+ 
+-/**
++/** 
+  * get the datasheet name corresponding to the bitfield number
+  * @param num is the number for which to get the bitfield name
+  * @param rev is the device type
+  */
+ char *tfaContDsName(uint16_t num, unsigned short rev);
+ 
+-/**
++/** 
+  * get the bitfield name corresponding to the bitfield number
+  * @param num is the number for which to get the bitfield name
+  * @param rev is the device type
+  */
+ char *tfaContBitName(uint16_t num, unsigned short rev);
+ 
+-/**
++/** 
+  * get the bitfield number corresponding to the bitfield name
+  * @param name is the bitfield name for which to get the bitfield number
+  * @param rev is the device type
+  */
+ uint16_t tfaContBfEnum(const char *name, unsigned short rev);
+ 
+-/**
++/** 
+ * get the bitfield number corresponding to the bitfield name, checks for all devices
+ * @param name is the bitfield name for which to get the bitfield number
+  */
+@@ -933,7 +933,7 @@ enum Tfa98xx_Error tfaRunStartup(struct tfa_device *tfa, int profile);
+  * this implies a full system startup when the system was not already started
+  * @param tfa the device struct pointer
+  * @param force indicates wether a full system startup should be allowed
+- * @param profile the profile that should be loaded
++ * @param profile the profile that should be loaded 
+  */
+ enum Tfa98xx_Error tfaRunSpeakerBoost(struct tfa_device *tfa, int force, int profile);
+ 
+@@ -969,20 +969,20 @@ enum Tfa98xx_Error tfa_cf_powerup(struct tfa_device *tfa);
+  */
+ enum Tfa98xx_Error show_current_state(struct tfa_device *tfa);
+ 
+-/**
+- * Init registers and coldboot dsp
++/** 
++ * Init registers and coldboot dsp 
+  * @param tfa the device struct pointer
+  */
+ int tfa_reset(struct tfa_device *tfa);
+ 
+ /**
+- * Get profile from a register
++ * Get profile from a register 
+  * @param tfa the device struct pointer
+  */
+ int tfa_dev_get_swprof(struct tfa_device *tfa);
+ 
+-/**
+- * Save profile in a register
++/** 
++ * Save profile in a register 
+  */
+ int tfa_dev_set_swprof(struct tfa_device *tfa, unsigned short new_value);
+ 
+@@ -1009,7 +1009,7 @@ int tfa_get_noclk(struct tfa_device *tfa);
+ enum Tfa98xx_Error tfa_status(struct tfa_device *tfa);
+ 
+ /*
+- * function overload for flag_mtp_busy
++ * function overload for flag_mtp_busy 
+  */
+ int tfa_dev_get_mtpb(struct tfa_device *tfa);
+ 
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/inc/versions.h b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/versions.h
+index e147147..68aed24 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/inc/versions.h
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/versions.h
+@@ -1,4 +1,5 @@
+-#ifndef _VERSIONS_H
++#ifndef _VERSIONS_H 
+ #define TFA98XX_GIT_VERSIONS "v6.5.2_xxxxxxxxxx"
+ #define _VERSIONS_H
+ #endif
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa98xx.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c
+index 85c0b3c..6de7b79 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa98xx.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c
+@@ -3,7 +3,7 @@
+  *
+  *
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -88,7 +88,7 @@ static int tfa98xx_kmsg_regs = 0;
+ static int tfa98xx_ftrace_regs = 0;
+ 
+ static char *fw_name = "tfa98xx.cnt";
+-#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA) || defined(CONFIG_TARGET_PRODUCT_REMBRANDT) || defined(CONFIG_TARGET_PRODUCT_PEARL)
++#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+ module_param(fw_name, charp, S_IRUGO | S_IWUSR);
+ MODULE_PARM_DESC(fw_name, "TFA98xx DSP firmware (container file) name.");
+ #endif
+@@ -178,7 +178,7 @@ static int nxp_vendor_id_get(struct snd_kcontrol *kcontrol,
+ 					struct snd_ctl_elem_value *ucontrol)
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
+-	struct snd_soc_component *codec = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *codec = snd_kcontrol_chip(kcontrol);
+ 	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+ #else
+ 	struct snd_soc_codec *codec = snd_soc_kcontrol_codec(kcontrol);
+@@ -937,7 +937,7 @@ static ssize_t tfa98xx_dbgfs_rpc_send(struct file *file,
+ 			if (error != Tfa98xx_Error_Ok) {
+ 				pr_debug("[0x%x] dsp_msg error: %d\n", tfa98xx->i2c->addr, error);
+ 				err = -EIO;
+-		}
++    		}
+ 	    }
+ 		mutex_unlock(&tfa98xx->dsp_lock);
+ 	}
+@@ -1215,7 +1215,7 @@ static int tfa98xx_get_vstep(struct snd_kcontrol *kcontrol,
+ 	struct snd_ctl_elem_value *ucontrol)
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
+-	struct snd_soc_component *codec = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *codec = snd_kcontrol_chip(kcontrol);
+ 	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+ #else
+ 	struct snd_soc_codec *codec = snd_soc_kcontrol_codec(kcontrol);
+@@ -1248,7 +1248,7 @@ static int tfa98xx_set_vstep(struct snd_kcontrol *kcontrol,
+ 	struct snd_ctl_elem_value *ucontrol)
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
+-	struct snd_soc_component *codec = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *codec = snd_kcontrol_chip(kcontrol);
+ 	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+ #else
+ 	struct snd_soc_codec *codec = snd_soc_kcontrol_codec(kcontrol);
+@@ -1333,7 +1333,7 @@ static int tfa98xx_info_vstep(struct snd_kcontrol *kcontrol,
+ 	struct snd_ctl_elem_info *uinfo)
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
+-	struct snd_soc_component *codec = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *codec = snd_kcontrol_chip(kcontrol);
+ 	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+ #else
+ 	struct snd_soc_codec *codec = snd_soc_kcontrol_codec(kcontrol);
+@@ -1372,7 +1372,7 @@ static int tfa98xx_set_profile(struct snd_kcontrol *kcontrol,
+ 	struct snd_ctl_elem_value *ucontrol)
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
+-	struct snd_soc_component *codec = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *codec = snd_kcontrol_chip(kcontrol);
+ 	struct tfa98xx *tfa98xx = snd_soc_component_get_drvdata(codec);
+ #else
+ 	struct snd_soc_codec *codec = snd_soc_kcontrol_codec(kcontrol);
+@@ -1406,7 +1406,7 @@ static int tfa98xx_set_profile(struct snd_kcontrol *kcontrol,
+ 
+ 	/* update mixer profile */
+ 	tfa98xx_mixer_profile = new_profile;
+-#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA) || defined(CONFIG_TARGET_PRODUCT_REMBRANDT) || defined(CONFIG_TARGET_PRODUCT_PEARL)
++#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+ 			pr_info("%s select profile is %d ", __func__, tfa98xx_mixer_profile);
+ 			if (1 == tfa98xx_mixer_profile) {
+ 				if (gpio_is_valid(tfa98xx->spk_sw_gpio)) {
+@@ -2006,7 +2006,7 @@ static int tfa98xx_create_controls(struct tfa98xx *tfa98xx)
+ 	ret = snd_soc_add_codec_controls(tfa98xx->codec,
+ 		nxp_spk_id_controls, ARRAY_SIZE(nxp_spk_id_controls));
+ 	pr_info("create nxp_spk_id_controls  ret=%d", ret);
+-
++	
+ #ifdef TFA_NON_DSP_SOLUTION
+ 	ret = snd_soc_add_codec_controls(tfa98xx->codec,
+ 		tfa987x_algo_controls,
+@@ -2142,7 +2142,7 @@ static struct snd_soc_dapm_context *snd_soc_codec_get_dapm(struct snd_soc_codec
+ static void tfa98xx_add_widgets(struct tfa98xx *tfa98xx)
+ {
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4,18,0)
+-	struct snd_soc_dapm_context *dapm = snd_soc_component_get_dapm(tfa98xx->component);
++	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(tfa98xx->component);
+ #else
+ 	struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(tfa98xx->codec);
+ #endif
+@@ -2695,7 +2695,7 @@ static int tfa98xx_load_container(struct tfa98xx *tfa98xx)
+ 	mutex_unlock(&tfa98xx_mutex);
+ #endif
+ 
+-	return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG,
++	return request_firmware_nowait(THIS_MODULE, true,
+ 	                               fw_name, tfa98xx->dev, GFP_KERNEL,
+ 	                               tfa98xx, tfa98xx_container_loaded);
+ #if 0
+@@ -2760,7 +2760,7 @@ static void tfa98xx_nmode_update_work(struct work_struct *work)
+ 
+ 	//MCH_TO_TEST, checking if noise mode update is required or not
+ 	tfa98xx = container_of(work, struct tfa98xx, nmodeupdate_work.work);
+-	mutex_lock(&tfa98xx->dsp_lock);
++	mutex_lock(&tfa98xx->dsp_lock);	
+ 	tfa_adapt_noisemode(tfa98xx->tfa);
+ 	mutex_unlock(&tfa98xx->dsp_lock);
+ 	queue_delayed_work(tfa98xx->tfa98xx_wq, &tfa98xx->nmodeupdate_work,5 * HZ);
+@@ -2779,7 +2779,7 @@ static void tfa98xx_monitor(struct work_struct *work)
+ 	/* Check for tap-detection - bypass monitor if it is active */
+ 	if (!tfa98xx->input) {
+ 		mutex_lock(&tfa98xx->dsp_lock);
+-		error = tfa_status(tfa98xx->tfa);
++		error = tfa_status(tfa98xx->tfa);	
+ 		mutex_unlock(&tfa98xx->dsp_lock);
+ 		if (error == Tfa98xx_Error_DSP_not_running) {
+ 			if (tfa98xx->dsp_init == TFA98XX_DSP_INIT_DONE) {
+@@ -2985,7 +2985,7 @@ static int tfa98xx_startup(struct snd_pcm_substream *substream,
+ 	#if 0
+ 	switch (pcm_sample_format) {
+     case 0:
+-	formats = SNDRV_PCM_FMTBIT_S16_LE;
++    	formats = SNDRV_PCM_FMTBIT_S16_LE;
+         break;
+ 	case 1:
+ 		formats = SNDRV_PCM_FMTBIT_S24_LE;
+@@ -3084,7 +3084,7 @@ static int tfa98xx_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+ 	/* Supported mode: regular I2S, slave, or PDM */
+ 	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
+ 	case SND_SOC_DAIFMT_I2S:
+-		if ((fmt & SND_SOC_DAIFMT_MASTER_MASK) != SND_SOC_DAIFMT_CBS_CFS) {
++		if ((fmt & SND_SOC_DAIFMT_MASTER_MASK) != SND_SOC_DAIFMT_CBC_CFC) {
+ 			dev_err(codec->dev, "Invalid Codec master mode\n");
+ 			return -EINVAL;
+ 		}
+@@ -3245,8 +3245,6 @@ static int tfa98xx_mute(struct snd_soc_dai *dai, int mute, int stream)
+ 	struct tfa98xx *tfa98xx = snd_soc_codec_get_drvdata(codec);
+ #endif
+ 	dev_info(&tfa98xx->i2c->dev, "%s: state: %d\n", __func__, mute);
+-	//ALPS07720650
+-	dev_info(&tfa98xx->i2c->dev, "%s: playback=%d, capture=%d\n", __func__, dai->stream_active[0], dai->stream_active[1]);
+ 
+ 	if (no_start) {
+ 		pr_debug("no_start parameter set no tfa_dev_start or tfa_dev_stop, returning\n");
+@@ -3284,7 +3282,7 @@ static int tfa98xx_mute(struct snd_soc_dai *dai, int mute, int stream)
+ 			return 0;
+ 		mutex_lock(&tfa98xx->dsp_lock);
+ #ifdef TFA_NON_DSP_SOLUTION
+-#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA) || defined(CONFIG_TARGET_PRODUCT_REMBRANDT) || defined(CONFIG_TARGET_PRODUCT_PEARL)
++#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+ 		if (strcmp (tfa_cont_profile_name (tfa98xx, tfa98xx_mixer_profile), "handset") != 0
+ 				&& !(strstr(tfaContProfileName(tfa98xx->tfa->cnt, tfa98xx->tfa->dev_idx, tfa98xx_mixer_profile), ".standby") != NULL)) {
+ 			tfa98xx_send_mute_cmd(TFA_KCONTROL_VALUE_ENABLED);
+@@ -3297,20 +3295,20 @@ static int tfa98xx_mute(struct snd_soc_dai *dai, int mute, int stream)
+ #endif
+ 		tfa_dev_stop(tfa98xx->tfa);
+ 		tfa98xx->dsp_init = TFA98XX_DSP_INIT_STOPPED;
+-#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA) || defined(CONFIG_TARGET_PRODUCT_REMBRANDT) || defined(CONFIG_TARGET_PRODUCT_PEARL)
++#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+ 		if (gpio_is_valid(tfa98xx->spk_sw_gpio)) {
+ 			gpio_direction_output(tfa98xx->spk_sw_gpio, 0);
+ 		}
+ #endif
+ 		mutex_unlock(&tfa98xx->dsp_lock);
+         if(tfa98xx->flags & TFA98XX_FLAG_ADAPT_NOISE_MODE)
+-		cancel_delayed_work_sync(&tfa98xx->nmodeupdate_work);
++        	cancel_delayed_work_sync(&tfa98xx->nmodeupdate_work);
+ 	}
+ 	else {
+ 		if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
+ 			tfa98xx->pstream = 1;
+ #ifdef TFA_NON_DSP_SOLUTION
+-#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA) || defined(CONFIG_TARGET_PRODUCT_REMBRANDT) || defined(CONFIG_TARGET_PRODUCT_PEARL)
++#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+ 			if (tfa98xx->tfa->is_probus_device
+ 					&& (strcmp (tfa_cont_profile_name (tfa98xx, tfa98xx_mixer_profile), "handset") != 0)
+ 					&& !(strstr(tfaContProfileName(tfa98xx->tfa->cnt, tfa98xx->tfa->dev_idx, tfa98xx_mixer_profile), ".standby") != NULL)) {
+@@ -3336,9 +3334,9 @@ static int tfa98xx_mute(struct snd_soc_dai *dai, int mute, int stream)
+ 			tfa98xx_dsp_init(tfa98xx);
+ #endif
+ 	     if(tfa98xx->flags & TFA98XX_FLAG_ADAPT_NOISE_MODE)
+-			queue_delayed_work(tfa98xx->tfa98xx_wq,
++		 	queue_delayed_work(tfa98xx->tfa98xx_wq,
+ 						&tfa98xx->nmodeupdate_work,
+-						0);
++						0);	
+ 	}
+ 
+ 	return 0;
+@@ -3351,7 +3349,6 @@ static const struct snd_soc_dai_ops tfa98xx_dai_ops = {
+ 	.set_tdm_slot = tfa98xx_set_tdm_slot,
+ 	.hw_params = tfa98xx_hw_params,
+ 	.mute_stream = tfa98xx_mute,
+-	.no_capture_mute = 1,	// ALPS07720650
+ };
+ 
+ static struct snd_soc_dai_driver tfa98xx_dai[] = {
+@@ -3373,10 +3370,10 @@ static struct snd_soc_dai_driver tfa98xx_dai[] = {
+ 			 .formats = TFA98XX_FORMATS,
+ 		 },
+ 		.ops = &tfa98xx_dai_ops,
+-/*		.symmetric_rates = 1,
++/*		.symmetric_rate = 1,
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(3,14,0)
+ 		.symmetric_channels = 1,
+-		.symmetric_samplebits = 1,
++		.symmetric_sample_bits = 1,
+ #endif
+ */
+ 	},
+@@ -3586,7 +3583,7 @@ static int tfa98xx_parse_dt(struct device *dev, struct tfa98xx *tfa98xx,
+ }
+ 
+ static ssize_t tfa98xx_reg_write(struct file *filp, struct kobject *kobj,
+-	struct bin_attribute *bin_attr,
++	const struct bin_attribute *bin_attr,
+ 	char *buf, loff_t off, size_t count)
+ {
+ 	struct device *dev = container_of(kobj, struct device, kobj);
+@@ -3603,7 +3600,7 @@ static ssize_t tfa98xx_reg_write(struct file *filp, struct kobject *kobj,
+ }
+ 
+ static ssize_t tfa98xx_rw_write(struct file *filp, struct kobject *kobj,
+-	struct bin_attribute *bin_attr,
++	const struct bin_attribute *bin_attr,
+ 	char *buf, loff_t off, size_t count)
+ {
+ 	struct device *dev = container_of(kobj, struct device, kobj);
+@@ -3639,7 +3636,7 @@ retry:
+ }
+ 
+ static ssize_t tfa98xx_rw_read(struct file *filp, struct kobject *kobj,
+-	struct bin_attribute *bin_attr,
++	const struct bin_attribute *bin_attr,
+ 	char *buf, loff_t off, size_t count)
+ {
+ 	struct device *dev = container_of(kobj, struct device, kobj);
+@@ -3756,7 +3753,7 @@ static ssize_t tfa98xx_misc_device_reg_write(struct file *file, const char __use
+     gCurrentAddress = (uint16_t)address[0];  /* device address */
+     list_for_each_entry(tfa98xx, &tfa98xx_device_list, list) {
+         if (gCurrentAddress == tfa98xx->i2c->addr) {
+-            break;
++            break;                
+         }
+     }
+     tfa98xx->reg = address[1]; /* sub address */
+@@ -3989,7 +3986,7 @@ static long tfa98xx_misc_device_control_ioctl(struct file *file,
+ 					int livedata[6];
+ 					int error = 0;
+ 					uint8_t memtrack[] = {
+-						0x00, 0x80, 0x0b, 0x00, 0x00, 0x06,
++						0x00, 0x80, 0x0b, 0x00, 0x00, 0x06, 
+ 						0x22, 0x00, 0x00, 0x22, 0x00, 0x01, /* Re0 */
+ 						0x22, 0x00, 0x04, 0x22, 0x00, 0x05, /* Speaker Temperature */
+ 						0x22, 0x00, 0x13, 0x22, 0x00, 0x14  /* F0 */
+@@ -4124,9 +4121,9 @@ static const struct tfa98xx_miscdevice_info miscdevice_info[MISC_DEVICE_MAX] = {
+ 		.devicename = "tfa_control",
+ 		.operations.owner = THIS_MODULE,
+ 		.operations.unlocked_ioctl = tfa98xx_misc_device_control_ioctl,
+-#ifdef CONFIG_COMPAT
++#ifdef CONFIG_COMPAT		
+ 		.operations.compat_ioctl = tfa98xx_misc_device_control_compat_ioctl,
+-#endif
++#endif		
+ 	},
+ };
+ 
+@@ -4203,12 +4200,11 @@ void tfa98xx_remove_misc_device(struct tfa98xx *tfa98xx)
+ 	misc_deregister(&tfa98xx->tfa98xx_rw);
+ 	misc_deregister(&tfa98xx->tfa98xx_rpc);
+ 	misc_deregister(&tfa98xx->tfa98xx_profile);
+-	misc_deregister(&tfa98xx->tfa98xx_control);
++	misc_deregister(&tfa98xx->tfa98xx_control);	
+ 	return;
+ }
+ 
+-static int tfa98xx_i2c_probe(struct i2c_client *i2c,
+-	const struct i2c_device_id *id)
++static int tfa98xx_i2c_probe(struct i2c_client *i2c)
+ {
+ 	struct snd_soc_dai_driver *dai;
+ 	struct tfa98xx *tfa98xx;
+@@ -4273,7 +4269,7 @@ static int tfa98xx_i2c_probe(struct i2c_client *i2c,
+ 
+ 	if (gpio_is_valid(tfa98xx->irq_gpio)) {
+ 		ret = devm_gpio_request_one(&i2c->dev, tfa98xx->irq_gpio,
+-			GPIOF_DIR_IN, "TFA98XX_INT");
++			GPIOF_IN, "TFA98XX_INT");
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -4307,7 +4303,7 @@ static int tfa98xx_i2c_probe(struct i2c_client *i2c,
+ 	/* Power up! */
+     /* we should reset chip only 1 times if all reset pin connected to 1 GPIO. */
+     if (0 == tfa98xx_device_count)
+-	tfa98xx_ext_reset(tfa98xx);
++    	tfa98xx_ext_reset(tfa98xx);
+ 
+     if ((no_start == 0) && (no_reset == 0)) {
+ 		while (retry < PROBE_RETRY_TIMES) {
+@@ -4408,8 +4404,7 @@ static int tfa98xx_i2c_probe(struct i2c_client *i2c,
+ 	tfa98xx_cache = kmem_cache_create("tfa98xx_cache", /* Cache name /proc/slabinfo */
+ 		PAGE_SIZE, /* Structure size, we should fit in single page */
+ 		0, /* Structure alignment */
+-		(SLAB_HWCACHE_ALIGN | SLAB_RECLAIM_ACCOUNT |
+-			SLAB_MEM_SPREAD), /* Cache property */
++		(SLAB_HWCACHE_ALIGN | SLAB_RECLAIM_ACCOUNT ), /* Cache property */
+ 		NULL); /* Object constructor */
+ 	if (!tfa98xx_cache) {
+ 		pr_err("tfa98xx can't create memory pool\n");
+@@ -4489,7 +4484,7 @@ static int tfa98xx_i2c_probe(struct i2c_client *i2c,
+ 		dev_info(&i2c->dev, "error creating sysfs files\n");
+ 
+     if (0 == tfa98xx_device_count)
+-	tfa98xx_init_misc_device(tfa98xx);
++    	tfa98xx_init_misc_device(tfa98xx);
+ 	pr_info("%s Probe completed successfully!\n", __func__);
+ 
+ 	INIT_LIST_HEAD(&tfa98xx->list);
+@@ -4503,7 +4498,7 @@ static int tfa98xx_i2c_probe(struct i2c_client *i2c,
+ 	return 0;
+ }
+ 
+-static int tfa98xx_i2c_remove(struct i2c_client *i2c)
++static void tfa98xx_i2c_remove(struct i2c_client *i2c)
+ {
+ 	struct tfa98xx *tfa98xx = i2c_get_clientdata(i2c);
+ 
+@@ -4529,12 +4524,6 @@ static int tfa98xx_i2c_remove(struct i2c_client *i2c)
+ #else
+ 	snd_soc_unregister_codec(&i2c->dev);
+ #endif
+-	if (gpio_is_valid(tfa98xx->irq_gpio))
+-		devm_gpio_free(&i2c->dev, tfa98xx->irq_gpio);
+-	if (gpio_is_valid(tfa98xx->reset_gpio))
+-		devm_gpio_free(&i2c->dev, tfa98xx->reset_gpio);
+-	if (gpio_is_valid(tfa98xx->spk_sw_gpio))
+-		devm_gpio_free(&i2c->dev, tfa98xx->spk_sw_gpio);
+ 
+ 	mutex_lock(&tfa98xx_mutex);
+ 	list_del(&tfa98xx->list);
+@@ -4545,7 +4534,7 @@ static int tfa98xx_i2c_remove(struct i2c_client *i2c)
+ 	}
+ 	mutex_unlock(&tfa98xx_mutex);
+ 
+-	return 0;
++	return;
+ }
+ 
+ static const struct i2c_device_id tfa98xx_i2c_id[] = {
+@@ -4603,8 +4592,7 @@ static int __init tfa98xx_i2c_init(void)
+ 	tfa98xx_cache = kmem_cache_create("tfa98xx_cache", /* Cache name /proc/slabinfo */
+ 		PAGE_SIZE, /* Structure size, we should fit in single page */
+ 		0, /* Structure alignment */
+-		(SLAB_HWCACHE_ALIGN | SLAB_RECLAIM_ACCOUNT |
+-			SLAB_MEM_SPREAD), /* Cache property */
++		(SLAB_HWCACHE_ALIGN | SLAB_RECLAIM_ACCOUNT ), /* Cache property */
+ 		NULL); /* Object constructor */
+ 	if (!tfa98xx_cache) {
+ 		pr_err("tfa98xx can't create memory pool\n");
+@@ -4630,3 +4618,4 @@ module_exit(tfa98xx_i2c_exit);
+ 
+ MODULE_DESCRIPTION("ASoC TFA98XX driver");
+ MODULE_LICENSE("GPL");
++
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_container.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_container.c
+index d145661..359426b 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_container.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_container.c
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_debug.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_debug.c
+index a242ede..d622726 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_debug.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_debug.c
+@@ -226,7 +226,7 @@ char *tfaContDsName(uint16_t num, unsigned short rev)
+ 		break;
+ 	case 0x74:
+ 		name =  tfa_bf2name(Tfa9874DatasheetNames, num);
+-		break;
++		break;        
+ 	case 0x92:
+ 		name =  tfa_bf2name(Tfa9891DatasheetNames, num);
+ 		break;
+@@ -301,7 +301,7 @@ uint16_t tfaContBfEnum(const char *name, unsigned short rev)
+ 		bfnum =  tfa_name2bf(Tfa9874DatasheetNames, name);
+ 		if (bfnum==0xffff)
+ 			bfnum = tfa_name2bf(Tfa9874BitNames, name);/* try long bitname table */
+-		break;
++		break;        
+ 	case 0x92:
+ 		bfnum =  tfa_name2bf(Tfa9891DatasheetNames, name);
+ 		if (bfnum==0xffff)
+@@ -370,7 +370,7 @@ uint16_t tfaContBfEnumAny(const char *name)
+ 	bfnum =  tfa_name2bf(Tfa9872DatasheetNames, name);
+ 	if (bfnum!=0xffff)
+ 		return bfnum;
+-	bfnum =  tfa_name2bf(Tfa9874DatasheetNames, name);
++   	bfnum =  tfa_name2bf(Tfa9874DatasheetNames, name);
+ 	if (bfnum!=0xffff)
+ 		return bfnum;
+ 	bfnum =  tfa_name2bf(Tfa9896DatasheetNames, name);
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_dsp.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_dsp.c
+index 050f264..2b125fc 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_dsp.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_dsp.c
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -689,7 +689,7 @@ enum Tfa98xx_Error tfa98xx_dsp_system_stable(struct tfa_device *tfa, int *ready)
+ {
+ 	enum Tfa98xx_Error error = (tfa->dev_ops.dsp_system_stable)(tfa, ready);
+ 	pr_debug("%s error=%d  ready=%d\n", __func__, error, *ready);
+-	return error;
++	return error; 
+ }
+ 
+ /* the ops wrapper for tfa98xx_dsp_system_stable */
+@@ -1308,9 +1308,9 @@ enum Tfa98xx_Error
+ 	if (Tfa98xx_Error_Ok != error) {
+ 		return error;
+ 	}
+-
++	
+ 	/* for non-dsp solution, we don't need to check ACS. */
+-	if (tfa->is_probus_device == 0) {
++	if (tfa->is_probus_device == 0) {	
+ 		tfa98xx_dsp_system_stable(tfa, &status);
+ 		if (!status)
+ 			return Tfa98xx_Error_NoClock;
+@@ -2761,7 +2761,7 @@ enum Tfa98xx_Error show_current_state(struct tfa_device *tfa)
+ 	if (tfa->tfa_family == 2
+ #ifndef __KERNEL__
+ 	 && tfa->verbose
+-#endif
++#endif	
+ 	) {
+ 		if (is_94_N2_device(tfa))
+ 			manstate = tfa_get_bf(tfa, TFA9894N2_BF_MANSTATE);
+@@ -3070,10 +3070,10 @@ enum Tfa98xx_Error tfaRunStartup(struct tfa_device *tfa, int profile)
+ 		 * in case something else was given in cnt file, profile below will apply this. */
+ 		TFA_SET_BF(tfa, AUDFS, audfs);
+ 		TFA_SET_BF(tfa, FRACTDEL, fractdel);
+-#ifdef __KERNEL__
++#ifdef __KERNEL__		
+ 	if ((tfa->dynamicTDMmode == 3) && tfa_dev_set_tdm_bitwidth(tfa,tfa->bitwidth))
+ 		return Tfa98xx_Error_Fail;
+-#endif//
++#endif//	
+ 	}
+ 	else {
+ 		pr_debug("\nWarning: No init keyword found in the cnt file. Init is skipped! \n");
+@@ -3398,7 +3398,7 @@ error_exit:
+ 		pr_err("TFA98xx Error code is %d\n", err);
+ 		return tfa_error_max;
+ 	}
+-
++	
+ 	return tfa_error_ok;
+ }
+ 
+@@ -3657,7 +3657,7 @@ enum Tfa98xx_Error tfa_dsp_get_calibration_impedance(struct tfa_device *tfa)
+ 			/* dsp inside of TFA device. */
+ 			calibrateDone = 1;
+ 		}
+-
++		
+ 		/* SoftDSP interface differs from hw-dsp interfaces */
+ 		if (tfa->is_probus_device && tfa->cnt->ndev > 1) {
+ 			spkr_count = tfa->cnt->ndev;
+diff --git a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_init.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_init.c
+index db72b12..6150ad4 100644
+--- a/evidence/r54/sound/soc/codecs/tfa98xx/src/tfa_init.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa_init.c
+@@ -1,6 +1,6 @@
+-/*
++/* 
+  * Copyright (C) 2014-2020 NXP Semiconductors, All Rights Reserved.
+- * Copyright 2020 GOODIX
++ * Copyright 2020 GOODIX 
+  *
+  * This program is free software; you can redistribute it and/or modify
+  * it under the terms of the GNU General Public License version 2 as
+@@ -507,7 +507,7 @@ static enum Tfa98xx_Error tfa9912_set_osc_powerdown(struct tfa_device *tfa, int
+ *
+ *  @param[in] tfa device description structure
+ *  @param[in] state State of the low power mode1 detector control
+-*  0 - low power mode1 detector control enabled,
++*  0 - low power mode1 detector control enabled, 
+ *  1 - low power mode1 detector control disabled(low power mode is also disabled).
+ *
+ *  @return Tfa98xx_Error_Ok when successfull, error otherwise.

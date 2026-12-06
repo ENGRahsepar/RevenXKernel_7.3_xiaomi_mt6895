@@ -1,0 +1,10 @@
+4c015d385d8d13ccecbb674173273ee99f4d8ad718019c53e06d90bb1a4642eb  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_cfg80211.c
+1f38426aa665956f1926c9c89b2f50e2ae953f1b3c8097b5bdf1badc94488dc2  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_p2p_cfg80211.c
+332aa6fdd44787c3fce7c9389109eb1943a10379bece01907b1c22df92996235  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_init.c
+3a8248ab000578710d15b74ee119b7edb4f8dbc705d50024edc751150474ee4c  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_kal.c
+0ea4858bfe0e976fc49028c8fae6173f8f1e72d2da1fe23e1989d3d43d6779b5  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_cfg80211.h
+6fb496daea0836a1e75d521d8e7581a3dbd5ead9e8ad9084cb03ee83d2e65052  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_p2p_ioctl.h
+61ccfe52f4af51e4a1d2fb88a0dffaad3e8e0134f56576260e560585cdefe16b  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h
+6480f5f345f6b1c1e3eda037e726c29861bc68f4dfed2478b4745cbeee0c8eff  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/nic/nic_tx.h
+6d78ec1275e6aeaeee5760ef0116bb809b39938007135418c72d1c43b1f70a8b  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nic/nic_tx.c
+b5e48229b54aff371a3c9fb42e5268ba8a56f21045edb375523b1a7295faa844  vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c

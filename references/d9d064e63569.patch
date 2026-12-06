@@ -1,0 +1,157 @@
+commit d9d064e63569ebe6aa607ace9153b237a54bb073
+Author:     Silvia <2824799@users.noreply.github.com>
+AuthorDate: Mon Sep 14 21:53:24 2026 +0800
+Commit:     Hecheng Yu <kde-yyds@qq.com>
+CommitDate: Wed Nov 25 21:25:49 2026 +0800
+
+    kbuild: mediatek: make the xaga tree build out of tree
+    
+    Nothing in this tree had exercised O=, and two places only work when the
+    build is configured inside the source directory.
+    
+    The board DTB was embedded through a nested make that forgot to carry the
+    output directory:
+    
+            $(srctree)/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dtb: FORCE
+                    $(Q)$(MAKE) -C $(srctree) ARCH=arm64 LLVM=1 mediatek/mt6895-xiaomi-xaga.dtb
+    
+    That re-enters the source tree, where an out-of-tree build has no
+    .config, and the build stops with
+    
+            *** Configuration file ".config" not found!
+    
+    Build a private copy of the board DTS through the normal DTC rules
+    instead, so it lands next to the other objects, and wrap it from a small
+    assembly file. Keep the symbols setup.c uses for the early boot handover,
+    and drop the FORCE prerequisites that made both rules run on every make,
+    along with the objcopy/--rename-section step.
+    
+    Three Makefiles also prepend $(srctree) to $(src), which already carries
+    the tree root: scripts/Makefile.build:6 sets src := $(srcroot)/$(obj).
+    In an in-source build that root collapses to "." so the doubled path is
+    still walkable, which is why this went unnoticed; with O= the top level
+    Makefile re-executes itself as
+    
+            make -C <objtree> -f <srctree>/Makefile
+    
+    (Makefile:243), so srcroot keeps its absolute value (Makefile:256) and
+    the prefix is joined for real.
+    
+    BTIF breaks the build outright then, because its sources include their
+    headers by bare name (btif_pub.h lives in plat_inc/, mtk_btif.h in inc/)
+    and quoted includes only search the includer's own directory:
+    
+            drivers/misc/mediatek/btif/common/mtk_btif.c:30:10:
+            fatal error: 'btif_pub.h' file not found
+    
+    Use $(src) on its own, as the rest of the tree does: -I$(src) appears 241
+    times and Documentation/kbuild/makefiles.rst:429 asks for it by name.
+    
+    In mml/ the mistake costs code rather than a build. The wildcard never
+    matches, so mtk-mml-mt6895.o, which registers tp_ops_mt6895, is silently
+    left out even though CONFIG_MTK_MML=y and the source file is present.
+    With the path resolved it is compiled and linked again.
+    
+    In conninfra/Kbuild the line only runs under CONFIG_WLAN_DRV_BUILD_IN, an
+    Android in-tree knob that is not set here, so the else branch hands the
+    per-chip wildcard guards below a valid KO_CODE_PATH and nothing is
+    actually broken today. Fix it so that turning that knob on later does not
+    quietly point those guards at a path that does not exist.
+    
+    Signed-off-by: Silvia <2824799@users.noreply.github.com>
+
+diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
+index 2870c479b169..7b5232c8f048 100644
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -80,17 +80,6 @@ obj-$(CONFIG_COMPAT_VDSO)		+= vdso32-wrap.o
+ $(obj)/vdso-wrap.o: $(obj)/vdso/vdso.so
+ $(obj)/vdso32-wrap.o: $(obj)/vdso32/vdso.so
+ 
+-# XAGA: embed the board DTB into the kernel image so setup.c can override
+-# LK's FDT with our own device tree. Keep it in .rodata (not the
+-# .dtb.init.rodata section) so initial_boot_params stays valid after boot.
+-obj-$(CONFIG_OF) += xaga-dtb.o
+-# Build the board DTB through the normal DT build machinery before wrapping it.
+-$(srctree)/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dtb: FORCE
+-	$(Q)$(MAKE) -C $(srctree) ARCH=arm64 LLVM=1 mediatek/mt6895-xiaomi-xaga.dtb
+-$(obj)/xaga-dtb.o: $(srctree)/arch/arm64/boot/dts/mediatek/mt6895-xiaomi-xaga.dtb FORCE
+-	$(call if_changed,objcopy)
+-OBJCOPYFLAGS_xaga-dtb.o := -I binary -O elf64-littleaarch64 -B aarch64 \
+-	--rename-section .data=.rodata,alloc,readonly
+ 
+ obj-y					+= probes/
+ obj-y					+= head.o
+@@ -102,3 +91,9 @@ endif
+ 
+ # for cleaning
+ subdir- += vdso vdso32
++
++obj-y += xaga-dtb.o
++# Build a private copy via the standard DTC rules, including DTS dependencies.
++# This also keeps parallel Image and dtbs builds from writing the same file.
++targets += xaga-board.dtb
++$(obj)/xaga-dtb.o: $(obj)/xaga-board.dtb
+diff --git a/arch/arm64/kernel/xaga-board.dts b/arch/arm64/kernel/xaga-board.dts
+new file mode 100644
+index 000000000000..e1145fbdf4d7
+--- /dev/null
++++ b/arch/arm64/kernel/xaga-board.dts
+@@ -0,0 +1,3 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Use the board source directly; keep the embedded DTB in permanent rodata. */
++#include "../boot/dts/mediatek/mt6895-xiaomi-xaga.dts"
+diff --git a/arch/arm64/kernel/xaga-dtb.S b/arch/arm64/kernel/xaga-dtb.S
+new file mode 100644
+index 000000000000..2785e3dc0261
+--- /dev/null
++++ b/arch/arm64/kernel/xaga-dtb.S
+@@ -0,0 +1,7 @@
++.section .rodata, "a"
++.balign 8
++.global _binary_arch_arm64_boot_dts_mediatek_mt6895_xiaomi_xaga_dtb_start
++.global _binary_arch_arm64_boot_dts_mediatek_mt6895_xiaomi_xaga_dtb_end
++_binary_arch_arm64_boot_dts_mediatek_mt6895_xiaomi_xaga_dtb_start:
++.incbin "arch/arm64/kernel/xaga-board.dtb"
++_binary_arch_arm64_boot_dts_mediatek_mt6895_xiaomi_xaga_dtb_end:
+diff --git a/drivers/gpu/drm/mediatek/mml/Makefile b/drivers/gpu/drm/mediatek/mml/Makefile
+index de0b7afd4e2f..9d3432bb8bd9 100644
+--- a/drivers/gpu/drm/mediatek/mml/Makefile
++++ b/drivers/gpu/drm/mediatek/mml/Makefile
+@@ -57,7 +57,7 @@ ifneq (,$(strip $(CONFIG_MMPROFILE)))
+ mtk-mml-objs += mtk-mml-mmp.o
+ endif
+ 
+-ifneq ($(wildcard $(srctree)/$(src)/mtk-mml-tp-mt6895.c),)
++ifneq ($(wildcard $(src)/mtk-mml-tp-mt6895.c),)
+ obj-$(CONFIG_MTK_MML) += mtk-mml-mt6895.o
+ mtk-mml-mt6895-objs := mtk-mml-tp-mt6895.o
+ endif
+diff --git a/drivers/misc/mediatek/btif/common/Makefile b/drivers/misc/mediatek/btif/common/Makefile
+index 4061166e0967..5422176639ac 100644
+--- a/drivers/misc/mediatek/btif/common/Makefile
++++ b/drivers/misc/mediatek/btif/common/Makefile
+@@ -15,8 +15,8 @@
+ # If KERNELRELEASE is defined, we've been invoked from the
+ # kernel build system and can use its language.
+ ifneq ($(KERNELRELEASE),)
+-	ccflags-y += -I$(srctree)/$(src)/inc
+-	ccflags-y += -I$(srctree)/$(src)/plat_inc
++	ccflags-y += -I$(src)/inc
++	ccflags-y += -I$(src)/plat_inc
+ 
+ 	obj-$(CONFIG_MTK_BTIF) += btif_drv.o
+ 	btif_drv-objs := mtk_btif.o mtk_btif_exp.o btif_dma_plat.o btif_plat.o
+diff --git a/drivers/misc/mediatek/connectivity/conninfra/Kbuild b/drivers/misc/mediatek/connectivity/conninfra/Kbuild
+index 2e5c73c57335..593754276fc4 100755
+--- a/drivers/misc/mediatek/connectivity/conninfra/Kbuild
++++ b/drivers/misc/mediatek/connectivity/conninfra/Kbuild
+@@ -46,7 +46,7 @@ MODULE_NAME := conninfra
+ ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
+ $(warning $(MODULE_NAME) build-in boot.img)
+ obj-y += $(MODULE_NAME).o
+-PATH_TO_CONNINFRA_DRV := $(srctree)/$(src)
++PATH_TO_CONNINFRA_DRV := $(src)
+ else
+ $(warning $(MODULE_NAME) is kernel module)
+ obj-y += $(MODULE_NAME).o

@@ -1,0 +1,42 @@
+PASS: exactly six existing inputs; no headers, providers, stubs, or source copies created
+PASS: all and only the six intended files changed
+PASS: kernel-011 evidence retained: archcounter_timesync.c:82:6: error: no previous prototype
+PASS: kernel-011 evidence retained: engine_request.c:68:12: error: no previous prototype
+PASS: kernel-011 evidence retained: linux/soc/mediatek/mtk-cmdq-ext.h' file not found
+PASS: kernel-011 evidence retained: trusted_mem_api.h' file not found
+PASS: kernel-011 evidence retained: soc/mediatek/mmdvfs_v3.h' file not found
+PASS: cameraisp-only public MediaTek include root restored
+PASS: effective provider exists below include/mediatek: include/mediatek/linux/soc/mediatek/mtk-cmdq-ext.h
+PASS: effective provider exists below include/mediatek: include/mediatek/soc/mediatek/mmdvfs_v3.h
+PASS: effective provider exists below include/mediatek: include/mediatek/linux/mailbox/mtk-cmdq-mailbox-ext.h
+PASS: effective provider exists below include/mediatek: include/mediatek/linux/remoteproc/mtk_ccu.h
+PASS: effective provider exists below include/mediatek: include/mediatek/dt-bindings/interconnect/mtk,mmqos.h
+PASS: effective provider exists below include/mediatek: include/mediatek/soc/mediatek/mmdvfs_public.h
+PASS: remaining legacy cameraisp prototype diagnostics are non-fatal
+PASS: missing-prototypes warnings remain enabled and visible
+PASS: demotion matches existing pinned vendor policy
+PASS: camera_mem uses narrow trusted-memory public include path
+PASS: in-tree, pinned vendor, and compat trusted_mem_api.h copies are byte-identical
+PASS: timesync includes its own public header
+PASS: public timesync declaration: void archcounter_timesync_init(uint8_t status);
+PASS: public timesync declaration: u64 mtk_get_archcounter_time(u64 cyc);
+PASS: public timesync declaration: uint64_t archcounter_timesync_to_monotonic(uint64_t hwclock);
+PASS: public timesync declaration: uint64_t archcounter_timesync_to_boot(uint64_t hwclock);
+PASS: public declaration matches implementation: set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+PASS: definition signature verified: set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+PASS: public declaration matches implementation: init_frame(struct frame *frame)
+PASS: definition signature verified: init_frame(struct frame *frame)
+PASS: public declaration matches implementation: mfb_set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+PASS: definition signature verified: mfb_set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+PASS: public declaration matches implementation: mfb_init_frame(struct frame *frame)
+PASS: definition signature verified: mfb_init_frame(struct frame *frame)
+PASS: public declaration matches implementation: dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+PASS: definition signature verified: dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+PASS: public declaration matches implementation: dpe_init_frame(struct frame *frame)
+PASS: definition signature verified: dpe_init_frame(struct frame *frame)
+PASS: legacy and external ISP70 selections/sources remain untouched
+PASS: camera_mem object selection preserved
+PASS: integrated three direct descents are preserved, not patched
+PASS: 0001-camera-fix-direct-descent-headers-and-prototypes.patch: repository-relative paths only
+PASS: 0002-cameraisp-keep-legacy-prototype-warnings-nonfatal.patch: repository-relative paths only
+All static assertions passed. No compiler, modpost, package, or runtime result is claimed.

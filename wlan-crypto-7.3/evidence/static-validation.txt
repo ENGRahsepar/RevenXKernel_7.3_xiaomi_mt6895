@@ -1,0 +1,15 @@
+PASS: all 24 resolved files differ only by the four intended identifier substitutions
+PASS: platform/canonical copies synchronized for 10 paths; four compat reference headers synchronized
+PASS: vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895: hmac_sha256 -> gen4m_hmac_sha256: 6 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895: hmac_sha384 -> gen4m_hmac_sha384: 3 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895: sha384_init -> gen4m_sha384_init: 3 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895: sha512_init -> gen4m_sha512_init: 3 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m: hmac_sha256 -> gen4m_hmac_sha256: 6 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m: hmac_sha384 -> gen4m_hmac_sha384: 3 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m: sha384_init -> gen4m_sha384_init: 3 declarations/definitions/calls; no legacy callable token
+PASS: vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m: sha512_init -> gen4m_sha512_init: 3 declarations/definitions/calls; no legacy callable token
+PASS: no affected symbol is exported by the changed sources; no UAPI/core header changed
+PASS: Linux 7.3 core SHA-2 declarations retained unchanged in reference
+PASS: patch contains 24 files and 38 hunks (38 insertions, 38 deletions)
+SHA256: 829d11c4813447ee937f35aac355e227976672db38fb4b665e5fbf30c463d918
+NOT RUN: compilation, link, modpost, and hardware validation (explicitly prohibited in this task)

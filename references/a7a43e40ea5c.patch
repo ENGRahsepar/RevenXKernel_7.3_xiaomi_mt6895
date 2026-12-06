@@ -1,0 +1,60 @@
+commit a7a43e40ea5c12fa4048516e8b5d8ec24f2fb01c
+Author:     Hecheng Yu <kde-yyds@qq.com>
+AuthorDate: Wed Nov 25 21:48:41 2026 +0800
+Commit:     Hecheng Yu <kde-yyds@qq.com>
+CommitDate: Wed Nov 25 21:48:41 2026 +0800
+
+    mfd: create the MT6375 and SPMI PMIC IRQ domains with fwnode
+    
+    7.3 deleted irq_domain_add_linear() in favour of irq_domain_create_linear()
+    taking an explicit fwnode.  Convert the two PMIC interrupt controllers.
+
+diff --git a/drivers/mfd/mt6375.c b/drivers/mfd/mt6375.c
+index dbb290e91098..71c7404cebf3 100644
+--- a/drivers/mfd/mt6375.c
++++ b/drivers/mfd/mt6375.c
+@@ -313,9 +313,9 @@ static int mt6375_add_irq_chip(struct mt6375_data *ddata)
+ 	ddata->irq_chip.irq_disable = mt6375_irq_disable;
+ 	ddata->irq_chip.irq_enable = mt6375_irq_enable;
+ 
+-	ddata->domain = irq_domain_add_linear(ddata->dev->of_node,
+-					      MT6375_IRQ_REGS * 8,
+-					      &mt6375_domain_ops, ddata);
++	ddata->domain = irq_domain_create_linear(of_fwnode_handle(ddata->dev->of_node),
++						 MT6375_IRQ_REGS * 8,
++						 &mt6375_domain_ops, ddata);
+ 	if (!ddata->domain) {
+ 		dev_err(ddata->dev, "failed to create irq domain\n");
+ 		return -ENOMEM;
+diff --git a/drivers/mfd/mtk-spmi-pmic.c b/drivers/mfd/mtk-spmi-pmic.c
+index eec9f1b0fa05..3fb8641a7517 100644
+--- a/drivers/mfd/mtk-spmi-pmic.c
++++ b/drivers/mfd/mtk-spmi-pmic.c
+@@ -523,10 +523,10 @@ static int mtk_spmi_pmic_irq_init(struct pmic_core *core)
+ 	}
+ 	regmap_write(core->regmap, RCS_INT_DONE, 1);
+ 
+-	core->irq_domain = irq_domain_add_linear(core->dev->of_node,
+-						 chip_data->num_pmic_irqs,
+-						 &pmic_irq_domain_ops,
+-						 core);
++	core->irq_domain = irq_domain_create_linear(of_fwnode_handle(core->dev->of_node),
++						    chip_data->num_pmic_irqs,
++						    &pmic_irq_domain_ops,
++						    core);
+ 	if (!core->irq_domain) {
+ 		dev_err(core->dev, "Could not create IRQ domain\n");
+ 		return -ENODEV;
+diff --git a/drivers/power/supply/mediatek/mt6375-gauge.c b/drivers/power/supply/mediatek/mt6375-gauge.c
+index 55ca0a05f099..31b83d24bb7f 100644
+--- a/drivers/power/supply/mediatek/mt6375-gauge.c
++++ b/drivers/power/supply/mediatek/mt6375-gauge.c
+@@ -393,7 +393,7 @@ static int gauge_add_irq_chip(struct mt6375_priv *priv)
+ 	priv->irq_chip.irq_disable = gauge_irq_disable;
+ 	priv->irq_chip.irq_enable = gauge_irq_enable;
+ 
+-	priv->domain = irq_domain_add_linear(priv->dev->of_node, NUM_IRQ_REG * 8,
++	priv->domain = irq_domain_create_linear(of_fwnode_handle(priv->dev->of_node), NUM_IRQ_REG * 8,
+ 					     &gauge_domain_ops, priv);
+ 	if (!priv->domain) {
+ 		dev_err(priv->dev, "Failed to create IRQ domain\n");

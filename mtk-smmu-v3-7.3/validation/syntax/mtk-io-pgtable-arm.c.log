@@ -1,0 +1,740 @@
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:167:34: note: expanded from macro '__smp_load_acquire'
+  167 |         union { __unqual_scalar_typeof(*p) __val; char __c[1]; } __u;   \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:635:53: note: expanded from macro '__unqual_scalar_typeof'
+  635 | #define __unqual_scalar_typeof(x) __typeof_unqual__(x)
+      |                                                     ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:168:9: note: expanded from macro '__smp_load_acquire'
+  168 |         typeof(p) __p = (p);                                            \
+      |                ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:169:34: note: expanded from macro '__smp_load_acquire'
+  169 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:169:34: note: expanded from macro '__smp_load_acquire'
+  169 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:169:34: note: expanded from macro '__smp_load_acquire'
+  169 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:169:34: note: expanded from macro '__smp_load_acquire'
+  169 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:170:32: note: expanded from macro '__smp_load_acquire'
+  170 |         kasan_check_read(__p, sizeof(*p));                              \
+      |                                       ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:171:18: note: expanded from macro '__smp_load_acquire'
+  171 |         switch (sizeof(*p)) {                                           \
+      |                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:193:11: note: expanded from macro '__smp_load_acquire'
+  193 |         (typeof(*p))__u.__val;                                          \
+      |                  ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:130:36: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  130 |         uint32_t head = smp_load_acquire(&slot->head);
+      |                                           ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:176:48: note: expanded from macro 'smp_load_acquire'
+  176 | #define smp_load_acquire(p) __smp_load_acquire(p)
+      |                                                ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:168:19: note: expanded from macro '__smp_load_acquire'
+  168 |         typeof(p) __p = (p);                                            \
+      |                          ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:132:27: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  132 |         while (head != READ_ONCE(slot->last)) {
+      |                                  ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:50:14: note: expanded from macro 'READ_ONCE'
+   50 |         __READ_ONCE(x);                                                 \
+      |                     ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:44:72: note: expanded from macro '__READ_ONCE'
+   44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
+      |                                                                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:147:17: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  147 |                 if (READ_ONCE(slot->last) - head - 1 >= pool->nr_objs) {
+      |                               ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:50:14: note: expanded from macro 'READ_ONCE'
+   50 |         __READ_ONCE(x);                                                 \
+      |                     ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:44:72: note: expanded from macro '__READ_ONCE'
+   44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
+      |                                                                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:148:21: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  148 |                         head = READ_ONCE(slot->head);
+      |                                          ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:50:14: note: expanded from macro 'READ_ONCE'
+   50 |         __READ_ONCE(x);                                                 \
+      |                     ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:44:72: note: expanded from macro '__READ_ONCE'
+   44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
+      |                                                                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:156:28: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  156 |                 if (try_cmpxchg_release(&slot->head, &head, head + 1))
+      |                                          ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/atomic/atomic-instrumented.h:4894:9: note: expanded from macro 'try_cmpxchg_release'
+ 4894 |         typeof(ptr) __ai_ptr = (ptr); \
+      |                ^~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:156:28: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  156 |                 if (try_cmpxchg_release(&slot->head, &head, head + 1))
+      |                                          ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/atomic/atomic-instrumented.h:4894:26: note: expanded from macro 'try_cmpxchg_release'
+ 4894 |         typeof(ptr) __ai_ptr = (ptr); \
+      |                                 ^~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:197:19: warning: taking address of packed member 'tail' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  197 |         tail = READ_ONCE(slot->tail);
+      |                          ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:50:14: note: expanded from macro 'READ_ONCE'
+   50 |         __READ_ONCE(x);                                                 \
+      |                     ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:44:72: note: expanded from macro '__READ_ONCE'
+   44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
+      |                                                                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:200:20: warning: taking address of packed member 'head' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  200 |                 head = READ_ONCE(slot->head);
+      |                                  ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:50:14: note: expanded from macro 'READ_ONCE'
+   50 |         __READ_ONCE(x);                                                 \
+      |                     ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/rwonce.h:44:72: note: expanded from macro '__READ_ONCE'
+   44 | #define __READ_ONCE(x)  (*(const volatile __unqual_scalar_typeof(x) *)&(x))
+      |                                                                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:203:33: warning: taking address of packed member 'tail' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  203 |         } while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
+      |                                        ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/atomic/atomic-instrumented.h:4885:9: note: expanded from macro 'try_cmpxchg_acquire'
+ 4885 |         typeof(ptr) __ai_ptr = (ptr); \
+      |                ^~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:203:33: warning: taking address of packed member 'tail' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  203 |         } while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
+      |                                        ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/atomic/atomic-instrumented.h:4885:26: note: expanded from macro 'try_cmpxchg_acquire'
+ 4885 |         typeof(ptr) __ai_ptr = (ptr); \
+      |                                 ^~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:132:9: note: expanded from macro '__smp_store_release'
+  132 |         typeof(p) __p = (p);                                            \
+      |                ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:133:34: note: expanded from macro '__smp_store_release'
+  133 |         union { __unqual_scalar_typeof(*p) __val; char __c[1]; } __u =  \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:635:53: note: expanded from macro '__unqual_scalar_typeof'
+  635 | #define __unqual_scalar_typeof(x) __typeof_unqual__(x)
+      |                                                     ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:134:47: note: expanded from macro '__smp_store_release'
+  134 |                 { .__val = (__force __unqual_scalar_typeof(*p)) (v) };  \
+      |                                                             ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:635:53: note: expanded from macro '__unqual_scalar_typeof'
+  635 | #define __unqual_scalar_typeof(x) __typeof_unqual__(x)
+      |                                                     ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:135:34: note: expanded from macro '__smp_store_release'
+  135 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:135:34: note: expanded from macro '__smp_store_release'
+  135 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:135:34: note: expanded from macro '__smp_store_release'
+  135 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:135:34: note: expanded from macro '__smp_store_release'
+  135 |         compiletime_assert_atomic_type(*p);                             \
+      |                                         ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:705:35: note: expanded from macro 'compiletime_assert_atomic_type'
+  705 |         compiletime_assert(__native_word(t),                            \
+      |                                          ^
+note: (skipping 1 expansions in backtrace; use -fmacro-backtrace-limit=0 to see all)
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:702:22: note: expanded from macro 'compiletime_assert'
+  702 |         _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)
+      |                             ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:690:23: note: expanded from macro '_compiletime_assert'
+  690 |         __compiletime_assert(condition, msg, prefix, suffix)
+      |                              ^~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/compiler_types.h:686:71: note: expanded from macro '__compiletime_assert'
+  686 | # define __compiletime_assert(condition, msg, prefix, suffix) ((void)(condition))
+      |                                                                       ^~~~~~~~~
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:136:33: note: expanded from macro '__smp_store_release'
+  136 |         kasan_check_write(__p, sizeof(*p));                             \
+      |                                        ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:137:18: note: expanded from macro '__smp_store_release'
+  137 |         switch (sizeof(*p)) {                                           \
+      |                         ^
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-io-pgtable-arm.c:28:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/resolved/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.h:18:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/suspend.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/swap.h:9:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/memcontrol.h:23:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/writeback.h:13:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/blk_types.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/bvec.h:10:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/highmem.h:8:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/cacheflush.h:5:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/cacheflush.h:11:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kgdb.h:17:
+In file included from /home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/kprobes.h:29:
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/linux/objpool.h:208:21: warning: taking address of packed member 'last' of class or structure 'objpool_slot' may result in an unaligned pointer value [-Waddress-of-packed-member]
+  208 |         smp_store_release(&slot->last, tail + 1);
+      |                            ^~~~~~~~~~
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/include/asm-generic/barrier.h:172:75: note: expanded from macro 'smp_store_release'
+  172 | #define smp_store_release(p, v) do { kcsan_release(); __smp_store_release(p, v); } while (0)
+      |                                                                           ^
+/home/ubuntu/Projects/RevenX-android18-port/mtk-smmu-v3-7.3/mirror/arch/arm64/include/asm/barrier.h:132:19: note: expanded from macro '__smp_store_release'
+  132 |         typeof(p) __p = (p);                                            \
+      |                          ^
+29 warnings generated.

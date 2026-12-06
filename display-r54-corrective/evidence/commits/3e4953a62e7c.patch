@@ -1,0 +1,49 @@
+commit 3e4953a62e7c8e2d4011f21fb24abd1cf5860b5f
+Author:     akaliorg <alirahsepar199@gmail.com>
+AuthorDate: Tue Dec 1 17:28:58 2026 +0330
+Commit:     akaliorg <alirahsepar199@gmail.com>
+CommitDate: Tue Dec 1 17:28:58 2026 +0330
+
+    drm/mediatek: refresh panel during LK first enable
+
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+index cbeca3ed3f90..e65980f52ed1 100644
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+@@ -6830,8 +6830,23 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi,
+ 		mtk_dsi_gce_event_cfg(dsi, &dsi->ddp_comp, NULL);
+ 
+ 	if (dsi->output_en) {
+-		DDPMSG("%s: LK handoff fast path, DSI timing/DSC/panel setup skipped\n",
++		DDPMSG("%s: LK handoff fast path, DSI timing/DSC setup skipped\n",
+ 		       __func__);
++
++		/* LK owns the DSI timing, but its panel state is not sufficient for
++		 * this panel on 6.12. Refresh only the panel, exactly as the
++		 * successful resume path does, without reconfiguring the DSI.
++		 */
++		if (dsi->panel && !dsi->panel->prepared &&
++		    drm_panel_prepare(dsi->panel)) {
++			DDPPR_ERR("%s: failed to prepare LK handoff panel\n", __func__);
++			goto out;
++		}
++		if (dsi->panel && !dsi->panel->enabled &&
++		    drm_panel_enable(dsi->panel)) {
++			DDPPR_ERR("%s: failed to enable LK handoff panel\n", __func__);
++			goto out;
++		}
+ #ifdef CONFIG_MI_DISP_NOTIFIER
+ 		if (!new_doze_state) {
+ 			blank = MI_DISP_DPMS_ON;
+@@ -19756,10 +19771,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
+ 			}
+ 		}
+ 		dsi->output_en = true;
+-		if (dsi->panel) {
+-			dsi->panel->prepared = true;
+-			dsi->panel->enabled = true;
+-		}
++		/* Keep LK's DSI output, but let the first enable refresh the panel. */
+ 		dsi->clk_refcnt = 1;
+ 		if (dsi->ext && dsi->ext->is_connected == -1)
+ 			dsi->ext->is_connected = panel_connection_from_atag() & BIT(alias);

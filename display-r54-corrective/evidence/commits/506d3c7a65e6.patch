@@ -1,0 +1,21 @@
+commit 506d3c7a65e6300f4f483e6381ca4d678cb93362
+Author:     akaliorg <alirahsepar199@gmail.com>
+AuthorDate: Tue Dec 1 12:03:03 2026 +0330
+Commit:     akaliorg <alirahsepar199@gmail.com>
+CommitDate: Tue Dec 1 12:03:03 2026 +0330
+
+    drm/mediatek: keep HS EoT packets on xaga
+
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+index cbeca3ed3f90..bcfaee129ffd 100644
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+@@ -19288,6 +19288,8 @@ static const struct mtk_dsi_driver_data mt6895_dsi_driver_data = {
+ 	.need_bypass_shadow = false,
+ 	.need_wait_fifo = false,
+ 	.dsi_buffer = true,
++	/* Stock xaga panels require HS EoT packets for packet framing. */
++	.keep_hs_eotp = true,
+ 	.buffer_unit = 18,
+ 	.sram_unit = 18,
+ 	.max_vfp = 0xffe,

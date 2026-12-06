@@ -1,0 +1,12 @@
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c

@@ -1,0 +1,21 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/Kbuild
+@@ -1,7 +1,16 @@
+-# Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
++# Generated from pinned Xiaomi targets; shared flags cover M4U and SMMUv3.
+ LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+ obj-m += mtk_iommu.o
+-CFLAGS_mtk_iommu.o += -I$(XAGA_ROOT)/drivers/iommu -iquote$(XAGA_ROOT)/drivers/iommu -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/misc/mediatek/iommu -I$(XAGA_ROOT)/drivers/iommu/arm/arm-smmu-v3 -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump  -I$(XAGA_ROOT)/drivers/misc/mediatek/smi -I$(XAGA_ROOT)/drivers/memory -I$(XAGA_ROOT)/drivers/misc/mediatek/mme -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/mminfra -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf/include -I$(XAGA_ROOT)/drivers/soc/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/rv -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/include -I$(XAGA_ROOT)/drivers/misc/mediatek/smi/virtio_smi -I$(XAGA_ROOT)/drivers/memory/mediatek -I$(XAGA_ROOT)/drivers/hooks/geniezone_vendor_hooks -I$(XAGA_ROOT)/drivers/misc/mediatek/trusted_mem
++ccflags-y += -I$(XAGA_ROOT)/drivers/iommu -iquote$(XAGA_ROOT)/drivers/iommu -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/misc/mediatek/iommu -I$(XAGA_ROOT)/drivers/iommu/arm/arm-smmu-v3 -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump  -I$(XAGA_ROOT)/drivers/misc/mediatek/smi -I$(XAGA_ROOT)/drivers/memory -I$(XAGA_ROOT)/drivers/misc/mediatek/mme -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/mminfra -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf/include -I$(XAGA_ROOT)/drivers/soc/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/rv -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/include -I$(XAGA_ROOT)/drivers/misc/mediatek/smi/virtio_smi -I$(XAGA_ROOT)/drivers/memory/mediatek -I$(XAGA_ROOT)/drivers/hooks/geniezone_vendor_hooks -I$(XAGA_ROOT)/drivers/misc/mediatek/trusted_mem
++
++arm_smmu_v3-y := arm/arm-smmu-v3/arm-smmu-v3.o \
++		 arm/arm-smmu-v3/arm-smmu-v3-common.o \
++		 arm/arm-smmu-v3/arm-smmu-v3-impl.o \
++		 arm/arm-smmu-v3/io-pgtable-arm-common.o \
++		 arm/arm-smmu-v3/mtk-io-pgtable-arm.o \
++		 arm/arm-smmu-v3/mtk-smmu-ssid.o \
++		 arm/arm-smmu-v3/mtk-smmu-v3.o
+ 
+ # Device module selection.
+ obj-m := mtk_iommu.o
++obj-$(CONFIG_DEVICE_MODULES_ARM_SMMU_V3) += arm_smmu_v3.o

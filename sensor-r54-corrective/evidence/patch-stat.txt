@@ -1,0 +1,8 @@
+PATCH STAT
+ .../platform/mt6895/sensorhub/transceiver.c        |    7 ++++---
+ .../platform/mt6895/sensorhub/ready.c              |    8 ++------
+ 2 files changed, 6 insertions(+), 9 deletions(-)
+
+PATCH NUMSTAT
+4	3	vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+2	6	vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c

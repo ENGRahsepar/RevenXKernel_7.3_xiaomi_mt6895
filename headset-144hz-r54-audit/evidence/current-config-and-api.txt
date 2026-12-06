@@ -1,0 +1,92 @@
+HEAD=34544faf82043ffb7c5cd33bc25146008f38770a
+BRANCH=revenx-main
+--- product/audio config
+[arch/arm64/configs/xaga_defconfig]
+9706:CONFIG_TCPC_CLASS=m
+9971:CONFIG_SND_SOC_TFA9874=m
+9986:CONFIG_SND_SOC_MT6368_ACCDET=m
+10012:CONFIG_DEVICE_MODULES_SND_SOC_MT6895=m
+10013:CONFIG_DEVICE_MODULES_SND_SOC_MT6895_MT6368=m
+[arch/arm64/configs/mgk_64_k612_defconfig]
+111:CONFIG_TCPC_CLASS=m
+376:CONFIG_SND_SOC_MT6368_ACCDET=m
+386:CONFIG_SND_SOC_MT6895=m
+387:CONFIG_SND_SOC_MT6895_MT6368=m
+404:CONFIG_DEVICE_MODULES_SND_SOC_MT6895=m
+405:CONFIG_DEVICE_MODULES_SND_SOC_MT6895_MT6368=m
+409:CONFIG_SND_SOC_TFA9874=m
+--- 7.3 direction rejection
+		if (snd_soc_dai_stream_valid(codec_dai, SNDRV_PCM_STREAM_PLAYBACK) &&
+		    snd_soc_dai_stream_valid(cpu_dai,   cpu_playback))
+			has_playback = 1;
+		if (snd_soc_dai_stream_valid(codec_dai, SNDRV_PCM_STREAM_CAPTURE) &&
+		    snd_soc_dai_stream_valid(cpu_dai,   cpu_capture))
+			has_capture = 1;
+	}
+
+	if (dai_link->playback_only)
+		has_capture = 0;
+
+	if (dai_link->capture_only)
+		has_playback = 0;
+
+	if (!has_playback && !has_capture)
+		return snd_soc_ret(rtd->dev, -EINVAL,
+			"substream %s has no playback, no capture\n", dai_link->stream_name);
+
+	*playback = has_playback;
+	*capture  = has_capture;
+
+	return 0;
+}
+--- 7.3 capture mute call
+int snd_soc_dai_digital_mute(struct snd_soc_dai *dai, int mute,
+			     int direction)
+{
+	int ret = -ENOTSUPP;
+
+	/*
+	 * ignore if direction was CAPTURE
+	 * and it had .no_capture_mute flag
+	 */
+	if (dai->driver->ops &&
+	    dai->driver->ops->mute_stream &&
+	    (direction == SNDRV_PCM_STREAM_PLAYBACK ||
+	     !dai->driver->ops->no_capture_mute))
+		ret = dai->driver->ops->mute_stream(dai, mute, direction);
+
+	return soc_dai_ret(dai, ret);
+--- 7.3 DSI flags
+/* video mode */
+#define MIPI_DSI_MODE_VIDEO		BIT(0)
+/* video burst mode */
+#define MIPI_DSI_MODE_VIDEO_BURST	BIT(1)
+/* video pulse mode */
+#define MIPI_DSI_MODE_VIDEO_SYNC_PULSE	BIT(2)
+/* enable auto vertical count mode */
+#define MIPI_DSI_MODE_VIDEO_AUTO_VERT	BIT(3)
+/* enable hsync-end packets in vsync-pulse and v-porch area */
+#define MIPI_DSI_MODE_VIDEO_HSE		BIT(4)
+/* disable hfront-porch area */
+#define MIPI_DSI_MODE_VIDEO_NO_HFP	BIT(5)
+/* disable hback-porch area */
+#define MIPI_DSI_MODE_VIDEO_NO_HBP	BIT(6)
+/* disable hsync-active area */
+#define MIPI_DSI_MODE_VIDEO_NO_HSA	BIT(7)
+/* disable EoT packets in HS mode */
+#define MIPI_DSI_MODE_NO_EOT_PACKET	BIT(9)
+/* device supports non-continuous clock behavior (DSI spec 5.6.1) */
+#define MIPI_DSI_CLOCK_NON_CONTINUOUS	BIT(10)
+/* transmit data in low power */
+--- 7.3 Type-C APIs
+25:	TYPEC_ATTACHED_AUDIO,
+104:#define TCP_NOTIFY_TYPE_USB	(1 << TCP_NOTIFY_IDX_USB)
+131:	/* TCP_NOTIFY_TYPE_USB */
+132:	TCP_NOTIFY_TYPEC_STATE,
+133:	TCP_NOTIFY_USB_START = TCP_NOTIFY_TYPEC_STATE,
+871:		*tcpc_dev_get_by_name(const char *name);
+873:extern int register_tcp_dev_notifier(struct tcpc_device *tcpc,
+875:extern int unregister_tcp_dev_notifier(struct tcpc_device *tcpc,
+1282:		*tcpc_dev_get_by_name(const char *name)
+1287:static inline int register_tcp_dev_notifier(struct tcpc_device *tcpc,
+1293:static inline int unregister_tcp_dev_notifier(struct tcpc_device *tcpc,

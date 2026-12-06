@@ -1,0 +1,2 @@
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.c

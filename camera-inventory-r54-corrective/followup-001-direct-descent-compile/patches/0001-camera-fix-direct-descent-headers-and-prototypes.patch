@@ -1,0 +1,70 @@
+diff --git a/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c b/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c
+--- a/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c
++++ b/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c
+@@ -11,6 +11,8 @@
+ #include <linux/spinlock.h>
+ #include <linux/math64.h>
+ 
++#include "archcounter_timesync.h"
++
+ #define FILTER_DATAPOINTS	16
+ #define FILTER_FREQ		10000000ULL /* 10 ms */
+ 
+diff --git a/drivers/misc/mediatek/camera_mem/Makefile b/drivers/misc/mediatek/camera_mem/Makefile
+--- a/drivers/misc/mediatek/camera_mem/Makefile
++++ b/drivers/misc/mediatek/camera_mem/Makefile
+@@ -2,5 +2,6 @@
+ 
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/cameraisp/src/common
++ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/trusted_mem/public
+ 
+ obj-$(CONFIG_MTK_CAMERA_MEM_SUPPORT) += camera_mem.o
+diff --git a/drivers/misc/mediatek/cameraisp/Makefile b/drivers/misc/mediatek/cameraisp/Makefile
+--- a/drivers/misc/mediatek/cameraisp/Makefile
++++ b/drivers/misc/mediatek/cameraisp/Makefile
+@@ -14,6 +14,8 @@
+ 
+ $(info "enter cameraisp makefile")
+ 
++subdir-ccflags-y += -I$(srctree)/include/mediatek
++
+ obj-$(CONFIG_MTK_CAMERA_ISP_SUPPORT) += dip/
+ obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += src/
+ #obj-y += owe/
+diff --git a/drivers/misc/mediatek/cameraisp/dpe/isp_60/engine_request.h b/drivers/misc/mediatek/cameraisp/dpe/isp_60/engine_request.h
+--- a/drivers/misc/mediatek/cameraisp/dpe/isp_60/engine_request.h
++++ b/drivers/misc/mediatek/cameraisp/dpe/isp_60/engine_request.h
+@@ -73,6 +73,8 @@
+ };
+ 
+ signed int dpe_init_ring_ctl(struct ring_ctrl *rctl);
++signed int dpe_set_ring_size(struct ring_ctrl *rctl, unsigned int size);
++signed int dpe_init_frame(struct frame *frame);
+ signed int dpe_init_request(struct request_dpe *req);
+ signed int dpe_set_frame_data(struct frame *f, void *engine);
+ signed int dpe_register_requests_isp6(struct engine_requests *eng, size_t size);
+diff --git a/drivers/misc/mediatek/cameraisp/mfb/isp_6s/engine_request.h b/drivers/misc/mediatek/cameraisp/mfb/isp_6s/engine_request.h
+--- a/drivers/misc/mediatek/cameraisp/mfb/isp_6s/engine_request.h
++++ b/drivers/misc/mediatek/cameraisp/mfb/isp_6s/engine_request.h
+@@ -72,6 +72,8 @@
+ };
+ 
+ signed int mfb_init_ring_ctl(struct ring_ctrl *rctl);
++signed int mfb_set_ring_size(struct ring_ctrl *rctl, unsigned int size);
++signed int mfb_init_frame(struct frame *frame);
+ signed int mfb_init_request(struct request_mfb *req);
+ signed int mfb_set_frame_data(struct frame *f, void *engine);
+ signed int mfb_register_requests(struct engine_requests *eng, size_t size);
+diff --git a/drivers/misc/mediatek/cameraisp/rsc/engine_request.h b/drivers/misc/mediatek/cameraisp/rsc/engine_request.h
+--- a/drivers/misc/mediatek/cameraisp/rsc/engine_request.h
++++ b/drivers/misc/mediatek/cameraisp/rsc/engine_request.h
+@@ -72,6 +72,8 @@
+ };
+ 
+ signed int init_ring_ctl(struct ring_ctrl *rctl);
++signed int set_ring_size(struct ring_ctrl *rctl, unsigned int size);
++signed int init_frame(struct frame *frame);
+ signed int init_request(struct rsc_request *req);
+ signed int set_frame_data(struct frame *f, void *engine);
+ signed int register_requests(struct engine_requests *eng, size_t size);

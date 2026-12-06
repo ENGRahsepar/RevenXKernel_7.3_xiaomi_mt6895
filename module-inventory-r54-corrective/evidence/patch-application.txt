@@ -1,0 +1,23 @@
+
+[kernel] git apply --check 0001-restore-r54-ccci-module-outputs.patch
+[kernel] git apply 0001-restore-r54-ccci-module-outputs.patch
+
+[kernel] git apply --check 0002-preserve-stock-wlan-gps-output-names.patch
+[kernel] git apply 0002-preserve-stock-wlan-gps-output-names.patch
+
+[kernel] git apply --check 0003-stage-mac80211-and-restore-r54-bt-builtins.patch
+[kernel] git apply 0003-stage-mac80211-and-restore-r54-bt-builtins.patch
+
+[builder] git apply --check 0001-add-r54-ccci-dependencies-and-fatal-seeds.patch
+[builder] git apply 0001-add-r54-ccci-dependencies-and-fatal-seeds.patch
+
+[builder] git apply --check 0002-preserve-stock-rc-managed-module-loading.patch
+[builder] git apply 0002-preserve-stock-rc-managed-module-loading.patch
+
+Resolved files match the sequentially patched snapshots byte-for-byte.
+
+Static shell syntax
+bash -n: PASS
+
+Static Python syntax
+ast.parse: PASS

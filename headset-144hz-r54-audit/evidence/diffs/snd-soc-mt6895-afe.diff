@@ -1,0 +1,1408 @@
+diff --git a/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/Kbuild b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/Kbuild
+new file mode 100644
+index 0000000..9c68ca9
+--- /dev/null
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/Kbuild
+@@ -0,0 +1,36 @@
++# Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
++LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
++obj-m += snd-soc-mt6895-afe.o
++snd-soc-mt6895-afe-y := mt6895-afe-pcm.o mt6895-afe-clk.o mt6895-afe-gpio.o mt6895-dai-adda.o mt6895-afe-control.o mt6895-dai-i2s.o mt6895-dai-hw-gain.o mt6895-dai-src.o mt6895-dai-pcm.o mt6895-dai-hostless.o mt6895-misc-control.o mt6895-dai-tdm.o
++obj-m += mt6895-mt6368.o
++CFLAGS_mt6895-afe-pcm.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-clk.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-gpio.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-adda.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-control.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-i2s.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-hw-gain.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-src.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-pcm.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-hostless.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-misc-control.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-tdm.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-mt6368.o += -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -iquote$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/mt6895 -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/audio_ipi/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/adsp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/scp/rv -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/audio_dsp -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_common -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp -I$(XAGA_ROOT)/legacy-mt6895-audio/drivers/misc/mediatek/elliptic -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/tfa98xx/inc -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/codecs/richtek -I$(XAGA_ROOT)/drivers/misc/mediatek/include -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/sound/soc/codecs -I$(XAGA_ROOT)/include/mediatek -I$(XAGA_ROOT)/include/mediatek/uapi -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++
++# Device module selection.
++obj-m := snd-soc-mt6895-afe.o
++
++# Per-object platform compilation context.
++CFLAGS_mt6895-dai-pcm.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-pcm.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-misc-control.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-tdm.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-clk.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-i2s.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-adda.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-hostless.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-src.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-gpio.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-mt6368.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-dai-hw-gain.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
++CFLAGS_mt6895-afe-control.o += -DCONFIG_MFD_MT6397_MODULE=1 -DCONFIG_SND_SOC_MTK_BTCVSD_MODULE=1
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-afe-control.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-control.c
+index defa2c5..35c3a11 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-afe-control.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-control.c
+@@ -9,7 +9,7 @@
+ #include "mt6895-afe-common.h"
+ #include <linux/pm_runtime.h>
+ 
+-#include "../common/mtk-sram-manager.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-sram-manager.h"
+ 
+ /* don't use this directly if not necessary */
+ static struct mtk_base_afe *local_afe;
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-afe-gpio.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-gpio.c
+index 9fd9319..74fcb23 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-afe-gpio.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-gpio.c
+@@ -267,3 +267,4 @@ bool mt6895_afe_gpio_is_prepared(enum mt6895_afe_gpio type)
+ 	return aud_gpios[type].gpio_prepare;
+ }
+ EXPORT_SYMBOL(mt6895_afe_gpio_is_prepared);
++
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-afe-pcm.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-pcm.c
+index 6405809..5d2503f 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-afe-pcm.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-pcm.c
+@@ -16,22 +16,22 @@
+ #include <linux/arm-smccc.h> /* for Kernel Native SMC API */
+ #include <linux/soc/mediatek/mtk_sip_svc.h> /* for SMC ID table */
+ 
+-#include "../common/mtk-afe-debug.h"
+-#include "../common/mtk-afe-platform-driver.h"
+-#include "../common/mtk-afe-fe-dai.h"
+-#include "../common/mtk-sp-pcm-ops.h"
+-#include "../common/mtk-sram-manager.h"
+-#include "../common/mtk-mmap-ion.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-debug.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-platform-driver.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-fe-dai.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-sp-pcm-ops.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-sram-manager.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-mmap-ion.h"
+ 
+ #include "mt6895-afe-common.h"
+ #include "mt6895-afe-clk.h"
+ #include "mt6895-afe-gpio.h"
+ #include "mt6895-interconnection.h"
+ #if IS_ENABLED(CONFIG_SND_SOC_MTK_AUDIO_DSP)
+-#include "../audio_dsp/mtk-dsp-common.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/audio_dsp/mtk-dsp-common.h"
+ #endif
+ #if IS_ENABLED(CONFIG_MTK_ULTRASND_PROXIMITY)
+-#include "../ultrasound/ultra_scp/mtk-scp-ultra-common.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/ultrasound/ultra_scp/mtk-scp-ultra-common.h"
+ #endif
+ /* FORCE_FPGA_ENABLE_IRQ use irq in fpga */
+ /* #define FORCE_FPGA_ENABLE_IRQ */
+@@ -64,7 +64,7 @@ static int mt6895_fe_startup(struct snd_pcm_substream *substream,
+ 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+ 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
+-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 	int memif_num = cpu_dai->id;
+ 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
+ 	const struct snd_pcm_hardware *mtk_afe_hardware = afe->mtk_afe_hardware;
+@@ -105,7 +105,7 @@ void mt6895_fe_shutdown(struct snd_pcm_substream *substream,
+ 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+ 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 	int memif_num = cpu_dai->id;
+ 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
+ 	int irq_id = memif->irq_usage;
+@@ -128,7 +128,7 @@ int mt6895_fe_trigger(struct snd_pcm_substream *substream, int cmd,
+ 	struct snd_pcm_runtime *const runtime = substream->runtime;
+ 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 	int id = cpu_dai->id;
+ 	struct mtk_base_afe_memif *memif = &afe->memif[id];
+ 	int irq_id = memif->irq_usage;
+@@ -234,7 +234,7 @@ static int mt6895_memif_fs(struct snd_pcm_substream *substream,
+ 	struct snd_soc_component *component =
+ 		snd_soc_rtdcom_lookup(rtd, AFE_PCM_NAME);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
+-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 	int id = cpu_dai->id;
+ 
+ 	return mt6895_rate_transform(afe->dev, rate, id);
+@@ -563,7 +563,7 @@ static struct snd_soc_dai_driver mt6895_memif_dai_driver[] = {
+ static int mt6895_irq_cnt1_get(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -575,7 +575,7 @@ static int mt6895_irq_cnt1_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_irq_cnt1_set(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_PRIMARY_MEMIF;
+@@ -613,7 +613,7 @@ static int mt6895_irq_cnt1_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_irq_cnt2_get(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -625,7 +625,7 @@ static int mt6895_irq_cnt2_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_irq_cnt2_set(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_RECORD_MEMIF;
+@@ -663,7 +663,7 @@ static int mt6895_irq_cnt2_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_deep_irq_cnt_get(struct snd_kcontrol *kcontrol,
+ 				   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -674,7 +674,7 @@ static int mt6895_deep_irq_cnt_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_deep_irq_cnt_set(struct snd_kcontrol *kcontrol,
+ 				   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_DEEP_MEMIF;
+@@ -712,7 +712,7 @@ static int mt6895_deep_irq_cnt_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_voip_rx_irq_cnt_get(struct snd_kcontrol *kcontrol,
+ 				      struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -723,7 +723,7 @@ static int mt6895_voip_rx_irq_cnt_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_voip_rx_irq_cnt_set(struct snd_kcontrol *kcontrol,
+ 				      struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_VOIP_MEMIF;
+@@ -761,7 +761,7 @@ static int mt6895_voip_rx_irq_cnt_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_deep_scene_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -772,7 +772,7 @@ static int mt6895_deep_scene_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_deep_scene_set(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_DEEP_MEMIF;
+@@ -791,7 +791,7 @@ static int mt6895_deep_scene_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_fast_scene_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -802,7 +802,7 @@ static int mt6895_fast_scene_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_fast_scene_set(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_FAST_MEMIF;
+@@ -821,7 +821,7 @@ static int mt6895_fast_scene_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_primary_scene_get(struct snd_kcontrol *kcontrol,
+ 				    struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -832,7 +832,7 @@ static int mt6895_primary_scene_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_primary_scene_set(struct snd_kcontrol *kcontrol,
+ 				    struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_PRIMARY_MEMIF;
+@@ -851,7 +851,7 @@ static int mt6895_primary_scene_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_voip_scene_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -862,7 +862,7 @@ static int mt6895_voip_scene_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_voip_scene_set(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_VOIP_MEMIF;
+@@ -881,7 +881,7 @@ static int mt6895_voip_scene_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_record_xrun_assert_get(struct snd_kcontrol *kcontrol,
+ 		struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int xrun_assert = afe_priv->xrun_assert[MT6895_RECORD_MEMIF];
+@@ -893,7 +893,7 @@ static int mt6895_record_xrun_assert_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_record_xrun_assert_set(struct snd_kcontrol *kcontrol,
+ 		struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int xrun_assert = ucontrol->value.integer.value[0];
+@@ -906,7 +906,7 @@ static int mt6895_record_xrun_assert_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_echo_ref_xrun_assert_get(struct snd_kcontrol *kcontrol,
+ 		struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int xrun_assert = afe_priv->xrun_assert[MT6895_ECHO_REF_MEMIF];
+@@ -918,7 +918,7 @@ static int mt6895_echo_ref_xrun_assert_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_echo_ref_xrun_assert_set(struct snd_kcontrol *kcontrol,
+ 		struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int xrun_assert = ucontrol->value.integer.value[0];
+@@ -931,7 +931,7 @@ static int mt6895_echo_ref_xrun_assert_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_sram_size_get(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_audio_sram *sram = afe->sram;
+ 
+@@ -944,7 +944,7 @@ static int mt6895_sram_size_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_vow_barge_in_irq_id_get(struct snd_kcontrol *kcontrol,
+ 		struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	int memif_num = MT6895_BARGE_IN_MEMIF;
+ 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
+@@ -959,7 +959,7 @@ static int mt6895_vow_barge_in_irq_id_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_adsp_ref_mem_get(struct snd_kcontrol *kcontrol,
+ 				   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_base_afe_memif *memif;
+ 	int memif_num = get_dsp_task_attr(AUDIO_TASK_CAPTURE_UL1_ID,
+@@ -976,7 +976,7 @@ static int mt6895_adsp_ref_mem_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_adsp_ref_mem_set(struct snd_kcontrol *kcontrol,
+ 				   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_base_afe_memif *memif;
+ 	int memif_num = get_dsp_task_attr(AUDIO_TASK_CAPTURE_UL1_ID,
+@@ -993,7 +993,7 @@ static int mt6895_adsp_ref_mem_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_adsp_mem_get(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_base_afe_memif *memif;
+ 	int memif_num = -1;
+@@ -1034,7 +1034,7 @@ static int mt6895_adsp_mem_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_adsp_mem_set(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_base_afe_memif *memif;
+ 	int dl_memif_num = -1;
+@@ -1094,7 +1094,7 @@ static int mt6895_adsp_mem_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_mmap_dl_scene_get(struct snd_kcontrol *kcontrol,
+ 				    struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -1105,7 +1105,7 @@ static int mt6895_mmap_dl_scene_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_mmap_dl_scene_set(struct snd_kcontrol *kcontrol,
+ 				    struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_MMAP_DL_MEMIF;
+@@ -1133,7 +1133,7 @@ static int mt6895_mmap_dl_scene_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_mmap_ul_scene_get(struct snd_kcontrol *kcontrol,
+ 				    struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -1144,7 +1144,7 @@ static int mt6895_mmap_ul_scene_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_mmap_ul_scene_set(struct snd_kcontrol *kcontrol,
+ 				    struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int memif_num = MT6895_MMAP_UL_MEMIF;
+@@ -1179,7 +1179,7 @@ static int mt6895_mmap_ion_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_mmap_ion_set(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 
+ 	dev_info(afe->dev, "%s()\n", __func__);
+@@ -1190,7 +1190,7 @@ static int mt6895_mmap_ion_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_dl_mmap_fd_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	int memif_num = MT6895_MMAP_DL_MEMIF;
+ 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
+@@ -1211,7 +1211,7 @@ static int mt6895_dl_mmap_fd_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_ul_mmap_fd_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	int memif_num = MT6895_MMAP_UL_MEMIF;
+ 	struct mtk_base_afe_memif *memif = &afe->memif[memif_num];
+@@ -1302,10 +1302,6 @@ static const struct snd_kcontrol_new mt6895_pcm_kcontrols[] = {
+ 		       SND_SOC_NOPM, 0, 0x1, 0,
+ 		       mt6895_adsp_mem_get,
+ 		       mt6895_adsp_mem_set),
+-	SOC_SINGLE_EXT("adsp_spatializer_sharemem_scenario",
+-	           SND_SOC_NOPM, 0, 0x1, 0,
+-			   mt6895_adsp_mem_get,
+-			   mt6895_adsp_mem_set),
+ #endif
+ 	SOC_SINGLE_EXT("mmap_play_scenario", SND_SOC_NOPM, 0, 0x1, 0,
+ 		       mt6895_mmap_dl_scene_get, mt6895_mmap_dl_scene_set),
+@@ -3368,7 +3364,7 @@ skip_regmap:
+ 
+ static int mt6895_afe_pcm_copy(struct snd_pcm_substream *substream,
+ 			       int channel, unsigned long hwoff,
+-			       void *buf, unsigned long bytes,
++			       struct iov_iter *buf, unsigned long bytes,
+ 			       mtk_sp_copy_f sp_copy)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+@@ -3513,7 +3509,7 @@ static u32 copy_from_buffer_request(void *dest, size_t destsize, const void *src
+  */
+ 
+ static ssize_t afe_sysfs_debug_read(struct file *filep, struct kobject *kobj,
+-				    struct bin_attribute *attr,
++				    const struct bin_attribute *attr,
+ 				    char *buf, loff_t offset, size_t size)
+ {
+ 	size_t read_size, ceil_size, page_mask;
+@@ -3540,7 +3536,7 @@ static ssize_t afe_sysfs_debug_read(struct file *filep, struct kobject *kobj,
+  * sysfs bin_attribute node
+  */
+ static ssize_t afe_sysfs_debug_write(struct file *filep, struct kobject *kobj,
+-				     struct bin_attribute *attr,
++				     const struct bin_attribute *attr,
+ 				     char *buf, loff_t offset, size_t size)
+ {
+ 	struct mtk_base_afe *afe = (struct mtk_base_afe *)attr->private;
+@@ -3589,7 +3585,7 @@ struct bin_attribute bin_attr_afe_dump = {
+ 	.write = afe_sysfs_debug_write,
+ };
+ 
+-static struct bin_attribute *afe_bin_attrs[] = {
++static const struct bin_attribute * const afe_bin_attrs[] = {
+ 	&bin_attr_afe_dump,
+ 	NULL,
+ };
+@@ -3622,11 +3618,11 @@ static int mt6895_afe_component_probe(struct snd_soc_component *component)
+ static const struct snd_soc_component_driver mt6895_afe_component = {
+ 	.name = AFE_PCM_NAME,
+ 	.probe = mt6895_afe_component_probe,
+-	.pcm_construct = mtk_afe_pcm_new,
+-	.pcm_destruct = mtk_afe_pcm_free,
++	.pcm_new = mtk_afe_pcm_new,
++	.pcm_free = mtk_afe_pcm_free,
+ 	.open = mtk_afe_pcm_open,
+ 	.pointer = mtk_afe_pcm_pointer,
+-	.copy_user = mtk_afe_pcm_copy_user,
++	.copy = mtk_afe_pcm_copy_user,
+ };
+ 
+ static ssize_t mt6895_debug_read_reg(char *buffer, int size, struct mtk_base_afe *afe)
+@@ -7156,7 +7152,7 @@ err_pm_disable:
+ 	return ret;
+ }
+ 
+-static int mt6895_afe_pcm_dev_remove(struct platform_device *pdev)
++static void mt6895_afe_pcm_dev_remove(struct platform_device *pdev)
+ {
+ 	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
+ 
+@@ -7166,7 +7162,6 @@ static int mt6895_afe_pcm_dev_remove(struct platform_device *pdev)
+ 
+ 	/* disable afe clock */
+ 	mt6895_afe_disable_clock(afe);
+-	return 0;
+ }
+ 
+ static const struct of_device_id mt6895_afe_pcm_dt_match[] = {
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-adda.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-adda.c
+index 7e4f7cc..ce4aedd 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-adda.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-adda.c
+@@ -634,7 +634,7 @@ static int mtk_adda_ch34_dl_event(struct snd_soc_dapm_widget *w,
+ static int stf_positive_gain_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -645,7 +645,7 @@ static int stf_positive_gain_get(struct snd_kcontrol *kcontrol,
+ static int stf_positive_gain_set(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int gain_db = ucontrol->value.integer.value[0];
+@@ -677,7 +677,7 @@ static const struct soc_enum mt6895_adda_enum[] = {
+ static int mt6895_adda_dmic_get(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -688,7 +688,7 @@ static int mt6895_adda_dmic_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_adda_dmic_set(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+@@ -710,7 +710,7 @@ static int mt6895_adda_dmic_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_adda6_only_get(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -721,7 +721,7 @@ static int mt6895_adda6_only_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_adda6_only_set(struct snd_kcontrol *kcontrol,
+ 				 struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-hw-gain.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-hw-gain.c
+index 6bc92c3..920904b 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-hw-gain.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-hw-gain.c
+@@ -195,9 +195,9 @@ static struct snd_soc_dai_driver mtk_dai_gain_driver[] = {
+ 			.formats = MTK_HW_GAIN_FORMATS,
+ 		},
+ 		.ops = &mtk_dai_gain_ops,
+-		.symmetric_rates = 1,
++		.symmetric_rate = 1,
+ 		.symmetric_channels = 1,
+-		.symmetric_samplebits = 1,
++		.symmetric_sample_bits = 1,
+ 	},
+ 	{
+ 		.name = "HW Gain 2",
+@@ -217,9 +217,9 @@ static struct snd_soc_dai_driver mtk_dai_gain_driver[] = {
+ 			.formats = MTK_HW_GAIN_FORMATS,
+ 		},
+ 		.ops = &mtk_dai_gain_ops,
+-		.symmetric_rates = 1,
++		.symmetric_rate = 1,
+ 		.symmetric_channels = 1,
+-		.symmetric_samplebits = 1,
++		.symmetric_sample_bits = 1,
+ 	},
+ };
+ 
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-i2s.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-i2s.c
+index 7596d41..ef6d4c9 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-i2s.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-i2s.c
+@@ -118,7 +118,7 @@ static const struct soc_enum mt6895_i2s_enum[] = {
+ static int mt6895_i2s_hd_get(struct snd_kcontrol *kcontrol,
+ 			     struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_afe_i2s_priv *i2s_priv;
+ 
+@@ -137,7 +137,7 @@ static int mt6895_i2s_hd_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_i2s_hd_set(struct snd_kcontrol *kcontrol,
+ 			     struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mtk_afe_i2s_priv *i2s_priv;
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-pcm.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-pcm.c
+index 62059aa..5dd6b23 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-dai-pcm.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-dai-pcm.c
+@@ -282,10 +282,10 @@ static int mtk_dai_pcm_hw_params(struct snd_pcm_substream *substream,
+ 		 substream->stream,
+ 		 rate,
+ 		 rate_reg,
+-		 dai->playback_widget->active,
+-		 dai->capture_widget->active);
++		 (dai->stream[SNDRV_PCM_STREAM_PLAYBACK].widget && dai->stream[SNDRV_PCM_STREAM_PLAYBACK].widget->active),
++		 (dai->stream[SNDRV_PCM_STREAM_CAPTURE].widget && dai->stream[SNDRV_PCM_STREAM_CAPTURE].widget->active));
+ 
+-	if (dai->playback_widget->active || dai->capture_widget->active)
++	if ((dai->stream[SNDRV_PCM_STREAM_PLAYBACK].widget && dai->stream[SNDRV_PCM_STREAM_PLAYBACK].widget->active) || (dai->stream[SNDRV_PCM_STREAM_CAPTURE].widget && dai->stream[SNDRV_PCM_STREAM_CAPTURE].widget->active))
+ 		return 0;
+ 
+ 	switch (dai->id) {
+@@ -359,8 +359,8 @@ static struct snd_soc_dai_driver mtk_dai_pcm_driver[] = {
+ 			.formats = MTK_PCM_FORMATS,
+ 		},
+ 		.ops = &mtk_dai_pcm_ops,
+-		.symmetric_rates = 1,
+-		.symmetric_samplebits = 1,
++		.symmetric_rate = 1,
++		.symmetric_sample_bits = 1,
+ 	},
+ 	{
+ 		.name = "PCM 2",
+@@ -380,8 +380,8 @@ static struct snd_soc_dai_driver mtk_dai_pcm_driver[] = {
+ 			.formats = MTK_PCM_FORMATS,
+ 		},
+ 		.ops = &mtk_dai_pcm_ops,
+-		.symmetric_rates = 1,
+-		.symmetric_samplebits = 1,
++		.symmetric_rate = 1,
++		.symmetric_sample_bits = 1,
+ 	},
+ };
+ 
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-misc-control.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-misc-control.c
+index 46d6bc2..59aa572 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-misc-control.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-misc-control.c
+@@ -12,8 +12,8 @@
+ #include <linux/regmap.h>
+ #include <sound/soc.h>
+ 
+-#include "../common/mtk-afe-fe-dai.h"
+-#include "../common/mtk-afe-platform-driver.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-fe-dai.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-platform-driver.h"
+ 
+ #include "mt6895-afe-common.h"
+ 
+@@ -98,7 +98,7 @@ static const char *const mt6895_sgen_mute_str[] = {
+ static int mt6895_sgen_get(struct snd_kcontrol *kcontrol,
+ 			   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -109,7 +109,7 @@ static int mt6895_sgen_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_set(struct snd_kcontrol *kcontrol,
+ 			   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+@@ -147,7 +147,7 @@ static int mt6895_sgen_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_rate_get(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -158,7 +158,7 @@ static int mt6895_sgen_rate_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_rate_set(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+@@ -186,7 +186,7 @@ static int mt6895_sgen_rate_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_amplitude_get(struct snd_kcontrol *kcontrol,
+ 				     struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -197,7 +197,7 @@ static int mt6895_sgen_amplitude_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_amplitude_set(struct snd_kcontrol *kcontrol,
+ 				     struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+@@ -230,7 +230,7 @@ static int mt6895_sgen_amplitude_set(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_mute_get(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	int mute = 0;
+ 
+@@ -245,7 +245,7 @@ static int mt6895_sgen_mute_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_sgen_mute_set(struct snd_kcontrol *kcontrol,
+ 				struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
+ 	int mute;
+@@ -303,7 +303,7 @@ static const struct snd_kcontrol_new mt6895_afe_sgen_controls[] = {
+ static int mt6895_usb_echo_ref_get(struct snd_kcontrol *kcontrol,
+ 				   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 
+@@ -314,7 +314,7 @@ static int mt6895_usb_echo_ref_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_usb_echo_ref_set(struct snd_kcontrol *kcontrol,
+ 				   struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int dl_id = MT6895_MEMIF_DL1;
+@@ -334,19 +334,7 @@ static int mt6895_usb_echo_ref_set(struct snd_kcontrol *kcontrol,
+ 	if (!dl_memif->substream) {
+ 		dev_warn(afe->dev, "%s(), dl_memif->substream == NULL\n",
+ 			 __func__);
+-		if (afe_priv->usb_call_echo_ref_reallocate) {
+-			dev_warn(afe->dev, "%s(), area: %p\n", __func__,
+-				 dl_memif->dma_area);
+-			/* free previous allocate */
+-			dma_free_coherent(afe->dev,
+-					  dl_memif->dma_bytes,
+-					  dl_memif->dma_area,
+-					  dl_memif->dma_addr);
+-
+-			afe_priv->usb_call_echo_ref_reallocate = false;
+-			afe_priv->usb_call_echo_ref_enable = false;
+-		}
+-		return 0;
++		return -EINVAL;
+ 	}
+ 
+ 	if (!ul_memif->substream) {
+@@ -501,7 +489,7 @@ static void *get_sph_property_by_name(struct mt6895_afe_private *afe_priv,
+ static int speech_property_get(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int *sph_property;
+@@ -520,7 +508,7 @@ static int speech_property_get(struct snd_kcontrol *kcontrol,
+ static int speech_property_set(struct snd_kcontrol *kcontrol,
+ 			       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	struct mt6895_afe_private *afe_priv = afe->platform_priv;
+ 	int *sph_property;
+@@ -594,7 +582,7 @@ static const struct snd_kcontrol_new mt6895_afe_speech_controls[] = {
+ static int mt6895_afe_vow_barge_in_get(struct snd_kcontrol *kcontrol,
+ 				       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	int id;
+ 
+@@ -607,7 +595,7 @@ static int mt6895_afe_vow_barge_in_get(struct snd_kcontrol *kcontrol,
+ static int mt6895_afe_vow_barge_in_set(struct snd_kcontrol *kcontrol,
+ 				       struct snd_ctl_elem_value *ucontrol)
+ {
+-	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
++	struct snd_soc_component *cmpnt = snd_kcontrol_chip(kcontrol);
+ 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+ 	int id;
+ 	int val;
+diff --git a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-mt6368.c b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-mt6368.c
+index 9e5effc..1d8c2ed 100644
+--- a/evidence/r54/sound/soc/mediatek/mt6895/mt6895-mt6368.c
++++ b/evidence/current/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-mt6368.c
+@@ -11,15 +11,15 @@
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+ 
+-#include "../common/mtk-afe-platform-driver.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-afe-platform-driver.h"
+ #include "mt6895-afe-common.h"
+ #include "mt6895-afe-clk.h"
+ #include "mt6895-afe-gpio.h"
+-#include "../../codecs/mt6368.h"
++#include <mt6368.h>
+ #if IS_ENABLED(CONFIG_SND_SOC_MT6368_ACCDET)
+-#include "../../codecs/mt6368-accdet.h"
++#include <mt6368-accdet.h>
+ #endif
+-#include "../common/mtk-sp-spk-amp.h"
++#include "legacy-mt6895-audio/sound/soc/mediatek/common/mtk-sp-spk-amp.h"
+ /*
+  * if need additional control for the ext spk amp that is connected
+  * after Lineout Buffer / HP Buffer on the codec, put the control in
+@@ -31,13 +31,7 @@ static const char *const mt6895_spk_type_str[] = {MTK_SPK_NOT_SMARTPA_STR,
+ 						  MTK_SPK_RICHTEK_RT5509_STR,
+ 						  MTK_SPK_MEDIATEK_MT6660_STR,
+ 						  MTK_SPK_RICHTEK_RT5512_STR,
+-#if IS_ENABLED(CONFIG_SND_SMARTPA_AW882XX) || IS_ENABLED(CONFIG_SND_SMARTPA_AW882XX_V11)
+-						  MTK_SPK_GOODIX_TFA98XX_STR,
+-						  MTK_SPK_AW_AW882XX_STR};
+-#else
+ 						  MTK_SPK_GOODIX_TFA98XX_STR};
+-#endif
+-
+ static const char *const
+ 	mt6895_spk_i2s_type_str[] = {MTK_SPK_I2S_0_STR,
+ 				     MTK_SPK_I2S_1_STR,
+@@ -141,7 +135,7 @@ static int mt6895_mt6368_i2s_hw_params(struct snd_pcm_substream *substream,
+ 	unsigned int rate = params_rate(params);
+ 	unsigned int mclk_fs_ratio = 128;
+ 	unsigned int mclk_fs = rate * mclk_fs_ratio;
+-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+ 
+ 	return snd_soc_dai_set_sysclk(cpu_dai,
+ 				      0, mclk_fs, SND_SOC_CLOCK_OUT);
+@@ -714,10 +708,6 @@ SND_SOC_DAILINK_DEFS(dspfast,
+ 	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_fast_dai")),
+ 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+ 	DAILINK_COMP_ARRAY(COMP_PLATFORM("snd_audio_dsp")));
+-SND_SOC_DAILINK_DEFS(dspspatializer,
+-	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_spatializer_dai")),
+-	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+-	DAILINK_COMP_ARRAY(COMP_PLATFORM("snd_audio_dsp")));
+ SND_SOC_DAILINK_DEFS(dspplayback,
+ 	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_Playback_dai")),
+ 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+@@ -764,7 +754,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback1),
+ 	},
+ 	{
+@@ -773,7 +763,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback12),
+ 	},
+ 	{
+@@ -782,7 +772,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback2),
+ 	},
+ 	{
+@@ -791,7 +781,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback3),
+ 	},
+ 	{
+@@ -800,7 +790,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback4),
+ 	},
+ 	{
+@@ -809,7 +799,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback5),
+ 	},
+ 	{
+@@ -818,7 +808,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback6),
+ 	},
+ 	{
+@@ -827,7 +817,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback7),
+ 	},
+ 	{
+@@ -836,7 +826,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback8),
+ 	},
+ 	{
+@@ -845,7 +835,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback9),
+ 	},
+ 	{
+@@ -854,7 +844,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture1),
+ 	},
+ 	{
+@@ -863,7 +853,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture2),
+ 	},
+ 	{
+@@ -872,7 +862,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture3),
+ 	},
+ 	{
+@@ -881,7 +871,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture4),
+ 	},
+ 	{
+@@ -890,7 +880,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture5),
+ 	},
+ 	{
+@@ -899,7 +889,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture6),
+ 	},
+ 	{
+@@ -908,7 +898,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture7),
+ 	},
+ 	{
+@@ -917,7 +907,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture8),
+ 	},
+ 	{
+@@ -926,7 +916,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture_mono_1),
+ 	},
+ 	{
+@@ -935,7 +925,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture_mono_2),
+ 	},
+ 	{
+@@ -944,7 +934,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		SND_SOC_DAILINK_REG(capture_mono_3),
+ 	},
+ 	{
+@@ -953,7 +943,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		SND_SOC_DAILINK_REG(playback_hdmi),
+ 	},
+ 	{
+@@ -962,8 +952,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_lpbk),
+ 	},
+@@ -973,8 +963,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_fm),
+ 	},
+@@ -984,8 +974,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_speech),
+ 	},
+@@ -995,8 +985,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_sph_echo_ref),
+ 	},
+@@ -1006,8 +996,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_spk_init),
+ 	},
+@@ -1017,7 +1007,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_adda_dl_i2s_out),
+ 	},
+@@ -1027,8 +1017,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src1),
+ 	},
+@@ -1038,8 +1028,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src_bargein),
+ 	},
+@@ -1047,8 +1037,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "Primary Codec",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.init = mt6895_mt6368_init,
+ 		SND_SOC_DAILINK_REG(adda),
+@@ -1056,22 +1046,22 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "Primary Codec CH34",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(adda_ch34),
+ 	},
+ 	{
+ 		.name = "AP_DMIC",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(ap_dmic),
+ 	},
+ 	{
+ 		.name = "AP_DMIC_CH34",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(ap_dmic_ch34),
+ 	},
+@@ -1081,7 +1071,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.ignore_pmdown_time = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+@@ -1093,7 +1083,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+ 		SND_SOC_DAILINK_REG(i2s1),
+@@ -1104,7 +1094,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+ 		SND_SOC_DAILINK_REG(i2s2),
+@@ -1115,7 +1105,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		.ignore_pmdown_time = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+@@ -1127,7 +1117,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 			| SND_SOC_DAIFMT_GATED,
+ 		.ops = &mt6895_mt6368_i2s_ops,
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		.be_hw_params_fixup = mt6895_i2s_hw_params_fixup,
+ 		SND_SOC_DAILINK_REG(i2s5),
+@@ -1135,62 +1125,62 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "HW Gain 1",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_gain1),
+ 	},
+ 	{
+ 		.name = "HW Gain 2",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_gain2),
+ 	},
+ 	{
+ 		.name = "HW_SRC_1",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_src1),
+ 	},
+ 	{
+ 		.name = "HW_SRC_2",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_src2),
+ 	},
+ 	{
+ 		.name = "CONNSYS_I2S",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(connsys_i2s),
+ 	},
+ 	{
+ 		.name = "PCM 1",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(pcm1),
+ 	},
+ 	{
+ 		.name = "PCM 2",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(pcm2),
+ 	},
+ 	{
+ 		.name = "TDM_DPTX",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(tdm_dptx),
+ 	},
+@@ -1199,35 +1189,35 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 	{
+ 		.name = "Hostless_UL1",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul1),
+ 	},
+ 	{
+ 		.name = "Hostless_UL2",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul2),
+ 	},
+ 	{
+ 		.name = "Hostless_UL3",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul3),
+ 	},
+ 	{
+ 		.name = "Hostless_UL6",
+ 		.no_pcm = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_ul6),
+ 	},
+ 	{
+ 		.name = "Hostless_DSP_DL",
+ 		.no_pcm = 1,
+-		.dpcm_playback = 1,
++		.playback_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_dsp_dl),
+ 	},
+@@ -1237,7 +1227,7 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_capture = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_hw_gain_aaudio),
+ 	},
+@@ -1247,8 +1237,8 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.dpcm_playback = 1,
+-		.dpcm_capture = 1,
++		.playback_only = 1,
++		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src_aaudio),
+ 	},
+@@ -1306,11 +1296,6 @@ static struct snd_soc_dai_link mt6895_mt6368_dai_links[] = {
+ 		.stream_name = "DSP_Playback_Fast",
+ 		SND_SOC_DAILINK_REG(dspfast),
+ 	},
+-	{
+-		.name = "DSP_Playback_Spatializer",
+-		.stream_name = "DSP_Playback_Spatializer",
+-		SND_SOC_DAILINK_REG(dspspatializer),
+-	},
+ 	{
+ 		.name = "DSP_Playback_Playback",
+ 		.stream_name = "DSP_Playback_Playback",
+@@ -1405,10 +1390,7 @@ static int mt6895_mt6368_dev_probe(struct platform_device *pdev)
+ 		dev_err(&pdev->dev,
+ 			"spk_node of_get_child_by_name fail\n");
+ 		//return -EINVAL;
+-	} else {
+-            dev_err(&pdev->dev,
+-                "FEYNMAN spk_node of_get_child_by_name OK\n");
+-    }
++	}
+ 
+ 	for_each_card_prelinks(card, i, dai_link) {
+ 		if (!dai_link->platforms->name)

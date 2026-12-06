@@ -1,0 +1,17 @@
+--- a/kernel/exec_state.c
++++ b/kernel/exec_state.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Copyright (c) 2026 Christian Brauner <brauner@kernel.org> */
++#include <linux/export.h>
+ #include <linux/init.h>
+ #include <linux/rcupdate.h>
+ #include <linux/refcount.h>
+@@ -109,6 +110,7 @@
+ 	exec_state = rcu_dereference(task->exec_state);
+ 	return READ_ONCE(exec_state->dumpable);
+ }
++EXPORT_SYMBOL_GPL(task_exec_state_get_dumpable);
+ 
+ void __init exec_state_init(void)
+ {

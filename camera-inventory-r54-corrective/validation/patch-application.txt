@@ -1,0 +1,9 @@
+Sequential local patch validation (no build):
+CHECK ../../patches/0001-camera-restore-r54-isp6s-selections.patch
+APPLY ../../patches/0001-camera-restore-r54-isp6s-selections.patch
+CHECK ../../patches/0002-camera-restore-archcounter-timesync-provider.patch
+APPLY ../../patches/0002-camera-restore-archcounter-timesync-provider.patch
+CHECK ../../patches/0003-camera-stage-r54-module-artifacts.patch
+APPLY ../../patches/0003-camera-stage-r54-module-artifacts.patch
+COMPARE resolved vs sequentially patched repository
+PASS: no differences

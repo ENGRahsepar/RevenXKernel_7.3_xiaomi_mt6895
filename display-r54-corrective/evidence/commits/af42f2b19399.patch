@@ -1,0 +1,27 @@
+commit af42f2b1939926ced0f29dbc39a33858cc2dbcb8
+Author:     akaliorg <alirahsepar199@gmail.com>
+AuthorDate: Tue Dec 1 13:38:11 2026 +0330
+Commit:     akaliorg <alirahsepar199@gmail.com>
+CommitDate: Tue Dec 1 13:38:11 2026 +0330
+
+    drm/mediatek: expose standard plane zpos
+
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_plane.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_plane.c
+index 8d9527f9a482..2a044354f95a 100644
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_plane.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_plane.c
+@@ -975,6 +975,14 @@ int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *plane,
+ 
+ 	drm_plane_helper_add(&plane->base, &mtk_plane_helper_funcs);
+ 
++	err = drm_plane_create_zpos_property(&plane->base, zpos, 0,
++					     MAX_PLANE_NR - 1);
++	if (err) {
++		DRM_ERROR("%s:%d failed to create zpos property\n", __func__,
++			  __LINE__);
++		return err;
++	}
++
+ 	err = drm_plane_create_alpha_property(&plane->base);
+ 	if (err) {
+ 		DRM_ERROR("%s:%d Create alpha property failed\n", __func__,

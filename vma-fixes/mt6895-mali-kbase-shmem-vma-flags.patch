@@ -1,0 +1,21 @@
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf.c b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf.c
+@@ -4266,7 +4266,7 @@
+ 	struct file *filp;
+ 	int ret;
+ 
+-	filp = shmem_file_setup("mali csf db", MAX_LFS_FILESIZE, VM_NORESERVE);
++	filp = shmem_file_setup("mali csf db", MAX_LFS_FILESIZE, mk_vma_flags(VMA_NORESERVE_BIT));
+ 	if (IS_ERR(filp))
+ 		return PTR_ERR(filp);
+ 
+@@ -4331,7 +4331,7 @@
+ 
+ 	kbdev->csf.user_reg.filp = NULL;
+ 
+-	filp = shmem_file_setup("mali csf user_reg", MAX_LFS_FILESIZE, VM_NORESERVE);
++	filp = shmem_file_setup("mali csf user_reg", MAX_LFS_FILESIZE, mk_vma_flags(VMA_NORESERVE_BIT));
+ 	if (IS_ERR(filp)) {
+ 		dev_err(kbdev->dev, "failed to get an unlinked file for user_reg");
+ 		return PTR_ERR(filp);

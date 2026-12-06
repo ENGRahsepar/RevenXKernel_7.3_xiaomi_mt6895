@@ -1,0 +1,17 @@
+module	namespace	effective_source	mapping_note
+mtk-battery-manager/mtk_battery_manager.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/mtk-battery-manager.c	Composite mtk-battery-manager.o + mtk_battery_interface.o; import once in entry/main source.
+mtk-charger-framework/mtk_charger_framework.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/mtk_charger.c	Eight-object composite; IIO calls are in step_jeita_charge.o, while mtk_charger.c owns module entry/metadata; one module-level import only.
+mt6375-charger/mt6375-charger.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/mt6375-charger.c	Single-object module.
+ccci-auxadc/ccci_auxadc.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/ccci_auxadc.c	Single-object module; separate ccci_md_all.ko is unaffected.
+mtk-sec-heap/mtk_sec_heap.ko	DMA_BUF_HEAP	vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c	Composite mtk_sec_heap_main.o + mtk_tmem_interop.o; import once in main source and retain DMA_BUF import.
+mtk-sec-heap/system_heap.ko	DMA_BUF_HEAP	vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c	Five-object composite; import once in main source and retain DMA_BUF import.
+charger-class/mt6375-battery.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c	Six-object composite; mt6375-gauge.c consumes the IIO symbols and owns module entry/metadata; do not duplicate in mtk_battery.c or other objects.
+mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c	Single-object module; other throttling modules are unaffected.
+mt6375-adc/mt6375-auxadc.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c	Single-object module; mt6375-adc.ko is unaffected.
+mt6368-accdet/snd-soc-mt6368.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c	snd-soc-mt6368-y contains only mt6368.o; independent of mt6368-accdet.ko.
+mt6368-accdet/mt6368-accdet.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c	Single-object module; independent of snd-soc-mt6368.ko.
+backlight-cooling/pmic_temp.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/pmic_temp.c	Single-object module; board_temp.ko is patched independently.
+backlight-cooling/board_temp.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/board_temp.c	Single-object module; pmic_temp.ko is patched independently.
+adapter-class/tcpc_mt6375.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/adapter-class/tcpc_mt6375.c	Single-object module; tcpc_class.ko and other adapter modules are unaffected.
+mtk-low-battery-throttling/pmic_lvsys_notify.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/pmic_lvsys_notify.c	Single-object module; mtk_low_battery_throttling.ko is unaffected.
+connfem/connfem.ko	IIO_CONSUMER	vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c	Ten-object composite; IIO calls are in connfem_dt_parser.o, while connfem_module.c owns module entry/metadata; one module-level import only.

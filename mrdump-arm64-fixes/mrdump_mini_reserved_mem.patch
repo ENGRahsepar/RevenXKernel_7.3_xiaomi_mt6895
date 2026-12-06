@@ -1,0 +1,21 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_mini.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_mini.c
+@@ -1010,6 +1010,17 @@
+ 	return 0;
+ }
+ 
++static int mini_rdump_reserve_memory_node_init(unsigned long fdt_node,
++		struct reserved_mem *rmem)
++{
++	(void)fdt_node;
++	return mini_rdump_reserve_memory(rmem);
++}
++
++static const struct reserved_mem_ops mini_rdump_reserve_memory_ops = {
++	.node_init = mini_rdump_reserve_memory_node_init,
++};
++
+ RESERVEDMEM_OF_DECLARE(reserve_memory_minirdump, "mediatek,minirdump",
+-		       mini_rdump_reserve_memory);
++		       &mini_rdump_reserve_memory_ops);
+ MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");

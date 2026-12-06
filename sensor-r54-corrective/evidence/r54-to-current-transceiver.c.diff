@@ -1,0 +1,32 @@
+--- r54/drivers/misc/mediatek/sensor/2.0/sensorhub/transceiver.c
++++ current/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+@@ -29,7 +29,7 @@
+ 
+ struct transceiver_config {
+ 	uint8_t length;
+-	uint8_t data[0] __aligned(4);
++	uint8_t data[] __aligned(4);
+ };
+ 
+ struct transceiver_state {
+@@ -149,10 +149,7 @@
+ 			sensor_type == SENSOR_TYPE_MOTION_DETECT ||
+ 			sensor_type == SENSOR_TYPE_IN_POCKET ||
+ 			sensor_type == SENSOR_TYPE_ANSWER_CALL ||
+-			sensor_type == SENSOR_TYPE_FLAT ||
+-			sensor_type == SENSOR_TYPE_FOD ||
+-			sensor_type == SENSOR_TYPE_AOD ||
+-			sensor_type == SENSOR_TYPE_NONUI))
++			sensor_type == SENSOR_TYPE_FLAT))
+ 		return true;
+ 
+ 	return false;
+@@ -994,6 +991,8 @@
+ 		goto out_ready;
+ 	}
+ 
++	/* Published SCP callbacks and worker threads retain this diagnostic owner. */
++	__module_get(THIS_MODULE);
+ 	return 0;
+ 
+ out_ready:

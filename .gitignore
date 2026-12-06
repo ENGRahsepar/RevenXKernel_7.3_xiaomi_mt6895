@@ -1,0 +1,32 @@
+# Generated build/package outputs
+out/
+dist/
+*.ko
+*.o
+*.a
+*.so
+*.img
+*.dtb
+*.dtbo
+*.zip
+*.zst
+*.tar
+*.tar.*
+*.cpio
+*.xz
+*.gz
+*.zstd
+
+# Local mirror/toolchain copies used only for disposable syntax checks
+mirror/
+toolchain/
+
+# Host caches and editor state
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+*~
+
+# Disposable conflict worktree
+worktree/

@@ -1,0 +1,175 @@
+{
+  "source": "/home/akali/Documents/RevenX-android18-7.3",
+  "head": "a2713e5ad9f62f09f8ba9c6f308ec317b3834cdf",
+  "files": [
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h",
+      "worktree_blob": "e7949dbef61f4c2bccb31be32cfaca24e5f9986d",
+      "head_blob": "e7949dbef61f4c2bccb31be32cfaca24e5f9986d",
+      "matches_head": true,
+      "sha256": "33692ea54619731c4c2f533daf41c24e9b43f014c300745406946030397f92c2"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h",
+      "worktree_blob": "afce2b3116252b0eee6c7b13ae82368fd062f120",
+      "head_blob": "afce2b3116252b0eee6c7b13ae82368fd062f120",
+      "matches_head": true,
+      "sha256": "202fbe23d48bc4019be94cde3617070274e278fe17b15c9e19c58c41cb5b8760"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h",
+      "worktree_blob": "2cfa063a911e6d97d7c9eadf462715da6f7b987b",
+      "head_blob": "2cfa063a911e6d97d7c9eadf462715da6f7b987b",
+      "matches_head": true,
+      "sha256": "2397287620b9766892f314d06a7b8ea262e2ff522642c5a19d18d74a47753769"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h",
+      "worktree_blob": "26765c3d64954e72a398380ccf3d3fec46709cd0",
+      "head_blob": "26765c3d64954e72a398380ccf3d3fec46709cd0",
+      "matches_head": true,
+      "sha256": "60df08178704adab12bd6f144833a77b53c07b84d5989decc4ddc0d2601324a2"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha256.c",
+      "worktree_blob": "3f35faf3b6b9015e0538bd4bc21626ab2466887b",
+      "head_blob": "3f35faf3b6b9015e0538bd4bc21626ab2466887b",
+      "matches_head": true,
+      "sha256": "3994f7c2f4edfe6ce662b610e4dc64cd107cf9842c1aa1e06f530966a54f02b8"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384.c",
+      "worktree_blob": "7d4d27853292278a3a5c27490948f8becca62697",
+      "head_blob": "7d4d27853292278a3a5c27490948f8becca62697",
+      "matches_head": true,
+      "sha256": "cec71205e978986a56b4a61069ba5a4aedf35219d33bca3183cc11921ffb1594"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384-internal.c",
+      "worktree_blob": "42d60715e38bae351463d9ecb6468aceaae4612e",
+      "head_blob": "42d60715e38bae351463d9ecb6468aceaae4612e",
+      "matches_head": true,
+      "sha256": "81ca4cdd70af7928013463c12f7d3e3703d041a41a5310533e980377e0ee9aeb"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha512-internal.c",
+      "worktree_blob": "6a53d246f89f12ab9d871f505fe291870d1a253d",
+      "head_blob": "6a53d246f89f12ab9d871f505fe291870d1a253d",
+      "matches_head": true,
+      "sha256": "0888e48b4a737273986da9eda8c805a20cff39f7103e8985ef71e8aa8e97a377"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/fils.c",
+      "worktree_blob": "2f641ddd7f333a34ee5332685e4c2e679081301f",
+      "head_blob": "2f641ddd7f333a34ee5332685e4c2e679081301f",
+      "matches_head": true,
+      "sha256": "bfa473db84c8a4bd24b2a85a5f2067c3eb010ddbf45fdcd1aeb696c645894720"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nan/nan_sec.c",
+      "worktree_blob": "bb3d0792a145720422b81fe85afd8c39882a1a09",
+      "head_blob": "bb3d0792a145720422b81fe85afd8c39882a1a09",
+      "matches_head": true,
+      "sha256": "f00273f03dbd041ab58e5346feb03a2f6b0ff197c3253d5a91b4fe1a21049efb"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha256.h",
+      "worktree_blob": "e7949dbef61f4c2bccb31be32cfaca24e5f9986d",
+      "head_blob": "e7949dbef61f4c2bccb31be32cfaca24e5f9986d",
+      "matches_head": true,
+      "sha256": "33692ea54619731c4c2f533daf41c24e9b43f014c300745406946030397f92c2"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384.h",
+      "worktree_blob": "afce2b3116252b0eee6c7b13ae82368fd062f120",
+      "head_blob": "afce2b3116252b0eee6c7b13ae82368fd062f120",
+      "matches_head": true,
+      "sha256": "202fbe23d48bc4019be94cde3617070274e278fe17b15c9e19c58c41cb5b8760"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384_i.h",
+      "worktree_blob": "2cfa063a911e6d97d7c9eadf462715da6f7b987b",
+      "head_blob": "2cfa063a911e6d97d7c9eadf462715da6f7b987b",
+      "matches_head": true,
+      "sha256": "2397287620b9766892f314d06a7b8ea262e2ff522642c5a19d18d74a47753769"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha512_i.h",
+      "worktree_blob": "26765c3d64954e72a398380ccf3d3fec46709cd0",
+      "head_blob": "26765c3d64954e72a398380ccf3d3fec46709cd0",
+      "matches_head": true,
+      "sha256": "60df08178704adab12bd6f144833a77b53c07b84d5989decc4ddc0d2601324a2"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha256.c",
+      "worktree_blob": "3f35faf3b6b9015e0538bd4bc21626ab2466887b",
+      "head_blob": "3f35faf3b6b9015e0538bd4bc21626ab2466887b",
+      "matches_head": true,
+      "sha256": "3994f7c2f4edfe6ce662b610e4dc64cd107cf9842c1aa1e06f530966a54f02b8"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384.c",
+      "worktree_blob": "7d4d27853292278a3a5c27490948f8becca62697",
+      "head_blob": "7d4d27853292278a3a5c27490948f8becca62697",
+      "matches_head": true,
+      "sha256": "cec71205e978986a56b4a61069ba5a4aedf35219d33bca3183cc11921ffb1594"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384-internal.c",
+      "worktree_blob": "42d60715e38bae351463d9ecb6468aceaae4612e",
+      "head_blob": "42d60715e38bae351463d9ecb6468aceaae4612e",
+      "matches_head": true,
+      "sha256": "81ca4cdd70af7928013463c12f7d3e3703d041a41a5310533e980377e0ee9aeb"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha512-internal.c",
+      "worktree_blob": "6a53d246f89f12ab9d871f505fe291870d1a253d",
+      "head_blob": "6a53d246f89f12ab9d871f505fe291870d1a253d",
+      "matches_head": true,
+      "sha256": "0888e48b4a737273986da9eda8c805a20cff39f7103e8985ef71e8aa8e97a377"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/mgmt/fils.c",
+      "worktree_blob": "2f641ddd7f333a34ee5332685e4c2e679081301f",
+      "head_blob": "2f641ddd7f333a34ee5332685e4c2e679081301f",
+      "matches_head": true,
+      "sha256": "bfa473db84c8a4bd24b2a85a5f2067c3eb010ddbf45fdcd1aeb696c645894720"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nan/nan_sec.c",
+      "worktree_blob": "bb3d0792a145720422b81fe85afd8c39882a1a09",
+      "head_blob": "bb3d0792a145720422b81fe85afd8c39882a1a09",
+      "matches_head": true,
+      "sha256": "f00273f03dbd041ab58e5346feb03a2f6b0ff197c3253d5a91b4fe1a21049efb"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha256.h",
+      "worktree_blob": "e7949dbef61f4c2bccb31be32cfaca24e5f9986d",
+      "head_blob": "e7949dbef61f4c2bccb31be32cfaca24e5f9986d",
+      "matches_head": true,
+      "sha256": "33692ea54619731c4c2f533daf41c24e9b43f014c300745406946030397f92c2"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384.h",
+      "worktree_blob": "afce2b3116252b0eee6c7b13ae82368fd062f120",
+      "head_blob": "afce2b3116252b0eee6c7b13ae82368fd062f120",
+      "matches_head": true,
+      "sha256": "202fbe23d48bc4019be94cde3617070274e278fe17b15c9e19c58c41cb5b8760"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384_i.h",
+      "worktree_blob": "2cfa063a911e6d97d7c9eadf462715da6f7b987b",
+      "head_blob": "2cfa063a911e6d97d7c9eadf462715da6f7b987b",
+      "matches_head": true,
+      "sha256": "2397287620b9766892f314d06a7b8ea262e2ff522642c5a19d18d74a47753769"
+    },
+    {
+      "path": "vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha512_i.h",
+      "worktree_blob": "26765c3d64954e72a398380ccf3d3fec46709cd0",
+      "head_blob": "26765c3d64954e72a398380ccf3d3fec46709cd0",
+      "matches_head": true,
+      "sha256": "60df08178704adab12bd6f144833a77b53c07b84d5989decc4ddc0d2601324a2"
+    }
+  ]
+}
+

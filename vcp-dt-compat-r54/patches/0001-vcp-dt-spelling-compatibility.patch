@@ -1,0 +1,100 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/vcp_helper.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/vcp_helper.c
+@@ -215,6 +215,13 @@
+ 			pr_info(fmt, ##arg); \
+ 	} while (0)
+ 
++/* Prefer the native spelling, but accept the R54 spelling when it is absent. */
++static const char *vcp_dt_property_name(const struct device_node *np,
++		const char *native_name, const char *r54_name)
++{
++	return of_property_present(np, native_name) ? native_name : r54_name;
++}
++
+ static void vcp_enable_dapc(void)
+ {
+ 	struct arm_smccc_res res;
+@@ -1564,8 +1571,9 @@
+ 
+ #if (!VCP_IOMMU_ENABLE)
+ 	/* Get reserved memory */
+-	ret = of_property_read_string(pdev->dev.of_node, "vcp-mem-key",
+-			&mem_key);
++	ret = of_property_read_string(pdev->dev.of_node,
++			vcp_dt_property_name(pdev->dev.of_node,
++				"vcp-mem-key", "vcp_mem_key"), &mem_key);
+ 	if (ret) {
+ 		pr_info("[VCP] cannot find property\n");
+ 		return -EINVAL;
+@@ -2337,9 +2345,11 @@
+ 		recv_item_num = 4
+ 	};
+ 	u32 i, mbox_id, recv_opt;
++	const char *legacy_table;
+ 	int ret;
+-	of_property_read_u32(pdev->dev.of_node, "mbox-count"
+-						, &vcp_mboxdev->count);
++	of_property_read_u32(pdev->dev.of_node,
++			vcp_dt_property_name(pdev->dev.of_node,
++				"mbox-count", "mbox_count"), &vcp_mboxdev->count);
+ 	if (!vcp_mboxdev->count) {
+ 		pr_notice("[VCP] mbox count not found\n");
+ 		return -ENODEV;
+@@ -2457,37 +2467,39 @@
+ 
+ 
+ 	/* wrapper_ipi_init */
+-	if (!of_get_property(pdev->dev.of_node, "legacy-table", NULL)) {
++	legacy_table = vcp_dt_property_name(pdev->dev.of_node,
++			"legacy-table", "legacy_table");
++	if (!of_get_property(pdev->dev.of_node, legacy_table, NULL)) {
+ 		pr_notice("[VCP]%s: wrapper_ipi don't exist\n", __func__);
+ 		return 0;
+ 	}
+ 	ret = of_property_read_u32_index(pdev->dev.of_node,
+-			"legacy-table", 0, &vcp_ipi_legacy_id[0].out_id_0);
++			legacy_table, 0, &vcp_ipi_legacy_id[0].out_id_0);
+ 	if (ret) {
+ 		pr_notice("[VCP]%s:Cannot get out_id_0\n", __func__);
+ 	}
+ 	ret = of_property_read_u32_index(pdev->dev.of_node,
+-			"legacy-table", 1, &vcp_ipi_legacy_id[0].out_id_1);
++			legacy_table, 1, &vcp_ipi_legacy_id[0].out_id_1);
+ 	if (ret) {
+ 		pr_notice("[VCP]%s:Cannot get out_id_1\n", __func__);
+ 	}
+ 	ret = of_property_read_u32_index(pdev->dev.of_node,
+-			"legacy-table", 2, &vcp_ipi_legacy_id[0].in_id_0);
++			legacy_table, 2, &vcp_ipi_legacy_id[0].in_id_0);
+ 	if (ret) {
+ 		pr_notice("[VCP]%s:Cannot get in_id_0\n", __func__);
+ 	}
+ 	ret = of_property_read_u32_index(pdev->dev.of_node,
+-			"legacy-table", 3, &vcp_ipi_legacy_id[0].in_id_1);
++			legacy_table, 3, &vcp_ipi_legacy_id[0].in_id_1);
+ 	if (ret) {
+ 		pr_notice("[VCP]%s:Cannot get in_id_1\n", __func__);
+ 	}
+ 	ret = of_property_read_u32_index(pdev->dev.of_node,
+-			"legacy-table", 4, &vcp_ipi_legacy_id[0].out_size);
++			legacy_table, 4, &vcp_ipi_legacy_id[0].out_size);
+ 	if (ret) {
+ 		pr_notice("[%s]:Cannot get out_size\n", __func__);
+ 	}
+ 	ret = of_property_read_u32_index(pdev->dev.of_node,
+-			"legacy-table", 5, &vcp_ipi_legacy_id[0].in_size);
++			legacy_table, 5, &vcp_ipi_legacy_id[0].in_size);
+ 	if (ret) {
+ 		pr_notice("[VCP]%s:Cannot get in_size\n", __func__);
+ 	}
+@@ -2650,7 +2662,9 @@
+ 	pr_debug("[VCP] vcpreg.vcp_tcmsize = %d\n", vcpreg.vcp_tcmsize);
+ 
+ 	/* vcp core 0 */
+-	if (of_property_read_string(pdev->dev.of_node, "core-0", &core_status))
++	if (of_property_read_string(pdev->dev.of_node,
++			vcp_dt_property_name(pdev->dev.of_node,
++				"core-0", "core_0"), &core_status))
+ 		return -1;
+ 
+ 	if (strcmp(core_status, "enable") != 0)

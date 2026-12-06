@@ -1,0 +1,34 @@
+PASS 7.3 key operations use wireless_dev
+PASS 7.3 station operations use wireless_dev
+PASS 7.3 set_wiphy_params radio_idx order
+PASS 7.3 set_tx_power radio_idx order
+PASS 7.3 get_tx_power radio/link order
+PASS 7.3 ROC keeps pointer cookie and adds rx_addr
+PASS 7.3 control port takes caller cookie by value
+PASS 7.3 management TX retains pointer cookie
+PASS outer ROC keeps pointer cookie
+PASS STA ROC keeps pointer cookie
+PASS P2P ROC keeps pointer cookie
+PASS management TX definitions retain pointer cookies
+PASS management TX declarations retain pointer cookies
+PASS control port has 7.3 value and legacy pointer branches
+PASS full cookie uses allocated 64-bit storage
+PASS xarray value encoding cannot discard cookie bit 63
+PASS cookie zero suppresses TX status
+PASS cookie transfers to 64-bit MSDU storage
+PASS MSDU cookie field enabled for control port
+PASS failed immediate TX returns an error
+PASS module unload drains cookie allocations
+PASS legacy malformed hrtimer_setup corrected to hrtimer_init
+PASS active 7.3 hrtimer_setup retains callback argument two
+PASS canonical synchronized: os/linux/gl_cfg80211.c
+PASS canonical synchronized: os/linux/gl_p2p_cfg80211.c
+PASS canonical synchronized: os/linux/gl_init.c
+PASS canonical synchronized: os/linux/gl_kal.c
+PASS canonical synchronized: os/linux/include/gl_cfg80211.h
+PASS canonical synchronized: os/linux/include/gl_p2p_ioctl.h
+PASS canonical synchronized: os/linux/include/gl_kal.h
+PASS canonical synchronized: include/nic/nic_tx.h
+PASS canonical synchronized: nic/nic_tx.c
+PASS canonical synchronized: os/linux/hif/common/hal_pdma.c
+PASS total=33

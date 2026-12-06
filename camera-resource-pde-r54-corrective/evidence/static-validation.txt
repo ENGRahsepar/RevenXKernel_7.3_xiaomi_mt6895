@@ -1,0 +1,20 @@
+PASS R54 declaration: struct mtk_cam_resource_raw
+PASS R54 declaration: enum mtk_cam_ctrl_type
+PASS R54 declaration: struct mtk_cam_pde_info
+PASS R54 function body: mtk_raw_pde_get_ctrl
+PASS R54 function body: mtk_raw_pde_try_set_ctrl
+PASS hardware IDs: DEFAULT/OTF/DC/OFFLINE/M2M = 0/1/2/3/4
+PASS RAW_STATS_CFG_VARIOUS_SIZE = 0x10000
+PASS SET/TRY PDE array and hw_mode/resource state declarations
+PASS resource/control/stream hw_mode propagation
+PASS separate SET and TRY handlers, 2 x 5-u32 control payload, no scalar PDE accesses
+PASS byte-identical R54 MT6895 PDE helper: vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-plat-mt6895.c
+PASS byte-identical R54 MT6895 PDE helper: vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-plat-mt6895/mtk_cam-plat-mt6895.c
+PASS effective platform helper compiles against the same SET/TRY PDE layout
+PASS v4l2_subdev_state, request reserved-tail and pixel-mode compatibility untouched
+PASS current stagger request structure layout retained
+PASS request activation promotes pending R54 hw_mode alongside current stagger_path
+PASS offline is not misrouted through the M2M RAWI format branch
+PASS optional private+301 lock/unlock ABI and ioctl dispatch
+LP64 UAPI expectation: mtk_cam_resource_raw=32 bytes; mtk_cam_resource=88 bytes; status offset=80; mtk_cam_pde_info=20 bytes; PDE control=40 bytes
+All static source checks passed. No compilation or runtime test was performed.

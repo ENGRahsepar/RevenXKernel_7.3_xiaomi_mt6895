@@ -1,0 +1,147 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+@@ -3360,11 +3360,6 @@
+ 			if (disable_msipolling)
+ 				smmu->options &= ~ARM_SMMU_OPT_MSIPOLL;
+ 
+-			if (arm_smmu_ops.iommu_ops.pgsize_bitmap == -1UL)
+-				arm_smmu_ops.iommu_ops.pgsize_bitmap = smmu->pgsize_bitmap;
+-			else
+-				arm_smmu_ops.iommu_ops.pgsize_bitmap |= smmu->pgsize_bitmap;
+-
+ 			/* Initialise in-memory data structures */
+ 			ret = arm_smmu_init_structures(smmu);
+ 			if (ret)
+@@ -3519,92 +3514,6 @@
+ 	return ret;
+ }
+ 
+-static int arm_smmu_dev_enable_feature(struct device *dev,
+-				       unsigned long feat)
+-{
+-	struct arm_smmu_master *master = dev_iommu_priv_get(dev);
+-	struct arm_smmu_device *smmu;
+-	int ret;
+-
+-	if (!master)
+-		return -ENODEV;
+-
+-	smmu = master->smmu;
+-	if (smmu->impl && smmu->impl->dev_has_feature &&
+-	    smmu->impl->dev_has_feature(dev, feat) &&
+-	    smmu->impl->dev_feature_enabled &&
+-	    !smmu->impl->dev_feature_enabled(dev, feat)) {
+-		ret = arm_smmu_rpm_get(smmu);
+-		if (ret) {
+-			dev_info(smmu->dev, "[%s] power_status:%d\n", __func__, ret);
+-			return -EINVAL;
+-		}
+-		ret = smmu->impl->dev_enable_feature(dev, feat);
+-		arm_smmu_rpm_put(smmu);
+-		return ret;
+-	}
+-
+-	switch (feat) {
+-	case IOMMU_DEV_FEAT_IOPF:
+-		if (!arm_smmu_master_iopf_supported(master))
+-			return -EINVAL;
+-		if (master->iopf_enabled)
+-			return -EBUSY;
+-		master->iopf_enabled = true;
+-		return 0;
+-	case IOMMU_DEV_FEAT_SVA:
+-		if (!arm_smmu_master_sva_supported(master))
+-			return -EINVAL;
+-		if (arm_smmu_master_sva_enabled(master))
+-			return -EBUSY;
+-		return arm_smmu_master_enable_sva(master);
+-	default:
+-		return -EINVAL;
+-	}
+-}
+-
+-static int arm_smmu_dev_disable_feature(struct device *dev,
+-					unsigned long feat)
+-{
+-	struct arm_smmu_master *master = dev_iommu_priv_get(dev);
+-	struct arm_smmu_device *smmu;
+-	int ret;
+-
+-	if (!master)
+-		return -EINVAL;
+-
+-	smmu = master->smmu;
+-	if (smmu->impl && smmu->impl->dev_has_feature &&
+-	    smmu->impl->dev_has_feature(dev, feat) &&
+-	    smmu->impl->dev_feature_enabled &&
+-	    smmu->impl->dev_feature_enabled(dev, feat)) {
+-		ret = arm_smmu_rpm_get(smmu);
+-		if (ret) {
+-			dev_info(smmu->dev, "[%s] power_status:%d\n", __func__, ret);
+-			return -EINVAL;
+-		}
+-		ret = smmu->impl->dev_disable_feature(dev, feat);
+-		arm_smmu_rpm_put(smmu);
+-		return ret;
+-	}
+-
+-	switch (feat) {
+-	case IOMMU_DEV_FEAT_IOPF:
+-		if (!master->iopf_enabled)
+-			return -EINVAL;
+-		if (master->sva_enabled)
+-			return -EBUSY;
+-		master->iopf_enabled = false;
+-		return 0;
+-	case IOMMU_DEV_FEAT_SVA:
+-		if (!arm_smmu_master_sva_enabled(master))
+-			return -EINVAL;
+-		return arm_smmu_master_disable_sva(master);
+-	default:
+-		return -EINVAL;
+-	}
+-}
+-
+ /*
+  * HiSilicon PCIe tune and trace device can be used to trace TLP headers on the
+  * PCIe link and save the data to memory by DMA. The hardware is restricted to
+@@ -3760,12 +3669,8 @@
+ 		.device_group		= arm_smmu_device_group,
+ 		.of_xlate		= arm_smmu_of_xlate,
+ 		.get_resv_regions	= arm_smmu_get_resv_regions,
+-		.remove_dev_pasid	= arm_smmu_remove_dev_pasid,
+-		.dev_enable_feat	= arm_smmu_dev_enable_feature,
+-		.dev_disable_feat	= arm_smmu_dev_disable_feature,
+ 		.page_response		= arm_smmu_page_response,
+ 		.def_domain_type	= arm_smmu_def_domain_type,
+-		.pgsize_bitmap		= -1UL, /* Restricted during device attach */
+ 		.owner			= THIS_MODULE,
+ 		.default_domain_ops = &(const struct iommu_domain_ops) {
+ 			.attach_dev		= arm_smmu_attach_dev,
+@@ -4252,11 +4157,6 @@
+ 		if (disable_msipolling)
+ 			smmu->options &= ~ARM_SMMU_OPT_MSIPOLL;
+ 
+-		if (arm_smmu_ops.iommu_ops.pgsize_bitmap == -1UL)
+-			arm_smmu_ops.iommu_ops.pgsize_bitmap = smmu->pgsize_bitmap;
+-		else
+-			arm_smmu_ops.iommu_ops.pgsize_bitmap |= smmu->pgsize_bitmap;
+-
+ 		/* Initialise in-memory data structures */
+ 		ret = arm_smmu_init_structures(smmu);
+ 		if (ret)
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/mtk-smmu-v3.c
+@@ -1539,6 +1539,12 @@
+ 	}
+ }
+ 
++int iommu_dev_disable_feature(struct device *dev, unsigned long feat)
++{
++	return mtk_smmu_dev_disable_feature(dev, feat);
++}
++EXPORT_SYMBOL_GPL(iommu_dev_disable_feature);
++
+ static void mtk_smmu_dev_setup_features(struct arm_smmu_master *master)
+ {
+ 	struct arm_smmu_device *smmu;

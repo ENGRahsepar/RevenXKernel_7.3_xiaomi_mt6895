@@ -1,0 +1,15 @@
+READ-ONLY PATCH VALIDATION; NO BUILD
+
+[forward git apply check against captured current]
+PASS
+
+[reverse git apply check against resolved]
+PASS
+
+[forward patch dry-run against captured current]
+checking file vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
+
+[reverse patch dry-run against resolved]
+checking file vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+checking file vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c

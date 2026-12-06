@@ -1,0 +1,12 @@
+== 0001-task-dumpable-export.patch: dry run ==
+checking file kernel/exec_state.c
+== 0001-task-dumpable-export.patch: apply ==
+patching file kernel/exec_state.c
+== 0002-rb-first-core-export.patch: dry run ==
+checking file include/linux/rbtree.h
+checking file lib/rbtree.c
+== 0002-rb-first-core-export.patch: apply ==
+patching file include/linux/rbtree.h
+patching file lib/rbtree.c
+== resolved comparison ==
+PASS: patches dry-run, apply, and match resolved exactly.

@@ -1,0 +1,1 @@
+PASS: all 16 remote pristine source hashes still match; no source drift detected.

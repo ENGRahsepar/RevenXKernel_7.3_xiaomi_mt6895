@@ -1,0 +1,260 @@
+diff --git a/drivers/misc/mediatek/eccci/Kbuild b/drivers/misc/mediatek/eccci/Kbuild
+--- a/drivers/misc/mediatek/eccci/Kbuild
++++ b/drivers/misc/mediatek/eccci/Kbuild
+@@ -1,7 +1,15 @@
+ # Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
+ LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
++obj-m += ccci_md_clk.o
++obj-m += ccci_rtc.o
+ obj-m += ccci_auxadc.o
+ obj-m += ccci_md_all.o
++obj-m += ccci_fsm_scp.o
++ccci_fsm_scp-y := fsm/ccci_fsm_scp_c.o
++# Reuse the active CCCI compilation context for the restored module outputs.
++CFLAGS_ccci_md_clk.o += $(CFLAGS_ccci_auxadc.o)
++CFLAGS_ccci_rtc.o += $(CFLAGS_ccci_auxadc.o)
++CFLAGS_fsm/ccci_fsm_scp_c.o += $(CFLAGS_fsm/ccci_fsm.o)
+ ccci_md_all-y := ccci_bm.o ccci_core.o ccci_modem.o port/ccci_mbrain.o port/ccci_swtp.o port/port_cfg.o port/port_char.o port/port_ctlmsg.o port/port_ipc.o port/port_kernel_interface.o port/port_poller.o port/port_proxy.o port/port_rpc.o port/port_smem.o port/port_sysmsg.o port/port_udc.o udc/udc.o fsm/ap_md_mem.o fsm/ap_md_reg_dump.o fsm/ap_md_reg_dump_gen93.o fsm/ap_md_reg_dump_gen95.o fsm/ap_md_reg_dump_gen97.o fsm/ccci_fsm.o fsm/ccci_fsm_ee.o fsm/ccci_fsm_ioctl.o fsm/ccci_fsm_monitor.o fsm/ccci_fsm_poller.o fsm/ccci_fsm_sys.o fsm/mdee_dumper_v1.o fsm/mdee_dumper_v2.o fsm/mdee_dumper_v3.o fsm/mdee_dumper_v5.o fsm/mdee_dumper_v6.o fsm/md_sys1_platform.o fsm/modem_sys1.o hif/ccci_hif.o
+ CFLAGS_ccci_auxadc.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci -iquote$(XAGA_ROOT)/drivers/misc/mediatek/eccci -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/ -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/inc -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/misc/mediatek/ccci_util -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump/include -DCCCI_KMODULE_ENABLE
+ CFLAGS_ccci_bm.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci -iquote$(XAGA_ROOT)/drivers/misc/mediatek/eccci -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/conn_md/include/ -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/ -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/inc -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/hif -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/port -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/fsm -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/udc -I$(XAGA_ROOT)/drivers/misc/mediatek/eccci/udc/udc_lib_inc -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump/include -I$(XAGA_ROOT)/drivers/gpu/drm/mediatek/mediatek_v2 -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include -I$(srctree)/drivers -I$(XAGA_ROOT)/drivers/tee/gud/700/MobiCoreDriver -I$(XAGA_ROOT)/drivers/tee/gud/700/MobiCoreDriver/public -I$(XAGA_ROOT)/drivers/tee/gud/700/MobiCoreDriver/public/GP -I$(XAGA_ROOT)/drivers/misc/mediatek/mmp/src -I$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -I$(XAGA_ROOT)/drivers/misc/mediatek/mtk-interconnect -I$(XAGA_ROOT)/drivers/misc/mediatek/cmdq/mailbox -I$(XAGA_ROOT)/drivers/misc/mediatek/smi -I$(XAGA_ROOT)/drivers/memory -I$(XAGA_ROOT)/drivers/misc/mediatek/mme -I$(XAGA_ROOT)/drivers/misc/mediatek/mminfra -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf/include -I$(XAGA_ROOT)/drivers/soc/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/rv -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/include -I$(XAGA_ROOT)/drivers/misc/mediatek/smi/virtio_smi -I$(XAGA_ROOT)/drivers/memory/mediatek -I$(XAGA_ROOT)/drivers/iommu -I$(XAGA_ROOT)/drivers/iommu/arm/arm-smmu-v3 -I$(XAGA_ROOT)/drivers/misc/mediatek/irq_monitor -I$(XAGA_ROOT)/drivers/misc/mediatek/sda/include -I$(XAGA_ROOT)/drivers/misc/mediatek/sda -I$(XAGA_ROOT)/drivers/misc/mediatek/iommu -I$(XAGA_ROOT)/drivers/misc/mediatek/vcp/rv_v2 -I$(XAGA_ROOT)/drivers/misc/mediatek/geniezone/public -I$(XAGA_ROOT)/drivers/misc/mediatek/mm_monitor -I$(XAGA_ROOT)/drivers/gpu/drm/mediatek/mml -I$(XAGA_ROOT)/drivers/dma-buf/heaps -I$(XAGA_ROOT)/drivers/misc/mediatek/slbc -I$(XAGA_ROOT)/drivers/soc/mediatek/mmdvfs -I$(XAGA_ROOT)/drivers/misc/mediatek/mmdebug -I$(XAGA_ROOT)/drivers/misc/mediatek/mmdvfs -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed/include -I$(XAGA_ROOT)/drivers/gpu/drm/mediatek/dpc -I$(XAGA_ROOT)/drivers/media/platform/mtk-vcodec -I$(XAGA_ROOT)/drivers/leds -I$(XAGA_ROOT)/drivers/misc/mediatek/clkbuf/src -I$(XAGA_ROOT)/drivers/gpu/drm/mediatek/mediatek_v2/include -I$(XAGA_ROOT)/legacy-mt6895-audio/sound/soc/mediatek/common -I$(XAGA_ROOT)/drivers/misc/mediatek/scp/include -I$(XAGA_ROOT)/drivers/interconnect/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/qos -I$(XAGA_ROOT)/drivers/misc/mediatek/trusted_mem -I$(XAGA_ROOT)/drivers/misc/mediatek/ccci_util -I$(XAGA_ROOT)/drivers/misc/mediatek/ccmni -I$(XAGA_ROOT)/drivers/misc/mediatek/rps -I$(XAGA_ROOT)/drivers/misc/mediatek/conn_md/include -I$(XAGA_ROOT)/drivers/misc/mediatek/mdpm -I$(XAGA_ROOT)/drivers/misc/mediatek/pbm -I$(srctree)/drivers/gpu/mediatek/gpufreq -I$(DEVICE_MODULES_PATH)/drivers/gpu/mediatek/gpueb -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling/include -I$(XAGA_ROOT)/drivers/misc/mediatek/power_throttling -I$(XAGA_ROOT)/drivers/gpu/mediatek/gpufreq/v2/include -I$(XAGA_ROOT)/drivers/gpu/mediatek/gpufreq/v2_legacy/include -I$(XAGA_ROOT)/drivers/gpu/mediatek/mt-plat -I$(XAGA_ROOT)/drivers/gpu/mediatek/gpufreq -I$(XAGA_ROOT)/drivers/spmi/include -I$(XAGA_ROOT)/drivers/mfd/include -I$(XAGA_ROOT)/drivers/ufs -DCCCI_KMODULE_ENABLE
+diff --git a/drivers/misc/mediatek/eccci/ccci_md_clk.c b/drivers/misc/mediatek/eccci/ccci_md_clk.c
+new file mode 100644
+--- /dev/null
++++ b/drivers/misc/mediatek/eccci/ccci_md_clk.c
+@@ -0,0 +1,99 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2019 MediaTek Inc.
++ */
++
++#include <linux/device.h>
++#include <linux/module.h>
++#include <linux/kernel.h>
++#include <linux/of.h>
++#include <linux/clk.h>
++
++#include "ccci_config.h"
++#include "ccci_common_config.h"
++#include "ccci_core.h"
++#include "ccci_debug.h"
++
++#define TAG "ccci_md_clk"
++
++struct md_ao_clk {
++	struct clk *clk_ref;
++	unsigned char *clk_name;
++};
++
++static struct md_ao_clk md_ao_clk_tbl[] = {
++	{NULL, "infra-aes-bclk-md"},
++	{NULL, "infra-temp-share-md"},
++};
++
++static int md_clk_probe(struct platform_device *pdev)
++{
++	int ret, i;
++	struct clk *clk;
++	unsigned char *name;
++
++	for (i = 0; i < ARRAY_SIZE(md_ao_clk_tbl); i++) {
++		name = md_ao_clk_tbl[i].clk_name;
++		clk = devm_clk_get(&pdev->dev, name);
++		if (IS_ERR(clk)) {
++			CCCI_ERROR_LOG(-1, TAG, "%s n/a\r\n", name);
++			continue;
++		}
++		md_ao_clk_tbl[i].clk_ref = clk;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(md_ao_clk_tbl); i++) {
++		if (!md_ao_clk_tbl[i].clk_ref) {
++			CCCI_ERROR_LOG(-1, TAG, "%s skip\r\n", name);
++			continue;
++		}
++
++		ret = clk_prepare_enable(md_ao_clk_tbl[i].clk_ref);
++		if (ret) {
++			name = md_ao_clk_tbl[i].clk_name;
++			CCCI_ERROR_LOG(-1, TAG, "%s fail:%d\r\n", name, ret);
++		} else {
++			name = md_ao_clk_tbl[i].clk_name;
++			CCCI_ERROR_LOG(-1, TAG, "en %s success\r\n", name);
++		}
++
++		return ret;
++	}
++
++	return 0;
++}
++
++
++static const struct of_device_id md_clk_of_ids[] = {
++	{.compatible = "mediatek,ccci_md_clk"},
++	{}
++};
++
++
++static struct platform_driver md_clk_driver = {
++
++	.driver = {
++			.name = "ccci_md_clk",
++			.of_match_table = md_clk_of_ids,
++	},
++
++	.probe = md_clk_probe,
++};
++
++static int __init md_clk_init(void)
++{
++	int ret;
++
++	ret = platform_driver_register(&md_clk_driver);
++	if (ret) {
++		CCCI_ERROR_LOG(-1, TAG, "%s fail %d", __func__, ret);
++		return ret;
++	}
++	return 0;
++}
++
++module_init(md_clk_init);
++
++MODULE_AUTHOR("ccci");
++MODULE_DESCRIPTION("ccci auxadc driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/misc/mediatek/eccci/ccci_rtc.c b/drivers/misc/mediatek/eccci/ccci_rtc.c
+new file mode 100644
+--- /dev/null
++++ b/drivers/misc/mediatek/eccci/ccci_rtc.c
+@@ -0,0 +1,118 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (C) 2019 MediaTek Inc.
++ */
++
++#include <linux/device.h>
++#include <linux/platform_device.h>
++#include <linux/module.h>
++#include <linux/kernel.h>
++#include <linux/of.h>
++#include <linux/nvmem-consumer.h>
++#include <linux/types.h>
++#include <linux/err.h>
++
++#include "ccci_rtc.h"
++#include "ccci_core.h"
++#include "ccci_debug.h"
++
++#define TAG "ccci_rtc"
++
++static int g_ccci_rtc_val;
++
++#ifdef CCCI_KMODULE_ENABLE
++/*
++ * for debug log:
++ * 0 to disable; 1 for print to ram; 2 for print to uart
++ * other value to desiable all log
++ */
++#ifndef CCCI_LOG_LEVEL /* for platform override */
++#define CCCI_LOG_LEVEL CCCI_LOG_CRITICAL_UART
++#endif
++unsigned int ccci_debug_enable = CCCI_LOG_LEVEL;
++#endif
++
++int mtk_crystal_exist_status(void)
++{
++	CCCI_ERROR_LOG(-1, TAG, "[%s] g_ccci_rtc_val : %d.",
++			__func__, g_ccci_rtc_val);
++
++	return g_ccci_rtc_val;
++}
++EXPORT_SYMBOL(mtk_crystal_exist_status);
++
++static int ccci_get_rtc_info(struct platform_device *pdev)
++{
++	struct nvmem_cell *cell = NULL;
++	u8 *buf = NULL;
++	ssize_t len = 0;
++
++	cell = nvmem_cell_get(&pdev->dev, "external-32k");
++	if (IS_ERR(cell)) {
++		CCCI_ERROR_LOG(-1, TAG, "[%s] nvmem_cell_get fail: %zu",
++				__func__, PTR_ERR(cell));
++
++		if (PTR_ERR(cell) == -EPROBE_DEFER)
++			return PTR_ERR(cell);
++
++		goto fail;
++	}
++
++	buf = (u8 *)nvmem_cell_read(cell, &len);
++	nvmem_cell_put(cell);
++
++	if (IS_ERR(buf)) {
++		CCCI_ERROR_LOG(-1, TAG, "[%s] nvmem_cell_read fail: %zu\n",
++				__func__, PTR_ERR(buf));
++		goto fail;
++	}
++
++	g_ccci_rtc_val = (u8)(*buf);
++
++	kfree(buf);
++
++	CCCI_NORMAL_LOG(-1, TAG, "[%s] g_ccci_rtc_val = %d; len = %zu\n",
++			__func__, g_ccci_rtc_val, len);
++
++	return 0;
++
++fail:
++	return -1;
++}
++
++static int ccci_rtc_probe(struct platform_device *pdev)
++{
++	return ccci_get_rtc_info(pdev);
++}
++
++static const struct of_device_id ccci_rtc_of_ids[] = {
++	{.compatible = "mediatek,md_ccci_rtc"},
++	{}
++};
++
++static struct platform_driver ccci_rtc_driver = {
++	.driver = {
++		.name = "md_ccci_rtc",
++		.of_match_table = ccci_rtc_of_ids,
++	},
++
++	.probe = ccci_rtc_probe,
++};
++
++static int __init ccci_rtc_init(void)
++{
++	int ret;
++
++	ret = platform_driver_register(&ccci_rtc_driver);
++	if (ret) {
++		CCCI_ERROR_LOG(-1, TAG, "ccci rtc driver init fail %d", ret);
++		return ret;
++	}
++	return 0;
++}
++
++module_init(ccci_rtc_init);
++
++MODULE_AUTHOR("ccci");
++MODULE_DESCRIPTION("ccci rtc driver");
++MODULE_LICENSE("GPL");
+diff --git a/modules.xaga b/modules.xaga
+--- a/modules.xaga
++++ b/modules.xaga
+@@ -22,7 +22,10 @@
+ ccci_auxadc.ko
+ ccci_ccif.ko
+ ccci_dpmaif.ko
++ccci_fsm_scp.ko
+ ccci_md_all.ko
++ccci_md_clk.ko
++ccci_rtc.ko
+ ccci_util_lib.ko
+ ccd_rpmsg.ko
+ ccmni.ko

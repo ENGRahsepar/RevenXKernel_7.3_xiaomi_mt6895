@@ -1,0 +1,22 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+@@ -1429,7 +1429,7 @@
+ 	dsi->lanes = 4;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+ 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE
+-			 |MIPI_DSI_MODE_LPM;
++			 |MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET;
+ 	backlight = of_parse_phandle(dev->of_node, "backlight", 0);
+ 	if (backlight) {
+ 		ctx->backlight = of_find_backlight_by_node(backlight);
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+@@ -1461,7 +1461,7 @@
+ 	dsi->lanes = 4;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+ 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE
+-			 |MIPI_DSI_MODE_LPM;
++			 |MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET;
+ 	backlight = of_parse_phandle(dev->of_node, "backlight", 0);
+ 	if (backlight) {
+ 		ctx->backlight = of_find_backlight_by_node(backlight);

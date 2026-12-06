@@ -1,0 +1,12 @@
+R54-to-current hf_sensor_type.h diff (read-only remote diff)
+--- "/home/akali/Documents/Default Project/android_kernel_xiaomi_mt6895/drivers/misc/mediatek/sensor/2.0/core/hf_sensor_type.h"	2026-08-25 03:06:48.038231790 +0330
++++ /home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/hf-manager/hf_sensor_type.h	2026-12-04 22:16:13.826332380 +0330
+@@ -165,8 +165,6 @@
+ 	ID_ELLIPTIC_FUSION,
+ 	ID_FLICKER_REAR,
+ 	ID_RGBW_REAR,
+-	ID_TRAFFIC_DETECT,
+-	ID_BASEMENT_DETECT,
+ 	ID_SENSOR_MAX,
+ };
+ 

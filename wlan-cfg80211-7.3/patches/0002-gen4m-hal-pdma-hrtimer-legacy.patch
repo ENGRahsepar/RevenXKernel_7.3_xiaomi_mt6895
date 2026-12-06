@@ -1,0 +1,22 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c
+@@ -2275,7 +2275,7 @@
+ #if (CFG_SUPPORT_TX_DATA_DELAY == 1)
+ #if CFG_SUPPORT_HRTIMER
+ #if (KERNEL_VERSION(6, 15, 0) > CFG80211_VERSION_CODE)
+-	hrtimer_setup(&prHifInfo->rTxDelayTimer, CLOCK_MONOTONIC,
++	hrtimer_init(&prHifInfo->rTxDelayTimer, CLOCK_MONOTONIC,
+ 		HRTIMER_MODE_REL);
+ 	prHifInfo->rTxDelayTimer.function = halTxDelayTimeout;
+ #else
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/hif/common/hal_pdma.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/hif/common/hal_pdma.c
+@@ -2275,7 +2275,7 @@
+ #if (CFG_SUPPORT_TX_DATA_DELAY == 1)
+ #if CFG_SUPPORT_HRTIMER
+ #if (KERNEL_VERSION(6, 15, 0) > CFG80211_VERSION_CODE)
+-	hrtimer_setup(&prHifInfo->rTxDelayTimer, CLOCK_MONOTONIC,
++	hrtimer_init(&prHifInfo->rTxDelayTimer, CLOCK_MONOTONIC,
+ 		HRTIMER_MODE_REL);
+ 	prHifInfo->rTxDelayTimer.function = halTxDelayTimeout;
+ #else

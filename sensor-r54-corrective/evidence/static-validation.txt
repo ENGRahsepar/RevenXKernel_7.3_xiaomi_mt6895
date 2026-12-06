@@ -1,0 +1,17 @@
+STATIC READ-ONLY VALIDATION; NO BUILD OR DEVICE TEST
+PASS: resolved ready.c is byte-identical to working R54 ready.c
+PASS: resolved transceiver.c differs from R54 only by retained current data[] flexible-array spelling
+PASS: DATA_ACTION wakeup restored exactly once for SENSOR_TYPE_FOD
+PASS: DATA_ACTION wakeup restored exactly once for SENSOR_TYPE_AOD
+PASS: DATA_ACTION wakeup restored exactly once for SENSOR_TYPE_NONUI
+PASS: FOD/AOD/NONUI remain in transceiver_wakeup_check DATA_ACTION condition
+PASS: permanent transceiver __module_get(THIS_MODULE) self-pin and diagnostic comment removed
+PASS: native module entry/exit, callback unregistration, worker stop, and READY teardown retained
+PASS: existing 5000 ms READY timeout now executes baseline scp_wdt_reset(0) only when SCP is ready and sensor READY is absent
+PASS: diagnostic readiness_timed_out module parameter and no-reset log path removed
+PASS: patch touches exactly two active sensorhub files: transceiver.c and ready.c
+PASS: no SCP, SSPM, firmware, DTS, Kbuild, manifest, or unrelated worktree path is patched
+PASS: active current and R54 scp_wdt_reset function bodies are identical (stream SHA-256 0f3097d31c7725798727a1fb60a8a151e72ab9daefb501f6ddd287dc229ca28d)
+PASS: active SCP_RECOVERY_SUPPORT=1 and existing exported scp_wdt_reset(int) declaration/provider retained
+PASS: both captured current target files had empty status, unstaged diff, and staged diff
+ALL STATIC ASSERTIONS PASSED

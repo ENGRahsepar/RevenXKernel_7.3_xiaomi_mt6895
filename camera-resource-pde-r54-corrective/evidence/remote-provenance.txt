@@ -1,0 +1,15 @@
+current_branch=revenx-main
+current_head=a2713e5ad9f62f09f8ba9c6f308ec317b3834cdf
+r54_head=9598a04349e616806c487bc772b9ec61ebac25f7
+target_status_begin
+target_status_end
+abf8ab732ade4d7617b6afa74c226422a40ef37539e91103e24d57624f0e0f4f  legacy-mt6895-camera/drivers/media/platform/mtk-isp/mtk_camera-v4l2-controls.h
+8a750bce150d212a8bd218abd7eedf1de666518e82995422a757e6d8169e039d  legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/imgsensor-user.h
+206f55ebf0518e91470e25ecda0bf02f4cc3eaa64e25968e42fceccdf4ed5d47  legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/kd_imgsensor_define_v4l2.h
+3761f8c35efbe26907273ace558a58e6bf5cd3fc351fdcc17c51d674b508da6e  vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-raw.c
+02e969b4c0885f006989d749e63b2512b731c9fb943f8f452b1d751f7a9eb9fb  vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-raw.h
+d210c57efb343dba59d7aefa92c28772358af37656276088551beb8d1176ad10  vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam.c
+6b1b403b507f05396079a20d21131e2992d1a15c9371176e716941a587c086c3  vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-plat-mt6895.c
+02e969b4c0885f006989d749e63b2512b731c9fb943f8f452b1d751f7a9eb9fb  vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-plat-mt6895/mtk_cam-raw.h
+6b1b403b507f05396079a20d21131e2992d1a15c9371176e716941a587c086c3  vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-plat-mt6895/mtk_cam-plat-mt6895.c
+760f7c23083edf39ed367b715ca151b8420fde1f92dd4453c48f61fa605f6f2f  vendor/mediatek/kernel_modules/platform/mt6895/imgsensor/adaptor-ioctl.c

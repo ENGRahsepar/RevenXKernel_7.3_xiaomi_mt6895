@@ -1,0 +1,7 @@
+REMOTE READ-ONLY git apply --check (patch supplied on stdin; never applied)
+remote_git_apply_check=PASS
+current_head=34544faf82043ffb7c5cd33bc25146008f38770a
+current_branch=revenx-main
+3ae5f15edbb923884d005132cbfb560fc87fdea3137e1973b5cbdd6f4259a500  vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+8193728adc018441d81c4c14b09547f0809bd3683a9a14ddc160e91f101d7101  vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
+ssh_exit_status=0

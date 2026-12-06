@@ -1,0 +1,13 @@
+Deferred modules: 9
+Deferred names present in stock generic modules.load: set()
+Deferred modules reachable from stock generic dependency closure: []
+Direct R54 consumers of deferred providers:
+  bt_drv_6895.ko -> connfem.ko
+  bt_drv_6895.ko -> conninfra.ko
+  fmradio_drv_connac2x.ko -> conninfra.ko
+  gps_drv.ko -> conninfra.ko
+  wlan_drv_gen4m_6895.ko -> connfem.ko
+  wlan_drv_gen4m_6895.ko -> conninfra.ko
+  wlan_drv_gen4m_6895.ko -> wmt_chrdev_wifi.ko
+  wmt_chrdev_wifi.ko -> conninfra.ko
+PASS: the nine-name deferred set is closed against the R54 stock generic dependency graph.

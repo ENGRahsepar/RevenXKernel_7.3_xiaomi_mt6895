@@ -1,0 +1,5 @@
+# ST21 NFC module selected by the pinned xaga vendor build.
+LINUXINCLUDE := -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+
+obj-m += st21nfc.o
+CFLAGS_st21nfc.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/include/mt-plat

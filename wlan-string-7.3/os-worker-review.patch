@@ -1,0 +1,491 @@
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/nan/nanScheduler.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/nan/nanScheduler.c
+index e13b4c6..1195994 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/nan/nanScheduler.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/nan/nanScheduler.c
+@@ -8364,7 +8364,7 @@ void nanSet6GModeCtrl(struct ADAPTER *prAdapter, uint8_t mode)
+ 
+ 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
+ 	rChipConfigInfo.u2MsgSize = strLen;
+-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
++	kalMemCopy(rChipConfigInfo.aucCmd, cmd, strLen);
+ 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
+ 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
+ #endif
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/nic/nic.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/nic/nic.c
+index 5baa89f..032fcad 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/nic/nic.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/nic/nic.c
+@@ -6502,7 +6502,7 @@ void nicRXDataModeConfig(struct ADAPTER *prAdapter)
+ 
+ 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
+ 	rChipConfigInfo.u2MsgSize = strLen;
+-	kalStrnCpy(rChipConfigInfo.aucCmd, cmd, strLen);
++	kalMemCopy(rChipConfigInfo.aucCmd, cmd, strLen);
+ 	wlanSetChipConfig(prAdapter, &rChipConfigInfo,
+ 			sizeof(rChipConfigInfo), &strOutLen, FALSE);
+ }
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_cfg80211.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_cfg80211.c
+index cc08c06..1cc1735 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_cfg80211.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_cfg80211.c
+@@ -9064,7 +9064,7 @@ int mtk_tdls_channel_switch(struct wiphy *wiphy,
+ 	kalMemZero(&rConfig, sizeof(rConfig));
+ 	rConfig.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
+ 	rConfig.u2MsgSize = strLen;
+-	kalStrnCpy(rConfig.aucCmd, cmd, strLen);
++	kalMemCopy(rConfig.aucCmd, cmd, strLen);
+ 	rStatus = kalIoctl(prGlueInfo,
+ 		wlanoidSetChipConfig,
+ 		&rConfig, sizeof(rConfig),
+@@ -9128,7 +9128,7 @@ void mtk_tdls_cancel_channel_switch(struct wiphy *wiphy,
+ 	kalMemZero(&rConfig, sizeof(rConfig));
+ 	rConfig.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
+ 	rConfig.u2MsgSize = strLen;
+-	kalStrnCpy(rConfig.aucCmd, cmd, strLen);
++	kalMemCopy(rConfig.aucCmd, cmd, strLen);
+ 	rStatus = kalIoctl(prGlueInfo,
+ 		wlanoidSetChipConfig,
+ 		&rConfig, sizeof(rConfig),
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_init.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_init.c
+index 3f2d511..c3dde0b 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_init.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_init.c
+@@ -5317,7 +5317,6 @@ uint32_t wlanConnFemGetId(void)
+ static void wlanResetGlueInfo(struct GLUE_INFO *prGlueInfo, uint8_t fgNeedRsvd)
+ {
+ 	uint8_t *prResetAddr = NULL;
+-	uint32_t u4WlanFbLen = 0;
+ 	uint32_t u4RsvdStart, u4RsvdEnd;
+ 
+ 	if (!prGlueInfo)
+@@ -5360,13 +5359,8 @@ static void wlanResetGlueInfo(struct GLUE_INFO *prGlueInfo, uint8_t fgNeedRsvd)
+ 	prGlueInfo->rMtkRegdControl.state = REGD_STATE_UNDEFINED;
+ #endif
+ 
+-	if ((kalStrLen("wlan_fb_notifier") + 1) <
+-			(sizeof(prGlueInfo->aucFbName) - 1))
+-		u4WlanFbLen = kalStrLen("wlan_fb_notifier") + 1;
+-	else
+-		u4WlanFbLen = sizeof(prGlueInfo->aucFbName) - 1;
+-
+-	kalStrnCpy(prGlueInfo->aucFbName, "wlan_fb_notifier", u4WlanFbLen);
++	strscpy(prGlueInfo->aucFbName, "wlan_fb_notifier",
++		sizeof(prGlueInfo->aucFbName));
+ 
+ 	prGlueInfo->fgDriverHalt = TRUE;
+ }
+@@ -7859,7 +7853,8 @@ uint32_t wlanConnac3XDownloadBufferBin(struct ADAPTER *prAdapter)
+ 				goto label_exit;
+ 			}
+ 			if(strcmp(aucEeprom, (uint8_t*) "EEPROM_MT7903.bin") == 0)
+-				strncpy(aucEeprom, (uint8_t*) "BELLWETHER_EEPROM.bin", 32);
++				strscpy(aucEeprom, (uint8_t *) "BELLWETHER_EEPROM.bin",
++					sizeof(aucEeprom));
+ 
+ 			DBGLOG(INIT, DEBUG,
+ 			       "gen BIN file name '%s' success\n", aucEeprom);
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_kal.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_kal.c
+index 77e7302..c8d994e 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_kal.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_kal.c
+@@ -3391,7 +3391,7 @@ void kalIndicateStatusAndComplete(struct GLUE_INFO *prGlueInfo,
+ 		do {
+ 			uint8_t aucSsid[PARAM_MAX_LEN_SSID + 1] = {0};
+ 
+-			kalStrnCpy(aucSsid, prCurrBssid->rSsid.aucSsid,
++			kalMemCopy(aucSsid, prCurrBssid->rSsid.aucSsid,
+ 				sizeof(aucSsid) - 1);
+ 			aucSsid[sizeof(aucSsid) - 1] = '\0';
+ 
+@@ -14702,7 +14702,7 @@ void kalScanReqLog(struct cfg80211_scan_request *request)
+ 
+ 		if (len == 0)
+ 			continue;
+-		kalStrnCpy(ssid, request->ssids[i].ssid, sizeof(ssid) - 1);
++		kalMemCopy(ssid, request->ssids[i].ssid, sizeof(ssid) - 1);
+ 		ssid[sizeof(ssid) - 1] = '\0';
+ 		pos += kalSnprintf(pos, end - pos, " %s", ssid);
+ 	}
+@@ -15310,9 +15310,6 @@ void setTimeParameter(
+ {
+ 	int8_t aucKey[WLAN_CFG_VALUE_LEN_MAX];
+ 	int8_t aucValue[WLAN_CFG_VALUE_LEN_MAX];
+-	uint16_t u2CpyLen = kal_min_t(uint16_t,
+-		WLAN_CFG_VALUE_LEN_MAX,
+-		CHIP_CONFIG_RESP_SIZE);
+ 
+ 	kalMemZero(aucValue, sizeof(aucValue));
+ 	kalMemZero(aucKey, sizeof(aucKey));
+@@ -15325,8 +15322,8 @@ void setTimeParameter(
+ 	prChipConfigInfo->ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
+ 	prChipConfigInfo->u2MsgSize = kalStrnLen(aucValue,
+ 						   WLAN_CFG_VALUE_LEN_MAX);
+-	kalStrnCpy(prChipConfigInfo->aucCmd, aucValue,
+-		   u2CpyLen);
++	strscpy(prChipConfigInfo->aucCmd, aucValue,
++		sizeof(prChipConfigInfo->aucCmd));
+ }
+ 
+ static uint32_t kalSyncTimeToFwViaCmd(struct ADAPTER *prAdapter,
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_proc.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_proc.c
+index 3be54c9..1982ea6 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_proc.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_proc.c
+@@ -794,7 +794,7 @@ static ssize_t procPktDelayDbgCfgRead(struct file *filp, char __user *buf,
+ 		"\n";
+ 	u4StrLen = kalStrLen(str);
+ 	temp = pucProcBuf;
+-	kalStrnCpy(temp, str, u4StrLen);
++	kalMemCopy(temp, str, u4StrLen);
+ 	temp += u4StrLen;
+ 
+ #if (CFG_SUPPORT_STATISTICS == 1)
+@@ -1097,17 +1097,17 @@ void print_txpwr_tbl(struct txpwr_table *txpwr_tbl, unsigned char ch,
+ 
+ 			switch (stream_idx) {
+ 			case STREAM_SISO:
+-				kalStrnCpy(prefix, "siso", sizeof(prefix));
++				strscpy(prefix, "siso", sizeof(prefix));
+ 				break;
+ 			/*
+ 			 * CDD offset did not include
+ 			 * The CDD values are the same as the values of SISO
+ 			 */
+ 			case STREAM_CDD:
+-				kalStrnCpy(prefix, "cdd", sizeof(prefix));
++				strscpy(prefix, "cdd", sizeof(prefix));
+ 				break;
+ 			case STREAM_MIMO:
+-				kalStrnCpy(prefix, "mimo", sizeof(prefix));
++				strscpy(prefix, "mimo", sizeof(prefix));
+ 				break;
+ 			}
+ 
+@@ -1123,9 +1123,9 @@ void print_txpwr_tbl(struct txpwr_table *txpwr_tbl, unsigned char ch,
+ 				tmp_pwr = (tmp_pwr > 0) ? tmp_pwr : 0;
+ 
+ 				if (pwr_idx + 1 == TXPWR_TBL_NUM)
+-					kalStrnCpy(tmp, "\n", sizeof(tmp));
++					strscpy(tmp, "\n", sizeof(tmp));
+ 				else
+-					kalStrnCpy(tmp, ", ", sizeof(tmp));
++					strscpy(tmp, ", ", sizeof(tmp));
+ 				*pos += kalScnprintf(buf + *pos, TMP_SZ - *pos,
+ 					"%d.%d%s",
+ 					tmp_pwr / 2,
+@@ -1438,7 +1438,7 @@ static ssize_t procDbgLevelRead(struct file *filp, char __user *buf,
+ 	    "Usage: Module Index:Module Level, such as 0x00:0x1ff\n\n"
+ 	    "Debug Module\tIndex\tLevel\tDebug Module\tIndex\tLevel\n\n";
+ 	u4StrLen = kalStrLen(str);
+-	kalStrnCpy(temp, str, u4StrLen);
++	kalMemCopy(temp, str, u4StrLen);
+ 	temp += u4StrLen;
+ 
+ 	u2ModuleNum = ARRAY_SIZE(apcDbModuleName);
+@@ -1770,7 +1770,7 @@ static ssize_t procCfgRead(struct file *filp, char __user *buf, size_t count,
+ 	    "'D': driver part current setting\n"
+ 	    "===================================\n";
+ 	u4StrLen = kalStrLen(str);
+-	kalStrnCpy(temp, str, u4StrLen);
++	kalMemCopy(temp, str, u4StrLen);
+ 	temp += u4StrLen;
+ 
+ 	for (i = 0; i < WLAN_CFG_ENTRY_NUM_MAX; i++) {
+@@ -1796,7 +1796,7 @@ static ssize_t procCfgRead(struct file *filp, char __user *buf, size_t count,
+ 			       (uint32_t)prWlanCfgEntry->aucValue[
+ 				WLAN_CFG_VALUE_LEN_MAX - 1]);
+ 			kalMemSet(pucProcBuf, 0, u4StrLen);
+-			kalStrnCpy(pucProcBuf, str2, kalStrLen(str2) + 1);
++			strscpy(pucProcBuf, str2, PROC_MAX_BUF_SIZE);
+ 			pucProcBuf[kalStrLen(str2)] = '\0';
+ 			goto procCfgReadLabel;
+ 		}
+@@ -1829,7 +1829,7 @@ static ssize_t procCfgRead(struct file *filp, char __user *buf, size_t count,
+ 			       (uint32_t)prWlanCfgEntry->aucValue[
+ 				WLAN_CFG_VALUE_LEN_MAX - 1]);
+ 			kalMemSet(pucProcBuf, 0, u4StrLen);
+-			kalStrnCpy(pucProcBuf, str2, kalStrLen(str2) + 1);
++			strscpy(pucProcBuf, str2, PROC_MAX_BUF_SIZE);
+ 			pucProcBuf[kalStrLen(str2)] = '\0';
+ 			goto procCfgReadLabel;
+ 		}
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_rst.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_rst.c
+index 96f895d..d0b8af5 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_rst.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_rst.c
+@@ -2874,8 +2874,8 @@ static int ser_dbgfs_fw_assert(void *data, uint64_t val)
+ 
+ 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
+ 	rChipConfigInfo.u2MsgSize = kalStrnLen("assert", CHIP_CONFIG_RESP_SIZE);
+-	kalStrnCpy(rChipConfigInfo.aucCmd,
+-		   "assert", CHIP_CONFIG_RESP_SIZE - 1);
++	strscpy(rChipConfigInfo.aucCmd, "assert",
++		sizeof(rChipConfigInfo.aucCmd));
+ 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
+ 
+ 	kalIoctl(wifi_rst.prGlueInfo, wlanoidSetChipConfig,
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_vendor.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_vendor.c
+index 3d85e03..6324393 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_vendor.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_vendor.c
+@@ -920,7 +920,7 @@ int mtk_cfg80211_vendor_iw_cmd(struct wiphy *wiphy,
+ 		goto error;
+ 	}
+ 
+-	kalStrnCpy(cmd, data, sizeof(cmd) - 1);
++	strscpy(cmd, data, sizeof(cmd));
+ 	wlanCfgParseArgument(cmd, &i4Argc, apcArgv);
+ 	if (i4Argc < 1) {
+ 		i4BytesWritten = -EFAULT;
+@@ -1176,7 +1176,7 @@ int mtk_cfg80211_vendor_iw_cmd_driver(struct wiphy *wiphy,
+ 	if (data == NULL || !data_len || !prGlueInfo)
+ 		return -EINVAL;
+ 
+-	kalStrnCpy(cmd, data, sizeof(cmd) - 1);
++	strscpy(cmd, data, sizeof(cmd));
+ 	i4BytesWritten =
+ 		priv_driver_cmds(prGlueInfo, prNetDev, cmd, sizeof(cmd));
+ 
+@@ -1247,8 +1247,8 @@ int mtk_cfg80211_vendor_set_dtim_param(struct wiphy *wiphy,
+ 	kalMemZero(&rChipConfigInfo, sizeof(rChipConfigInfo));
+ 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_ASCII;
+ 	rChipConfigInfo.u2MsgSize = len;
+-	kalStrnCpy(rChipConfigInfo.aucCmd, str,
+-		   CHIP_CONFIG_RESP_SIZE - 1);
++	strscpy(rChipConfigInfo.aucCmd, str,
++		sizeof(rChipConfigInfo.aucCmd));
+ 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
+ 
+ 	rStatus = kalIoctl(prAdapter->prGlueInfo, wlanoidSetChipConfig,
+@@ -1367,9 +1367,8 @@ int mtk_cfg80211_vendor_set_scan_param(struct wiphy *wiphy,
+ 	kalMemZero(&rChipConfigInfo, sizeof(rChipConfigInfo));
+ 	rChipConfigInfo.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
+ 	rChipConfigInfo.u2MsgSize = len;
+-	kalStrnCpy(rChipConfigInfo.aucCmd, str,
+-		(STR_SIZE < CHIP_CONFIG_RESP_SIZE) ?
+-		STR_SIZE : CHIP_CONFIG_RESP_SIZE);
++	strscpy(rChipConfigInfo.aucCmd, str,
++		sizeof(rChipConfigInfo.aucCmd));
+ 
+ 	rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
+ 
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_vendor_logger.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_vendor_logger.c
+index ae2127e..71d4a4d 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_vendor_logger.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_vendor_logger.c
+@@ -316,12 +316,7 @@ static int logger_start_logging(
+ {
+ 	RING_DBGLOG(SA, INFO, "[Enter]\n");
+ 
+-	if (kalStrLen(ring_name) < LOGGER_RING_NAME_MAX)
+-		kalStrnCpy(gLoggerDev->name, ring_name,
+-			kalStrLen(ring_name) + 1);
+-	else
+-		kalStrnCpy(gLoggerDev->name, ring_name,
+-			LOGGER_RING_NAME_MAX - 1);
++	strscpy(gLoggerDev->name, ring_name, sizeof(gLoggerDev->name));
+ 
+ 	gLoggerDev->log_level = log_level;
+ 	gLoggerDev->flags = flags;
+@@ -385,8 +380,9 @@ int logger_work_uninit(struct GLUE_INFO *prGlueInfo)
+ static int logger_get_ring_status(struct logger_ring_status *ring_status)
+ {
+ 	if (ring_status) {
+-		kalStrnCpy(ring_status->name, LOGGER_RING_NAME,
+-			LOGGER_RING_NAME_MAX);
++		kalMemZero(ring_status->name, sizeof(ring_status->name));
++		strscpy(ring_status->name, LOGGER_RING_NAME,
++			sizeof(ring_status->name));
+ 		ring_status->ring_id = 1;
+ 		ring_status->ring_buffer_byte_size
+ 			= logger_get_buf_size(&gLoggerDev->iRing);
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_wext.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_wext.c
+index c0b8933..bee00c0 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_wext.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_wext.c
+@@ -1095,22 +1095,22 @@ wext_get_name(struct net_device *prNetDev,
+ 
+ 		switch (eNetWorkType) {
+ 		case PARAM_NETWORK_TYPE_DS:
+-			strncpy(pcName, "IEEE 802.11b", pcNameSize);
++			strscpy(pcName, "IEEE 802.11b", pcNameSize);
+ 			break;
+ 		case PARAM_NETWORK_TYPE_OFDM24:
+-			strncpy(pcName, "IEEE 802.11bgn", pcNameSize);
++			strscpy(pcName, "IEEE 802.11bgn", pcNameSize);
+ 			break;
+ 		case PARAM_NETWORK_TYPE_AUTOMODE:
+ 		case PARAM_NETWORK_TYPE_OFDM5:
+-			strncpy(pcName, "IEEE 802.11abgn", pcNameSize);
++			strscpy(pcName, "IEEE 802.11abgn", pcNameSize);
+ 			break;
+ 		case PARAM_NETWORK_TYPE_FH:
+ 		default:
+-			strncpy(pcName, "IEEE 802.11", pcNameSize);
++			strscpy(pcName, "IEEE 802.11", pcNameSize);
+ 			break;
+ 		}
+ 	} else {
+-		strncpy(pcName, "Disconnected", pcNameSize);
++		strscpy(pcName, "Disconnected", pcNameSize);
+ 	}
+ 
+ 	pcName[pcNameSize - 1] = '\0';
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_wext_priv.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_wext_priv.c
+index a57021a..4852706 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_wext_priv.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_wext_priv.c
+@@ -10411,10 +10411,14 @@ int priv_driver_set_em_cfg(struct net_device *prNetDev, char *pcCommand,
+ 
+ 		for (i = 0; i < (u4CfgSetNum * 2); i += 2) {
+ 
+-			kalStrnCpy(rKeyCfgInfo.aucKey, apcArgv[2 + i],
+-				   WLAN_CFG_KEY_LEN_MAX - 1);
+-			kalStrnCpy(rKeyCfgInfo.aucValue, apcArgv[2 + (i + 1)],
+-				   WLAN_CFG_VALUE_LEN_MAX - 1);
++			kalMemZero(rKeyCfgInfo.aucKey,
++				   sizeof(rKeyCfgInfo.aucKey));
++			kalMemZero(rKeyCfgInfo.aucValue,
++				   sizeof(rKeyCfgInfo.aucValue));
++			strscpy(rKeyCfgInfo.aucKey, apcArgv[2 + i],
++				sizeof(rKeyCfgInfo.aucKey));
++			strscpy(rKeyCfgInfo.aucValue, apcArgv[2 + (i + 1)],
++				sizeof(rKeyCfgInfo.aucValue));
+ 			rKeyCfgInfo.u4Flag = WLAN_CFG_EM;
+ 
+ 			DBGLOG(REQ, DEBUG,
+@@ -10575,13 +10579,13 @@ int priv_driver_set_cfg(struct net_device *prNetDev, char *pcCommand,
+ 				return -1;
+ 			}
+ 
+-			kalStrnCpy(pucCurrBuf + offset, apcArgv[i], u4BufLen);
++			kalMemCopy(pucCurrBuf + offset, apcArgv[i], u4BufLen);
+ 			offset += u4BufLen;
+ 
+ 			if (offset + 1 < WLAN_CFG_VALUE_LEN_MAX - 1 &&
+ 			    i != i4Argc - 1) {
+ 				/* cpy size 2 for coverity */
+-				kalStrnCpy(pucCurrBuf + offset, " ", 2);
++				kalMemCopy(pucCurrBuf + offset, " ", 2);
+ 				offset += 1;
+ 			}
+ 		}
+@@ -10592,10 +10596,10 @@ int priv_driver_set_cfg(struct net_device *prNetDev, char *pcCommand,
+ 			return -1;
+ 		}
+ 
+-		kalStrnCpy(rKeyCfgInfo.aucKey, apcArgv[0],
+-			   WLAN_CFG_KEY_LEN_MAX - 1);
+-		kalStrnCpy(rKeyCfgInfo.aucValue, ucValTmp,
+-			   WLAN_CFG_VALUE_LEN_MAX - 1);
++		strscpy(rKeyCfgInfo.aucKey, apcArgv[0],
++			sizeof(rKeyCfgInfo.aucKey));
++		strscpy(rKeyCfgInfo.aucValue, ucValTmp,
++			sizeof(rKeyCfgInfo.aucValue));
+ 		DBGLOG(INIT, TRACE, "cfg [%s:%s]\n", rKeyCfgInfo.aucKey,
+ 		       rKeyCfgInfo.aucValue);
+ 
+@@ -10642,13 +10646,13 @@ int priv_driver_get_cfg(struct net_device *prNetDev, char *pcCommand,
+ 		if (wlanCfgGet(prAdapter, apcArgv[1], aucValue, NULL,
+ 			       WLAN_CFG_DEFAULT, FEATURE_TO_CUSTOMER)
+ 					== WLAN_STATUS_SUCCESS) {
+-			kalStrnCpy(pcCommand, aucValue, WLAN_CFG_VALUE_LEN_MAX);
++			strscpy(pcCommand, aucValue, i4TotalLen);
+ 			i4BytesWritten = kalStrnLen(pcCommand,
+ 				WLAN_CFG_VALUE_LEN_MAX);
+ 		} else if (wlanCfgGet(prAdapter, apcArgv[1], aucValue, NULL,
+ 				      WLAN_CFG_REC, FEATURE_TO_CUSTOMER)
+ 						== WLAN_STATUS_SUCCESS) {
+-			kalStrnCpy(pcCommand, aucValue, WLAN_CFG_VALUE_LEN_MAX);
++			strscpy(pcCommand, aucValue, i4TotalLen);
+ 			i4BytesWritten = kalStrnLen(pcCommand,
+ 				WLAN_CFG_VALUE_LEN_MAX);
+ 		}
+@@ -10699,11 +10703,11 @@ int priv_driver_set_chip_config(struct net_device *prNetDev,
+ 		 *					CHIP_CONFIG_RESP_SIZE);
+ 		 */
+ 		rChipConfigInfo.u2MsgSize = u4CmdLen - u4PrefixLen;
+-		/* kalStrnCpy(rChipConfigInfo.aucCmd, apcArgv[1],
+-		 *	      CHIP_CONFIG_RESP_SIZE);
++		/* strscpy(rChipConfigInfo.aucCmd, apcArgv[1],
++		 *	   sizeof(rChipConfigInfo.aucCmd));
+ 		 */
+-		kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
+-			   CHIP_CONFIG_RESP_SIZE - 1);
++		strscpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
++			sizeof(rChipConfigInfo.aucCmd));
+ 		rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
+ 
+ #if CFG_SUPPORT_MET_LOG
+@@ -10860,11 +10864,11 @@ int priv_driver_get_chip_config(struct net_device *prNetDev,
+ 		 *                             CHIP_CONFIG_RESP_SIZE);
+ 		 */
+ 		rChipConfigInfo.u2MsgSize = u4CmdLen - u4PrefixLen;
+-		/* kalStrnCpy(rChipConfigInfo.aucCmd, apcArgv[1],
+-		 *            CHIP_CONFIG_RESP_SIZE);
++		/* strscpy(rChipConfigInfo.aucCmd, apcArgv[1],
++		 *          sizeof(rChipConfigInfo.aucCmd));
+ 		 */
+-		kalStrnCpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
+-			   CHIP_CONFIG_RESP_SIZE - 1);
++		strscpy(rChipConfigInfo.aucCmd, pcCommand + u4PrefixLen,
++			sizeof(rChipConfigInfo.aucCmd));
+ 		rChipConfigInfo.aucCmd[CHIP_CONFIG_RESP_SIZE - 1] = '\0';
+ 		rStatus = kalIoctl(prGlueInfo, wlanoidQueryChipConfig,
+ 				   &rChipConfigInfo, sizeof(rChipConfigInfo),
+@@ -13668,7 +13672,7 @@ int parseValueInString(
+ 			} else {
+ 				u8 *addr = aucValue;
+ 
+-				kalStrnCpy(addr, pucValueHead, u4Len);
++				kalMemCopy(addr, pucValueHead, u4Len);
+ 				*((char *)aucValue + u4Len) = '\0';
+ 				DBGLOG(REQ, TRACE,
+ 					"STR type = %s\n", (char *)aucValue);
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_wondertap.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_wondertap.c
+index 61f232e..741679d 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/os/linux/gl_wondertap.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/os/linux/gl_wondertap.c
+@@ -1950,7 +1950,7 @@ uint32_t wondertapSetMaxRate(
+ 
+ 	rConfig.ucType = CHIP_CONFIG_TYPE_WO_RESPONSE;
+ 	rConfig.u2MsgSize = strLen;
+-	kalStrnCpy(rConfig.aucCmd, cmd, strLen);
++	kalMemCopy(rConfig.aucCmd, cmd, strLen);
+ 
+ 	rStatus = kalIoctlByBssIdx(prGlueInfo, wlanoidSetChipConfig,
+ 		(void *)&rConfig,
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/reset/reset.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/reset/reset.c
+index 2d63e71..ed82dba 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/reset/reset.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/reset/reset.c
+@@ -980,12 +980,7 @@ enum ReturnStatus resetko_register_module(enum ModuleType module,
+ 					void *resetFunc,
+ 					void *notifyFunc)
+ {
+-#if KERNEL_VERSION(4, 3, 0) <= LINUX_VERSION_CODE
+ 	strscpy(&moduleName[module][0], name, RFSM_NAME_MAX_LEN);
+-#else
+-	strncpy(&moduleName[module][0], name, RFSM_NAME_MAX_LEN);
+-	moduleName[module][RFSM_NAME_MAX_LEN - 1] = 0;
+-#endif
+ 	moduleNotifyFunc[module] = notifyFunc;
+ 
+ 	return RESET_RETURN_STATUS_SUCCESS;
+diff --git a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/reset/reset_fsm.c b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/reset/reset_fsm.c
+index 4fdc5b3..34033b7 100644
+--- a/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-review-current/reset/reset_fsm.c
++++ b/home/ubuntu/Projects/RevenX-android18-port/wlan-string-7.3/os-worker/reset/reset_fsm.c
+@@ -88,12 +88,7 @@ struct FsmEntity *allocFsmEntity(uint32_t dongle_id,
+ 		kfree(fsm);
+ 		return NULL;
+ 	}
+-#if KERNEL_VERSION(4, 3, 0) <= LINUX_VERSION_CODE
+ 	strscpy(fsm->name, name, RFSM_NAME_MAX_LEN);
+-#else
+-	strncpy(fsm->name, name, RFSM_NAME_MAX_LEN);
+-	fsm->name[RFSM_NAME_MAX_LEN - 1] = 0;
+-#endif
+ 	fsm->eModuleType = eModuleType;
+ 	fsm->fgReady = false;
+ 	fsm->notifyFunc = NULL;

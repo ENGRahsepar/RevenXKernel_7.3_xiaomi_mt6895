@@ -1,0 +1,60 @@
+--- a/legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/imgsensor-user.h
++++ b/legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/imgsensor-user.h
+@@ -544,6 +544,8 @@
+ #ifdef __XIAOMI_CAMERA__
+ #define VIDIOC_XIAOMI_S_ENABLE_SEAMLESS_SWITCH \
+ 	_IOW('M', BASE_VIDIOC_PRIVATE + 300, __u32)
++#define VIDIOC_XIAOMI_S_LOCK_SETTING_WORK_QUEUE \
++	_IOW('M', BASE_VIDIOC_PRIVATE + 301, __u32)
+ #endif
+ 
+ #endif
+--- a/legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/kd_imgsensor_define_v4l2.h
++++ b/legacy-mt6895-camera/drivers/misc/mediatek/imgsensor/inc/kd_imgsensor_define_v4l2.h
+@@ -335,6 +335,8 @@
+ #ifdef __XIAOMI_CAMERA__
+ 	XIAOMI_FEATURE_ENABLE_SEAMLESS_SWITCH,
+ 	XIAOMI_FEATURE_GET_NEED_UPDATE_SEAMLESS_SETTING,
++	XIAOMI_FEATURE_LOCK_SETTING_WORK_QUEUE,
++	XIAOMI_FEATURE_UNLOCK_SETTING_WORK_QUEUE,
+ #endif
+ 	SENSOR_FEATURE_MAX
+ };
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/imgsensor/adaptor-ioctl.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/imgsensor/adaptor-ioctl.c
+@@ -1358,6 +1358,27 @@
+ 
+ 	return 0;
+ }
++
++static int s_lock_setting_work_queue(struct adaptor_ctx *ctx, void *arg)
++{
++	u32 *lock = arg;
++	union feature_para para;
++	u32 len;
++
++	para.u32[0] = *lock;
++
++	if (*lock) {
++		subdrv_call(ctx, feature_control,
++			XIAOMI_FEATURE_LOCK_SETTING_WORK_QUEUE,
++			para.u8, &len);
++	} else {
++		subdrv_call(ctx, feature_control,
++			XIAOMI_FEATURE_UNLOCK_SETTING_WORK_QUEUE,
++			para.u8, &len);
++	}
++
++	return 0;
++}
+ #endif
+ 
+ struct ioctl_entry {
+@@ -1418,6 +1439,7 @@
+ 	{VIDIOC_MTK_S_TG, s_tg},
+ #ifdef __XIAOMI_CAMERA__
+ 	{VIDIOC_XIAOMI_S_ENABLE_SEAMLESS_SWITCH, s_enable_seamless_switch},
++	{VIDIOC_XIAOMI_S_LOCK_SETTING_WORK_QUEUE, s_lock_setting_work_queue},
+ #endif
+ };
+ 

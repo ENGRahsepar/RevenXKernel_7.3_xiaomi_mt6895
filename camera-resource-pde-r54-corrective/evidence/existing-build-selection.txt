@@ -1,0 +1,9 @@
+existing_modules_order (read-only evidence; no build run)
+42:mtk-cam-plat-mt6895/mtk-cam-plat-util.o
+43:mtk-cam-plat-mt6895/mtk-cam-plat-mt6895.o
+47:mtk-cam-isp/mtk-cam-isp.o
+platform_outputs
+out/vendor-modules/mtk-cam-plat-mt6895/mtk-cam-plat-util.o
+out/vendor-modules/mtk-cam-plat-mt6895/mtk-cam-plat-mt6895.o
+active_isp_outputs
+out/vendor-modules/mtk-cam-isp/mtk-cam-isp.o

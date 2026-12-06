@@ -1,0 +1,47 @@
+make: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'
+make[1]: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel'
+  DESCEND bpf/resolve_btfids
+  HOSTCC  scripts/kallsyms
+  HOSTCC  scripts/sorttable.o
+  HOSTCC  scripts/elf-parse.o
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/gendwarfksyms/gendwarfksyms.o
+  HOSTCC  scripts/selinux/mdp/mdp
+In file included from /home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/gendwarfksyms/gendwarfksyms.c:12:
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/gendwarfksyms/gendwarfksyms.h:6:10: fatal error: 'dwarf.h' file not found
+    6 | #include <dwarf.h>
+      |          ^~~~~~~~~
+1 error generated.
+  HOSTCC  scripts/gendwarfksyms/cache.o
+make[4]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.host:131: scripts/gendwarfksyms/gendwarfksyms.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+  HOSTCC  scripts/sign-file
+In file included from /home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/gendwarfksyms/cache.c:6:
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/gendwarfksyms/gendwarfksyms.h:6:10: fatal error: 'dwarf.h' file not found
+    6 | #include <dwarf.h>
+      |          ^~~~~~~~~
+  HOSTCC  scripts/tracepoint-update.o
+1 error generated.
+make[4]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.host:131: scripts/gendwarfksyms/cache.o] Error 1
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:551: scripts/gendwarfksyms] Error 2
+make[3]: *** Waiting for unfinished jobs....
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/exec-cmd.o
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/help.o
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/pager.o
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/parse-options.o
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/run-command.o
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/sigchain.o
+  CC      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/subcmd-config.o
+make[2]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:1431: scripts] Error 2
+make[2]: *** Waiting for unfinished jobs....
+  LD      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/libsubcmd-in.o
+  AR      /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a
+/bin/sh: 1: llvm-ar: not found
+make[5]: *** [Makefile:77: /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a] Error 127
+make[4]: *** [Makefile:53: /home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel/tools/bpf/resolve_btfids//libsubcmd/libsubcmd.a] Error 2
+make[3]: *** [Makefile:77: bpf/resolve_btfids] Error 2
+make[2]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:1655: tools/bpf/resolve_btfids] Error 2
+make[1]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/out/kernel'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'

@@ -1,0 +1,32 @@
+
+patches/kernel/0001-restore-r54-ccci-module-outputs.patch
+ drivers/misc/mediatek/eccci/Kbuild        |    8 ++
+ drivers/misc/mediatek/eccci/ccci_md_clk.c |   99 ++++++++++++++++++++++++
+ drivers/misc/mediatek/eccci/ccci_rtc.c    |  118 +++++++++++++++++++++++++++++
+ modules.xaga                              |    3 +
+ 4 files changed, 228 insertions(+)
+
+patches/kernel/0002-preserve-stock-wlan-gps-output-names.patch
+ .../wlan/adaptor/build/connac2x/Kbuild             |    4 ++--
+ .../connectivity/gps/data_link/plat/v050/Kbuild    |    4 ++--
+ modules.xaga                                       |    4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+patches/kernel/0003-stage-mac80211-and-restore-r54-bt-builtins.patch
+ arch/arm64/configs/gki_defconfig  |   12 ++++++------
+ arch/arm64/configs/xaga_defconfig |   16 ++++++++--------
+ modules.xaga                      |    3 +--
+ 3 files changed, 15 insertions(+), 16 deletions(-)
+
+patches/builder/0001-add-r54-ccci-dependencies-and-fatal-seeds.patch
+ config/module-dependencies.txt |    5 +++++
+ scripts/module_graph.py        |    4 ++--
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+patches/builder/0002-preserve-stock-rc-managed-module-loading.patch
+ AGENTS.md               |    5 +++--
+ README.md               |    8 ++++----
+ build.sh                |    1 +
+ config/modules.deferred |   16 ++++++++++++++++
+ scripts/package.sh      |   31 ++++++++++++++++++++++++++++++-
+ 5 files changed, 54 insertions(+), 7 deletions(-)

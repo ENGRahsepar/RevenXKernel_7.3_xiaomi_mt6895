@@ -1,0 +1,43 @@
+commit 419bf3ced0d0f88392294a6ff79878848620d36a
+Author:     Hecheng Yu <kde-yyds@qq.com>
+AuthorDate: Wed Nov 18 18:00:01 2026 +0800
+Commit:     Hecheng Yu <kde-yyds@qq.com>
+CommitDate: Wed Nov 25 21:26:40 2026 +0800
+
+    media: v4l2-ioctl: keep fmt.pix_mp.reserved[] for per-request configuration
+    
+    MediaTek's camera HAL passes a media-request fd through
+    v4l2_pix_format_mplane.reserved[] so that mtk_cam_vidioc_s_fmt() can arm a
+    per-request format update (SINK_FMT_UPDATE -> CAM_CMD_CONFIG, and the CAMSV
+    TG geometry through update_fparam()).  Clearing the field, as v4l_s_fmt()
+    does for multiplanar formats, makes every busy-path S_FMT fail with -EINVAL
+    and leaves the driver with no way to see the fd.
+    
+    The vendor kernel reaches the same result by gating this clear behind the
+    android_vh_clear_reserved_fmt_fields hook; reserved[] is the last member of
+    the structure, so the clear removed the fd and nothing else.  Keep the field
+    so a userspace that fills it can use it.
+
+diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
+index 17ba1ae70735..bddfb24e7ee8 100644
+--- a/drivers/media/v4l2-core/v4l2-ioctl.c
++++ b/drivers/media/v4l2-core/v4l2-ioctl.c
+@@ -1772,7 +1772,17 @@ static int v4l_s_fmt(const struct v4l2_ioctl_ops *ops, struct file *file,
+ 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
+ 		if (unlikely(!ops->vidioc_s_fmt_vid_cap_mplane))
+ 			break;
+-		memset_after(p, 0, fmt.pix_mp.xfer_func);
++		/*
++		 * xaga: do not clear fmt.pix_mp.reserved[] here.  MediaTek's camera
++		 * HAL passes a media-request fd in those bytes so that
++		 * mtk_cam_vidioc_s_fmt() can arm a per-request format update
++		 * (SINK_FMT_UPDATE -> CAM_CMD_CONFIG, and the CAMSV/sv TG geometry).
++		 * Zeroing it makes that ioctl fail with -EINVAL.  The vendor kernel
++		 * gates exactly this clear behind the
++		 * android_vh_clear_reserved_fmt_fields hook for the same reason;
++		 * reserved[] is the last member, so the clear would remove the fd
++		 * and nothing else.
++		 */
+ 		for (i = 0; i < p->fmt.pix_mp.num_planes; i++)
+ 			memset_after(&p->fmt.pix_mp.plane_fmt[i],
+ 				     0, bytesperline);

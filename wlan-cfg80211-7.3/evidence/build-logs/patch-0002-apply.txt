@@ -1,0 +1,2 @@
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/hif/common/hal_pdma.c

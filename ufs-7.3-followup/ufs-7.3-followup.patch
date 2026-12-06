@@ -1,0 +1,58 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-mimic.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-mimic.c
+@@ -85,13 +85,17 @@
+ 
+ void ufsm_scsi_unblock_requests(struct ufs_hba *hba)
+ {
+-	if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
++	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
++
++	if (atomic_dec_and_test(&host->scsi_block_reqs_cnt))
+ 		scsi_unblock_requests(hba->host);
+ }
+ 
+ void ufsm_scsi_block_requests(struct ufs_hba *hba)
+ {
+-	if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
++	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
++
++	if (atomic_inc_return(&host->scsi_block_reqs_cnt) == 1)
+ 		scsi_block_requests(hba->host);
+ }
+ 
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-sysfs.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-sysfs.c
+@@ -46,13 +46,6 @@
+ 	RX_EYEMON_TIMING_MAX_OFFSET_CAPABILITY	= 0xF3,
+ 	RX_EYEMON_VOLTAGE_MAX_STEPS_CAPABILITY	= 0xF4,
+ 	RX_EYEMON_VOLTAGE_MAX_OFFSET_CAPABILITY	= 0xF5,
+-	RX_EYEMON_ENABLE			= 0xF6,
+-	RX_EYEMON_TIMING_STEPS			= 0xF7,
+-	RX_EYEMON_VOLTAGE_STEPS			= 0xF8,
+-	RX_EYEMON_TARGET_TEST_COUNT		= 0xF9,
+-	RX_EYEMON_TESTED_COUNT			= 0xFA,
+-	RX_EYEMON_ERROR_COUNT			= 0xFB,
+-	RX_EYEMON_START				= 0xFC,
+ };
+ 
+ enum eyemon_cmd_type {
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-dbg.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-dbg.c
+@@ -563,7 +563,7 @@
+ 
+ 	mdbg->cmd_hist[ptr].cmd.dev.tag = hba->dev_cmd.tag;
+ 	if (hba->mcq_enabled) {
+-		struct request *rq = scsi_cmd_to_rq(cmd);
++		struct request *rq = blk_mq_rq_from_pdu(cmd);
+ 		struct blk_mq_hw_ctx *hctx = READ_ONCE(rq->mq_hctx);
+ 
+ 		mdbg->cmd_hist[ptr].cmd.dev.hwq_id = hctx ?
+@@ -627,7 +627,7 @@
+ 	struct cmd_hist_struct *cmd_hist;
+ 	struct ufs_mtk_dbg *mdbg = ufshcd_to_dbg(hba);
+ 	struct scsi_cmnd *cmd = ufshcd_tag_to_cmd(hba, tag);
+-	struct ufshcd_lrb *lrbp = scsi_cmd_priv(cmd);
++	struct ufshcd_lrb *lrbp = (struct ufshcd_lrb *)(cmd + 1);
+ 
+ 	if (IS_ERR_OR_NULL(mdbg))
+ 		return;

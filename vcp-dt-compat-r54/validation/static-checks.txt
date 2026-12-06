@@ -1,0 +1,7 @@
+PASS: independent patch application is byte-identical to resolved source
+PASS: exactly one repository-relative source file is patched
+PASS: all four native/R54 spelling pairs are present; native spelling has priority
+PASS: one legacy-table spelling is shared by presence and six indexed reads
+PASS: native profile, mailbox ownership, READY/IPI cleanup markers are unchanged
+PASS: no added trailing whitespace; added lines are at most 100 columns
+NOTE: source assertions only; no compilation or runtime result is claimed

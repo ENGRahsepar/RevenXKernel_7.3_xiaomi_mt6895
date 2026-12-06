@@ -1,0 +1,118 @@
+diff --git a/AGENTS.md b/AGENTS.md
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -12,8 +12,9 @@
+ - Keep `BOOT_DEBUG=1` separate from vanilla `VNL`. Only debug packages may set `enforcing=0` and `androidboot.selinux=permissive` through AnyKernel, and validation must prove VNL has neither flag. The optional helper starts `/system/bin/sh` from a dedicated kernel thread after 20 seconds and bridges `logcat -b all` to `/dev/kmsg` for the serial console. Debug-only permissive flags and `printk.devkmsg=on` must be present in both the boot header and DTB. It must not mount or write `/data` or `/metadata`, change properties, services, gadget configuration, or device security settings beyond the explicitly requested debug-permissive mode. Debug builds use the proven legacy `g_serial` CDC-ACM console with `CON_ENABLED` and no `CON_PRINTBUFFER`. This is ACM-only and occupies the gadget, so ADB is unavailable in this variant; do not add the ConfigFS composite experiment back. VNL must disable `USB_G_SERIAL` and `U_SERIAL_CONSOLE`.
+ - Run `./build.sh check` before builds and inspect package contents/module counts after packaging.
+ - Run `./build.sh validate` after packaging to verify both symbol suites, Infinity image sizes, kernel/DTB identity, first-stage module counts, and vendor_dlkm contents without flashing.
+-- Keep normal-boot and recovery load lists separate; derive both from the complete module dependency graph and include all required first-stage providers. Share vendor_boot providers required by vendor_dlkm across both modes.
++- Keep normal-boot and recovery load lists separate; derive both from the complete module dependency graph and include all required first-stage providers. Share vendor_boot providers required by vendor_dlkm across both modes. Treat every seed as required and fail on an unavailable seed.
+ - Validate both boot and recovery symbol order with combined in-tree and external-vendor `Module.symvers` data.
+-- Keep renamed module seeds in `config/module-aliases.txt` explicit and preserve the audited non-symbol probe dependencies in `config/module-dependencies.txt`; do not silently substitute similarly named drivers.
++- Keep renamed module seeds in `config/module-aliases.txt` explicit and preserve the audited non-symbol probe dependencies in `config/module-dependencies.txt`; do not silently substitute similarly named drivers. Build stock `wmt_chrdev_wifi.ko` and `gps_drv.ko` outputs directly rather than adding copied aliases.
++- Preserve the stock RC-managed loading policy in `config/modules.deferred`: install those modules in vendor_dlkm but exclude them from generic `modules.load`, and fail if an eager dependency closure contains a deferred module.
+ - When changing build behavior, update `README.md` and this file.
+ - Keep `native` and `aristotle` firmware profiles reproducible. `XAGA_VCP_FIRMWARE` must select the matching DTS, VCP modules and `gpueb.img`/`sspm.img`/`vcp.img` payload together; never mix profiles. Aristotle uses `xaga-aristotle.dts` without a fixed GPUEB memory reservation. Packages flash the included firmware only to the active slot when the user explicitly installs them. Preserve `firmware/xaga-native` for rollback.
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -6,10 +6,10 @@
+ 
+ - Build the kernel and all source-selected modules with `JOBS=8`; the 316-module count is historical 6.12 evidence until the 7.3 inventory is generated.
+ - Use AOSP Clang and isolated `kernel-build-tools` libelf headers/libraries.
+-- Build a complete depmod graph, then derive separate dependency-closed normal-boot and recovery vendor_boot manifests from the existing xaga seeds, sharing any providers required by vendor_dlkm across both modes.
+-- Place all remaining modules in vendor_dlkm and generate deterministic dependency-ordered `modules.load` files.
+-- Apply the explicit audited xaga filename aliases and non-symbol MediaTek probe dependencies from `config/`; revalidate aliases against actual 7.3 module filenames instead of silently substituting drivers.
+-- Fail packaging on missing graph modules or dependency cycles; strip debug sections without removing `.symtab` or `__ksymtab`.
++- Build a complete depmod graph, then derive separate dependency-closed normal-boot and recovery vendor_boot manifests from the existing xaga seeds, sharing any providers required by vendor_dlkm across both modes. Every seed is required; an unavailable seed is fatal.
++- Place all remaining modules in vendor_dlkm and generate deterministic dependency-ordered `modules.load` files. Keep the stock RC-managed names in `config/modules.deferred` installed but out of generic loading, and fail if an eager dependency would pull them back in.
++- Apply the explicit audited xaga filename aliases and non-symbol MediaTek probe dependencies from `config/`; revalidate aliases against actual 7.3 module filenames instead of silently substituting drivers. Build `wmt_chrdev_wifi.ko` and `gps_drv.ko` directly under their stock names rather than adding copied aliases.
++- Fail packaging on missing graph modules, unavailable seeds, dependency cycles or eager/deferred conflicts; strip debug sections without removing `.symtab` or `__ksymtab`.
+ - Package `Image.zst`, `module.tar.xz`, `dt/dtb`, and `dt/dtbo.img` in the xaga-6.12 AnyKernel3 layout.
+ - Do not flash or publish artifacts automatically.
+ 
+diff --git a/build.sh b/build.sh
+--- a/build.sh
++++ b/build.sh
+@@ -63,6 +63,7 @@
+     fi
+     [[ -f "$WORKSPACE/config/module-aliases.txt" ]] || die "Missing module aliases"
+     [[ -f "$WORKSPACE/config/module-dependencies.txt" ]] || die "Missing extra module dependencies"
++    [[ -f "$WORKSPACE/config/modules.deferred" ]] || die "Missing deferred module inventory"
+     [[ -f "$WORKSPACE/config/firmware-hashes.txt" ]] || die "Missing firmware hash manifest"
+     for firmware in gpueb sspm vcp; do
+         [[ -s "$FIRMWARE_DIR/$firmware.img" ]] || \
+diff --git a/config/modules.deferred b/config/modules.deferred
+new file mode 100644
+--- /dev/null
++++ b/config/modules.deferred
+@@ -0,0 +1,16 @@
++# Keep these modules in vendor_dlkm but out of generic modules.load.
++# Stock init.rc scripts insmod them directly after their normal boot triggers.
++connfem.ko
++conninfra.ko
++
++# Property-triggered after vendor.connsys.driver.ready changes.
++bt_drv_6895.ko
++wmt_chrdev_wifi.ko
++wlan_drv_gen4m_6895.ko
++gps_drv.ko
++gps_pwr.ko
++gps_scp.ko
++
++# R54 leaves this conninfra consumer out of generic modules.load too.
++# Loading it eagerly would make modprobe pull in RC-managed conninfra.ko.
++fmradio_drv_connac2x.ko
+diff --git a/scripts/package.sh b/scripts/package.sh
+--- a/scripts/package.sh
++++ b/scripts/package.sh
+@@ -130,6 +130,10 @@
+     local mods_dir="$payload/lib/modules"
+     local depmod_dir="$depmod_root/lib/modules/0.0"
+     local remaining="$stage/second-stage.list"
++    local deferred="$stage/deferred.list"
++    local eager="$stage/second-stage-eager.list"
++    local load_closure="$stage/second-stage-load.closure"
++    local conflicts="$stage/deferred-conflicts.list"
+     local module name
+     local -a modules
+ 
+@@ -142,12 +146,37 @@
+         fi
+     done
+ 
++    package_filter_manifest \
++        "$WORKSPACE/config/modules.deferred" "$deferred"
++    while read -r name; do
++        [[ -n "$name" ]] || continue
++        grep -qxF "$name" "$remaining" || \
++            die "Deferred module is not in vendor_dlkm: $name"
++    done < "$deferred"
++
++    : > "$eager"
++    while read -r name; do
++        [[ -n "$name" ]] || continue
++        if ! grep -qxF "$name" "$deferred"; then
++            printf '%s\n' "$name" >> "$eager"
++        fi
++    done < "$remaining"
++
++    # Deferred files stay installed for the stock RC insmod actions.
+     mapfile -t modules < "$remaining"
+     package_copy_modules "$mods_dir" "${modules[@]}"
+     cp -p "$mods_dir"/*.ko "$depmod_dir/"
+     package_depmod "$depmod_root" "$mods_dir"
++
++    # Do not let an eager consumer make modprobe load an RC-managed provider.
++    python3 "$WORKSPACE/scripts/module_graph.py" closure \
++        "$mods_dir/modules.dep" "$eager" > "$load_closure"
++    grep -F -x -f "$deferred" "$load_closure" > "$conflicts" || true
++    if [[ -s "$conflicts" ]]; then
++        die "Eager modules depend on deferred modules: $(tr '\n' ' ' < "$conflicts")"
++    fi
+     python3 "$WORKSPACE/scripts/module_graph.py" order \
+-        "$mods_dir/modules.dep" > "$mods_dir/modules.load"
++        "$mods_dir/modules.dep" "$load_closure" > "$mods_dir/modules.load"
+     rm -rf "$depmod_root"
+ 
+     cat > "$AK3_DIR/config/vendor_dlkm_fs_config" <<'EOF'

@@ -1,0 +1,17 @@
+== UNMAP_INVAL users outside removed API definition ==
+drivers/iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:69:		if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL)
+drivers/iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:520:				if (iop->cfg.quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL)
+drivers/iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:663:	if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL) {
+drivers/iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:808:			    IO_PGTABLE_QUIRK_UNMAP_INVAL))
+drivers/misc/mediatek/iommu/iommu-debug.c:1343:	if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL) {
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:69:		if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL)
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:520:				if (iop->cfg.quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL)
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:663:	if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL) {
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/arm/arm-smmu-v3/io-pgtable-arm-common.c:808:			    IO_PGTABLE_QUIRK_UNMAP_INVAL))
+== put_pages users in current core ==
+drivers/iommu/arm/arm-smmu-v3/pkvm/pv/arm-smmu-v3-pv.c:497:			.put_pages = smmu_put_pages,
+drivers/iommu/arm/arm-smmu-v3/pkvm/pv/arm-smmu-v3-pv.c:507:			.put_pages = smmu_put_pages,
+drivers/iommu/io-pgtable-arm.c:777:			} else if (iop->cfg.put_pages) {
+drivers/iommu/io-pgtable-arm.c:793:		if (!iop->cfg.put_pages) {
+drivers/iommu/arm/arm-smmu-v3/pkvm/pv/arm-smmu-v3-pv.c:497:			.put_pages = smmu_put_pages,
+drivers/iommu/arm/arm-smmu-v3/pkvm/pv/arm-smmu-v3-pv.c:507:			.put_pages = smmu_put_pages,

@@ -1,0 +1,164 @@
+[RevenX] Running modules with JOBS=8
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+#
+# No change to .config
+#
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+  MODPOST Module.symvers
+WARNING: modpost: gz-irq-mod/gz_irq_mod.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: gz-main-mod/gz_main_mod.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-cmdq-drv-ext/mtk-cmdq-drv-ext.ko: missing MODULE_DESCRIPTION()
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_alloc_clk_data' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_free_clk_data' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_fixed_clks' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_factors' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_gates' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_composites' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_dividers' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_simple_probe' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_plls' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_gate_ops_setclr' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_gate_ops_setclr_inv' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_gate_ops_no_setclr' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_gate_ops_no_setclr_inv' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_mux_clr_set_upd_ops' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_mux_gate_clr_set_upd_ops' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_mux_gate_fenc_clr_set_upd_ops' exported twice. Previous export was in vmlinux
+ERROR: modpost: clk-common/clk-common.ko: symbol 'mtk_clk_register_muxes' exported twice. Previous export was in vmlinux
+WARNING: modpost: mali-kbase/mali_kbase.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: protected-memory-allocator/protected_memory_allocator.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: imgsensor/imgsensor.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: apu-top/apu_top.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-smi-dbg/mtk-smi-dbg.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-img.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-mdpsys.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-peri.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-bus.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-cam.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-ccu.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-adsp.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-fmeter-mt6895.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-mmsys.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-mfgcfg.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895-vcodec.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: clk-fmeter-mt6895/clk-mt6895.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: cmdq-platform-mt6895/cmdq-platform-mt6895.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: cmdq-platform-mt6895/cmdq-sec-drv.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-disp-notify/mtk_sync.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-dvfsrc/mtk-scpsys.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-dvfsrc/mtk-scpsys-mt6895.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: gz-tz-system/gz_tz_system.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: gz-trusty-mod/gz_trusty_mod.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-sec-heap/mtk_sec_heap.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-sec-heap/system_heap.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: iommu-debug/iommu_debug.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: iommu-debug/iommu_secure.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-mbox-mailbox/mtk-mbox-mailbox.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mm-monitor-platform-mt6895/mtk-mm-monitor-controller.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mm-monitor-platform-mt6895/mm-monitor-platform-mt6895.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mmqos-common/mmqos-mt6895.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mmqos-common/mtk-emi.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mmqos-common/mmqos-common.ko: missing MODULE_DESCRIPTION()
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_eint_do_suspend' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_eint_do_resume' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_eint_set_debounce' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_eint_find_irq' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_eint_do_init' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_hw_set_value' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_hw_get_value' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_is_virt_gpio' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_build_eint' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_disable_set' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_disable_get' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_set' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_get' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_disable_set_rev1' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_disable_get_rev1' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_set_rev1' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_get_rev1' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_set_combo' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_bias_get_combo' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_drive_set' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_drive_get' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_drive_set_rev1' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_drive_get_rev1' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_drive_set_raw' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_drive_get_raw' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_adv_pull_set' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_adv_pull_get' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_adv_drive_set' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_adv_drive_get' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_adv_drive_set_raw' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pinconf_adv_drive_get_raw' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_pctrl_show_one_pin' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_paris_pinctrl_probe' exported twice. Previous export was in vmlinux
+ERROR: modpost: pinctrl-mt6895/pinctrl-mtk-v2.ko: symbol 'mtk_paris_pinctrl_pm_ops' exported twice. Previous export was in vmlinux
+WARNING: modpost: cmdq-helper-inf/cmdq_helper_inf.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: imgsensor-glue/imgsensor-glue.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: fan53870/fan53870.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mt6315-regulator/mtk-dvfsrc-regulator.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: rps-perf/rps_perf.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: double-click/double_click.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: vcp-status/vcp_status.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: xiaomi-touch/xiaomi_touch.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: connadp/connadp.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mddp/mddp.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: conninfra/conninfra.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: wmt-chrdev-wifi-connac2/wmt_chrdev_wifi_connac2.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: vdec-fmt/vdec-fmt.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-cm-ipi/mtk_cm_mgr.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-lpm-plat-v1/mtk-lpm.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-lpm-dbg-common-v1/mtk-lpm-dbg-common-v1.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-swpm-dbg-common-v1/mtk-swpm-dbg-common-v1.ko: missing MODULE_DESCRIPTION()
+WARNING: modpost: mtk-vcodec-common/mtk-vcodec-common.ko: missing MODULE_DESCRIPTION()
+ERROR: modpost: mtk-battery-manager/mtk_battery_manager.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-charger-framework/mtk_charger_framework.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-charger-framework/mtk_charger_framework.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6375-charger/mt6375-charger.ko: module uses symbol 'devm_iio_channel_get_all' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6375-charger/mt6375-charger.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6375-charger/mt6375-charger.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mediatek-drm/mediatek-drm.ko: symbol 'iommu_dev_disable_feature' undefined!
+ERROR: modpost: aee-aed/aee_aed.ko: symbol 'task_exec_state_get_dumpable' undefined!
+ERROR: modpost: ccci-auxadc/ccci_auxadc.ko: module uses symbol 'iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: ccci-auxadc/ccci_auxadc.ko: module uses symbol 'iio_read_channel_raw' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: ccci-auxadc/ccci_auxadc.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: ccci-auxadc/ccci_auxadc.ko: module uses symbol 'iio_channel_release' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-sec-heap/mtk_sec_heap.ko: module uses symbol 'dma_heap_get_name' from namespace 'DMA_BUF_HEAP', but does not import it.
+ERROR: modpost: mtk-sec-heap/mtk_sec_heap.ko: module uses symbol 'dma_heap_add' from namespace 'DMA_BUF_HEAP', but does not import it.
+ERROR: modpost: mtk-sec-heap/system_heap.ko: module uses symbol 'dma_heap_get_name' from namespace 'DMA_BUF_HEAP', but does not import it.
+ERROR: modpost: mtk-sec-heap/system_heap.ko: module uses symbol 'dma_heap_get_drvdata' from namespace 'DMA_BUF_HEAP', but does not import it.
+ERROR: modpost: mtk-sec-heap/system_heap.ko: module uses symbol 'dma_heap_add' from namespace 'DMA_BUF_HEAP', but does not import it.
+ERROR: modpost: charger-class/mt6375-battery.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: charger-class/mt6375-battery.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: charger-class/mt6375-battery.ko: module uses symbol 'iio_read_channel_attribute' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.ko: module uses symbol 'iio_read_channel_raw' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.ko: module uses symbol 'iio_read_channel_attribute' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6375-adc/mt6375-auxadc.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6375-adc/mt6375-auxadc.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6368-accdet/snd-soc-mt6368.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6368-accdet/snd-soc-mt6368.ko: module uses symbol 'iio_read_channel_raw' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6368-accdet/mt6368-accdet.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mt6368-accdet/mt6368-accdet.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: backlight-cooling/pmic_temp.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: backlight-cooling/pmic_temp.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: backlight-cooling/board_temp.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: backlight-cooling/board_temp.ko: module uses symbol 'iio_read_channel_raw' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: adapter-class/tcpc_mt6375.ko: module uses symbol 'devm_iio_channel_get_all' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: adapter-class/tcpc_mt6375.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-low-battery-throttling/pmic_lvsys_notify.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-low-battery-throttling/pmic_lvsys_notify.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: connfem/connfem.ko: module uses symbol 'devm_iio_channel_get' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: connfem/connfem.ko: module uses symbol 'iio_read_channel_processed' from namespace 'IIO_CONSUMER', but does not import it.
+ERROR: modpost: mtk-xgf-estimator/mtk_xgf_estimator.ko: symbol 'rb_first' undefined!
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.modpost:193: Module.symvers] Error 1
+make[2]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:2229: modpost] Error 2
+make[1]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'

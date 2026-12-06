@@ -1,0 +1,115 @@
+diff --git a/arch/arm64/configs/xaga_defconfig b/arch/arm64/configs/xaga_defconfig
+--- a/arch/arm64/configs/xaga_defconfig
++++ b/arch/arm64/configs/xaga_defconfig
+@@ -9017,7 +9017,7 @@
+ CONFIG_MTK_CAMERA_DPE_ISP7SP=m
+ CONFIG_MTK_CAMERA_DPE_ISP7S=m
+ CONFIG_MTK_CAMERA_DPE_ISP7=m
+-# CONFIG_MTK_CAMERA_DPE_ISP6S is not set
++CONFIG_MTK_CAMERA_DPE_ISP6S=m
+ CONFIG_DEVICE_MODULES_VIDEO_MEDIATEK_VCODEC=m
+ CONFIG_VIDEO_MEDIATEK_VCU=m
+ CONFIG_MTK_TINYSYS_VCP_SUPPORT=m
+@@ -9273,9 +9273,9 @@
+ # CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT_ISP3_Z is not set
+ CONFIG_MTK_CAMERA_RSC_ISP6S=m
+ # CONFIG_MTK_CAMERA_RSC_ISP6S_V1 is not set
+-# CONFIG_MTK_CAMERA_WPE_ISP6S is not set
++CONFIG_MTK_CAMERA_WPE_ISP6S=m
+ # CONFIG_MTK_CAMERA_DPE_ISP40 is not set
+-# CONFIG_MTK_CAMERA_MFB_ISP6S is not set
++CONFIG_MTK_CAMERA_MFB_ISP6S=m
+ # CONFIG_MTK_CAMERA_FD_VERSION35 is not set
+ # CONFIG_MTK_CAMERA_FD_VERSION40 is not set
+ CONFIG_MTK_CAMERA_FD_ISP6S=m
+diff --git a/drivers/misc/mediatek/camera_mem/Makefile b/drivers/misc/mediatek/camera_mem/Makefile
+--- a/drivers/misc/mediatek/camera_mem/Makefile
++++ b/drivers/misc/mediatek/camera_mem/Makefile
+@@ -3,4 +3,4 @@
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/dma-buf/heaps
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/cameraisp/src/common
+ 
+-# obj-$(CONFIG_MTK_CAMERA_MEM_SUPPORT) += camera_mem.o
++obj-$(CONFIG_MTK_CAMERA_MEM_SUPPORT) += camera_mem.o
+diff --git a/drivers/misc/mediatek/cameraisp/src/isp_6s/Makefile b/drivers/misc/mediatek/cameraisp/src/isp_6s/Makefile
+--- a/drivers/misc/mediatek/cameraisp/src/isp_6s/Makefile
++++ b/drivers/misc/mediatek/cameraisp/src/isp_6s/Makefile
+@@ -22,5 +22,5 @@
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/cameraisp/src/common/
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/cameraisp/src/isp_6s/
+ 
+-# obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += camera_isp.o
+-# obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += cam_qos.o
++obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += camera_isp.o
++obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += cam_qos.o
+diff --git a/drivers/misc/mediatek/cameraisp/mfb/Makefile b/drivers/misc/mediatek/cameraisp/mfb/Makefile
+--- a/drivers/misc/mediatek/cameraisp/mfb/Makefile
++++ b/drivers/misc/mediatek/cameraisp/mfb/Makefile
+@@ -28,9 +28,9 @@
+ 
+ # ifeq ($(CONFIG_MTK_CAMERA_MFB_ISP6S),m)
+ # $(info "enter mfb makefile CONFIG_MTK_CAMERA_MFB_ISP6S")
+-# obj-$(CONFIG_MTK_CAMERA_MFB_ISP6S) += camera_mfb_isp6s.o
+-# camera_mfb_isp6s-objs += isp_6s/engine_request.o
+-# camera_mfb_isp6s-objs += isp_6s/camera_mfb.o
++obj-$(CONFIG_MTK_CAMERA_MFB_ISP6S) += camera_mfb_isp6s.o
++camera_mfb_isp6s-objs += isp_6s/engine_request.o
++camera_mfb_isp6s-objs += isp_6s/camera_mfb.o
+ # endif
+ 
+ $(info "enter mfb makefile 2")
+\ No newline at end of file
+diff --git a/drivers/misc/mediatek/cameraisp/wpe/isp_6s/Makefile b/drivers/misc/mediatek/cameraisp/wpe/isp_6s/Makefile
+--- a/drivers/misc/mediatek/cameraisp/wpe/isp_6s/Makefile
++++ b/drivers/misc/mediatek/cameraisp/wpe/isp_6s/Makefile
+@@ -29,5 +29,5 @@
+ ccflags-$(CONFIG_MTK_IOMMU_V2) += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat/$(MTK_PLATFORM)/include/
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/cmdq/mailbox/
+ 
+-#obj-$(CONFIG_MTK_CAMERA_WPE_ISP6S) += camera_wpe_isp6s.o
+-#camera_wpe_isp6s-objs += camera_wpe.o
++obj-$(CONFIG_MTK_CAMERA_WPE_ISP6S) += camera_wpe_isp6s.o
++camera_wpe_isp6s-objs += camera_wpe.o
+diff --git a/drivers/misc/mediatek/cameraisp/rsc/Makefile b/drivers/misc/mediatek/cameraisp/rsc/Makefile
+--- a/drivers/misc/mediatek/cameraisp/rsc/Makefile
++++ b/drivers/misc/mediatek/cameraisp/rsc/Makefile
+@@ -25,9 +25,9 @@
+ # $(info RSC: CONFIG_MTK_CAMERA_RSC_ISP6S = $(CONFIG_MTK_CAMERA_RSC_ISP6S))
+ $(info RSC: CONFIG_MTK_CAMERA_RSC_ISP6S_V1 = $(CONFIG_MTK_CAMERA_RSC_ISP6S_V1))
+ #obj-y += camera_rsc_dummy.c
+-# obj-$(CONFIG_MTK_CAMERA_RSC_ISP6S) += camera_rsc_isp6s.o
+-# camera_rsc_isp6s-objs += engine_request.o
+-# camera_rsc_isp6s-objs += isp_6s/camera_rsc.o
++obj-$(CONFIG_MTK_CAMERA_RSC_ISP6S) += camera_rsc_isp60.o
++camera_rsc_isp60-objs += engine_request.o
++camera_rsc_isp60-objs += isp_6s/camera_rsc.o
+ 
+ obj-$(CONFIG_MTK_CAMERA_RSC_ISP6S_V1) += camera_rsc_isp6s_v1.o
+ camera_rsc_isp6s_v1-objs += engine_request.o
+diff --git a/drivers/misc/mediatek/cameraisp/fdvt/Makefile b/drivers/misc/mediatek/cameraisp/fdvt/Makefile
+--- a/drivers/misc/mediatek/cameraisp/fdvt/Makefile
++++ b/drivers/misc/mediatek/cameraisp/fdvt/Makefile
+@@ -56,8 +56,8 @@
+ #obj-y:= fdvt_dummy.o
+ 
+ ifneq (, $(filter $(strip $(CONFIG_MTK_CAMERA_FD_ISP6S)),m y))
+-#obj-$(CONFIG_MTK_CAMERA_FD_ISP6S) += camera_fdvt_isp51.o
+-#camera_fdvt_isp51-objs += 5.1/camera_fdvt.o
++obj-$(CONFIG_MTK_CAMERA_FD_ISP6S) += camera_fdvt_isp51.o
++camera_fdvt_isp51-objs += 5.1/camera_fdvt.o
+ endif
+ 
+ ifneq (, $(filter $(strip $(CONFIG_MTK_CAMERA_FD_ISP6S_V1)),m y))
+diff --git a/drivers/misc/mediatek/cameraisp/dip/isp_6s/Makefile b/drivers/misc/mediatek/cameraisp/dip/isp_6s/Makefile
+--- a/drivers/misc/mediatek/cameraisp/dip/isp_6s/Makefile
++++ b/drivers/misc/mediatek/cameraisp/dip/isp_6s/Makefile
+@@ -31,5 +31,5 @@
+ ccflags-$(CONFIG_MTK_IOMMU_V2) += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat/$(MTK_PLATFORM)/include/
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/cmdq/mailbox/
+ 
+-# obj-$(CONFIG_MTK_CAMERA_DIP_ISP6S) += camera_dip_isp6s.o
+-# camera_dip_isp6s-objs += camera_dip.o
+\ No newline at end of file
++obj-$(CONFIG_MTK_CAMERA_DIP_ISP6S) += camera_dip_isp6s.o
++camera_dip_isp6s-objs += camera_dip.o
+\ No newline at end of file

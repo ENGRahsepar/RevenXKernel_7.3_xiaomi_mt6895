@@ -1,0 +1,105 @@
+== Current rb_first declaration ==
+/* Find logical next and previous nodes in a tree */
+extern struct rb_node *rb_next(const struct rb_node *);
+extern struct rb_node *rb_prev(const struct rb_node *);
+
+/*
+ * This function returns the first node (in sort order) of the tree.
+ */
+static inline struct rb_node *rb_first(const struct rb_root *root)
+{
+	struct rb_node	*n;
+
+	n = root->rb_node;
+	if (!n)
+		return NULL;
+	while (n->rb_left)
+		n = n->rb_left;
+	return n;
+}
+
+/*
+ * This function returns the last node (in sort order) of the tree.
+ */
+static inline struct rb_node *rb_last(const struct rb_root *root)
+== Current lib/rbtree.c definitions/exports ==
+447:EXPORT_SYMBOL(rb_erase);
+510:EXPORT_SYMBOL(rb_next);
+609:EXPORT_SYMBOL(rb_next_postorder);
+611:struct rb_node *rb_first_postorder(const struct rb_root *root)
+618:EXPORT_SYMBOL(rb_first_postorder);
+== Existing KMI rb_first entries ==
+4204:      <elf-symbol name='rb_first' type='func-type' binding='global-binding' visibility='default-visibility' is-defined='yes' crc='0xece784c2'/>
+== Binary consumer, not migratable C source ==
+obj-m += mtk_xgf_estimator.o
+mtk_xgf_estimator-y := estimator.o native_algorithm.o
+quiet_cmd_xgf_blob = XGF_BLOB $@
+      cmd_xgf_blob = python3 $(src)/prepare_native_algorithm.py --cc "$(CC)"
+targets += native_algorithm.o
+$(obj)/native_algorithm.o: $(src)/prebuilt/xgf_v3_ko_quark.o $(src)/prepare_native_algorithm.py FORCE
+	$(call if_changed,xgf_blob)
+
+# Device module selection.
+obj-m := mtk_xgf_estimator.o
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-xgf-estimator/prebuilt/xgf_v3_ko_quark.o: LLVM IR bitcode
+         U rb_erase
+         U rb_first
+         U rb_next
+== Prepared object has same undefineds ==
+                 U rb_erase
+                 U rb_first
+                 U rb_next
+== Current task dumpability helper ==
+ * Store TASK_DUMPABLE_* on current->exec_state.  All callers
+ * (commit_creds, begin_new_exec, prctl(PR_SET_DUMPABLE)) act on the
+ * running task, which guarantees ->exec_state is allocated and cannot
+ * be replaced under us.
+ */
+void task_exec_state_set_dumpable(enum task_dumpable value)
+{
+	struct task_exec_state *exec_state;
+
+	if (WARN_ON_ONCE(value > TASK_DUMPABLE_ROOT))
+		value = TASK_DUMPABLE_OFF;
+
+	exec_state = rcu_dereference_protected(current->exec_state, true);
+	/* mm-less tasks share init_task's exec_state; never mutate it */
+	if (WARN_ON_ONCE(exec_state == &init_task_exec_state))
+		return;
+	WRITE_ONCE(exec_state->dumpable, value);
+}
+
+enum task_dumpable task_exec_state_get_dumpable(struct task_struct *task)
+{
+	struct task_exec_state *exec_state;
+
+	guard(rcu)();
+	exec_state = rcu_dereference(task->exec_state);
+	return READ_ONCE(exec_state->dumpable);
+}
+
+void __init exec_state_init(void)
+{
+	task_exec_state_cachep = kmem_cache_create("task_exec_state",
+== Built helper has a local global definition but no export ==
+0000000000000254 T task_exec_state_get_dumpable
+No Module.symvers export
+== AED is GPL and consumes the helper ==
+2048:			dumpable = task_exec_state_get_dumpable(task);
+2546:MODULE_LICENSE("GPL");
+== Dumpability vendor-hook search in actual trees ==
+No dumpability vendor-hook references in current include/trace/hooks, drivers/android, or vendor
+== KMI symbol-list entries (unanchored) ==
+android/abi_gki_aarch64_mtk:1531:  rb_first
+android/abi_gki_aarch64_exynos:1528:  rb_first
+android/abi_gki_aarch64_exynos:1529:  rb_first_postorder
+android/abi_gki_aarch64_qcom:2530:  rb_first
+android/abi_gki_aarch64_qcom:2531:  rb_first_postorder
+== mtk list context ==
+  _raw_write_unlock_bh
+  _raw_write_unlock_irqrestore
+  rb_erase
+  rb_first
+  rb_insert_color
+  rb_next
+  rb_prev

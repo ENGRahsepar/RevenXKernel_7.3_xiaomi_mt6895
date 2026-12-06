@@ -1,0 +1,436 @@
+=== STATUS ===
+ M arch/arm64/configs/gki_defconfig
+ M arch/arm64/configs/xaga_defconfig
+ M drivers/misc/mediatek/eccci/Kbuild
+ M drivers/misc/mediatek/mtk-interconnect/mtk-interconnect.h
+ M drivers/misc/mediatek/usb/usb_rndis/u_ether.c
+ M drivers/ufs/ufs-mediatek-btag.c
+ M drivers/ufs/ufs-mediatek-btag.h
+ M drivers/ufs/ufs-mediatek-rpmb.c
+ M drivers/ufs/ufs-mediatek-rpmb.h
+ M drivers/ufs/ufs-mediatek.c
+ M include/mediatek/trace/events/mtk_qos_trace.h
+ M legacy-mt6895-audio/drivers/misc/mediatek/vow/ver02/vow.c
+ M legacy-mt6895-camera/include/linux/platform_data/mtk_ccd.h
+ M legacy-mt6895-camera/include/linux/rpmsg/mtk_ccd_rpmsg.h
+ M modules.xaga
+ M vendor/mediatek/kernel_modules/compat/stack-integrated-modules/ufs/ufs-mediatek-btag.h
+ M vendor/mediatek/kernel_modules/compat/stack-integrated-modules/ufs/ufs-mediatek-rpmb.h
+ M vendor/mediatek/kernel_modules/connectivity/bt/mt66xx/include/btif/btmtk_btif.h
+ M vendor/mediatek/kernel_modules/connectivity/gps/data_link/plat/v050/Kbuild
+ M vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/build/connac2x/Kbuild
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/nic/nic_tx.h
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nic/nic_tx.c
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_cfg80211.c
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_init.c
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_kal.c
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_p2p_cfg80211.c
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/hif/common/hal_pdma.c
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/include/gl_cfg80211.h
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/include/gl_kal.h
+ M vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/include/gl_p2p_ioctl.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/adsp/adsp_excep.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/adsp/adsp_timesync.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/aee-aed/aed-debug.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/aee-aed/aed-main.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apu-top/2.5/common/apu-driver.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apu-top/Kbuild
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/apusys_rv/apu.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/apusys_rv/apu_ipi.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/apusys_rv/apu_ipi.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/debug/1.0/common/debug_drv.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/debug/apu_tags.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/ipi/mtk_apu_rpmsg.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/ipi/mtk_apu_rpmsg.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/mdla/utilities/mdla_profile.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/midware/2.0/ap/mdw_ap_rsc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/midware/2.0/ap/mdw_ap_tag.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/midware/2.0/mdw_mem_dma.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/sw_logger/sw_logger.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/util/apu_bmap.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_algo.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_hw.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_met.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/apusys/vpu/4.5/vpu_tag.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/backlight-cooling/backlight_cooling.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/blocktag/blocktag-core.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/blocktag/blocktag-fuse-trace.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/blocktag/blocktag-mmc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/bt-drv-6895/6895/btif/btmtk_btif_main.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/bt-drv-6895/6895/btif/btmtk_char_dev.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/bt-drv-6895/6895/btif/btmtk_dbg.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/bt-drv-6895/6895/btif/btmtk_mt66xx.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/btif-drv/common/mtk_btif.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/btif-drv/common/mtk_btif_exp.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/cache-parity/cache-parity.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/fsm/ccci_fsm.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/fsm/md_sys1_platform.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/fsm/mdee_dumper_v1.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/fsm/mdee_dumper_v2.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/fsm/mdee_dumper_v5.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/fsm/modem_sys1.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccci-auxadc/port/port_smem.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccd-rpmsg/mtk_ccd_rpmsg.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccd-rpmsg/mtk_ccd_rpmsg_ipi.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ccmni/ccmni.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mt6375-gauge.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/charger-class/mtk_battery.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/cmdq-platform-mt6895/cmdq_sec_mtee.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/connadp/common/wmt_build_in_adapter.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_dt_parser.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_epaelna.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_module.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/connfem/connfem_sku.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/conninfra/adaptor/coredump/conndump_netlink.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/conninfra/base/osal.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/conninfra/conf/conninfra_conf.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/conninfra/conn_drv/connv2/debug_utility/coredump/connsys_coredump.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/conninfra/conn_drv/connv3/debug_utility/coredump/connv3_coredump.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/device-apc-common/devapc-mtk-multi-ao.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/emi/emi_legacy/emi_legacy_v2/emi-isu.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/iommu-debug/iommu-debug.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/isee/tee/capi_proxy.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/isee/tee/tee_client_api.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/leds-mtk/leds-mtk.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf_firmware.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_fence_ops.c
+MM vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_mem_migrate.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mcDrvModule/session.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/cmdq_device.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/cmdq_helper_ext.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/mdp_common.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mdp-drv-mt6895/mdp_fence.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-cpufreq-hw/mediatek-cpufreq-hw_main.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dp.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_fbconsole.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_lowpower.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_writeback.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mmprofile/mmprofile.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/desc/desc_s.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_arm64.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_control.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_helper.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mrdump/mrdump_mini.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6315-regulator/rt5133-regulator.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/Kbuild
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6375-adc/mt6375-auxadc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6375/mt6375.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6375/mtk-spmi-pmic.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mt6895-mt6368/mt6895-mt6368.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-afe-external/mtk-afe-fe-dai.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-afe-external/mtk-afe-platform-driver.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-cm-ipi/mtk_cm_mgr_common.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-disp-notify/mtk_sync.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-dvfsrc-helper/dvfsrc-sysfs.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-dvfsrc/mtk-mmdvfs-v3.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-fpsgo/fbt/src/xgf.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-fpsgo/fstb/fstb.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-fpsgo/gbe/gbe1_main.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpu-hal/mtk_gpu_utility.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-iommu/mtk_iommu.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-low-battery-throttling/mtk_low_battery_throttling.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-lpm-dbg-common-v1/modules/debug/v1/lpm_dbg_cpuidle_status.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-lpm-dbg-common-v1/modules/debug/v1/lpm_dbg_logger.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-lpm-plat-v1/lpm_module.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_heap_priv.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_sec_heap_main.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-sec-heap/mtk_system_heap.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-slbc/slbc_trace.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-smi-dbg/mtk-smi-dbg.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-spmi-pmic-adc/mtk-spmi-pmic-adc.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-swpm-dbg-common-v1/modules/debug/v6895/swpm_v6895_ext.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/mtk_vcodec_dec_drv.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-common/mtk_vcodec_util.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/mtk-vcodec-enc-v2/mtk_vcodec_enc_drv.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/pinctrl-mt6895/mtk-eint.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/pinctrl-mt6895/pinctrl-mtk-common-v2_debug.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/pinctrl-mt6895/pinctrl-paris.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/rpmb/core.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/scp/scp_excep.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/scp/scp_logger.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-mt6895-afe/mt6895-afe-pcm.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild
+ M vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/soc-temp-lvts/thermal_interface.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/spi-mt65xx/spi-mt65xx.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/spmi-mtk-mpu/spmi-mtk-pmif-core.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/sspm-v3/sspm_timesync.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/tinysys.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/trusted-mem/ssheap/ssheap_lib.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-btag.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-btag.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-dbg.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-mimic.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-rpmb.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-rpmb.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek-sysfs.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/ufs-mediatek-dbg/ufs-mediatek.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/vcp_excep.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/vdec-fmt/vdec_fmt_sync.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/chips/common/fw_dl.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/common/wlan_lib.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/common/wlan_oid.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/nic/nic_tx.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/ais_fsm.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nic/nic_tx.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_cfg80211.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_init.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_kal.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_p2p_cfg80211.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_cfg80211.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h
+ M vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_p2p_ioctl.h
+?? drivers/devfreq/governor.h
+?? drivers/misc/mediatek/eccci/ccci_md_clk.c
+?? drivers/misc/mediatek/eccci/ccci_rtc.c
+?? vendor/mediatek/kernel_modules/platform/mt6895/iommu-debug/arm-lpae-debug.h
+=== CACHED DIFF ===
+ .../mt6895/mali-kbase/mali_kbase_mem_migrate.c        | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_mem_migrate.c b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_mem_migrate.c
+index c1c681992dc4..e934cb67e626 100644
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_mem_migrate.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/mali_kbase_mem_migrate.c
+@@ -102,7 +102,11 @@ bool kbase_alloc_page_metadata(struct kbase_device *kbdev, struct page *p, dma_a
+ 	 * gain the movable property later on in their life cycle.
+ 	 */
+ 	if (kbdev->mem_migrate.inode && kbdev->mem_migrate.inode->i_mapping) {
+-		SetPageMovableOps(p);
++		__SetPageMovable(p, kbdev->mem_migrate.inode->i_mapping);
++		page_md->status = PAGE_MOVABLE_SET(page_md->status);
++	}
++#endif
++	unlock_page(p);
+ 
+ 	return true;
+ }
+@@ -239,7 +243,13 @@ static int kbasep_migrate_page_pt_mapped(struct page *old_page, struct page *new
+ 		spin_unlock(&page_md->migrate_lock);
+ #else
+ 		if (kbdev->mem_migrate.inode->i_mapping) {
+-			SetPageMovableOps(new_page);
++			__SetPageMovable(new_page, kbdev->mem_migrate.inode->i_mapping);
++			spin_lock(&page_md->migrate_lock);
++			page_md->status = PAGE_MOVABLE_SET(page_md->status);
++			spin_unlock(&page_md->migrate_lock);
++		}
++#endif
++		SetPagePrivate(new_page);
+ 		set_page_private(new_page, (unsigned long)page_md);
+ 		get_page(new_page);
+ 	} else
+@@ -349,7 +359,10 @@ static int kbasep_migrate_page_allocated_mapped(struct page *old_page, struct pa
+ 		spin_unlock(&page_md->migrate_lock);
+ #else
+ 		if (kbdev->mem_migrate.inode->i_mapping) {
+-			SetPageMovableOps(new_page);
++			__SetPageMovable(new_page, kbdev->mem_migrate.inode->i_mapping);
++			spin_lock(&page_md->migrate_lock);
++			page_md->status = PAGE_MOVABLE_SET(page_md->status);
++			spin_unlock(&page_md->migrate_lock);
+ 		}
+ #endif
+ 	} else
+=== DIFF STAT ===
+ arch/arm64/configs/gki_defconfig                   |  12 +-
+ arch/arm64/configs/xaga_defconfig                  |  16 +-
+ drivers/misc/mediatek/eccci/Kbuild                 |   8 +
+ .../mediatek/mtk-interconnect/mtk-interconnect.h   |   2 +
+ drivers/misc/mediatek/usb/usb_rndis/u_ether.c      |   1 +
+ drivers/ufs/ufs-mediatek-btag.c                    |  22 +-
+ drivers/ufs/ufs-mediatek-btag.h                    |   4 +-
+ drivers/ufs/ufs-mediatek-rpmb.c                    |   3 +-
+ drivers/ufs/ufs-mediatek-rpmb.h                    |   2 +-
+ drivers/ufs/ufs-mediatek.c                         |  19 +-
+ include/mediatek/trace/events/mtk_qos_trace.h      |   2 +-
+ .../drivers/misc/mediatek/vow/ver02/vow.c          |   2 +-
+ .../include/linux/platform_data/mtk_ccd.h          |   2 +-
+ .../include/linux/rpmsg/mtk_ccd_rpmsg.h            |   2 +-
+ modules.xaga                                       |  10 +-
+ .../ufs/ufs-mediatek-btag.h                        |   4 +-
+ .../ufs/ufs-mediatek-rpmb.h                        |   2 +-
+ .../bt/mt66xx/include/btif/btmtk_btif.h            |   2 +-
+ .../connectivity/gps/data_link/plat/v050/Kbuild    |   4 +-
+ .../wlan/adaptor/build/connac2x/Kbuild             |   4 +-
+ .../wlan/core/gen4m/include/nic/nic_tx.h           |   4 +-
+ .../connectivity/wlan/core/gen4m/nic/nic_tx.c      |   5 +
+ .../wlan/core/gen4m/os/linux/gl_cfg80211.c         | 269 +++++++++++++++++----
+ .../wlan/core/gen4m/os/linux/gl_init.c             |   5 +
+ .../connectivity/wlan/core/gen4m/os/linux/gl_kal.c | 116 +++++++++
+ .../wlan/core/gen4m/os/linux/gl_p2p_cfg80211.c     |  67 +++--
+ .../wlan/core/gen4m/os/linux/hif/common/hal_pdma.c |   2 +-
+ .../wlan/core/gen4m/os/linux/include/gl_cfg80211.h |  88 +++++--
+ .../wlan/core/gen4m/os/linux/include/gl_kal.h      |   8 +
+ .../core/gen4m/os/linux/include/gl_p2p_ioctl.h     |  30 +--
+ .../platform/mt6895/adsp/adsp_excep.c              |   8 +-
+ .../platform/mt6895/adsp/adsp_timesync.c           |   5 +-
+ .../platform/mt6895/aee-aed/aed-debug.c            |   2 +-
+ .../platform/mt6895/aee-aed/aed-main.c             |  21 +-
+ .../mt6895/apu-top/2.5/common/apu-driver.c         |   2 +-
+ .../kernel_modules/platform/mt6895/apu-top/Kbuild  |   1 +
+ .../platform/mt6895/apusys/apusys_rv/apu.h         |   2 +-
+ .../platform/mt6895/apusys/apusys_rv/apu_ipi.c     |  12 +-
+ .../platform/mt6895/apusys/apusys_rv/apu_ipi.h     |   2 +-
+ .../mt6895/apusys/debug/1.0/common/debug_drv.c     |   4 +-
+ .../platform/mt6895/apusys/debug/apu_tags.c        |   2 +-
+ .../platform/mt6895/apusys/ipi/mtk_apu_rpmsg.c     |   4 +-
+ .../platform/mt6895/apusys/ipi/mtk_apu_rpmsg.h     |   2 +-
+ .../mt6895/apusys/mdla/utilities/mdla_profile.c    |   3 +-
+ .../mt6895/apusys/midware/2.0/ap/mdw_ap_rsc.c      |   2 +-
+ .../mt6895/apusys/midware/2.0/ap/mdw_ap_tag.c      |   2 +-
+ .../mt6895/apusys/midware/2.0/mdw_mem_dma.c        |   2 -
+ .../platform/mt6895/apusys/sw_logger/sw_logger.c   |   2 +-
+ .../platform/mt6895/apusys/util/apu_bmap.c         |   2 +-
+ .../platform/mt6895/apusys/vpu/4.5/vpu_algo.h      |   2 +-
+ .../platform/mt6895/apusys/vpu/4.5/vpu_hw.c        |   5 +-
+ .../platform/mt6895/apusys/vpu/4.5/vpu_met.c       |   3 +-
+ .../platform/mt6895/apusys/vpu/4.5/vpu_tag.c       |   4 +-
+ .../mt6895/backlight-cooling/backlight_cooling.c   |   2 +-
+ .../platform/mt6895/blocktag/blocktag-core.c       |   4 +-
+ .../platform/mt6895/blocktag/blocktag-fuse-trace.c |   3 +-
+ .../platform/mt6895/blocktag/blocktag-mmc.c        |   3 +-
+ .../mt6895/bt-drv-6895/6895/btif/btmtk_btif_main.c |   3 +-
+ .../mt6895/bt-drv-6895/6895/btif/btmtk_char_dev.c  |   2 +-
+ .../mt6895/bt-drv-6895/6895/btif/btmtk_dbg.c       |   2 +-
+ .../mt6895/bt-drv-6895/6895/btif/btmtk_mt66xx.c    |   4 +-
+ .../platform/mt6895/btif-drv/common/mtk_btif.c     |   2 +-
+ .../platform/mt6895/btif-drv/common/mtk_btif_exp.c |   4 +-
+ .../platform/mt6895/cache-parity/cache-parity.c    |   6 +-
+ .../platform/mt6895/ccci-auxadc/fsm/ccci_fsm.c     |   6 +-
+ .../mt6895/ccci-auxadc/fsm/md_sys1_platform.h      |   4 +-
+ .../mt6895/ccci-auxadc/fsm/mdee_dumper_v1.c        |   2 +-
+ .../mt6895/ccci-auxadc/fsm/mdee_dumper_v2.c        |   4 +-
+ .../mt6895/ccci-auxadc/fsm/mdee_dumper_v5.c        |   2 +-
+ .../platform/mt6895/ccci-auxadc/fsm/modem_sys1.c   |  16 +-
+ .../platform/mt6895/ccci-auxadc/port/port_smem.c   |   3 +-
+ .../platform/mt6895/ccd-rpmsg/mtk_ccd_rpmsg.c      |   6 +-
+ .../platform/mt6895/ccd-rpmsg/mtk_ccd_rpmsg_ipi.c  |   2 +-
+ .../kernel_modules/platform/mt6895/ccmni/ccmni.c   |  11 +-
+ .../platform/mt6895/charger-class/mt6375-gauge.c   |   3 +-
+ .../platform/mt6895/charger-class/mtk_battery.c    |  11 +-
+ .../mt6895/cmdq-platform-mt6895/cmdq_sec_mtee.c    |   4 +-
+ .../mt6895/connadp/common/wmt_build_in_adapter.c   |   2 +-
+ .../platform/mt6895/connfem/connfem_dt_parser.c    |   3 +-
+ .../platform/mt6895/connfem/connfem_epaelna.c      |   4 +-
+ .../platform/mt6895/connfem/connfem_module.c       |   2 +-
+ .../platform/mt6895/connfem/connfem_sku.c          |   3 +-
+ .../conninfra/adaptor/coredump/conndump_netlink.c  |   8 +-
+ .../platform/mt6895/conninfra/base/osal.c          |  12 +-
+ .../mt6895/conninfra/conf/conninfra_conf.c         |   4 +-
+ .../debug_utility/coredump/connsys_coredump.c      |   2 +-
+ .../debug_utility/coredump/connv3_coredump.c       |   4 +-
+ .../mt6895/device-apc-common/devapc-mtk-multi-ao.c |   6 +-
+ .../mt6895/emi/emi_legacy/emi_legacy_v2/emi-isu.c  |   2 +-
+ .../platform/mt6895/iommu-debug/iommu-debug.c      |  33 +--
+ .../platform/mt6895/isee/tee/capi_proxy.c          |  11 +-
+ .../platform/mt6895/isee/tee/tee_client_api.c      |   8 +-
+ .../platform/mt6895/leds-mtk/leds-mtk.c            |   2 +-
+ .../mali-kbase/csf/mali_kbase_csf_firmware.c       |   4 +-
+ .../mt6895/mali-kbase/mali_kbase_fence_ops.c       |  14 --
+ .../mt6895/mali-kbase/mali_kbase_mem_migrate.c     |  13 +
+ .../platform/mt6895/mcDrvModule/session.c          |   2 +-
+ .../platform/mt6895/mdp-drv-mt6895/cmdq_device.c   |   4 +-
+ .../mt6895/mdp-drv-mt6895/cmdq_helper_ext.c        |   3 +-
+ .../platform/mt6895/mdp-drv-mt6895/mdp_common.c    |   3 +-
+ .../platform/mt6895/mdp-drv-mt6895/mdp_fence.c     |  26 +-
+ .../mediatek-cpufreq-hw/mediatek-cpufreq-hw_main.c |   3 +-
+ .../platform/mt6895/mediatek-drm/mtk_dp.c          |   4 +-
+ .../platform/mt6895/mediatek-drm/mtk_drm_crtc.c    |  46 +---
+ .../platform/mt6895/mediatek-drm/mtk_drm_drv.c     | 123 ----------
+ .../mt6895/mediatek-drm/mtk_drm_fbconsole.c        |   2 +-
+ .../platform/mt6895/mediatek-drm/mtk_drm_gem.c     |  22 --
+ .../mt6895/mediatek-drm/mtk_drm_lowpower.c         |  15 +-
+ .../platform/mt6895/mediatek-drm/mtk_dsi.c         |  21 +-
+ .../platform/mt6895/mediatek-drm/mtk_writeback.c   |   2 +-
+ .../platform/mt6895/mmprofile/mmprofile.c          |  10 +-
+ .../platform/mt6895/mrdump/desc/desc_s.h           |   4 +-
+ .../platform/mt6895/mrdump/mrdump_arm64.c          |   9 +-
+ .../platform/mt6895/mrdump/mrdump_control.c        |   2 +-
+ .../platform/mt6895/mrdump/mrdump_helper.c         |  10 +-
+ .../platform/mt6895/mrdump/mrdump_mini.c           |  22 +-
+ .../mt6895/mt6315-regulator/rt5133-regulator.c     |   7 +-
+ .../platform/mt6895/mt6368-accdet/Kbuild           |   1 +
+ .../platform/mt6895/mt6368-accdet/mt6368-accdet.c  | 129 +++++++++-
+ .../platform/mt6895/mt6368-accdet/mt6368.c         |  22 +-
+ .../platform/mt6895/mt6375-adc/mt6375-auxadc.c     |   6 +-
+ .../kernel_modules/platform/mt6895/mt6375/mt6375.c |   3 +-
+ .../platform/mt6895/mt6375/mtk-spmi-pmic.c         |   3 +-
+ .../platform/mt6895/mt6895-mt6368/mt6895-mt6368.c  |  32 ---
+ .../mt6895/mtk-afe-external/mtk-afe-fe-dai.c       |   2 +-
+ .../mtk-afe-external/mtk-afe-platform-driver.c     |  11 +-
+ .../platform/mt6895/mtk-cm-ipi/mtk_cm_mgr_common.c |   2 +-
+ .../platform/mt6895/mtk-disp-notify/mtk_sync.c     |  32 +--
+ .../mt6895/mtk-dvfsrc-helper/dvfsrc-sysfs.c        |   2 +-
+ .../platform/mt6895/mtk-dvfsrc/mtk-mmdvfs-v3.c     |  11 +-
+ .../platform/mt6895/mtk-fpsgo/fbt/src/xgf.c        |  36 +--
+ .../platform/mt6895/mtk-fpsgo/fstb/fstb.c          |  17 +-
+ .../platform/mt6895/mtk-fpsgo/gbe/gbe1_main.c      |  16 +-
+ .../platform/mt6895/mtk-gpu-hal/mtk_gpu_utility.c  |   2 +-
+ .../platform/mt6895/mtk-iommu/mtk_iommu.c          |  14 +-
+ .../mtk_low_battery_throttling.c                   |   3 +-
+ .../modules/debug/v1/lpm_dbg_cpuidle_status.c      |   3 +-
+ .../modules/debug/v1/lpm_dbg_logger.c              |  13 +-
+ .../platform/mt6895/mtk-lpm-plat-v1/lpm_module.c   |  18 +-
+ .../platform/mt6895/mtk-sec-heap/mtk_heap_priv.h   |  13 +-
+ .../mt6895/mtk-sec-heap/mtk_sec_heap_main.c        |   4 -
+ .../platform/mt6895/mtk-sec-heap/mtk_system_heap.c |  25 +-
+ .../platform/mt6895/mtk-slbc/slbc_trace.c          |   8 +-
+ .../platform/mt6895/mtk-smi-dbg/mtk-smi-dbg.c      |   7 +-
+ .../mt6895/mtk-spmi-pmic-adc/mtk-spmi-pmic-adc.c   |  11 +-
+ .../modules/debug/v6895/swpm_v6895_ext.c           |  18 +-
+ .../mt6895/mtk-vcodec-common/mtk_vcodec_dec_drv.c  |   6 +-
+ .../mt6895/mtk-vcodec-common/mtk_vcodec_util.c     |  10 +-
+ .../mt6895/mtk-vcodec-enc-v2/mtk_vcodec_enc_drv.c  |   6 +-
+ .../panel-l16-36-02-0b-dsc-vdo.c                   |  14 +-
+ .../panel-l16-42-02-0a-dsc-vdo.c                   |  13 +-
+ .../platform/mt6895/pinctrl-mt6895/mtk-eint.c      |   3 +-
+ .../pinctrl-mt6895/pinctrl-mtk-common-v2_debug.c   |   4 +
+ .../platform/mt6895/pinctrl-mt6895/pinctrl-paris.c |  44 ++--
+ .../kernel_modules/platform/mt6895/rpmb/core.c     |  10 +-
+ .../kernel_modules/platform/mt6895/scp/scp_excep.c |   2 +-
+ .../platform/mt6895/scp/scp_logger.c               |   2 +-
+ .../mt6895/snd-soc-mt6895-afe/mt6895-afe-pcm.c     |  10 +-
+ .../platform/mt6895/snd-soc-tfa98xx/Kbuild         |   1 +
+ .../platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c  |  11 +-
+ .../mt6895/soc-temp-lvts/thermal_interface.c       |   3 +-
+ .../platform/mt6895/spi-mt65xx/spi-mt65xx.c        |   2 +-
+ .../mt6895/spmi-mtk-mpu/spmi-mtk-pmif-core.c       |   2 +-
+ .../platform/mt6895/sspm-v3/sspm_timesync.c        |   5 +-
+ .../platform/mt6895/tinysys-scmi/tinysys.c         |  10 +-
+ .../mt6895/trusted-mem/ssheap/ssheap_lib.c         |   2 +-
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-btag.c    |  22 +-
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-btag.h    |   4 +-
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-dbg.c     |  40 +--
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-mimic.c   |   8 +-
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-rpmb.c    |   3 +-
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-rpmb.h    |   2 +-
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek-sysfs.c   |   7 -
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek.c         |  94 +++----
+ .../mt6895/ufs-mediatek-dbg/ufs-mediatek.h         |   1 +
+ .../platform/mt6895/vcp-native/vcp_excep.c         |   2 +-
+ .../platform/mt6895/vdec-fmt/vdec_fmt_sync.c       |  26 +-
+ .../wlan-drv-gen4m-6895/chips/common/fw_dl.c       |  12 +-
+ .../mt6895/wlan-drv-gen4m-6895/common/wlan_lib.c   |  45 ++--
+ .../mt6895/wlan-drv-gen4m-6895/common/wlan_oid.c   |  12 +-
+ .../wlan-drv-gen4m-6895/include/nic/nic_tx.h       |   4 +-
+ .../mt6895/wlan-drv-gen4m-6895/mgmt/ais_fsm.c      |   2 +-
+ .../mt6895/wlan-drv-gen4m-6895/nic/nic_tx.c        |   5 +
+ .../wlan-drv-gen4m-6895/os/linux/gl_cfg80211.c     | 269 +++++++++++++++++----
+ .../mt6895/wlan-drv-gen4m-6895/os/linux/gl_init.c  |   5 +
+ .../mt6895/wlan-drv-gen4m-6895/os/linux/gl_kal.c   | 116 +++++++++
+ .../wlan-drv-gen4m-6895/os/linux/gl_p2p_cfg80211.c |  67 +++--
+ .../os/linux/hif/common/hal_pdma.c                 |   2 +-
+ .../os/linux/include/gl_cfg80211.h                 |  88 +++++--
+ .../wlan-drv-gen4m-6895/os/linux/include/gl_kal.h  |   8 +
+ .../os/linux/include/gl_p2p_ioctl.h                |  30 +--
+ 191 files changed, 1761 insertions(+), 1134 deletions(-)

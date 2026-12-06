@@ -1,0 +1,1 @@
+Forward/reverse git apply checks with whitespace=error-all: PASS

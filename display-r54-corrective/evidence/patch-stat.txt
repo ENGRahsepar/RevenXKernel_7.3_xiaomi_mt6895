@@ -1,0 +1,7 @@
+ .../platform/mt6895/mediatek-drm/mtk_drm_drv.c     |  123 --------------------
+ .../platform/mt6895/mediatek-drm/mtk_drm_crtc.c    |   46 +------
+ .../platform/mt6895/mediatek-drm/mtk_drm_gem.c     |   22 ----
+ .../platform/mt6895/mediatek-drm/mtk_dsi.c         |   21 ---
+ .../panel-l16-36-02-0b-dsc-vdo.c                   |   13 --
+ .../panel-l16-42-02-0a-dsc-vdo.c                   |   12 --
+ 6 files changed, 18 insertions(+), 219 deletions(-)

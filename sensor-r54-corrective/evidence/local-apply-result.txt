@@ -1,0 +1,9 @@
+LOCAL TEMPORARY APPLY RESULT; NO BUILD
+git_apply=PASS
+applied_equals_resolved_transceiver.c=PASS
+25a6525843f67093ffaab7e656762e90e2d516a0833cebc6ddd8e9e55c9feba6  /home/ubuntu/Projects/RevenX-android18-port/sensor-r54-corrective/.apply-validation/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/transceiver.c
+applied_equals_resolved_ready.c=PASS
+81268904f32afbc946eedad6c5737c2f7cc7521878f664308a8c90e72107e7c0  /home/ubuntu/Projects/RevenX-android18-port/sensor-r54-corrective/.apply-validation/vendor/mediatek/kernel_modules/platform/mt6895/sensorhub/ready.c
+unmodified_Kbuild=PASS
+applied_tree_file_count=3 (expected 3: two targets plus Kbuild)
+ALL LOCAL APPLY ASSERTIONS PASSED

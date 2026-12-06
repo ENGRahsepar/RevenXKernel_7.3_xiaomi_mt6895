@@ -1,0 +1,16 @@
+OK mtk-battery-manager/mtk-battery-manager.c
+OK mtk-charger-framework/mtk_charger.c
+OK mt6375-charger/mt6375-charger.c
+OK ccci-auxadc/ccci_auxadc.c
+OK mtk-sec-heap/mtk_sec_heap_main.c
+OK mtk-sec-heap/mtk_system_heap.c
+OK charger-class/mt6375-gauge.c
+OK mtk-battery-oc-throttling/mtk_dynamic_loading_throttling.c
+OK mt6375-adc/mt6375-auxadc.c
+OK mt6368-accdet/mt6368.c
+OK mt6368-accdet/mt6368-accdet.c
+OK backlight-cooling/pmic_temp.c
+OK backlight-cooling/board_temp.c
+OK adapter-class/tcpc_mt6375.c
+OK mtk-low-battery-throttling/pmic_lvsys_notify.c
+OK connfem/connfem_module.c

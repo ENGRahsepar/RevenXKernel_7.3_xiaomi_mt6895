@@ -1,0 +1,2 @@
+d2c62dc7c84b7c0dbb6f809b4a425d5596ea981aae74c77fdc71bbd225308813  /home/ubuntu/Projects/RevenX-android18-port/wlan-cfg80211-7.3/patches/0001-gen4m-cfg80211-7.3.patch
+221323f944089c1ee9c8600ed07c516d8bb8be99bb7da4ed0b01cc62aa4eb408  /home/ubuntu/Projects/RevenX-android18-port/wlan-cfg80211-7.3/patches/0002-gen4m-hal-pdma-hrtimer-legacy.patch

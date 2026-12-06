@@ -1,0 +1,234 @@
+make: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'
+make[1]: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895'
+  CC [M]  chips/common/cmm_asic_common.o
+  CC [M]  chips/common/fw_dl.o
+  CC [M]  chips/common/fw_log.o
+  CC [M]  common/debug.o
+  CC [M]  common/dump.o
+  CC [M]  common/wlan_he.o
+  CC [M]  common/wlan_lib.o
+  CC [M]  common/wlan_oid.o
+  CC [M]  common/wlan_p2p.o
+chips/common/fw_dl.c:272:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  272 |         kalStrnCpy(aucBuffer, prPatchFormat->aucPlatform, 4);
+      |         ^
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+chips/common/fw_dl.c:272:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+chips/common/fw_dl.c:1088:10: error: no previous prototype for function 'wlanPatchSendSemaControl' [-Werror,-Wmissing-prototypes]
+ 1088 | uint32_t wlanPatchSendSemaControl(struct ADAPTER *prAdapter,
+      |          ^
+chips/common/fw_dl.c:1088:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1088 | uint32_t wlanPatchSendSemaControl(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+chips/common/fw_dl.c:1110:10: error: no previous prototype for function 'wlanPatchIsDownloaded' [-Werror,-Wmissing-prototypes]
+ 1110 | u_int8_t wlanPatchIsDownloaded(struct ADAPTER *prAdapter)
+      |          ^
+chips/common/fw_dl.c:1110:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1110 | u_int8_t wlanPatchIsDownloaded(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+common/wlan_lib.c:992:6: error: no previous prototype for function 'wlanOnPostFirmwareReady' [-Werror,-Wmissing-prototypes]
+  992 | void wlanOnPostFirmwareReady(struct ADAPTER *prAdapter,
+      |      ^
+common/wlan_lib.c:992:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  992 | void wlanOnPostFirmwareReady(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+chips/common/fw_dl.c:1792:10: error: no previous prototype for function 'wlanDetectRamEntry' [-Werror,-Wmissing-prototypes]
+ 1792 | uint32_t wlanDetectRamEntry(struct WIFI_VER_INFO
+      |          ^
+chips/common/fw_dl.c:1792:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1792 | uint32_t wlanDetectRamEntry(struct WIFI_VER_INFO
+      | ^
+      | static 
+common/wlan_lib.c:2100:6: error: no previous prototype for function 'wlanSendIcsOffCmd' [-Werror,-Wmissing-prototypes]
+ 2100 | void wlanSendIcsOffCmd(struct ADAPTER *ad, enum ENUM_MBMC_BN eBand)
+      |      ^
+common/wlan_lib.c:2100:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2100 | void wlanSendIcsOffCmd(struct ADAPTER *ad, enum ENUM_MBMC_BN eBand)
+      | ^
+      | static 
+  CC [M]  mgmt/aaa_fsm.o
+common/wlan_oid.c:2566:1: error: no previous prototype for function 'wlanSetAddKeyImpl' [-Werror,-Wmissing-prototypes]
+ 2566 | wlanSetAddKeyImpl(struct ADAPTER *prAdapter, void *pvSetBuffer,
+      | ^
+common/wlan_oid.c:2565:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2565 | uint32_t
+      | ^
+      | static 
+4 errors generated.
+common/wlan_lib.c:2622:6: error: no previous prototype for function 'wlanTxCmdDoneCb' [-Werror,-Wmissing-prototypes]
+ 2622 | void wlanTxCmdDoneCb(struct ADAPTER *prAdapter,
+      |      ^
+common/wlan_lib.c:2622:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2622 | void wlanTxCmdDoneCb(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+common/wlan_oid.c:3160:1: error: no previous prototype for function 'wlanSetRemoveKeyImpl' [-Werror,-Wmissing-prototypes]
+ 3160 | wlanSetRemoveKeyImpl(struct ADAPTER *prAdapter,
+      | ^
+common/wlan_oid.c:3159:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3159 | uint32_t
+      | ^
+      | static 
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: chips/common/fw_dl.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+common/wlan_lib.c:2894:6: error: no previous prototype for function 'wlanClearTxOidCommand' [-Werror,-Wmissing-prototypes]
+ 2894 | void wlanClearTxOidCommand(struct ADAPTER *prAdapter)
+      |      ^
+common/wlan_lib.c:2894:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2894 | void wlanClearTxOidCommand(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+common/wlan_lib.c:6050:6: error: no previous prototype for function '__wlanDumpAllBssStatistics' [-Werror,-Wmissing-prototypes]
+ 6050 | void __wlanDumpAllBssStatistics(struct ADAPTER *prAdapter)
+      |      ^
+common/wlan_lib.c:6050:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6050 | void __wlanDumpAllBssStatistics(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+common/wlan_oid.c:8658:3: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 8658 |                 kalStrnCpy(&aucKey[0], prKeyCfgInfo->aucKey,
+      |                 ^
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+common/wlan_oid.c:8658:3: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+common/wlan_lib.c:7059:6: error: no previous prototype for function 'wlanSetNicResourceParameters' [-Werror,-Wmissing-prototypes]
+ 7059 | void wlanSetNicResourceParameters(struct ADAPTER
+      |      ^
+common/wlan_lib.c:7059:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7059 | void wlanSetNicResourceParameters(struct ADAPTER
+      | ^
+      | static 
+common/wlan_lib.c:10237:3: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 10237 |                 kalStrnCpy(rChipConfigInfo.aucCmd, aucValue,
+       |                 ^
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+common/wlan_lib.c:10237:3: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+common/wlan_lib.c:10755:9: error: no previous prototype for function 'wlanCfgFindNextToken' [-Werror,-Wmissing-prototypes]
+ 10755 | int32_t wlanCfgFindNextToken(struct WLAN_CFG_PARSE_STATE_S
+       |         ^
+common/wlan_lib.c:10755:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10755 | int32_t wlanCfgFindNextToken(struct WLAN_CFG_PARSE_STATE_S
+       | ^
+       | static 
+common/wlan_lib.c:10883:9: error: no previous prototype for function 'wlanCfgFindNextTokenWithDelim' [-Werror,-Wmissing-prototypes]
+ 10883 | int32_t wlanCfgFindNextTokenWithDelim(struct WLAN_CFG_PARSE_STATE_S *state,
+       |         ^
+common/wlan_lib.c:10883:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10883 | int32_t wlanCfgFindNextTokenWithDelim(struct WLAN_CFG_PARSE_STATE_S *state,
+       | ^
+       | static 
+common/wlan_lib.c:11029:9: error: no previous prototype for function 'wlanCfgFindNextTokenWithEqual' [-Werror,-Wmissing-prototypes]
+ 11029 | int32_t wlanCfgFindNextTokenWithEqual(struct WLAN_CFG_PARSE_STATE_S
+       |         ^
+common/wlan_lib.c:11029:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11029 | int32_t wlanCfgFindNextTokenWithEqual(struct WLAN_CFG_PARSE_STATE_S
+       | ^
+       | static 
+common/wlan_lib.c:11301:1: error: no previous prototype for function 'wlanCfgParseAddEntry' [-Werror,-Wmissing-prototypes]
+ 11301 | wlanCfgParseAddEntry(struct ADAPTER *prAdapter,
+       | ^
+common/wlan_lib.c:11300:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11300 | uint32_t
+       | ^
+       | static 
+common/wlan_lib.c:11356:10: error: no previous prototype for function 'wlanCfgParseToFW' [-Werror,-Wmissing-prototypes]
+ 11356 | uint32_t wlanCfgParseToFW(int8_t **args, int8_t *args_size,
+       |          ^
+common/wlan_lib.c:11356:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11356 | uint32_t wlanCfgParseToFW(int8_t **args, int8_t *args_size,
+       | ^
+       | static 
+common/wlan_lib.c:12493:6: error: no previous prototype for function 'wlanTxLifetimeUpdateStaStats' [-Werror,-Wmissing-prototypes]
+ 12493 | void wlanTxLifetimeUpdateStaStats(struct ADAPTER
+       |      ^
+common/wlan_lib.c:12493:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12493 | void wlanTxLifetimeUpdateStaStats(struct ADAPTER
+       | ^
+       | static 
+common/wlan_lib.c:12554:10: error: no previous prototype for function 'wlanTxLifetimeIsProfilingEnabled' [-Werror,-Wmissing-prototypes]
+ 12554 | u_int8_t wlanTxLifetimeIsProfilingEnabled(
+       |          ^
+common/wlan_lib.c:12554:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12554 | u_int8_t wlanTxLifetimeIsProfilingEnabled(
+       | ^
+       | static 
+common/wlan_lib.c:12572:10: error: no previous prototype for function 'wlanTxLifetimeIsTargetMsdu' [-Werror,-Wmissing-prototypes]
+ 12572 | u_int8_t wlanTxLifetimeIsTargetMsdu(struct ADAPTER
+       |          ^
+common/wlan_lib.c:12572:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12572 | u_int8_t wlanTxLifetimeIsTargetMsdu(struct ADAPTER
+       | ^
+       | static 
+common/wlan_lib.c:13796:1: error: no previous prototype for function 'wlanAntPathFavorSelect' [-Werror,-Wmissing-prototypes]
+ 13796 | wlanAntPathFavorSelect(struct ADAPTER *prAdapter,
+       | ^
+common/wlan_lib.c:13795:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13795 | uint8_t
+       | ^
+       | static 
+common/wlan_lib.c:14294:6: error: no previous prototype for function 'wlanCfgFwSetParam' [-Werror,-Wmissing-prototypes]
+ 14294 | void wlanCfgFwSetParam(uint8_t *fwBuffer, char *cmdStr, char *value, int num,
+       |      ^
+common/wlan_lib.c:14294:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14294 | void wlanCfgFwSetParam(uint8_t *fwBuffer, char *cmdStr, char *value, int num,
+       | ^
+       | static 
+common/wlan_lib.c:14317:10: error: no previous prototype for function 'wlanCfgSetGetFw' [-Werror,-Wmissing-prototypes]
+ 14317 | uint32_t wlanCfgSetGetFw(struct ADAPTER *prAdapter, const char *fwBuffer,
+       |          ^
+common/wlan_lib.c:14317:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14317 | uint32_t wlanCfgSetGetFw(struct ADAPTER *prAdapter, const char *fwBuffer,
+       | ^
+       | static 
+common/wlan_lib.c:14606:1: error: no previous prototype for function 'wlanSuspendRekeyOffload' [-Werror,-Wmissing-prototypes]
+ 14606 | wlanSuspendRekeyOffload(struct GLUE_INFO *prGlueInfo, uint8_t ucRekeyMode)
+       | ^
+common/wlan_lib.c:14605:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14605 | uint32_t
+       | ^
+       | static 
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+3 errors generated.
+20 errors generated.
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: common/wlan_oid.o] Error 1
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: common/wlan_lib.o] Error 1
+common/wlan_p2p.c:408:1: error: no previous prototype for function 'wlanoidSetP2pNetworkAddress' [-Werror,-Wmissing-prototypes]
+  408 | wlanoidSetP2pNetworkAddress(struct ADAPTER *prAdapter,
+      | ^
+common/wlan_p2p.c:407:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  407 | uint32_t
+      | ^
+      | static 
+mgmt/aaa_fsm.c:60:6: error: no previous prototype for function 'aaaFsmRunEventTxReqTimeOut' [-Werror,-Wmissing-prototypes]
+   60 | void aaaFsmRunEventTxReqTimeOut(struct ADAPTER *prAdapter,
+      |      ^
+mgmt/aaa_fsm.c:60:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   60 | void aaaFsmRunEventTxReqTimeOut(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+1 error generated.
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: common/wlan_p2p.o] Error 1
+1 error generated.
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: mgmt/aaa_fsm.o] Error 1
+make[2]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:2279: .] Error 2
+make[1]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'

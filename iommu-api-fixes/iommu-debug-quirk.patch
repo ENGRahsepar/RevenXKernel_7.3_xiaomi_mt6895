@@ -1,0 +1,27 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/iommu-debug/iommu-debug.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/iommu-debug/iommu-debug.c
+@@ -1330,7 +1330,6 @@
+ 			    arm_lpae_iopte *ptep, int lvl)
+ {
+ 	struct io_pgtable *iop = &data->iop;
+-	struct io_pgtable_cfg *cfg = &iop->cfg;
+ 	arm_lpae_iopte pte = READ_ONCE(*ptep);
+ 	struct io_pgtable_walk_common *walker = walk_data->data;
+ 	bool is_leaf, is_table;
+@@ -1340,14 +1339,8 @@
+ 	if (ret)
+ 		return ret;
+ 
+-	if (cfg->quirks & IO_PGTABLE_QUIRK_UNMAP_INVAL) {
+-		/* Visitng invalid tables as it still have enteries. */
+-		is_table = pte && iopte_table(pte | ARM_LPAE_PTE_VALID, lvl);
+-		is_leaf = pte && iopte_leaf(pte | ARM_LPAE_PTE_VALID, lvl, iop->fmt);
+-	} else {
+-		is_table = iopte_table(pte, lvl);
+-		is_leaf = iopte_leaf(pte, lvl, iop->fmt);
+-	}
++	is_table = iopte_table(pte, lvl);
++	is_leaf = iopte_leaf(pte, lvl, iop->fmt);
+ 
+ 	if (is_leaf) {
+ 		if (walker->visit_leaf)

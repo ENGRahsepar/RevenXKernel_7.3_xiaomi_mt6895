@@ -1,0 +1,125 @@
+diff --git a/modules.xaga b/modules.xaga
+--- a/modules.xaga
++++ b/modules.xaga
+@@ -5,6 +5,7 @@
+ aee_aed.ko
+ apu_top.ko
+ apusys.ko
++archcounter_timesync.ko
+ arm_dsu_pmu.ko
+ audio_ipi.ko
+ backlight_cooling.ko
+@@ -15,9 +16,18 @@
+ bt_drv_6895.ko
+ btif_drv.ko
+ cache-parity.ko
++cam_qos.ko
+ camera_af_media.ko
++camera_dip_isp6s.ko
++camera_dpe_isp60.ko
+ camera_dpe_isp70.ko
+ camera_eeprom.ko
++camera_fdvt_isp51.ko
++camera_isp.ko
++camera_mem.ko
++camera_mfb_isp6s.ko
++camera_rsc_isp60.ko
++camera_wpe_isp6s.ko
+ ccci_auxadc.ko
+ ccci_ccif.ko
+ ccci_dpmaif.ko
+@@ -180,9 +190,9 @@
+ mtk_battery_manager.ko
+ mtk_battery_oc_throttling.ko
+ mtk_bp_thl.ko
+-mtk_cam_isp.ko
+-mtk_cam_plat_mt6895.ko
+-mtk_cam_plat_util.ko
++mtk-cam-isp.ko
++mtk-cam-plat-mt6895.ko
++mtk-cam-plat-util.ko
+ mtk_ccd_remoteproc.ko
+ mtk_ccu.ko
+ mtk_charger_algorithm_class.ko
+@@ -207,7 +217,7 @@
+ mtk_imgsys_v4l2.ko
+ mtk_iommu.ko
+ mtk_iommu_util.ko
+-mtk_ipesys_me.ko
++mtk-ipesys-me.ko
+ mtk_irtx_pwm.ko
+ mtk_jpeg.ko
+ mtk_low_battery_throttling.ko
+@@ -288,7 +298,7 @@
+ ufs-mediatek-dbg.ko
+ ufs-mediatek-mod.ko
+ usb_dp_selector.ko
+-vcp_native.ko
++vcp.ko
+ vcp_native_bridge.ko
+ vcp_status.ko
+ vdec-fmt.ko
+diff --git a/scripts/stage_modules.py b/scripts/stage_modules.py
+--- a/scripts/stage_modules.py
++++ b/scripts/stage_modules.py
+@@ -23,7 +23,6 @@
+     raise SystemExit("XAGA_VCP_FIRMWARE must be native or aristotle")
+ names = (root / "modules.xaga").read_text().splitlines()
+ replacements = {
+-    "vcp_native.ko": ["vcp.ko"],
+     "vcp_native_bridge.ko": [],
+     "mtk-vcodec-dec-v2.ko": ["mtk-vcodec-dec.ko"],
+     "mtk-vcodec-enc-v2.ko": ["mtk-vcodec-enc.ko"],
+@@ -31,11 +30,17 @@
+ }
+ if profile == "aristotle":
+     names = [item for name in names for item in replacements.get(name, [name])]
++vcp_sources = {
++    "native": out / "vendor-modules/vcp-native/vcp.ko",
++    "aristotle": out / "vendor-modules/vcp-modern/vcp.ko",
++}
+ staged = []
+ for name in names:
+     found = candidates.get(key(name), [])
+     external = [p for p in found if p.is_relative_to(out / "vendor-modules")]
+     found = external or found
++    if name == "vcp.ko":
++        found = [p for p in found if p == vcp_sources[profile]]
+     if len(found) != 1:
+         raise SystemExit(f"Expected one build result for {name}, found {found}")
+     staged.append((found[0], dest / name))
+@@ -43,7 +48,14 @@
+ image = out / "kernel" / "arch/arm64/boot/Image.gz"
+ if not image.is_file():
+     raise SystemExit(f"Missing kernel image: {image}")
+-for name in set(replacements) | {n for values in replacements.values() for n in values}:
++obsolete = {
++    "vcp_native.ko",
++    "mtk_cam_isp.ko",
++    "mtk_cam_plat_util.ko",
++    "mtk_cam_plat_mt6895.ko",
++    "mtk_ipesys_me.ko",
++}
++for name in obsolete | set(replacements) | {n for values in replacements.values() for n in values}:
+     if name not in names:
+         (dest / name).unlink(missing_ok=True)
+ for source, target in staged:
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/Kbuild b/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/Kbuild
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/vcp-native/Kbuild
+@@ -1,12 +1,12 @@
+ LINUXINCLUDE := -I$(src)/native-include -I$(src) -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+-obj-m += vcp_native.o
+-vcp_native-y := vcp_helper.o vcp_excep.o vcp_wrapper_ipi.o vcp_irq.o vcp_logger.o vcp_l1c.o vcp_vcpctl.o vcp_feature_table.o vcp_awake.o vcp_status.o
++obj-m += vcp.o
++vcp-y := vcp_helper.o vcp_excep.o vcp_wrapper_ipi.o vcp_irq.o vcp_logger.o vcp_l1c.o vcp_vcpctl.o vcp_feature_table.o vcp_awake.o vcp_status.o
+ ccflags-y += -I$(src) -iquote$(src) -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/ -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/dma-buf/heaps -I$(XAGA_ROOT)/drivers/iommu/arm/arm-smmu-v3 -I$(XAGA_ROOT)/drivers/clk/mediatek -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/aed -I$(XAGA_ROOT)/drivers/misc/mediatek/aee/mrdump  -I$(XAGA_ROOT)/drivers/misc/mediatek/sda/include -I$(XAGA_ROOT)/drivers/misc/mediatek/sda -I$(XAGA_ROOT)/drivers/misc/mediatek/smi -I$(XAGA_ROOT)/drivers/memory -I$(XAGA_ROOT)/drivers/misc/mediatek/mme -I$(XAGA_ROOT)/drivers/misc/mediatek/mminfra -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf -I$(XAGA_ROOT)/drivers/misc/mediatek/hwccf/include -I$(XAGA_ROOT)/drivers/soc/mediatek -I$(src)/native-include -I$(XAGA_ROOT)/drivers/misc/mediatek/smi/virtio_smi -I$(XAGA_ROOT)/drivers/memory/mediatek -I$(XAGA_ROOT)/drivers/iommu -DDEBUG_DO -Dvcp_set_fp=native_vcp_set_fp -Dvcp_get_reserve_mem_phys_ex=native_vcp_get_reserve_mem_phys_ex -Dvcp_get_reserve_mem_virt_ex=native_vcp_get_reserve_mem_virt_ex -Dvcp_register_feature_ex=native_vcp_register_feature_ex -Dvcp_deregister_feature_ex=native_vcp_deregister_feature_ex -Dis_vcp_ready_ex=native_is_vcp_ready_ex
+ 
+ ccflags-y += -I$(DEVICE_MODULES_PATH)/drivers/misc/mediatek/include/mt-plat
+ 
+ # Device module selection.
+-obj-m := vcp_native.o
++obj-m := vcp.o
+ 
+ # Per-object platform compilation context.
+ CFLAGS_vcp_feature_table.o += -DDEBUG_DO -Dvcp_set_fp=native_vcp_set_fp -Dvcp_get_reserve_mem_phys_ex=native_vcp_get_reserve_mem_phys_ex -Dvcp_get_reserve_mem_virt_ex=native_vcp_get_reserve_mem_virt_ex -Dvcp_register_feature_ex=native_vcp_register_feature_ex -Dvcp_deregister_feature_ex=native_vcp_deregister_feature_ex -Dis_vcp_ready_ex=native_is_vcp_ready_ex

@@ -1,0 +1,336 @@
+--- a/arch/arm64/configs/xaga_defconfig
++++ b/arch/arm64/configs/xaga_defconfig
+@@ -10110,7 +10110,7 @@
+ # end of Platform specific options
+ 
+ CONFIG_MALI_CSF_SUPPORT=y
+-CONFIG_MALI_DEVFREQ=y
++# CONFIG_MALI_DEVFREQ is not set
+ CONFIG_MALI_MIDGARD_DVFS=y
+ CONFIG_MALI_GATOR_SUPPORT=y
+ # CONFIG_MALI_MIDGARD_ENABLE_TRACE is not set
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/Kbuild
+@@ -133,7 +133,6 @@
+ 	csf/mali_kbase_csf_firmware.o \
+ 	csf/mali_kbase_csf_fw_io.o \
+ 	hw_access/backend/mali_kbase_hw_access_real_hw.o \
+-	backend/gpu/mali_kbase_devfreq.o \
+ 	ipa/mali_kbase_ipa_simple.o \
+ 	ipa/mali_kbase_ipa.o \
+ 	ipa/backend/mali_kbase_ipa_counter_csf.o \
+@@ -155,6 +154,7 @@
+ 	platform/mtk_platform_common/mtk_platform_memtrack.o \
+ 	platform/mtk_platform_common/mtk_platform_diagnosis_mode.o \
+ 	platform/mtk_platform_common/mtk_platform_logbuffer.o
++mali_kbase-$(CONFIG_MALI_DEVFREQ) += backend/gpu/mali_kbase_devfreq.o
+ ccflags-y += -I$(srctree)/drivers/devfreq \
+ 	-Wall \
+ 	-Werror \
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/backend/gpu/mali_kbase_pm_ca.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/backend/gpu/mali_kbase_pm_ca.c
+@@ -210,6 +210,25 @@
+ }
+ KBASE_EXPORT_TEST_API(kbase_pm_ca_get_core_masks);
+ 
++#ifndef CONFIG_MALI_DEVFREQ
++/* devfreq is not built on this platform (no DT clock), but MTK's DVFS
++ * policy still requests core-mask changes through this symbol. */
++void kbase_devfreq_set_core_mask(struct kbase_device *kbdev, u64 core_mask)
++{
++	unsigned long flags;
++
++	if (core_mask == 0 ||
++	    (core_mask & kbdev->gpu_props.shader_present) != core_mask)
++		return;
++
++	spin_lock_irqsave(&kbdev->hwaccess_lock, flags);
++	kbase_pm_ca_set_core_mask(kbdev, PM_CA_COREMASK_TYPE_SYSFS,
++				  core_mask);
++	kbase_pm_update_state(kbdev);
++	spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
++}
++#endif /* !CONFIG_MALI_DEVFREQ */
++
+ #ifdef CONFIG_MALI_DEVFREQ
+ void kbase_devfreq_set_core_mask(struct kbase_device *kbdev, u64 core_mask)
+ {
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/platform/mt6895/mali_kbase_config_mt6895.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/platform/mt6895/mali_kbase_config_mt6895.c
+@@ -139,6 +139,8 @@
+ 
+ 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_2);
+ 
++	gpufreq_set_timestamp();
++
+ 	/* set a flag to enable GPU DVFS */
+ 	mtk_common_pm_mfg_active();
+ 
+@@ -154,7 +156,7 @@
+ #endif
+ 
+ 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_5);
+-	return 2;
++	return 0;
+ }
+ 
+ static void pm_callback_power_off_nolock(struct kbase_device *kbdev)
+@@ -187,6 +189,10 @@
+ 
+ 	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_9);
+ 
++	/* check MFG bus if idle */
++	gpufreq_check_bus_idle();
++
++	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_A);
+ 
+ 	/* on,off/ SWCG(BG3D)/ MTCMOS/ BUCK */
+ 	if (gpufreq_power_control(GPU_PWR_OFF) < 0) {
+@@ -194,7 +200,7 @@
+ 		return;
+ 	}
+ 
+-	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_A);
++	gpu_dvfs_status_footprint(GPU_DVFS_STATUS_STEP_B);
+ }
+ 
+ static int pm_callback_power_on(struct kbase_device *kbdev)
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-mt6895/gpufreq_mt6895.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-mt6895/gpufreq_mt6895.c
+@@ -111,6 +111,8 @@
+ static DEFINE_MUTEX(gpufreq_lock);
+ 
+ static struct gpufreq_platform_fp platform_eb_fp = {
++	.set_timestamp = __gpufreq_set_timestamp,
++	.check_bus_idle = __gpufreq_check_bus_idle,
+ 	.dump_external_status = __gpufreq_dump_external_status,
+ 	.get_dyn_pgpu = __gpufreq_get_dyn_pgpu,
+ 	.get_dyn_pstack = __gpufreq_get_dyn_pstack,
+@@ -260,6 +262,39 @@
+ 	return GPUFREQ_EINVAL;
+ }
+ 
++void __gpufreq_set_timestamp(void)
++{
++	/* MFG_TIMESTAMP 0x13FBF130 [0] enable timestamp = 1'b1 */
++	/* MFG_TIMESTAMP 0x13FBF130 [1] timer from internal module = 1'b0 */
++	/* MFG_TIMESTAMP 0x13FBF130 [1] timer from soc = 1'b0 */
++	writel(0x00000003, g_mfg_top_base + 0x130);
++}
++
++void __gpufreq_check_bus_idle(void)
++{
++	u32 val = 0;
++
++	/* MFG_QCHANNEL_CON 0x13FBF0B4 [0] MFG_ACTIVE_SEL = 1'b1 */
++	val = readl(g_mfg_top_base + 0xB4);
++	val |= (1UL << 0);
++	writel(val, g_mfg_top_base + 0xB4);
++
++	/* MFG_DEBUG_SEL 0x13FBF170 [1:0] MFG_DEBUG_TOP_SEL = 2'b11 */
++	val = readl(g_mfg_top_base + 0x170);
++	val |= (1UL << 0);
++	val |= (1UL << 1);
++	writel(val, g_mfg_top_base + 0x170);
++
++	/*
++	 * polling MFG_DEBUG_TOP 0x13FBF178 [0] MFG_DEBUG_TOP
++	 * 0x0: bus idle
++	 * 0x1: bus busy
++	 */
++	do {
++		val = readl(g_mfg_top_base + 0x178);
++	} while (val & 0x1);
++}
++
+ void __gpufreq_dump_external_status(char *log_buf, int *log_len, int log_size)
+ {
+ 	u32 val = 0;
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-wrapper/gpufreq_v2.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-gpufreq-wrapper/gpufreq_v2.c
+@@ -619,6 +619,38 @@
+ EXPORT_SYMBOL(gpufreq_get_shader_present);
+ 
+ /***********************************************************************************
++ * Function Name      : gpufreq_set_timestamp
++ * Inputs             : -
++ * Outputs            : -
++ * Returns            : -
++ * Description        : Set timestamp for clGetEventProfilingInfo
++ ***********************************************************************************/
++void gpufreq_set_timestamp(void)
++{
++	if (gpufreq_fp && gpufreq_fp->set_timestamp)
++		gpufreq_fp->set_timestamp();
++	else
++		GPUFREQ_LOGE("null gpufreq platform function pointer (ENOENT)");
++}
++EXPORT_SYMBOL(gpufreq_set_timestamp);
++
++/***********************************************************************************
++ * Function Name      : gpufreq_check_bus_idle
++ * Inputs             : -
++ * Outputs            : -
++ * Returns            : -
++ * Description        : Check bus idle before GPU power-off
++ ***********************************************************************************/
++void gpufreq_check_bus_idle(void)
++{
++	if (gpufreq_fp && gpufreq_fp->check_bus_idle)
++		gpufreq_fp->check_bus_idle();
++	else
++		GPUFREQ_LOGE("null gpufreq platform function pointer (ENOENT)");
++}
++EXPORT_SYMBOL(gpufreq_check_bus_idle);
++
++/***********************************************************************************
+  * Function Name      : gpufreq_get_segment_id
+  * Inputs             : -
+  * Outputs            : -
+--- a/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_common.h
++++ b/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_common.h
+@@ -104,6 +104,8 @@
+ unsigned int __gpufreq_get_shader_present(void);
+ int __gpufreq_power_control(enum gpufreq_power_state power);
+ int __gpufreq_active_sleep_control(enum gpufreq_power_state power);
++void __gpufreq_set_timestamp(void);
++void __gpufreq_check_bus_idle(void);
+ void __gpufreq_dump_external_status(char *log_buf, int *log_len, int log_size);
+ void __gpufreq_dump_internal_status(char *log_buf, int *log_len, int log_size);
+ void __gpufreq_dump_shared_status(char *log_buf, int *log_len, int log_size);
+--- a/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h
++++ b/drivers/gpu/mediatek/gpufreq/v2/include/gpufreq_v2.h
+@@ -719,6 +719,9 @@
+ 	unsigned int (*get_dyn_pstack)(unsigned int freq, unsigned int volt);
+ 	int (*fix_target_oppidx_stack)(int oppidx);
+ 	int (*fix_custom_freq_volt_stack)(unsigned int freq, unsigned int volt);
++	/* MT6895 PM hooks; append to preserve existing callback offsets. */
++	void (*set_timestamp)(void);
++	void (*check_bus_idle)(void);
+ };
+ 
+ struct gpuppm_platform_fp {
+@@ -768,6 +771,8 @@
+ unsigned int gpufreq_get_power_state(void);
+ unsigned int gpufreq_get_dvfs_state(void);
+ unsigned int gpufreq_get_shader_present(void);
++void gpufreq_set_timestamp(void);
++void gpufreq_check_bus_idle(void);
+ unsigned int gpufreq_get_segment_id(void);
+ unsigned int gpufreq_get_checker_result(void);
+ void gpufreq_dump_infra_status(void);
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/backend/gpu/mali_kbase_pm_backend.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/backend/gpu/mali_kbase_pm_backend.c
+@@ -1065,6 +1065,9 @@
+ 		dev_dbg(kbdev->dev,
+ 			"Device became active on runtime suspend after suspending Scheduler");
+ 		suspension_aborted = true;
++		if (is_gpu_level_suspend_supported(kbdev) && !ret)
++			kbase_csf_scheduler_revert_all_csg_suspension_preparation(kbdev);
++
+ 		ret = -EBUSY;
+ 	} else if (is_gpu_level_suspend_supported(kbdev))
+ 		kbdev->pm.backend.gpu_sleep_mode_active = false;
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf_scheduler.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf_scheduler.c
+@@ -5557,6 +5557,7 @@
+ {
+ 	int ret = 0;
+ 	u32 i;
++	struct kbase_gpu_id_props *gpu_id = &kbdev->gpu_props.gpu_id;
+ 
+ 	/* Wait for all pending slot state transitions to complete */
+ 	for (i = 0; i != kbdev->csf.global_iface.group_num; ++i) {
+@@ -5581,6 +5582,20 @@
+ 		}
+ 	}
+ 
++	if (gpu_id->arch_id >= GPU_ID_ARCH_MAKE(14, 10, 0)) {
++		if (kbdev->csf.firmware_hctl_core_pwr)
++			kbase_hwcnt_context_disable(kbdev->hwcnt_gpu_ctx);
++
++#if IS_ENABLED(CONFIG_MALI_CORESIGHT)
++		kbase_debug_coresight_csf_state_request(kbdev, KBASE_DEBUG_CORESIGHT_CSF_DISABLED);
++		if (!kbase_debug_coresight_csf_state_wait(kbdev,
++							  KBASE_DEBUG_CORESIGHT_CSF_DISABLED)) {
++			dev_err(kbdev->dev, "Timeout waiting for CoreSight to be disabled");
++			ret = -ETIME;
++		}
++#endif /* IS_ENABLED(CONFIG_MALI_CORESIGHT) */
++	}
++
+ 	return ret;
+ }
+ 
+@@ -5822,7 +5837,7 @@
+ 		if (unlikely(kbase_csf_firmware_soi_disable_on_scheduler_suspend(kbdev))) {
+ 			dev_dbg(kbdev->dev,
+ 				"Aborting scheduler suspension due to SoI not being disabled");
+-			goto out;
++			goto out_revert_all_csg_suspension_preparation;
+ 		}
+ 	}
+ 
+@@ -5876,7 +5891,8 @@
+ 		scheduler_pm_active_handle_suspend(kbdev, KBASE_PM_SUSPEND_HANDLER_ALWAYS_INCREASE,
+ 						   false);
+ 	}
+-
++out_revert_all_csg_suspension_preparation:
++	kbase_csf_scheduler_revert_all_csg_suspension_preparation(kbdev);
+ out:
+ 	if (!gls_succeeded) {
+ 
+@@ -6750,6 +6766,29 @@
+ 	kbase_reset_gpu_allow(kbdev);
+ }
+ 
++int kbase_csf_scheduler_revert_all_csg_suspension_preparation(struct kbase_device *kbdev)
++{
++	int ret = 0;
++
++	struct kbase_gpu_id_props *gpu_id = &kbdev->gpu_props.gpu_id;
++
++	if (gpu_id->arch_id >= GPU_ID_ARCH_MAKE(14, 8, 0)) {
++#if IS_ENABLED(CONFIG_MALI_CORESIGHT)
++		kbase_debug_coresight_csf_state_request(kbdev, KBASE_DEBUG_CORESIGHT_CSF_ENABLED);
++		if (!kbase_debug_coresight_csf_state_wait(kbdev,
++							  KBASE_DEBUG_CORESIGHT_CSF_ENABLED)) {
++			dev_err(kbdev->dev, "Timeout waiting for CoreSight to be re-enabled");
++			ret = -ETIME;
++		}
++#endif /* IS_ENABLED(CONFIG_MALI_CORESIGHT) */
++
++		if (kbdev->csf.firmware_hctl_core_pwr)
++			kbase_hwcnt_context_enable(kbdev->hwcnt_gpu_ctx);
++	}
++
++	return ret;
++}
++
+ bool kbase_csf_scheduler_check_gls_success(struct kbase_device *kbdev)
+ {
+ 	struct kbase_csf_scheduler *const scheduler = &kbdev->csf.scheduler;
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf_scheduler.h
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mali-kbase/csf/mali_kbase_csf_scheduler.h
+@@ -883,6 +883,20 @@
+ void kbase_csf_scheduler_force_sleep(struct kbase_device *kbdev);
+ 
+ /**
++ * kbase_csf_scheduler_revert_all_csg_suspension_preparation() - Revert the maintenance steps
++ *                                                               done before suspending all CSGs.
++ *
++ * @kbdev: Pointer to the device
++ *
++ * This function should be called if suspension of all CSGs must be aborted
++ * after calling prepare_all_csg_suspension(). This requirement does not apply
++ * in case of suspension failure, because the driver would trigger a GPU reset.
++ *
++ * Return: 0 on success, otherwise error.
++ */
++int kbase_csf_scheduler_revert_all_csg_suspension_preparation(struct kbase_device *kbdev);
++
++/**
+  * kbase_csf_scheduler_check_gls_success() - Save CSG slots state after suspend
+  *
+  * @kbdev: Pointer to the device

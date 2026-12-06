@@ -1,0 +1,10 @@
+IDENTICAL os/linux/gl_cfg80211.c
+IDENTICAL os/linux/gl_p2p_cfg80211.c
+IDENTICAL os/linux/gl_init.c
+IDENTICAL os/linux/gl_kal.c
+IDENTICAL os/linux/hif/common/hal_pdma.c
+IDENTICAL os/linux/include/gl_cfg80211.h
+IDENTICAL os/linux/include/gl_p2p_ioctl.h
+IDENTICAL os/linux/include/gl_os.h
+IDENTICAL os/linux/include/gl_kal.h
+IDENTICAL nic/nic_tx.c

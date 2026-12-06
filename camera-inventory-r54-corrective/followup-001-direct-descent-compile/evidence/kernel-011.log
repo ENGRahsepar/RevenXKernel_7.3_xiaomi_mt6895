@@ -1,0 +1,122 @@
+[RevenX] Running kernel with JOBS=8
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+#
+# No change to .config
+#
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+  SYNC    include/config/auto.conf
+  DESCEND bpf/resolve_btfids
+"enter cameraisp makefile"
+FDVT Tina: Drv use folder: /home/akali/Documents/RevenX-android18-7.3
+FDVT: Drv use 5.1 folder
+fdvt tina
+  CC [M]  drivers/misc/mediatek/cameraisp/fdvt/5.1/camera_fdvt.o
+  CC [M]  drivers/misc/mediatek/camera_mem/camera_mem.o
+  CC [M]  drivers/misc/mediatek/cam_timesync/archcounter_timesync.o
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/dip/Makefile:17: "DIP test"
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/dip/Makefile:18: 
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/dip/Makefile:19: 
+"dip isp_6s"
+/home/akali/Documents/RevenX-android18-7.3
+  CC [M]  drivers/misc/mediatek/cameraisp/dip/isp_6s/camera_dip.o
+  CC [M]  drivers/misc/mediatek/cameraisp/src/isp_6s/camera_isp.o
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:82:6: error: no previous prototype for function 'archcounter_timesync_init' [-Werror,-Wmissing-prototypes]
+   82 | void archcounter_timesync_init(uint8_t status)
+      |      ^
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:82:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   82 | void archcounter_timesync_init(uint8_t status)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:91:5: error: no previous prototype for function 'mtk_get_archcounter_time' [-Werror,-Wmissing-prototypes]
+   91 | u64 mtk_get_archcounter_time(u64 cyc)
+      |     ^
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:91:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   91 | u64 mtk_get_archcounter_time(u64 cyc)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:97:10: error: no previous prototype for function 'archcounter_timesync_to_monotonic' [-Werror,-Wmissing-prototypes]
+   97 | uint64_t archcounter_timesync_to_monotonic(uint64_t hwclock)
+      |          ^
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:97:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   97 | uint64_t archcounter_timesync_to_monotonic(uint64_t hwclock)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:123:10: error: no previous prototype for function 'archcounter_timesync_to_boot' [-Werror,-Wmissing-prototypes]
+  123 | uint64_t archcounter_timesync_to_boot(uint64_t hwclock)
+      |          ^
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cam_timesync/archcounter_timesync.c:123:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  123 | uint64_t archcounter_timesync_to_boot(uint64_t hwclock)
+      | ^
+      | static 
+4 errors generated.
+make[6]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/cam_timesync/archcounter_timesync.o] Error 1
+make[5]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cam_timesync] Error 2
+make[5]: *** Waiting for unfinished jobs....
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/fdvt/5.1/camera_fdvt.c:37:10: fatal error: 'linux/soc/mediatek/mtk-cmdq-ext.h' file not found
+   37 | #include "linux/soc/mediatek/mtk-cmdq-ext.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/camera_mem/camera_mem.c:36:10: fatal error: 'trusted_mem_api.h' file not found
+   36 | #include "trusted_mem_api.h"
+      |          ^~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[6]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/camera_mem/camera_mem.o] Error 1
+make[5]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/camera_mem] Error 2
+In file included from /home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/dip/isp_6s/camera_dip.c:63:
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/mdp/cmdq_helper_ext.h:11:10: fatal error: 'linux/soc/mediatek/mtk-cmdq-ext.h' file not found
+   11 | #include <linux/soc/mediatek/mtk-cmdq-ext.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Ming-Hsuan Debug
+RSC: CONFIG_MTK_CAMERA_RSC_ISP6S_V1 = 
+1 error generated.
+make[7]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/cameraisp/fdvt/5.1/camera_fdvt.o] Error 1
+make[6]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp/fdvt] Error 2
+make[6]: *** Waiting for unfinished jobs....
+  CC [M]  drivers/misc/mediatek/cameraisp/rsc/engine_request.o
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/src/isp_6s/camera_isp.c:39:10: fatal error: 'soc/mediatek/mmdvfs_v3.h' file not found
+   39 | #include <soc/mediatek/mmdvfs_v3.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+1 error generated.
+make[8]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/cameraisp/src/isp_6s/camera_isp.o] Error 1
+make[7]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp/src/isp_6s] Error 2
+make[6]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp/src] Error 2
+make[8]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/cameraisp/dip/isp_6s/camera_dip.o] Error 1
+make[7]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp/dip/isp_6s] Error 2
+make[6]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp/dip] Error 2
+  CC [M]  drivers/misc/mediatek/cameraisp/rsc/isp_6s/camera_rsc.o
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/rsc/engine_request.c:68:12: error: no previous prototype for function 'set_ring_size' [-Werror,-Wmissing-prototypes]
+   68 | signed int set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+      |            ^
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/rsc/engine_request.c:68:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   68 | signed int set_ring_size(struct ring_ctrl *rctl, unsigned int size)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/rsc/engine_request.c:78:12: error: no previous prototype for function 'init_frame' [-Werror,-Wmissing-prototypes]
+   78 | signed int init_frame(struct frame *frame)
+      |            ^
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/rsc/engine_request.c:78:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   78 | signed int init_frame(struct frame *frame)
+      | ^
+      | static 
+2 errors generated.
+make[7]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/cameraisp/rsc/engine_request.o] Error 1
+make[7]: *** Waiting for unfinished jobs....
+/home/akali/Documents/RevenX-android18-7.3/drivers/misc/mediatek/cameraisp/rsc/isp_6s/camera_rsc.c:62:10: fatal error: 'linux/soc/mediatek/mtk-cmdq-ext.h' file not found
+   62 | #include "linux/soc/mediatek/mtk-cmdq-ext.h"
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[7]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: drivers/misc/mediatek/cameraisp/rsc/isp_6s/camera_rsc.o] Error 1
+make[6]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp/rsc] Error 2
+make[5]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc/mediatek/cameraisp] Error 2
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers/misc] Error 2
+make[4]: *** Waiting for unfinished jobs....
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: drivers] Error 2
+make[2]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:2279: .] Error 2
+make[1]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'

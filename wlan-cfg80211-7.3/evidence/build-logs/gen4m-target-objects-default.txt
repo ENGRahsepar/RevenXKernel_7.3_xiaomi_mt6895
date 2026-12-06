@@ -1,0 +1,731 @@
+make: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'
+make[1]: Entering directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895'
+  CC [M]  os/linux/gl_cfg80211.o
+  CC [M]  os/linux/gl_p2p_cfg80211.o
+  CC [M]  os/linux/gl_init.o
+  CC [M]  os/linux/gl_kal.o
+  CC [M]  nic/nic_tx.o
+  CC [M]  os/linux/hif/common/hal_pdma.o
+os/linux/gl_p2p_cfg80211.c:2155:17: error: no member named 'ht_required' in 'struct cfg80211_ap_settings'
+ 2155 |                                          settings->ht_required,
+      |                                          ~~~~~~~~  ^
+os/linux/gl_p2p_cfg80211.c:2156:17: error: no member named 'vht_required' in 'struct cfg80211_ap_settings'
+ 2156 |                                          settings->vht_required);
+      |                                          ~~~~~~~~  ^
+os/linux/gl_p2p_cfg80211.c:2162:17: error: no member named 'he_required' in 'struct cfg80211_ap_settings'
+ 2162 |                                          settings->he_required);
+      |                                          ~~~~~~~~  ^
+os/linux/gl_p2p_cfg80211.c:2168:17: error: no member named 'sae_h2e_required' in 'struct cfg80211_ap_settings'
+ 2168 |                                          settings->sae_h2e_required);
+      |                                          ~~~~~~~~  ^
+os/linux/gl_p2p_cfg80211.c:3246:5: warning: no previous prototype for function '_mtk_p2p_cfg80211_mgmt_tx' [-Wmissing-prototypes]
+ 3246 | int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+      |     ^
+os/linux/gl_p2p_cfg80211.c:3246:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3246 | int _mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
+      | ^
+      | static 
+os/linux/gl_p2p_cfg80211.c:5411:5: warning: no previous prototype for function 'mtk_p2p_cfg80211_testmode_sw_cmd' [-Wmissing-prototypes]
+ 5411 | int mtk_p2p_cfg80211_testmode_sw_cmd(struct wiphy *wiphy,
+      |     ^
+os/linux/gl_p2p_cfg80211.c:5411:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5411 | int mtk_p2p_cfg80211_testmode_sw_cmd(struct wiphy *wiphy,
+      | ^
+      | static 
+2 warnings and 4 errors generated.
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: os/linux/gl_p2p_cfg80211.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+nic/nic_tx.c:483:10: warning: no previous prototype for function 'nicTxAcquireResourcePLE' [-Wmissing-prototypes]
+  483 | uint32_t nicTxAcquireResourcePLE(struct ADAPTER
+      |          ^
+nic/nic_tx.c:483:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  483 | uint32_t nicTxAcquireResourcePLE(struct ADAPTER
+      | ^
+      | static 
+nic/nic_tx.c:1434:6: warning: no previous prototype for function 'nicTxMsduQueueByPrioBackTxPortQ' [-Wmissing-prototypes]
+ 1434 | void nicTxMsduQueueByPrioBackTxPortQ(struct ADAPTER *prAdapter)
+      |      ^
+nic/nic_tx.c:1434:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1434 | void nicTxMsduQueueByPrioBackTxPortQ(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+nic/nic_tx.c:1830:6: warning: no previous prototype for function 'nicTxComposeDescAppend' [-Wmissing-prototypes]
+ 1830 | void nicTxComposeDescAppend(struct ADAPTER *prAdapter,
+      |      ^
+nic/nic_tx.c:1830:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1830 | void nicTxComposeDescAppend(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+nic/nic_tx.c:1854:1: warning: no previous prototype for function 'nicTxComposeDesc' [-Wmissing-prototypes]
+ 1854 | nicTxComposeDesc(
+      | ^
+nic/nic_tx.c:1853:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1853 | void
+      | ^
+      | static 
+nic/nic_tx.c:1902:10: warning: no previous prototype for function 'nicTxIsTXDTemplateAllowed' [-Wmissing-prototypes]
+ 1902 | u_int8_t nicTxIsTXDTemplateAllowed(struct ADAPTER
+      |          ^
+nic/nic_tx.c:1902:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1902 | u_int8_t nicTxIsTXDTemplateAllowed(struct ADAPTER
+      | ^
+      | static 
+os/linux/gl_init.c:668:5: warning: no previous prototype for function 'CFG80211_Suspend' [-Wmissing-prototypes]
+  668 | int CFG80211_Suspend(struct wiphy *wiphy,
+      |     ^
+os/linux/gl_init.c:668:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  668 | int CFG80211_Suspend(struct wiphy *wiphy,
+      | ^
+      | static 
+os/linux/gl_init.c:676:5: warning: no previous prototype for function 'CFG80211_Resume' [-Wmissing-prototypes]
+  676 | int CFG80211_Resume(struct wiphy *wiphy)
+      |     ^
+os/linux/gl_init.c:676:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  676 | int CFG80211_Resume(struct wiphy *wiphy)
+      | ^
+      | static 
+os/linux/gl_init.c:2663:10: warning: no previous prototype for function '__is_critical_packet' [-Wmissing-prototypes]
+ 2663 | u_int8_t __is_critical_packet(struct net_device *dev)
+      |          ^
+os/linux/gl_init.c:2663:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2663 | u_int8_t __is_critical_packet(struct net_device *dev)
+      | ^
+      | static 
+nic/nic_tx.c:3860:10: warning: no previous prototype for function 'nicTxProcessMngPacket' [-Wmissing-prototypes]
+ 3860 | u_int8_t nicTxProcessMngPacket(struct ADAPTER *prAdapter,
+      |          ^
+nic/nic_tx.c:3860:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3860 | u_int8_t nicTxProcessMngPacket(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:927:6: warning: no previous prototype for function 'halManualUpdateWfdmaDmaDone' [-Wmissing-prototypes]
+  927 | void halManualUpdateWfdmaDmaDone(struct ADAPTER *prAdapter)
+      |      ^
+os/linux/hif/common/hal_pdma.c:927:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  927 | void halManualUpdateWfdmaDmaDone(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:1606:26: warning: no previous prototype for function 'halAcquireMsduTokenFromFreeList' [-Wmissing-prototypes]
+ 1606 | struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList(
+      |                          ^
+os/linux/hif/common/hal_pdma.c:1606:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1606 | struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList(
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:1631:6: warning: no previous prototype for function 'halReturnMsduTokenToFreeList' [-Wmissing-prototypes]
+ 1631 | void halReturnMsduTokenToFreeList(
+      |      ^
+os/linux/hif/common/hal_pdma.c:1631:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1631 | void halReturnMsduTokenToFreeList(
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:1441:5: warning: no previous prototype for function 'wlanParseAkmSuites' [-Wmissing-prototypes]
+ 1441 | int wlanParseAkmSuites(uint32_t *au4AkmSuites, uint32_t u4AkmSuitesCount,
+      |     ^
+os/linux/gl_cfg80211.c:1441:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1441 | int wlanParseAkmSuites(uint32_t *au4AkmSuites, uint32_t u4AkmSuitesCount,
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:1660:6: warning: no previous prototype for function 'halProcessBeforeTxData' [-Wmissing-prototypes]
+ 1660 | void halProcessBeforeTxData(struct ADAPTER *prAdapter)
+      |      ^
+os/linux/hif/common/hal_pdma.c:1660:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1660 | void halProcessBeforeTxData(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+os/linux/gl_init.c:3497:5: warning: no previous prototype for function 'wlanDoIOCTL' [-Wmissing-prototypes]
+ 3497 | int wlanDoIOCTL(struct net_device *prDev,
+      |     ^
+os/linux/gl_init.c:3497:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3497 | int wlanDoIOCTL(struct net_device *prDev,
+      | ^
+      | static 
+os/linux/gl_init.c:3553:5: warning: no previous prototype for function 'wlanDoPrivIOCTL' [-Wmissing-prototypes]
+ 3553 | int wlanDoPrivIOCTL(struct net_device *prDev, struct ifreq *prIfReq,
+      |     ^
+os/linux/gl_init.c:3553:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3553 | int wlanDoPrivIOCTL(struct net_device *prDev, struct ifreq *prIfReq,
+      | ^
+      | static 
+os/linux/gl_init.c:3820:6: warning: no previous prototype for function 'wlanSchedScanStoppedWorkQueue' [-Wmissing-prototypes]
+ 3820 | void wlanSchedScanStoppedWorkQueue(struct work_struct *work)
+      |      ^
+os/linux/gl_init.c:3820:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3820 | void wlanSchedScanStoppedWorkQueue(struct work_struct *work)
+      | ^
+      | static 
+os/linux/gl_init.c:3932:26: warning: no previous prototype for function 'wlanGetStats' [-Wmissing-prototypes]
+ 3932 | struct net_device_stats *wlanGetStats(struct net_device
+      |                          ^
+os/linux/gl_init.c:3932:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3932 | struct net_device_stats *wlanGetStats(struct net_device
+      | ^
+      | static 
+os/linux/gl_init.c:4256:6: warning: no previous prototype for function 'wlanUpdateChannelFlagByBand' [-Wmissing-prototypes]
+ 4256 | void wlanUpdateChannelFlagByBand(struct GLUE_INFO *prGlueInfo,
+      |      ^
+os/linux/gl_init.c:4256:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4256 | void wlanUpdateChannelFlagByBand(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:2377:5: warning: no previous prototype for function 'mtk_cfg80211_join_ibss' [-Wmissing-prototypes]
+ 2377 | int mtk_cfg80211_join_ibss(struct wiphy *wiphy,
+      |     ^
+os/linux/gl_cfg80211.c:2377:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2377 | int mtk_cfg80211_join_ibss(struct wiphy *wiphy,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:2397:5: warning: no previous prototype for function 'mtk_cfg80211_leave_ibss' [-Wmissing-prototypes]
+ 2397 | int mtk_cfg80211_leave_ibss(struct wiphy *wiphy,
+      |     ^
+os/linux/gl_cfg80211.c:2397:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2397 | int mtk_cfg80211_leave_ibss(struct wiphy *wiphy,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:2478:6: warning: no previous prototype for function 'wlanParsePmksa' [-Wmissing-prototypes]
+ 2478 | void wlanParsePmksa(struct cfg80211_pmksa *pmksa,
+      |      ^
+os/linux/gl_cfg80211.c:2478:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2478 | void wlanParsePmksa(struct cfg80211_pmksa *pmksa,
+      | ^
+      | static 
+nic/nic_tx.c:5651:10: warning: no previous prototype for function 'nicIsEapolFrame' [-Wmissing-prototypes]
+ 5651 | u_int8_t nicIsEapolFrame(struct ADAPTER *prAdapter,
+      |          ^
+os/linux/gl_cfg80211.c:3035:5: warning: no previous prototype for function '_mtk_cfg80211_mgmt_tx' [-Wmissing-prototypes]
+ 3035 | int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+      |     ^
+nic/nic_tx.c:5651:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5651 | u_int8_t nicIsEapolFrame(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:3035:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3035 | int _mtk_cfg80211_mgmt_tx(struct wiphy *wiphy,
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:3358:6: warning: no previous prototype for function 'halWpdmaAllocTxRing' [-Wmissing-prototypes]
+ 3358 | bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num,
+      |      ^
+os/linux/hif/common/hal_pdma.c:3358:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3358 | bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num,
+      | ^
+      | static 
+os/linux/gl_init.c:5369:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 5369 |         kalStrnCpy(prGlueInfo->aucFbName, "wlan_fb_notifier", u4WlanFbLen);
+      |         ^
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+os/linux/gl_init.c:5369:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+os/linux/hif/common/hal_pdma.c:3442:6: warning: no previous prototype for function 'halWpdmaGetRxBuf' [-Wmissing-prototypes]
+ 3442 | void halWpdmaGetRxBuf(
+      |      ^
+os/linux/hif/common/hal_pdma.c:3442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3442 | void halWpdmaGetRxBuf(
+      | ^
+      | static 
+os/linux/gl_init.c:5914:6: warning: no previous prototype for function 'wlanWakeLockInit' [-Wmissing-prototypes]
+ 5914 | void wlanWakeLockInit(struct GLUE_INFO *prGlueInfo)
+      |      ^
+os/linux/gl_init.c:5914:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5914 | void wlanWakeLockInit(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+os/linux/gl_init.c:5966:6: warning: no previous prototype for function 'wlanWakeLockUninit' [-Wmissing-prototypes]
+ 5966 | void wlanWakeLockUninit(struct GLUE_INFO *prGlueInfo)
+      |      ^
+os/linux/gl_init.c:5966:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5966 | void wlanWakeLockUninit(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+os/linux/gl_init.c:6077:22: warning: no previous prototype for function 'wlanNetCreate' [-Wmissing-prototypes]
+ 6077 | struct wireless_dev *wlanNetCreate(struct wireless_dev *prWdev,
+      |                      ^
+os/linux/gl_init.c:6077:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6077 | struct wireless_dev *wlanNetCreate(struct wireless_dev *prWdev,
+      | ^
+      | static 
+os/linux/gl_init.c:6399:6: warning: no previous prototype for function 'wlanNetDestroy' [-Wmissing-prototypes]
+ 6399 | void wlanNetDestroy(struct wireless_dev *prWdev)
+      |      ^
+os/linux/gl_init.c:6399:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6399 | void wlanNetDestroy(struct wireless_dev *prWdev)
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:3773:1: warning: no previous prototype for function 'mtk_cfg80211_testmode_get_link_detection' [-Wmissing-prototypes]
+ 3773 | mtk_cfg80211_testmode_get_link_detection(struct wiphy
+      | ^
+os/linux/gl_cfg80211.c:3772:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3772 | int
+      | ^
+      | static 
+os/linux/gl_init.c:6493:6: warning: no previous prototype for function 'wlanSetMcGroupList' [-Wmissing-prototypes]
+ 6493 | void wlanSetMcGroupList(struct GLUE_INFO *prGlueInfo,
+      |      ^
+os/linux/gl_init.c:6493:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6493 | void wlanSetMcGroupList(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:4111:6: warning: no previous prototype for function 'halWpdmaProcessDataDmaDoneByDdone' [-Wmissing-prototypes]
+ 4111 | void halWpdmaProcessDataDmaDoneByDdone(struct ADAPTER *prAdapter,
+      |      ^
+os/linux/hif/common/hal_pdma.c:4111:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4111 | void halWpdmaProcessDataDmaDoneByDdone(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:4171:6: warning: no previous prototype for function 'halWpdmaProcessDataDmaDoneByIdx' [-Wmissing-prototypes]os/linux/gl_init.c
+:6914:6: warning: no previous prototype for function 'reset_p2p_mode' [-Wmissing-prototypes]
+ 4171 | void  h6914a | lvWopiddm arPersoecte_sps2Dpa_tmaoDdmea(DsotnreuBcytI dGxL(UsEt_rIuNcFtO  A*DpArPGTlEuRe I*npfroA,d
+a      p| t     ^e
+r,
+      |      ^
+os/linux/hif/common/hal_pdma.c:4171:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4171 | void halWpdmaProcessDataDmaDos/linux/gl_init.co:n6914e:B1y:I dnote: xdeclare 'static' if the function is not intended to be used outside of this translation unit(
+struct A D6914A | PvToEiRd  *rpersAedta_ppt2epr_,m
+o      d| e^(
+s      t| rstatic u
+ct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_init.c:6942:5: warning: no previous prototype for function 'set_p2p_mode_handler_wrapper' [-Wmissing-prototypes]
+ 6942 | int set_p2p_mode_handler_wrapper(struct net_device *netdev,
+      |     ^
+os/linux/gl_init.c:6942:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6942 | int set_p2p_mode_handler_wrapper(struct net_device *netdev,
+      | ^
+      | static 
+os/linux/gl_init.c:7054:6: warning: no previous prototype for function 'wlanGetParseConfig' [-Wmissing-prototypes]
+ 7054 | void wlanGetParseConfig(struct ADAPTER *prAdapter)
+      |      ^
+os/linux/gl_init.c:7054:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7054 | void wlanGetParseConfig(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:4822:10: warning: no previous prototype for function 'halIsValidDataFormat' [-Wmissing-prototypes]
+ 4822 | u_int8_t halIsValidDataFormat(
+      |          ^
+os/linux/hif/common/hal_pdma.c:4822:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4822 | u_int8_t halIsValidDataFormat(
+      | ^
+      | static 
+os/linux/gl_init.c:8076:10: warning: no previous prototype for function 'wlanServiceInit' [-Wmissing-prototypes]
+ 8076 | uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo)
+      |          ^
+os/linux/gl_init.c:8076:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8076 | uint32_t wlanServiceInit(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+os/linux/gl_init.c:8167:10: warning: no previous prototype for function 'wlanServiceExit' [-Wmissing-prototypes]
+ 8167 | uint32_t wlanServiceExit(struct GLUE_INFO *prGlueInfo)
+      |          ^
+os/linux/gl_init.c:8167:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8167 | uint32_t wlanServiceExit(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+os/linux/hif/common/hal_pdma.c:6003:6: warning: no previous prototype for function 'halRxByWork' [-Wmissing-prototypes]
+ 6003 | void halRxByWork(struct GLUE_INFO *prGlueInfo)
+      |      ^
+os/linux/hif/common/hal_pdma.c:6003:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6003 | void halRxByWork(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+os/linux/gl_init.c:9033:6: warning: no previous prototype for function 'wlanOffWaitWlanThreads' [-Wmissing-prototypes]
+ 9033 | void wlanOffWaitWlanThreads(struct completion *prComp,
+      |      ^
+os/linux/gl_init.c:9033:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9033 | void wlanOffWaitWlanThreads(struct completion *prComp,
+      | ^
+      | static 
+os/linux/gl_kal.c:485:1: warning: no previous prototype for function 'kalConstructDefaultFirmwarePrio' [-Wmissing-prototypes]
+  485 | kalConstructDefaos/linux/gl_init.cu:l9070t:F6i:r mwarning: wno previous prototype for function 'wlanOffStopWlanThreads' [-Wmissing-prototypes]a
+rePrio(str u9070c | tv oGiLdU Ew_lIaNnFOOf
+f      S| t^o
+pWlanThreads(struct GLUE_INFO *prGlueInfo)
+      |      ^
+os/linux/gl_init.c:9070:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9070 | void wlanOffStopWlanThreads(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+os/linux/gl_kal.c:484:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  484 | void
+      | ^
+      | static 
+os/linux/gl_init.c:9947:1: warning: no previous prototype for function 'wlanOffNotifyCfg80211Disconnect' [-Wmissing-prototypes]
+ 9947 | wlanOffNotifyCfg80211Disconnect(struct GLUE_INFO *prGlueInfo)
+      | ^
+os/linux/gl_init.c:9946:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9946 | void
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:6242:10: warning: no previous prototype for function 'wlanoidSetScanParam' [-Wmissing-prototypes]
+ 6242 | uint32_t wlanoidSetScanParam(struct ADAPTER *prAdapter,
+      |          ^
+os/linux/gl_cfg80211.c:6242:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6242 | uint32_t wlanoidSetScanParam(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_kal.c:2225:6: warning: no previous prototype for function 'kal_netif_rx' [-Wmissing-prototypes]
+ 2225 | void kal_netif_rx(struct GLUE_INFO *prGlueInfo, struct sk_buff *prSkb)
+      |      ^
+os/linux/gl_kal.c:2225:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2225 | void kal_netif_rx(struct GLUE_INFO *prGlueInfo, struct sk_buff *prSkb)
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7463:5: warning: no previous prototype for function 'mtk_IsP2PGoNetDevice' [-Wmissing-prototypes]
+ 7463 | int mtk_IsP2PGoNetDevice(
+      |     ^
+os/linux/gl_cfg80211.c:7463:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7463 | int mtk_IsP2PGoNetDevice(
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7513:5: warning: no previous prototype for function 'mtk_init_sta_role' [-Wmissing-prototypes]
+ 7513 | int mtk_init_sta_role(struct ADAPTER *prAdapter,
+      |     ^
+os/linux/gl_cfg80211.c:7513:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7513 | int mtk_init_sta_role(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7540:10: warning: no previous prototype for function 'wlanUninitSta' [-Wmissing-prototypes]
+ 7540 | uint32_t wlanUninitSta(struct GLUE_INFO *prGlueInfo,
+      |          ^
+os/linux/gl_cfg80211.c:7540:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7540 | uint32_t wlanUninitSta(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7574:5: warning: no previous prototype for function 'mtk_uninit_sta_role' [-Wmissing-prototypes]
+ 7574 | int mtk_uninit_sta_role(struct GLUE_INFO *prGlueInfo,
+      |     ^
+os/linux/gl_cfg80211.c:7574:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7574 | int mtk_uninit_sta_role(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7689:5: warning: no previous prototype for function 'mtk_init_ap_role' [-Wmissing-prototypes]
+ 7689 | int mtk_init_ap_role(struct GLUE_INFO *prGlueInfo,
+      |     ^
+os/linux/gl_cfg80211.c:7689:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7689 | int mtk_init_ap_role(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7757:1: warning: no previous prototype for function 'mtk_oid_uninit_ap_role' [-Wmissing-prototypes]
+ 7757 | mtk_oid_uninit_ap_role(struct ADAPTER *prAdapter, void *pvSetBuffer,
+      | ^
+os/linux/gl_cfg80211.c:7756:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7756 | uint32_t
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7806:5: warning: no previous prototype for function 'mtk_uninit_ap_role' [-Wmissing-prototypes]
+ 7806 | int mtk_uninit_ap_role(struct GLUE_INFO *prGlueInfo,
+      |     ^
+os/linux/gl_cfg80211.c:7806:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7806 | int mtk_uninit_ap_role(stros/linux/gl_kal.cuc:t2616 :G23L:U Ewarning: _no previous prototype for function 'kalInformConnectionBss' [-Wmissing-prototypes]I
+NFO *prGlueI n2616f | os,t
+r      u| c^t
+       c| fstatic g
+80211_bss * kalInformConnectionBss(struct ADAPTER *prAdapter,
+      |                       ^
+os/linux/gl_kal.c:2616:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2616 | struct cfg80211_bss * kalInformConnectionBss(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_kal.c:2675:10: warning: no previous prototype for function 'kalCollectLinkInfo' [-Wmissing-prototypes]
+ 2675 | uint32_t kalCollectLinkInfo(struct ADAPTER *prAdapter,
+      |          ^
+os/linux/gl_kal.c:2675:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2675 | uint32_t kalCollectLinkInfo(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_cfg80211.c:7964:22: warning: no previous prototype for function 'mtk_cfg80211_add_iface' [-Wmissing-prototypes]
+ 7964 | struct wireless_dev *mtk_cfg80211_add_iface(struct wiphy *wiphy,
+      |                      ^
+os/linux/gl_cfg80211.c:7964:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7964 | struct wireless_dev *mtk_cfg80211_add_iface(struct wiphy *wiphy,
+      | ^
+      | static 
+os/linux/gl_kal.c:2888:10: warning: no previous prototype for function 'kalReportAllLinkInfo' [-Wmissing-prototypes]
+ 2888 | uint32_t kalReportAllLinkInfo(struct ADAPTER *prAdapter,
+      |          ^
+os/linux/gl_kal.c:2888:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2888 | uint32_t kalReportAllLinkInfo(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_kal.c:3139:6: warning: no previous prototype for function 'kalInformFtEvent' [-Wmissing-prototypes]
+ 3139 | void kalInformFtEvent(struct GLUE_INFO *prGlueInfo, uint8_t ucBssIndex)
+      |      ^
+os/linux/gl_kal.c:3139:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3139 | void kalInformFtEvent(struct GLUE_INFO *prGlueInfo, uint8_t ucBssIndex)
+      | ^
+      | static 
+os/linux/gl_kal.c:3394:4: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 3394 |                         kalStrnCpy(aucSsid, prCurrBssid->rSsid.aucSsid,
+      |                         ^
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+os/linux/gl_kal.c:3394:4: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+os/linux/gl_cfg80211.c:9067:2: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, unsigned long)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 9067 |         kalStrnCpy(rConfig.aucCmd, cmd, strLen);
+      |         ^
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+os/linux/gl_cfg80211.c:9067:2: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h:1221:44: note: expanded from macro 'kalStrnCpy'
+ 1221 | #define kalStrnCpy(dest, src, n)           strncpy(dest, src, n)
+      |                                            ^
+21 warnings and 1 error generated.
+os/linux/gl_kal.c:4614:1: warning: no previous prototype for function 'kalIPv4FrameClassifier' [-Wmissing-prototypes]
+ 4614 | kalIPv4FrameClassifier(struct GLUE_INFO *prGlueInfo,
+      | ^
+os/linux/gl_kal.c:4613:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4613 | u_int8_t
+      | ^
+      | static 
+os/linux/gl_kal.c:4805:1: warning: no previous prototype for function 'kalIPv6FrameClassifier' [-Wmissing-prototypes]
+ 4805 | kalIPv6FrameClassifier(struct GLUE_INFO *prGlueInfo,
+      | ^
+os/linux/gl_kal.c:4804:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4804 | u_int8_t
+      | ^
+      | static 
+os/linux/gl_kal.c:4855:1: warning: no previous prototype for function 'kalArpFrameClassifier' [-Wmissing-prototypes]
+ 4855 | kalArpFrameClassifier(struct GLUE_INFO *prGlueInfo,
+      | ^
+os/linux/gl_kal.c:4854:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4854 | u_int8_t
+      | ^
+      | static 
+os/linux/gl_kal.c:4867:1: warning: no previous prototype for function 'kalTdlsFrameClassifier' [-Wmissing-prototypes]
+ 4867 | kalTdlsFrameClassifier(struct GLUE_INFO *prGlueInfo,
+      | ^
+os/linux/gl_kal.c:4866:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4866 | u_int8_t
+      | ^
+      | static 
+os/linux/gl_kal.c:4881:1: warning: no previous prototype for function 'kalSecurityFrameClassifier' [-Wmissing-prototypes]
+ 4881 | kalSecurityFrameClassifier(struct GLUE_INFO *prGlueInfo,
+      | ^
+os/linux/gl_kal.c:4880:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4880 | u_int8_t
+      | ^
+      | static 
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: os/linux/gl_init.o] Error 1
+os/linux/gl_kal.c:5251:6: warning: no previous prototype for function 'kalGetLocalTime' [-Wmissing-prototypes]
+ 5251 | void kalGetLocalTime(unsigned long long *sec, unsigned long *nsec)
+      |      ^
+os/linux/gl_kal.c:5251:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5251 | void kalGetLocalTime(unsigned long long *sec, unsigned long *nsec)
+      | ^
+      | static 
+os/linux/gl_kal.c:5320:9: warning: no previous prototype for function 'kalThreadSchedMark' [-Wmissing-prototypes]
+ 5320 | int32_t kalThreadSchedMark(struct task_struct *pThread,
+      |         ^
+os/linux/gl_kal.c:5320:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5320 | int32_t kalThreadSchedMark(struct task_struct *pThread,
+      | ^
+      | static 
+os/linux/gl_kal.c:5335:9: warning: no previous prototype for function 'kalThreadSchedUnmark' [-Wmissing-prototypes]
+ 5335 | int32_t kalThreadSchedUnmark(struct task_struct *pThread,
+      |         ^
+os/linux/gl_kal.c:5335:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5335 | int32_t kalThreadSchedUnmark(struct task_struct *pThread,
+      | ^
+      | static 
+os/linux/gl_kal.c:5840:10: warning: no previous prototype for function 'kalProcessTxPacket' [-Wmissing-prototypes]
+ 5840 | uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo,
+      |          ^
+os/linux/gl_kal.c:5840:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5840 | uint32_t kalProcessTxPacket(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_kal.c:5864:6: warning: no previous prototype for function 'kalProcessTxReq' [-Wmissing-prototypes]
+ 5864 | void kalProcessTxReq(struct GLUE_INFO *prGlueInfo,
+      |      ^
+os/linux/gl_kal.c:5864:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5864 | void kalProcessTxReq(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+15 warnings and 1 error generated.
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: os/linux/gl_cfg80211.o] Error 1
+os/linux/gl_kal.c:7716:6: warning: no previous prototype for function 'kalRxTaskletSchedule' [-Wmissing-prototypes]
+ 7716 | void kalRxTaskletSchedule(struct GLUE_INFO *pr)
+      |      ^
+os/linux/gl_kal.c:7716:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7716 | void kalRxTaskletSchedule(struct GLUE_INFO *pr)
+      | ^
+      | static 
+os/linux/gl_kal.c:9066:6: warning: no previous prototype for function 'kalSetNetAddress' [-Wmissing-prototypes]
+ 9066 | void kalSetNetAddress(struct GLUE_INFO *prGlueInfo,
+      |      ^
+os/linux/gl_kal.c:9066:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9066 | void kalSetNetAddress(struct GLUE_INFO *prGlueInfo,
+      | ^
+      | static 
+os/linux/gl_kal.c:9253:6: warning: no previous prototype for function 'kalSendUeventHandler' [-Wmissing-prototypes]
+ 9253 | void kalSendUeventHandler(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr)
+      |      ^
+os/linux/gl_kal.c:9253:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9253 | void kalSendUeventHandler(struct ADAPTER *prAdapter, struct MSG_HDR *prMsgHdr)
+      | ^
+      | static 
+os/linux/gl_kal.c:9573:6: warning: no previous prototype for function 'kalWowCmdEventSetCb' [-Wmissing-prototypes]
+ 9573 | void kalWowCmdEventSetCb(struct ADAPTER *prAdapter,
+      |      ^
+os/linux/gl_kal.c:9573:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9573 | void kalWowCmdEventSetCb(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+os/linux/gl_kal.c:11343:6: warning: no previous prototype for function 'kalPerfIndReset' [-Wmissing-prototypes]
+ 11343 | void kalPerfIndReset(struct ADAPTER *prAdapter)
+       |      ^
+os/linux/gl_kal.c:11343:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11343 | void kalPerfIndReset(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+os/linux/gl_kal.c:11349:6: warning: no previous prototype for function 'kalSetPerfReport' [-Wmissing-prototypes]
+ 11349 | void kalSetPerfReport(struct ADAPTER *prAdapter)
+       |      ^
+os/linux/gl_kal.c:11349:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11349 | void kalSetPerfReport(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+os/linux/gl_kal.c:13030:6: warning: no previous prototype for function 'kalMccBoostCheck' [-Wmissing-prototypes]
+ 13030 | void kalMccBoostCheck(struct ADAPTER *prAdapter, uint32_t u4TputLv)
+       |      ^
+os/linux/gl_kal.c:13030:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13030 | void kalMccBoostCheck(struct ADAPTER *prAdapter, uint32_t u4TputLv)
+       | ^
+       | static 
+os/linux/gl_kal.c:13076:10: warning: no previous prototype for function 'kalIsMccStateChange' [-Wmissing-prototypes]
+ 13076 | u_int8_t kalIsMccStateChange(struct ADAPTER *prAdapter)
+       |          ^
+os/linux/gl_kal.c:13076:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13076 | u_int8_t kalIsMccStateChange(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+os/linux/gl_kal.c:13081:17: warning: no previous prototype for function 'kalIsMccBoost' [-Wmissing-prototypes]
+ 13081 | u_int8_t __weak kalIsMccBoost(struct ADAPTER *prAdapter)
+       |                 ^
+os/linux/gl_kal.c:13081:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13081 | u_int8_t __weak kalIsMccBoost(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+os/linux/gl_kal.c:13758:17: warning: no previous prototype for function 'kalGetTxBigCpuMask' [-Wmissing-prototypes]
+ 13758 | uint32_t __weak kalGetTxBigCpuMask(void)
+       |                 ^
+os/linux/gl_kal.c:13758:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13758 | uint32_t __weak kalGetTxBigCpuMask(void)
+       | ^
+       | static 
+os/linux/gl_kal.c:13769:5: warning: no previous prototype for function 'wlan_set_rps_map' [-Wmissing-prototypes]
+ 13769 | int wlan_set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value)
+       |     ^
+os/linux/gl_kal.c:13769:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13769 | int wlan_set_rps_map(struct netdev_rx_queue *queue, unsigned long rps_value)
+       | ^
+       | static 
+os/linux/gl_kal.c:13967:25: warning: no previous prototype for function 'kalGetMtkDispEvent' [-Wmissing-prototypes]
+ 13967 | enum ENUM_WLAN_FB_EVENT kalGetMtkDispEvent(const uint8_t *fn,
+       |                         ^
+os/linux/gl_kal.c:13967:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13967 | enum ENUM_WLAN_FB_EVENT kalGetMtkDispEvent(const uint8_t *fn,
+       | ^
+       | static 
+os/linux/gl_kal.c:14138:6: warning: no previous prototype for function '__kalIndicateChannelSwitch' [-Wmissing-prototypes]
+ 14138 | void __kalIndicateChannelSwitch(struct GLUE_INFO *prGlueInfo,
+       |      ^
+os/linux/gl_kal.c:14138:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14138 | void __kalIndicateChannelSwitch(struct GLUE_INFO *prGlueInfo,
+       | ^
+       | static 
+os/linux/gl_kal.c:14341:6: warning: no previous prototype for function 'kalChnlSwitchNotifyWork' [-Wmissing-prototypes]
+ 14341 | void kalChnlSwitchNotifyWork(struct work_struct *work)
+       |      ^
+os/linux/gl_kal.c:14341:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14341 | void kalChnlSwitchNotifyWork(struct work_struct *work)
+       | ^
+       | static 
+os/linux/gl_kal.c:14440:10: warning: no previous prototype for function 'kalIsOuiMask' [-Wmissing-prototypes]
+ 14440 | u_int8_t kalIsOuiMask(const uint8_t pucMacAddrMask[MAC_ADDR_LEN])
+       |          ^
+os/linux/gl_kal.c:14440:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14440 | u_int8_t kalIsOuiMask(const uint8_t pucMacAddrMask[MAC_ADDR_LEN])
+       | ^
+       | static 
+os/linux/gl_kal.c:14453:10: warning: no previous prototype for function 'kalParseRandomMac' [-Wmissing-prototypes]
+ 14453 | u_int8_t kalParseRandomMac(const struct net_device *ndev,
+       |          ^
+os/linux/gl_kal.c:14453:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14453 | u_int8_t kalParseRandomMac(const struct net_device *ndev,
+       | ^
+       | static 
+os/linux/gl_kal.c:16355:6: warning: no previous prototype for function '__kalDoFragPacket' [-Wmissing-prototypes]
+ 16355 | void __kalDoFragPacket(struct ADAPTER *ad, struct QUE *prInputQue,
+       |      ^
+os/linux/gl_kal.c:16355:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16355 | void __kalDoFragPacket(struct ADAPTER *ad, struct QUE *prInputQue,
+       | ^
+       | static 
+os/linux/gl_kal.c:16464:6: warning: no previous prototype for function 'kal_napi_synchronize' [-Wmissing-prototypes]
+ 16464 | void kal_napi_synchronize(struct napi_struct *n)
+       |      ^
+os/linux/gl_kal.c:16464:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16464 | void kal_napi_synchronize(struct napi_struct *n)
+       | ^
+       | static 
+os/linux/gl_kal.c:16515:6: warning: no previous prototype for function 'kalNapiThreadedInit' [-Wmissing-prototypes]
+ 16515 | void kalNapiThreadedInit(struct GLUE_INFO *prGlueInfo)
+       |      ^
+os/linux/gl_kal.c:16515:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16515 | void kalNapiThreadedInit(struct GLUE_INFO *prGlueInfo)
+       | ^
+       | static 
+os/linux/gl_kal.c:16540:6: warning: no previous prototype for function 'kalNapiThreadedUninit' [-Wmissing-prototypes]
+ 16540 | void kalNapiThreadedUninit(struct GLUE_INFO *prGlueInfo)
+       |      ^
+os/linux/gl_kal.c:16540:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16540 | void kalNapiThreadedUninit(struct GLUE_INFO *prGlueInfo)
+       | ^
+       | static 
+os/linux/gl_kal.c:16710:22: warning: no previous prototype for function 'kalNapiDelayTimeout' [-Wmissing-prototypes]
+ 16710 | enum hrtimer_restart kalNapiDelayTimeout(struct hrtimer *timer)
+       |                      ^
+os/linux/gl_kal.c:16710:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16710 | enum hrtimer_restart kalNapiDelayTimeout(struct hrtimer *timer)
+       | ^
+       | static 
+os/linux/gl_kal.c:17626:6: warning: no previous prototype for function 'kalTxDirectInitSkbQ' [-Wmissing-prototypes]
+ 17626 | void kalTxDirectInitSkbQ(struct GLUE_INFO *prGlueInfo)
+       |      ^
+os/linux/gl_kal.c:17626:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17626 | void kalTxDirectInitSkbQ(struct GLUE_INFO *prGlueInfo)
+       | ^
+       | static 
+os/linux/gl_kal.c:17663:6: warning: no previous prototype for function 'kalTxDirectStartCheckSkbQTimer' [-Wmissing-prototypes]
+ 17663 | void kalTxDirectStartCheckSkbQTimer(struct GLUE_INFO *prGlueInfo,
+       |      ^
+os/linux/gl_kal.c:17663:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17663 | void kalTxDirectStartCheckSkbQTimer(struct GLUE_INFO *prGlueInfo,
+       | ^
+       | static 
+os/linux/gl_kal.c:17935:6: warning: no previous prototype for function 'kalChannelFlagString' [-Wmissing-prototypes]
+ 17935 | void kalChannelFlagString(u32 flags, char *buf, size_t buf_size)
+       |      ^
+os/linux/gl_kal.c:17935:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17935 | void kalChannelFlagString(u32 flags, char *buf, size_t buf_size)
+       | ^
+       | static 
+40 warnings and 1 error generated.
+make[3]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/scripts/Makefile.build:290: os/linux/gl_kal.o] Error 1
+10 warnings generated.
+7 warnings generated.
+make[2]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:2279: .] Error 2
+make[1]: *** [/home/akali/Documents/wlan-cfg80211-validation.9jyUph/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/wlan-cfg80211-validation.9jyUph'

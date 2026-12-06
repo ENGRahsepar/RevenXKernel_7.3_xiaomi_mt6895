@@ -1,0 +1,42 @@
+--- r54-reference/drivers/media/platform/mtk-isp/camsys/isp7_1/cam/mtk_cam-feature.h	2026-08-24 23:36:47.000000000 +0000
++++ pristine/vendor/mediatek/kernel_modules/platform/mt6895/mtk-cam-isp/mtk_cam-feature.h	2026-12-04 18:46:14.000000000 +0000
+@@ -137,26 +137,6 @@
+ 	return mtk_cam_feature_is_stagger(feature) || mtk_cam_feature_is_mstream(feature);
+ }
+ 
+-static inline bool mtk_cam_hw_mode_is_otf(int hw_mode)
+-{
+-	return (hw_mode == HW_MODE_ON_THE_FLY);
+-}
+-
+-static inline bool mtk_cam_hw_mode_is_dc(int hw_mode)
+-{
+-	return (hw_mode == HW_MODE_DIRECT_COUPLED);
+-}
+-
+-static inline bool mtk_cam_hw_mode_is_offline(int hw_mode)
+-{
+-	return (hw_mode == HW_MODE_OFFLINE);
+-}
+-
+-static inline bool mtk_cam_hw_mode_is_m2m(int hw_mode)
+-{
+-	return (hw_mode == HW_MODE_M2M);
+-}
+-
+ bool mtk_cam_is_time_shared(struct mtk_cam_ctx *ctx);
+ bool mtk_cam_is_hsf(struct mtk_cam_ctx *ctx);
+ bool mtk_cam_is_m2m(struct mtk_cam_ctx *ctx);
+@@ -174,12 +154,4 @@
+ int mtk_cam_get_sensor_exposure_num(u32 raw_feature);
+ int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
+ 			       int prev);
+-
+-bool mtk_cam_hw_is_otf(struct mtk_cam_ctx *ctx);
+-bool mtk_cam_hw_is_dc(struct mtk_cam_ctx *ctx);
+-bool mtk_cam_hw_is_offline(struct mtk_cam_ctx *ctx);
+-bool mtk_cam_hw_is_m2m(struct mtk_cam_ctx *ctx);
+-
+-bool mtk_cam_is_srt(int hw_mode);
+-
+ #endif /*__MTK_CAM_FEATURE_H */

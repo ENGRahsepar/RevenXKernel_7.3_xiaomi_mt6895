@@ -1,0 +1,352 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/Kbuild
+@@ -5,6 +5,7 @@
+ obj-m += mt6368-accdet.o
+ CFLAGS_mt6368.o += -I$(XAGA_ROOT)/sound/soc/codecs -iquote$(XAGA_ROOT)/sound/soc/codecs -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -I$(XAGA_ROOT)/drivers/mfd
+ CFLAGS_mt6368-accdet.o += -I$(XAGA_ROOT)/sound/soc/codecs -iquote$(XAGA_ROOT)/sound/soc/codecs -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi
++CFLAGS_mt6368-accdet.o += -I$(XAGA_ROOT) -DCONFIG_TARGET_PRODUCT_XAGA=1
+ 
+ # Device module selection.
+ obj-m := snd-soc-mt6368.o mt6368-accdet.o
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6368-accdet/mt6368-accdet.c
+@@ -30,6 +30,8 @@
+ #include <linux/mfd/mt6397/core.h>
+ #include "mt6368-accdet.h"
+ #include "mt6368.h"
++#include "drivers/misc/mediatek/typec/tcpc/inc/tcpci_core.h"
++#include "drivers/misc/mediatek/typec/tcpc/inc/tcpm.h"
+ /* grobal variable definitions */
+ #define REGISTER_VAL(x)	(x - 1)
+ #define HAS_CAP(_c, _x)	(((_c) & (_x)) == (_x))
+@@ -63,6 +65,25 @@
+ #define EINT_PLUG_IN			(1)
+ #define EINT_MOISTURE_DETECTED	(2)
+ 
++/* Audio Start */
++#define MEDIA_PREVIOUS_SCAN_CODE 257
++#define MEDIA_NEXT_SCAN_CODE 258
++/* Audio End */
++
++#if defined(CONFIG_TARGET_PRODUCT_PEARL) || defined(CONFIG_TARGET_PRODUCT_XAGA)
++#define USB_3_5_UNSUPPORT 1
++#endif
++
++#ifdef USB_3_5_UNSUPPORT
++struct snd_soc_jack g_usb_3_5_jack;
++struct usb_priv *g_usbc_priv = NULL;
++struct usb_priv {
++	struct device *dev;
++	struct notifier_block psy_nb;
++	struct tcpc_device *tcpc_dev;
++};
++#endif
++
+ struct mt63xx_accdet_data {
+ 	struct snd_soc_jack jack;
+ 	struct platform_device *pdev;
+@@ -190,6 +211,83 @@
+ static void send_status_event(u32 cable_type, u32 status);
+ 
+ /* global function declaration */
++
++#ifdef USB_3_5_UNSUPPORT
++static int analog_usb_typec_event_changed(struct notifier_block *nb,
++					unsigned long evt, void *ptr)
++{
++	int ret = 0;
++	struct tcp_notify *noti = ptr;
++	struct usb_priv *usbc_priv = container_of(nb, struct usb_priv, psy_nb);
++
++	if (NULL == noti) {
++		pr_err("%s:data is NULL. \n", __func__);
++		return 0;
++	}
++
++	if (!usbc_priv || (usbc_priv != g_usbc_priv))
++		return -EINVAL;
++
++	pr_info("%s:USB change event received, evt %d, expected %d, ole state %d, new state %d\n",
++		__func__, evt, TCP_NOTIFY_TYPEC_STATE, noti->typec_state.old_state, noti->typec_state.new_state);
++	switch (evt) {
++	case TCP_NOTIFY_TYPEC_STATE:
++		if (noti->typec_state.old_state == TYPEC_UNATTACHED &&
++			noti->typec_state.new_state == TYPEC_ATTACHED_AUDIO) {
++			/* Audio Plug in */
++			snd_soc_jack_report(&g_usb_3_5_jack, (SND_JACK_HEADSET | SND_JACK_VIDEOOUT),
++			(SND_JACK_HEADSET | SND_JACK_VIDEOOUT));
++		} else if (noti->typec_state.old_state == TYPEC_ATTACHED_AUDIO &&
++			noti->typec_state.new_state == TYPEC_UNATTACHED) {
++			/* Audio Plug out */
++			snd_soc_jack_report(&g_usb_3_5_jack, 0, (SND_JACK_HEADSET | SND_JACK_VIDEOOUT));
++		}
++		break;
++	}
++
++	return ret;
++}
++
++static int analog_usb_typec_event_setup(struct platform_device *platform_device)
++{
++	int rc = 0;
++
++	if (NULL != g_usbc_priv) {
++		pr_info("%s: had done! \n", __func__);
++		return 0;
++	}
++
++	g_usbc_priv = devm_kzalloc(&platform_device->dev, sizeof(*g_usbc_priv),
++				GFP_KERNEL);
++	if (!g_usbc_priv)
++		return -ENOMEM;
++
++	g_usbc_priv->dev = &platform_device->dev;
++
++	g_usbc_priv->tcpc_dev = tcpc_dev_get_by_name("type_c_port0");
++	if (!g_usbc_priv->tcpc_dev) {
++		rc = -EPROBE_DEFER;
++		pr_err("%s get tcpc device type_c_port0 fail \n", __func__);
++		goto err_data;
++	}
++
++	/* register tcpc_event */
++	g_usbc_priv->psy_nb.notifier_call = analog_usb_typec_event_changed;
++	g_usbc_priv->psy_nb.priority = 0;
++	rc = register_tcp_dev_notifier(g_usbc_priv->tcpc_dev, &g_usbc_priv->psy_nb, TCP_NOTIFY_TYPE_USB);
++	if (rc)
++	{
++		pr_err("%s: register_tcp_dev_notifier failed\n", __func__);
++	}
++
++	return 0;
++
++err_data:
++	devm_kfree(&platform_device->dev, g_usbc_priv);
++	return rc;
++}
++#endif // USB_3_5_UNSUPPORT
++
+ inline u32 accdet_read(u32 addr)
+ {
+ 	u32 val = 0;
+@@ -704,10 +802,14 @@
+ 		}
+ 	}
+ 
+-	pr_info("%s() vol_val:%d mv!\n", __func__, vol);
++	pr_info("%s() vol_val:%d offset:%d real vol:%d mv!\n", __func__, vol,
++		accdet->auxadc_offset,
++		(vol < accdet->auxadc_offset) ? 0 : (vol-accdet->auxadc_offset));
+ 
+-	if (vol < 0)
++	if (vol < accdet->auxadc_offset)
+ 		vol = 0;
++	else
++		vol -= accdet->auxadc_offset;
+ 
+ 	return vol;
+ }
+@@ -3010,6 +3112,16 @@
+ {
+ 	int ret;
+ 
++#ifdef USB_3_5_UNSUPPORT
++	ret = snd_soc_card_jack_new(card,
++					"USB_3_5 Jack",
++					(SND_JACK_VIDEOOUT | SND_JACK_HEADSET),
++					&g_usb_3_5_jack);
++	if (ret) {
++		pr_err("USB_3_5 Jack create failed");
++	}
++#endif
++
+ 	/* Enable Headset and 4 Buttons Jack detection */
+ 	ret = snd_soc_card_jack_new(card,
+ 				    "Headset Jack",
+@@ -3023,9 +3135,9 @@
+ 	}
+ 
+ 	accdet->jack.jack->input_dev->id.bustype = BUS_HOST;
+-	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_0, KEY_PLAYPAUSE);
+-	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_1, KEY_VOLUMEDOWN);
+-	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_2, KEY_VOLUMEUP);
++	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_0, KEY_MEDIA);
++	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_1, MEDIA_NEXT_SCAN_CODE);
++	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_2, MEDIA_PREVIOUS_SCAN_CODE);
+ 	snd_jack_set_key(accdet->jack.jack, SND_JACK_BTN_3, KEY_VOICECOMMAND);
+ 
+ 	snd_soc_component_set_jack(component, &accdet->jack, NULL);
+@@ -3262,6 +3374,13 @@
+ 	atomic_set(&accdet_first, 1);
+ 	mod_timer(&accdet_init_timer, (jiffies + ACCDET_INIT_WAIT_TIMER));
+ 
++#ifdef USB_3_5_UNSUPPORT
++	ret = analog_usb_typec_event_setup(pdev);
++	if (ret) {
++		pr_notice("%s analog usb typeC event setup fail.ret:%d\n", __func__, ret);
++	}
++#endif
++
+ 	// Mark variables as used to prevent warnings
+ 	(void)res;
+ 
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mt6895-mt6368/mt6895-mt6368.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mt6895-mt6368/mt6895-mt6368.c
+@@ -953,8 +953,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_lpbk),
+ 	},
+@@ -964,8 +962,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_fm),
+ 	},
+@@ -975,8 +971,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_speech),
+ 	},
+@@ -986,8 +980,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_sph_echo_ref),
+ 	},
+@@ -997,8 +989,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_spk_init),
+ 	},
+@@ -1018,8 +1008,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src1),
+ 	},
+@@ -1029,8 +1017,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src_bargein),
+ 	},
+@@ -1038,8 +1024,6 @@
+ 	{
+ 		.name = "Primary Codec",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		.init = mt6895_mt6368_init,
+ 		SND_SOC_DAILINK_REG(adda),
+@@ -1047,8 +1031,6 @@
+ 	{
+ 		.name = "Primary Codec CH34",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(adda_ch34),
+ 	},
+@@ -1126,32 +1108,24 @@
+ 	{
+ 		.name = "HW Gain 1",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_gain1),
+ 	},
+ 	{
+ 		.name = "HW Gain 2",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_gain2),
+ 	},
+ 	{
+ 		.name = "HW_SRC_1",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_src1),
+ 	},
+ 	{
+ 		.name = "HW_SRC_2",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hw_src2),
+ 	},
+@@ -1165,16 +1139,12 @@
+ 	{
+ 		.name = "PCM 1",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(pcm1),
+ 	},
+ 	{
+ 		.name = "PCM 2",
+ 		.no_pcm = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(pcm2),
+ 	},
+@@ -1238,8 +1208,6 @@
+ 		.trigger = {SND_SOC_DPCM_TRIGGER_PRE,
+ 			    SND_SOC_DPCM_TRIGGER_PRE},
+ 		.dynamic = 1,
+-		.playback_only = 1,
+-		.capture_only = 1,
+ 		.ignore_suspend = 1,
+ 		SND_SOC_DAILINK_REG(hostless_src_aaudio),
+ 	},
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/Kbuild
+@@ -1,4 +1,5 @@
+ # Generated from pinned Xiaomi targets; per-source flags preserve module boundaries.
++ccflags-y += -DCONFIG_TARGET_PRODUCT_XAGA=1
+ LINUXINCLUDE :=  -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi $(LINUXINCLUDE)
+ obj-m += snd-soc-tfa98xx.o
+ snd-soc-tfa98xx-y := src/tfa98xx.o src/tfa_container.o src/tfa_dsp.o src/tfa_init.o
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c
+@@ -3349,6 +3349,7 @@
+ 	.set_tdm_slot = tfa98xx_set_tdm_slot,
+ 	.hw_params = tfa98xx_hw_params,
+ 	.mute_stream = tfa98xx_mute,
++	.no_capture_mute = 1,
+ };
+ 
+ static struct snd_soc_dai_driver tfa98xx_dai[] = {

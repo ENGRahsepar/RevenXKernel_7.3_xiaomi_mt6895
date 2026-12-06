@@ -1,0 +1,28 @@
+PASS: ccci_md_clk.ko occurs exactly once in modules.xaga
+PASS: ccci_rtc.ko occurs exactly once in modules.xaga
+PASS: ccci_fsm_scp.ko occurs exactly once in modules.xaga
+PASS: mac80211.ko occurs exactly once in modules.xaga
+PASS: wmt_chrdev_wifi.ko occurs exactly once in modules.xaga
+PASS: gps_drv.ko occurs exactly once in modules.xaga
+PASS: bluetooth.ko is absent from modules.xaga
+PASS: rfkill.ko is absent from modules.xaga
+PASS: wmt_chrdev_wifi_connac2.ko is absent from modules.xaga
+PASS: gps_drv_dl_v050.ko is absent from modules.xaga
+PASS: ccci_cldma.ko is absent from modules.xaga
+PASS: modules.xaga has 319 unique source entries (not a built-module count)
+PASS: active CCCI Kbuild contains: obj-m += ccci_md_clk.o
+PASS: active CCCI Kbuild contains: obj-m += ccci_rtc.o
+PASS: active CCCI Kbuild contains: obj-m += ccci_fsm_scp.o
+PASS: active CCCI Kbuild contains: ccci_fsm_scp-y := fsm/ccci_fsm_scp_c.o
+PASS: WLAN/GPS stock names are direct active Kbuild outputs, with old output rules absent
+PASS: no WLAN/GPS seed aliases were added
+PASS: gki_defconfig restores all six R54 BT/rfkill built-in settings
+PASS: xaga_defconfig restores all six R54 BT/rfkill built-in settings
+PASS: xaga_defconfig also resolves selected BCM/QCA helpers as built-ins
+PASS: ccci_md_clk.c is byte-identical to R54
+PASS: ccci_rtc.c is byte-identical to R54
+PASS: explicit R54 dependency record exists for ccci_md_clk.ko
+PASS: explicit R54 dependency record exists for ccci_rtc.ko
+PASS: explicit R54 dependency record exists for ccci_fsm_scp.ko
+PASS: unresolved seeds are fatal; the silent skip path is absent
+All static assertions passed.

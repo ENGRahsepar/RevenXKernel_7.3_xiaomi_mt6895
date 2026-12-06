@@ -1,0 +1,7 @@
+Sequential followup patch validation (no build):
+CHECK ../../patches/0001-camera-fix-direct-descent-headers-and-prototypes.patch
+APPLY ../../patches/0001-camera-fix-direct-descent-headers-and-prototypes.patch
+CHECK ../../patches/0002-cameraisp-keep-legacy-prototype-warnings-nonfatal.patch
+APPLY ../../patches/0002-cameraisp-keep-legacy-prototype-warnings-nonfatal.patch
+COMPARE resolved vs sequentially patched repository
+PASS: no differences

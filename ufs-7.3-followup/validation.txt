@@ -1,0 +1,18 @@
+UFS 7.3 follow-up static validation (no compile/build)
+====================================================
+Input SHA-256:
+1de4f5fc99bbb34f323f0bf422d66d66b78ebfcc2a9f980badf235acdd5e05ee  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-mediatek-mimic.c.orig
+a29a6af5edbd828d281152fe61a952a0e3245fe44430805aa79b763c79639820  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-mediatek-sysfs.c.orig
+d786054a496c469d1c442c4d39df2616add225fbe70f680b14061e0362c22abc  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-mediatek-dbg.c.orig
+PASS: follow-up patch dry-run applies cleanly.
+PASS: patch reconstruction is byte-identical to all three resolved copies.
+PASS: no whitespace errors in the three follow-up diffs.
+PASS: mimic uses the existing per-host counter in both block helpers.
+PASS: seven duplicate enum entries removed; unipro.h supplies identical 0xF6-0xFC values.
+PASS: debug replacements exactly match the 7.3 inline helper bodies.
+Resolved output and patch SHA-256:
+121338df9cd35bf151b9f50cac934ab6c50f0a731aa0135d00521e6b081a32f5  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-mediatek-mimic.c
+1a781cb2d0ec2781d057ba9f5c911a822f570cc0f83169e0814e2d4ebe72c71e  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-mediatek-sysfs.c
+d40acf3e346f794a8c4d97a484a3c1314b877ad1968bfc2b156d7a4d6caa5066  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-mediatek-dbg.c
+0b4201f5f9e0e7e616a2eba40e8740e4eb3e06d688e5999a535530a8d62af9a5  /home/ubuntu/Projects/RevenX-android18-port/ufs-7.3-followup/ufs-7.3-followup.patch
+RESULT: all follow-up static checks passed; no build was attempted.

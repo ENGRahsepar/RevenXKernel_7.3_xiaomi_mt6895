@@ -1,0 +1,498 @@
+[RevenX] Running modules with JOBS=8
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+#
+# No change to .config
+#
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+  CC [M]  mtk-slbc/slbc_trace.o
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek-dbg.o
+  CC [M]  adapter-class/mtk_chg_type_det.o
+  CC [M]  vcp-status/vcp_status.o
+  CC [M]  mtu3/mtu3_core.o
+  CC [M]  trusted-mem/ssheap/ssheap_lib.o
+  CC [M]  mcDrvModule/session.o
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek.o
+mtk-slbc/slbc_trace.c:121:4: error: call to undeclared library function 'strncpy' with type 'char *(char *, const char *, __size_t)' (aka 'char *(char *, const char *, unsigned long)'); ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+  121 |                         strncpy(slbc_trace->record[index].data, "print fail",
+      |                         ^
+mtk-slbc/slbc_trace.c:121:4: note: include the header <string.h> or explicitly provide a declaration for 'strncpy'
+mtk-slbc/slbc_trace.c:136:5: warning: no previous prototype for function 'slbc_trace_dump_check' [-Wmissing-prototypes]
+  136 | u32 slbc_trace_dump_check(u32 idx)
+      |     ^
+mtk-slbc/slbc_trace.c:136:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  136 | u32 slbc_trace_dump_check(u32 idx)
+      | ^
+      | static 
+mtk-slbc/slbc_trace.c:155:5: warning: no previous prototype for function 'slbc_trace_dump_event' [-Wmissing-prototypes]
+  155 | u32 slbc_trace_dump_event(struct seq_file *m, u32 idx)
+      |     ^
+mtk-slbc/slbc_trace.c:155:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  155 | u32 slbc_trace_dump_event(struct seq_file *m, u32 idx)
+      | ^
+      | static 
+mtk-slbc/slbc_trace.c:177:5: warning: no previous prototype for function 'slbc_trace_dump_rec' [-Wmissing-prototypes]
+  177 | u32 slbc_trace_dump_rec(struct seq_file *m)
+      |     ^
+mtk-slbc/slbc_trace.c:177:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  177 | u32 slbc_trace_dump_rec(struct seq_file *m)
+      | ^
+      | static 
+3 warnings and 1 error generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: mtk-slbc/slbc_trace.o] Error 1
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: mtk-slbc] Error 2
+make[3]: *** Waiting for unfinished jobs....
+  CC [M]  ufs-mediatek-dbg/ufs-mediatek-sysfs.o
+  CC [M]  trusted-mem/mtee_impl/mtee_invoke.o
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:505:23: error: variable has incomplete type 'enum ufs_trace_str_t'
+  505 |         enum ufs_trace_str_t _str_t = str_t;
+      |                              ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:505:7: note: forward declaration of 'enum ufs_trace_str_t'
+  505 |         enum ufs_trace_str_t _str_t = str_t;
+      |              ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:521:7: error: use of undeclared identifier 'UFS_TM_SEND'; did you mean 'CMD_TM_SEND'?
+  521 |         case UFS_TM_SEND:
+      |              ^~~~~~~~~~~
+      |              CMD_TM_SEND
+ufs-mediatek-dbg/ufs-mediatek-dbg.h:70:2: note: 'CMD_TM_SEND' declared here
+   70 |         CMD_TM_SEND             = 4,
+      |         ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:524:7: error: use of undeclared identifier 'UFS_TM_COMP'
+  524 |         case UFS_TM_COMP:
+      |              ^~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:527:7: error: use of undeclared identifier 'UFS_TM_ERR'
+  527 |         case UFS_TM_ERR:
+      |              ^~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:563:42: error: no member named 'task_tag' in 'struct ufshcd_lrb'
+  563 |         mdbg->cmd_hist[ptr].cmd.dev.tag = lrbp->task_tag;
+      |                                           ~~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:565:45: error: no member named 'dev_cmd_queue' in 'struct ufs_hba'
+  565 |                 mdbg->cmd_hist[ptr].cmd.dev.hwq_id = hba->dev_cmd_queue->id;
+      |                                                      ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:590:12: error: no member named 'cmd' in 'struct ufshcd_lrb'
+  590 |         if (lrbp->cmd)
+      |             ~~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:607:12: error: no member named 'cmd' in 'struct ufshcd_lrb'
+  607 |         if (lrbp->cmd)
+      |             ~~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:615:11: error: declaration of 'enum ufs_trace_str_t' will not be visible outside of this function [-Werror,-Wvisibility]
+  615 |                                  enum ufs_trace_str_t str_t, unsigned int tag,
+      |                                       ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:615:27: error: variable has incomplete type 'enum ufs_trace_str_t'
+  615 |                                  enum ufs_trace_str_t str_t, unsigned int tag,
+      |                                                       ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:615:11: note: forward declaration of 'enum ufs_trace_str_t'
+  615 |                                  enum ufs_trace_str_t str_t, unsigned int tag,
+      |                                       ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:623:34: error: no member named 'lrb' in 'struct ufs_hba'
+  623 |         struct ufshcd_lrb *lrbp = &hba->lrb[tag];
+      |                                    ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:631:15: error: use of undeclared identifier 'UFS_CMD_SEND'; did you mean 'CMD_SEND'?
+  631 |         if (str_t == UFS_CMD_SEND)
+      |                      ^~~~~~~~~~~~
+      |                      CMD_SEND
+ufs-mediatek-dbg/ufs-mediatek-dbg.h:66:2: note: 'CMD_SEND' declared here
+   66 |         CMD_SEND                = 0,
+      |         ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:633:20: error: use of undeclared identifier 'UFS_CMD_COMP'; did you mean 'UFSHCD_AMP'?
+  633 |         else if (str_t == UFS_CMD_COMP)
+      |                           ^~~~~~~~~~~~
+      |                           UFSHCD_AMP
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/ufs.h:401:2: note: 'UFSHCD_AMP' declared here
+  401 |         UFSHCD_AMP              = 3,
+      |         ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:670:15: error: declaration of 'enum ufs_trace_str_t' will not be visible outside of this function [-Werror,-Wvisibility]
+  670 |                                      enum ufs_trace_str_t str_t, u32 cmd,
+      |                                           ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:670:31: error: variable has incomplete type 'enum ufs_trace_str_t'
+  670 |                                      enum ufs_trace_str_t str_t, u32 cmd,
+      |                                                           ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:670:15: note: forward declaration of 'enum ufs_trace_str_t'
+  670 |                                      enum ufs_trace_str_t str_t, u32 cmd,
+      |                                           ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:686:15: error: use of undeclared identifier 'UFS_CMD_SEND'; did you mean 'CMD_SEND'?
+  686 |         if (str_t == UFS_CMD_SEND)
+      |                      ^~~~~~~~~~~~
+      |                      CMD_SEND
+ufs-mediatek-dbg/ufs-mediatek-dbg.h:66:2: note: 'CMD_SEND' declared here
+   66 |         CMD_SEND                = 0,
+      |         ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:1597:5: warning: no previous prototype for function 'ufshcd_uic_backdoor' [-Wmissing-prototypes]
+ 1597 | int ufshcd_uic_backdoor(struct ufs_hba *hba, struct uic_command *uic_cmd)
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:1597:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1597 | int ufshcd_uic_backdoor(struct ufs_hba *hba, struct uic_command *uic_cmd)
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:1927:32: error: no member named 'scsi_block_reqs_cnt' in 'struct ufs_hba'
+ 1927 |         if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
+      |                                  ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:1933:30: error: no member named 'scsi_block_reqs_cnt' in 'struct ufs_hba'
+ 1933 |         if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
+      |                                ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2424:6: warning: no previous prototype for function 'ufs_mtk_dbg_get_aee_buffer' [-Wmissing-prototypes]
+ 2424 | void ufs_mtk_dbg_get_aee_buffer(unsigned long *vaddr, unsigned long *size)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2424:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2424 | void ufs_mtk_dbg_get_aee_buffer(unsigned long *vaddr, unsigned long *size)
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2454:6: warning: no previous prototype for function 'ufs_mtk_dbg_get_aee_buffer1' [-Wmissing-prototypes]
+ 2454 | void ufs_mtk_dbg_get_aee_buffer1(unsigned long *vaddr, unsigned long *size)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek-dbg.c:2454:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2454 | void ufs_mtk_dbg_get_aee_buffer1(unsigned long *vaddr, unsigned long *size)
+      | ^
+      | static 
+3 warnings and 18 errors generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: ufs-mediatek-dbg/ufs-mediatek-dbg.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+  CC [M]  trusted-mem/mtee_impl/tmem_carveout_heap.o
+  CC [M]  adapter-class/mtk_pd_adapter.o
+  CC [M]  mcDrvModule/raite_common.o
+  CC [M]  mcDrvModule/raite_fe.o
+  LD [M]  mcDrvModule/mcDrvModule.o
+  CC [M]  adapter-class/tcpc_mt6375.o
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:49:2: error: expected identifier
+   49 |         RX_EYEMON_ENABLE                        = 0xF6,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:86:28: note: expanded from macro 'RX_EYEMON_ENABLE'
+   86 | #define RX_EYEMON_ENABLE                        0x00F6
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:50:2: error: expected identifier
+   50 |         RX_EYEMON_TIMING_STEPS                  = 0xF7,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:87:34: note: expanded from macro 'RX_EYEMON_TIMING_STEPS'
+   87 | #define RX_EYEMON_TIMING_STEPS                  0x00F7
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:51:2: error: expected identifier
+   51 |         RX_EYEMON_VOLTAGE_STEPS                 = 0xF8,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:88:35: note: expanded from macro 'RX_EYEMON_VOLTAGE_STEPS'
+   88 | #define RX_EYEMON_VOLTAGE_STEPS                 0x00F8
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:52:2: error: expected identifier
+   52 |         RX_EYEMON_TARGET_TEST_COUNT             = 0xF9,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:89:38: note: expanded from macro 'RX_EYEMON_TARGET_TEST_COUNT'
+   89 | #define RX_EYEMON_TARGET_TEST_COUNT             0x00F9
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:53:2: error: expected identifier
+   53 |         RX_EYEMON_TESTED_COUNT                  = 0xFA,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:90:34: note: expanded from macro 'RX_EYEMON_TESTED_COUNT'
+   90 | #define RX_EYEMON_TESTED_COUNT                  0x00FA
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:54:2: error: expected identifier
+   54 |         RX_EYEMON_ERROR_COUNT                   = 0xFB,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:91:33: note: expanded from macro 'RX_EYEMON_ERROR_COUNT'
+   91 | #define RX_EYEMON_ERROR_COUNT                   0x00FB
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:55:2: error: expected identifier
+   55 |         RX_EYEMON_START                         = 0xFC,
+      |         ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/unipro.h:92:28: note: expanded from macro 'RX_EYEMON_START'
+   92 | #define RX_EYEMON_START                         0x00FC
+      |                                                 ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:92:5: warning: no previous prototype for function 'eyemon_cmd_parameter_setting' [-Wmissing-prototypes]
+   92 | int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:92:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   92 | int eyemon_cmd_parameter_setting(struct eyemon_cmd *cmd,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:107:5: warning: no previous prototype for function 'eyemon_dev_command' [-Wmissing-prototypes]
+  107 | int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:107:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  107 | int eyemon_dev_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:125:5: warning: no previous prototype for function 'eyemon_host_command' [-Wmissing-prototypes]
+  125 | int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:125:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  125 | int eyemon_host_command(struct ufs_hba *hba, struct eyemon_cmd *cmd,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:143:5: warning: no previous prototype for function 'eyemon_command' [-Wmissing-prototypes]
+  143 | int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:143:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  143 | int eyemon_command(struct ufs_hba *hba, struct eyemon_cmd *cmd, int host_device,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:161:5: warning: no previous prototype for function 'eyemon_get_eye_index' [-Wmissing-prototypes]
+  161 | int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:161:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  161 | int eyemon_get_eye_index(struct ufs_hba *hba, int timing, int voltage,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:192:5: warning: no previous prototype for function 'eyemon_scan' [-Wmissing-prototypes]
+  192 | int eyemon_scan(struct ufs_hba *hba, int lane, int host_device,
+      |     ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:192:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  192 | int eyemon_scan(struct ufs_hba *hba, int lane, int host_device,
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:515:6: warning: no previous prototype for function 'eyemon_scan_show' [-Wmissing-prototypes]
+  515 | void eyemon_scan_show(struct ufs_hba *hba, char *out, ssize_t *size,
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek-sysfs.c:515:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  515 | void eyemon_scan_show(struct ufs_hba *hba, char *out, ssize_t *size,
+      | ^
+      | static 
+7 warnings and 7 errors generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: ufs-mediatek-dbg/ufs-mediatek-sysfs.o] Error 1
+  CC [M]  adapter-class/rt-regmap.o
+  CC [M]  adapter-class/tcpci.o
+  CC [M]  mtu3/mtu3_dr.o
+trusted-mem/mtee_impl/mtee_invoke.c:83:5: warning: no previous prototype for function 'mtee_directly_invoke_cmd' [-Wmissing-prototypes]
+   83 | int mtee_directly_invoke_cmd(struct trusted_driver_cmd_params *invoke_params)
+      |     ^
+trusted-mem/mtee_impl/mtee_invoke.c:83:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   83 | int mtee_directly_invoke_cmd(struct trusted_driver_cmd_params *invoke_params)
+      | ^
+      | static 
+trusted-mem/mtee_impl/mtee_invoke.c:95:5: warning: no previous prototype for function 'mtee_set_mchunks_region' [-Wmissing-prototypes]
+   95 | int mtee_set_mchunks_region(u64 pa, u32 size, int remote_region_type)
+      |     ^
+trusted-mem/mtee_impl/mtee_invoke.c:95:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   95 | int mtee_set_mchunks_region(u64 pa, u32 size, int remote_region_type)
+      | ^
+      | static 
+2 warnings generated.
+  CC [M]  mtu3/mtu3_gadget_ep0.o
+trusted-mem/mtee_impl/tmem_carveout_heap.c:29:5: warning: no previous prototype for function 'tmem_register_ffa_module' [-Wmissing-prototypes]
+   29 | int tmem_register_ffa_module(void)
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:29:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   29 | int tmem_register_ffa_module(void)
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:33:5: warning: no previous prototype for function 'tmem_query_ffa_handle_to_pa' [-Wmissing-prototypes]
+   33 | int tmem_query_ffa_handle_to_pa(u64 handle, uint64_t *phy_addr)
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:33:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   33 | int tmem_query_ffa_handle_to_pa(u64 handle, uint64_t *phy_addr)
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:38:5: warning: no previous prototype for function 'tmem_ffa_region_alloc' [-Wmissing-prototypes]
+   38 | int tmem_ffa_region_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:38:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   38 | int tmem_ffa_region_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:46:5: warning: no previous prototype for function 'tmem_ffa_region_free' [-Wmissing-prototypes]
+   46 | int tmem_ffa_region_free(enum MTEE_MCHUNKS_ID mchunk_id, u64 handle)
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:46:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   46 | int tmem_ffa_region_free(enum MTEE_MCHUNKS_ID mchunk_id, u64 handle)
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:51:5: warning: no previous prototype for function 'tmem_ffa_page_alloc' [-Wmissing-prototypes]
+   51 | int tmem_ffa_page_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:51:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   51 | int tmem_ffa_page_alloc(enum MTEE_MCHUNKS_ID mchunk_id,
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:57:5: warning: no previous prototype for function 'tmem_ffa_page_free' [-Wmissing-prototypes]
+   57 | int tmem_ffa_page_free(u64 handle)
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:57:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   57 | int tmem_ffa_page_free(u64 handle)
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:62:5: warning: no previous prototype for function 'tmem_carveout_create' [-Wmissing-prototypes]
+   62 | int tmem_carveout_create(int idx, phys_addr_t heap_base, size_t heap_size)
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:62:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   62 | int tmem_carveout_create(int idx, phys_addr_t heap_base, size_t heap_size)
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:66:5: warning: no previous prototype for function 'tmem_carveout_destroy' [-Wmissing-prototypes]
+   66 | int tmem_carveout_destroy(int idx)
+      |     ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:66:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   66 | int tmem_carveout_destroy(int idx)
+      | ^
+      | static 
+trusted-mem/mtee_impl/tmem_carveout_heap.c:70:6: warning: no previous prototype for function 'tmem_hf_bypass_s2' [-Wmissing-prototypes]
+   70 | void tmem_hf_bypass_s2(bool enable)
+      |      ^
+trusted-mem/mtee_impl/tmem_carveout_heap.c:70:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   70 | void tmem_hf_bypass_s2(bool enable)
+      | ^
+      | static 
+9 warnings generated.
+  LD [M]  trusted-mem/trusted_mem.o
+ufs-mediatek-dbg/ufs-mediatek.c:78:13: error: use of undeclared identifier 'UFS_DEVICE_QUIRK_DELAY_AFTER_LPM'
+   78 |           .quirk = UFS_DEVICE_QUIRK_DELAY_AFTER_LPM |
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek.c:1023:13: error: no member named 'cmd' in 'struct ufshcd_lrb'
+ 1023 |         if (!lrbp->cmd)
+      |              ~~~~  ^
+ufs-mediatek-dbg/ufs-mediatek.c:1031:32: error: no member named 'cmd' in 'struct ufshcd_lrb'
+ 1031 |         struct scsi_cmnd *cmd = lrbp->cmd;
+      |                                 ~~~~  ^
+ufs-mediatek-dbg/ufs-mediatek.c:1043:6: warning: no previous prototype for function 'ufs_mtk_trace_vh_check_int_errors' [-Wmissing-prototypes]
+ 1043 | void ufs_mtk_trace_vh_check_int_errors(void *data, struct ufs_hba *hba, bool queue_eh_work)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek.c:1043:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1043 | void ufs_mtk_trace_vh_check_int_errors(void *data, struct ufs_hba *hba, bool queue_eh_work)
+      | ^
+      | static 
+  CC [M]  adapter-class/tcpci_alert.o
+ufs-mediatek-dbg/ufs-mediatek.c:1791:6: warning: no previous prototype for function 'ufs_mtk_adjust_sync_length' [-Wmissing-prototypes]
+ 1791 | void ufs_mtk_adjust_sync_length(struct ufs_hba *hba)
+      |      ^
+ufs-mediatek-dbg/ufs-mediatek.c:1791:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1791 | void ufs_mtk_adjust_sync_length(struct ufs_hba *hba)
+      | ^
+      | static 
+ufs-mediatek-dbg/ufs-mediatek.c:2112:32: error: no member named 'scsi_block_reqs_cnt' in 'struct ufs_hba'
+ 2112 |         if (atomic_dec_and_test(&hba->scsi_block_reqs_cnt))
+      |                                  ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek.c:2118:30: error: no member named 'scsi_block_reqs_cnt' in 'struct ufs_hba'
+ 2118 |         if (atomic_inc_return(&hba->scsi_block_reqs_cnt) == 1)
+      |                                ~~~  ^
+ufs-mediatek-dbg/ufs-mediatek.c:2261:45: error: too few arguments to function call, expected 3, have 2
+ 2261 |         err = ufshcd_config_pwr_mode(hba, &pwr_info);
+      |               ~~~~~~~~~~~~~~~~~~~~~~               ^
+/home/akali/Documents/RevenX-android18-7.3/include/ufs/ufshcd.h:1575:12: note: 'ufshcd_config_pwr_mode' declared here
+ 1575 | extern int ufshcd_config_pwr_mode(struct ufs_hba *hba,
+      |            ^                      ~~~~~~~~~~~~~~~~~~~~
+ 1576 |                                   struct ufs_pa_layer_attr *desired_pwr_mode,
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 1577 |                                   enum ufshcd_pmc_policy pmc_policy);
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek.c:2793:25: error: use of undeclared identifier 'UFS_DEVICE_QUIRK_DELAY_AFTER_LPM'
+ 2793 |             (hba->dev_quirks & UFS_DEVICE_QUIRK_DELAY_AFTER_LPM)) {
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek.c:2800:4: error: use of undeclared identifier 'UFS_DEVICE_QUIRK_DELAY_AFTER_LPM'
+ 2800 |                         UFS_DEVICE_QUIRK_DELAY_AFTER_LPM);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek.c:3299:3: error: field designator 'max_num_rtt' does not refer to any field in type 'const struct ufs_hba_variant_ops'
+ 3299 |         .max_num_rtt         = MTK_MAX_NUM_RTT,
+      |         ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ufs-mediatek-dbg/ufs-mediatek.c:3305:25: error: incompatible function pointer types initializing 'int (*)(struct ufs_hba *, enum ufs_notify_change_status, struct ufs_pa_layer_attr *)' with an expression of type 'int (struct ufs_hba *, enum ufs_notify_change_status, struct ufs_pa_layer_attr *, struct ufs_pa_layer_attr *)' [-Wincompatible-function-pointer-types]
+ 3305 |         .pwr_change_notify   = ufs_mtk_pwr_change_notify,
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings and 10 errors generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: ufs-mediatek-dbg/ufs-mediatek.o] Error 1
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: ufs-mediatek-dbg] Error 2
+  CC [M]  mtu3/mtu3_gadget.o
+  CC [M]  mtu3/mtu3_plat.o
+  CC [M]  mtu3/mtu3_host.o
+  CC [M]  adapter-class/tcpci_core.o
+  CC [M]  adapter-class/tcpci_timer.o
+  CC [M]  adapter-class/tcpci_typec.o
+  CC [M]  mtu3/mtu3_qmu.o
+  CC [M]  adapter-class/tcpm.o
+  CC [M]  mtu3/mtu3_trace.o
+mtu3/mtu3_plat.c:775:5: warning: no previous prototype for function 'ssusb_offload_register' [-Wmissing-prototypes]
+  775 | int ssusb_offload_register(struct ssusb_offload *offload)
+      |     ^
+mtu3/mtu3_plat.c:775:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  775 | int ssusb_offload_register(struct ssusb_offload *offload)
+      | ^
+      | static 
+mtu3/mtu3_plat.c:819:5: warning: no previous prototype for function 'ssusb_offload_unregister' [-Wmissing-prototypes]
+  819 | int ssusb_offload_unregister(struct ssusb_offload *offload)
+      |     ^
+mtu3/mtu3_plat.c:819:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  819 | int ssusb_offload_unregister(struct ssusb_offload *offload)
+      | ^
+      | static 
+  CC [M]  adapter-class/pd_core.o
+adapter-class/tcpm.c:2140:5: warning: no previous prototype for function 'tcpm_dpm_bk_event_cb' [-Wmissing-prototypes]
+ 2140 | int tcpm_dpm_bk_event_cb(
+      |     ^
+adapter-class/tcpm.c:2140:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2140 | int tcpm_dpm_bk_event_cb(
+      | ^
+      | static 
+  CC [M]  adapter-class/pd_dpm_alt_mode_dp.o
+2 warnings generated.
+  CC [M]  mtu3/mtu3_debugfs.o
+  CC [M]  adapter-class/pd_dpm_core.o
+1 warning generated.
+  CC [M]  adapter-class/pd_dpm_pdo_select.o
+  CC [M]  adapter-class/pd_dpm_reaction.o
+adapter-class/pd_dpm_alt_mode_dp.c:130:6: warning: no previous prototype for function 'dp_notify_pe_shutdown' [-Wmissing-prototypes]
+  130 | bool dp_notify_pe_shutdown(
+      |      ^
+adapter-class/pd_dpm_alt_mode_dp.c:130:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  130 | bool dp_notify_pe_shutdown(
+      | ^
+      | static 
+  CC [M]  adapter-class/pd_policy_engine.o
+  CC [M]  adapter-class/pd_policy_engine_com.o
+1 warning generated.
+adapter-class/pd_dpm_core.c:1507:13: warning: no previous prototype for function 'pd_dpm_drs_is_usb_ready' [-Wmissing-prototypes]
+ 1507 | bool __weak pd_dpm_drs_is_usb_ready(struct pd_port *pd_port, uint8_t role)
+      |             ^
+adapter-class/pd_dpm_core.c:1507:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1507 | bool __weak pd_dpm_drs_is_usb_ready(struct pd_port *pd_port, uint8_t role)
+      | ^
+      | static 
+  CC [M]  adapter-class/pd_policy_engine_dbg.o
+  CC [M]  adapter-class/pd_policy_engine_dfp.o
+  CC [M]  adapter-class/pd_policy_engine_dr.o
+  CC [M]  adapter-class/pd_policy_engine_drs.o
+  LD [M]  mtu3/mtu3.o
+adapter-class/pd_policy_engine.c:824:8: warning: no previous prototype for function 'pe_get_exit_action' [-Wmissing-prototypes]
+  824 | void (*pe_get_exit_action(uint8_t pe_state))
+      |        ^
+adapter-class/pd_policy_engine.c:824:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  824 | void (*pe_get_exit_action(uint8_t pe_state))
+      | ^
+      | static 
+adapter-class/pd_policy_engine.c:954:5: warning: no previous prototype for function 'get_pd_usb_connected' [-Wmissing-prototypes]
+  954 | int get_pd_usb_connected(void)
+      |     ^
+adapter-class/pd_policy_engine.c:954:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  954 | int get_pd_usb_connected(void)
+      | ^
+      | static 
+  CC [M]  adapter-class/pd_policy_engine_prs.o
+2 warnings generated.
+1 warning generated.
+  CC [M]  adapter-class/pd_policy_engine_snk.o
+  CC [M]  adapter-class/pd_policy_engine_src.o
+  CC [M]  adapter-class/pd_policy_engine_ufp.o
+  CC [M]  adapter-class/pd_policy_engine_vcs.o
+  CC [M]  adapter-class/pd_process_evt.o
+  CC [M]  adapter-class/pd_process_evt_com.o
+  CC [M]  adapter-class/pd_process_evt_dbg.o
+  CC [M]  adapter-class/pd_process_evt_drs.o
+  CC [M]  adapter-class/pd_process_evt_prs.o
+  CC [M]  adapter-class/pd_process_evt_snk.o
+  CC [M]  adapter-class/pd_process_evt_src.o
+  CC [M]  adapter-class/pd_process_evt_tcp.o
+  CC [M]  adapter-class/pd_process_evt_vcs.o
+  CC [M]  adapter-class/pd_process_evt_vdm.o
+  CC [M]  adapter-class/tcpci_event.o
+  CC [M]  adapter-class/rt_pd_manager.o
+  CC [M]  adapter-class/adapter_class.o
+adapter-class/pd_process_evt_vdm.c:166:6: warning: no previous prototype for function 'vdm_is_state_transition_available' [-Wmissing-prototypes]
+  166 | bool vdm_is_state_transition_available(struct pd_port *pd_port,
+      |      ^
+adapter-class/pd_process_evt_vdm.c:166:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  166 | bool vdm_is_state_transition_available(struct pd_port *pd_port,
+      | ^
+      | static 
+1 warning generated.
+  LD [M]  adapter-class/tcpc_class.o
+make[2]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:2279: .] Error 2
+make[1]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'

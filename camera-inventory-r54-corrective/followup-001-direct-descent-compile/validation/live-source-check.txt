@@ -1,0 +1,8 @@
+MATCH 0d4abad6ec4b2985d888daf21829a18b96a7e0fc5bb31e60a2ab422333f2c59a drivers/misc/mediatek/cam_timesync/archcounter_timesync.c
+MATCH c8620f3a8d58605da2e762618bbd22040a0ef011f5aa57438fbf7193f944da9e drivers/misc/mediatek/camera_mem/Makefile
+MATCH 57226284c21f466786edf1286cb5aa2eee0df5c0abec3ffec29dc83e72412d96 drivers/misc/mediatek/cameraisp/Makefile
+MATCH f08f441a04fa78d5f78e273aaced5a0aaa1b025ef1c8f93321cf9579601fc257 drivers/misc/mediatek/cameraisp/dpe/isp_60/engine_request.h
+MATCH fa7d8ba34cb7cb772384c5a3a2493fbf137440c2d78c4477350bb04be91221ee drivers/misc/mediatek/cameraisp/mfb/isp_6s/engine_request.h
+MATCH 3571651d5bdaf84899ef798f3476e72cc405c0923da9796836f7ea1d99e24341 drivers/misc/mediatek/cameraisp/rsc/engine_request.h
+Compared 6 live followup inputs; changed since pristine snapshot: 0
+PASS: all pristine followup inputs still match the live remote worktree.

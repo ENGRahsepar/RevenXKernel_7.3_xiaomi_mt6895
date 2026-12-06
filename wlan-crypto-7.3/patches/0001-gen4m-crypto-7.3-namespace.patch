@@ -1,0 +1,414 @@
+diff --git a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha256.h b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha256.h
+--- a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha256.h
++++ b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha256.h
+@@ -18,7 +18,7 @@
+ 
+ int hmac_sha256_vector(const u8 *key, size_t key_len, size_t num_elem,
+ 		       const u8 *addr[], const size_t *len, u8 *mac);
+-int hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
++int gen4m_hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
+ 		size_t data_len, u8 *mac);
+ int sha256_prf(const u8 *key, size_t key_len, const char *label,
+ 	       const u8 *data, size_t data_len, u8 *buf, size_t buf_len);
+diff --git a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384.h b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384.h
+--- a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384.h
++++ b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384.h
+@@ -18,7 +18,7 @@
+ 
+ int hmac_sha384_vector(const u8 *key, size_t key_len, size_t num_elem,
+ 		       const u8 *addr[], const size_t *len, u8 *mac);
+-int hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
++int gen4m_hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
+ 		size_t data_len, u8 *mac);
+ int sha384_prf(const u8 *key, size_t key_len, const char *label,
+ 	       const u8 *data, size_t data_len, u8 *buf, size_t buf_len);
+diff --git a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384_i.h b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384_i.h
+--- a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384_i.h
++++ b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha384_i.h
+@@ -20,7 +20,7 @@
+ 
+ #define sha384_state nan_rdf_sha512_state
+ 
+-void sha384_init(struct sha384_state *md);
++void gen4m_sha384_init(struct sha384_state *md);
+ int sha384_process(struct sha384_state *md, const unsigned char *in,
+ 		   unsigned long inlen);
+ int sha384_done(struct sha384_state *md, unsigned char *out);
+diff --git a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha512_i.h b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha512_i.h
+--- a/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha512_i.h
++++ b/vendor/mediatek/kernel_modules/compat/stack-integrated-modules/reference-vendor-modules-connectivity-wlan-core-gen4m/include/wpa_supp/src/crypto/sha512_i.h
+@@ -22,7 +22,7 @@
+ 	u8 buf[SHA512_BLOCK_SIZE];
+ };
+ 
+-void sha512_init(struct nan_rdf_sha512_state *md);
++void gen4m_sha512_init(struct nan_rdf_sha512_state *md);
+ int sha512_process(struct nan_rdf_sha512_state *md, const unsigned char *in,
+ 		   unsigned long inlen);
+ int sha512_done(struct nan_rdf_sha512_state *md, unsigned char *out);
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha256.h b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha256.h
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha256.h
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha256.h
+@@ -18,7 +18,7 @@
+ 
+ int hmac_sha256_vector(const u8 *key, size_t key_len, size_t num_elem,
+ 		       const u8 *addr[], const size_t *len, u8 *mac);
+-int hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
++int gen4m_hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
+ 		size_t data_len, u8 *mac);
+ int sha256_prf(const u8 *key, size_t key_len, const char *label,
+ 	       const u8 *data, size_t data_len, u8 *buf, size_t buf_len);
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384.h b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384.h
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384.h
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384.h
+@@ -18,7 +18,7 @@
+ 
+ int hmac_sha384_vector(const u8 *key, size_t key_len, size_t num_elem,
+ 		       const u8 *addr[], const size_t *len, u8 *mac);
+-int hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
++int gen4m_hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
+ 		size_t data_len, u8 *mac);
+ int sha384_prf(const u8 *key, size_t key_len, const char *label,
+ 	       const u8 *data, size_t data_len, u8 *buf, size_t buf_len);
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384_i.h b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384_i.h
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384_i.h
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha384_i.h
+@@ -20,7 +20,7 @@
+ 
+ #define sha384_state nan_rdf_sha512_state
+ 
+-void sha384_init(struct sha384_state *md);
++void gen4m_sha384_init(struct sha384_state *md);
+ int sha384_process(struct sha384_state *md, const unsigned char *in,
+ 		   unsigned long inlen);
+ int sha384_done(struct sha384_state *md, unsigned char *out);
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha512_i.h b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha512_i.h
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha512_i.h
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/include/wpa_supp/src/crypto/sha512_i.h
+@@ -22,7 +22,7 @@
+ 	u8 buf[SHA512_BLOCK_SIZE];
+ };
+ 
+-void sha512_init(struct nan_rdf_sha512_state *md);
++void gen4m_sha512_init(struct nan_rdf_sha512_state *md);
+ int sha512_process(struct nan_rdf_sha512_state *md, const unsigned char *in,
+ 		   unsigned long inlen);
+ int sha512_done(struct nan_rdf_sha512_state *md, unsigned char *out);
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/mgmt/fils.c b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/mgmt/fils.c
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/mgmt/fils.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/mgmt/fils.c
+@@ -217,7 +217,7 @@
+ 	*cp = EAP_ERP_CS_HMAC_SHA256_128;
+ 	cp++;
+ 
+-	if (hmac_sha256(erp->rIK, erp->rIKLen, buf, cp - buf, hash) < 0) {
++	if (gen4m_hmac_sha256(erp->rIK, erp->rIKLen, buf, cp - buf, hash) < 0) {
+ 		DBGLOG(FILS, ERROR, "sha256 failed\n");
+ 		return 0;
+ 	}
+@@ -914,7 +914,7 @@
+ 		return WLAN_STATUS_FAILURE;
+ 	}
+ 
+-	if (hmac_sha256(erp->rIK, erp->rIKLen, (const u8 *) hdr,
++	if (gen4m_hmac_sha256(erp->rIK, erp->rIKLen, (const u8 *) hdr,
+ 			end - ((const u8 *) hdr) - hash_len, hash) < 0) {
+ 		DBGLOG(FILS, ERROR,
+ 			   "EAP: hmac_sha256 failed\n");
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nan/nan_sec.c b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nan/nan_sec.c
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nan/nan_sec.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nan/nan_sec.c
+@@ -1477,7 +1477,7 @@
+ 	DBGLOG(NAN, INFO, "[%s] cipher:%d\n", __func__, cipher);
+ 
+ 	if (cipher == NAN_CIPHER_SUITE_ID_NCS_SK_GCM_256) {
+-		if (hmac_sha384(key, key_len, buf, len, hash)) {
++		if (gen4m_hmac_sha384(key, key_len, buf, len, hash)) {
+ 			DBGLOG(NAN, DEBUG, "[%s] ERROR! hmac_sha384() failed",
+ 			       __func__);
+ 			return WLAN_STATUS_FAILURE;
+@@ -1488,7 +1488,7 @@
+ 			    mic, NCS_SK_256_MIC_LEN);
+ 	} else {
+ 		/* NAN_CIPHER_SUITE_ID_NCS_SK_CCM_128 */
+-		if (hmac_sha256(key, key_len, buf, len, hash)) {
++		if (gen4m_hmac_sha256(key, key_len, buf, len, hash)) {
+ 			DBGLOG(NAN, DEBUG, "[%s] ERROR! hmac_sha256() failed",
+ 			       __func__);
+ 			return WLAN_STATUS_FAILURE;
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha256.c b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha256.c
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha256.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha256.c
+@@ -128,7 +128,7 @@
+ }
+ 
+ /**
+- * hmac_sha256 - HMAC-SHA256 over data buffer (RFC 2104)
++ * gen4m_hmac_sha256 - HMAC-SHA256 over data buffer (RFC 2104)
+  * @key: Key for HMAC operations
+  * @key_len: Length of the key in bytes
+  * @data: Pointers to the data area
+@@ -137,7 +137,7 @@
+  * Returns: 0 on success, -1 on failure
+  */
+ int
+-hmac_sha256(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
++gen4m_hmac_sha256(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
+ 	    u8 *mac) {
+ 	return hmac_sha256_vector(key, key_len, 1, &data, &data_len, mac);
+ }
+@@ -203,7 +203,7 @@
+ 	kalMemCpyS(pmkIdSrc+post,
+ 		(size_t)pmkIdSrcLen - (size_t)post,
+ 		aucServiceID, 6);
+-	hmac_sha256(key, 32, pmkIdSrc, (size_t)pmkIdSrcLen, pmkid);
++	gen4m_hmac_sha256(key, 32, pmkIdSrc, (size_t)pmkIdSrcLen, pmkid);
+ 	os_free(pmkIdSrc);
+ }
+ 
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384-internal.c b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384-internal.c
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384-internal.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384-internal.c
+@@ -30,7 +30,7 @@
+ 	struct sha384_state ctx = {0};
+ 	size_t i;
+ 
+-	sha384_init(&ctx);
++	gen4m_sha384_init(&ctx);
+ 	for (i = 0; i < num_elem; i++)
+ 		if (sha384_process(&ctx, addr[i], len[i]))
+ 			return -1;
+@@ -52,7 +52,7 @@
+  *   @return CRYPT_OK if successful
+  */
+ void
+-sha384_init(struct sha384_state *md) {
++gen4m_sha384_init(struct sha384_state *md) {
+ 	md->curlen = 0;
+ 	md->length = 0;
+ 	md->state[0] = CONST64(0xcbbb9d5dc1059ed8);
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384.c b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384.c
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha384.c
+@@ -81,7 +81,7 @@
+ }
+ 
+ /**
+- * hmac_sha384 - HMAC-SHA384 over data buffer (RFC 2104)
++ * gen4m_hmac_sha384 - HMAC-SHA384 over data buffer (RFC 2104)
+  * @key: Key for HMAC operations
+  * @key_len: Length of the key in bytes
+  * @data: Pointers to the data area
+@@ -90,7 +90,7 @@
+  * Returns: 0 on success, -1 on failure
+  */
+ int
+-hmac_sha384(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
++gen4m_hmac_sha384(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
+ 	    u8 *mac) {
+ 	return hmac_sha384_vector(key, key_len, 1, &data, &data_len, mac);
+ }
+diff --git a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha512-internal.c b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha512-internal.c
+--- a/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha512-internal.c
++++ b/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/wpa_supp/src/crypto/sha512-internal.c
+@@ -30,7 +30,7 @@
+ 	struct nan_rdf_sha512_state ctx = {0};
+ 	size_t i;
+ 
+-	sha512_init(&ctx);
++	gen4m_sha512_init(&ctx);
+ 	for (i = 0; i < num_elem; i++)
+ 		if (sha512_process(&ctx, addr[i], len[i]))
+ 			return -1;
+@@ -156,7 +156,7 @@
+  *   @return CRYPT_OK if successful
+  */
+ void
+-sha512_init(struct nan_rdf_sha512_state *md) {
++gen4m_sha512_init(struct nan_rdf_sha512_state *md) {
+ 	md->curlen = 0;
+ 	md->length = 0;
+ 	md->state[0] = CONST64(0x6a09e667f3bcc908);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h
+@@ -18,7 +18,7 @@
+ 
+ int hmac_sha256_vector(const u8 *key, size_t key_len, size_t num_elem,
+ 		       const u8 *addr[], const size_t *len, u8 *mac);
+-int hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
++int gen4m_hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
+ 		size_t data_len, u8 *mac);
+ int sha256_prf(const u8 *key, size_t key_len, const char *label,
+ 	       const u8 *data, size_t data_len, u8 *buf, size_t buf_len);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h
+@@ -18,7 +18,7 @@
+ 
+ int hmac_sha384_vector(const u8 *key, size_t key_len, size_t num_elem,
+ 		       const u8 *addr[], const size_t *len, u8 *mac);
+-int hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
++int gen4m_hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
+ 		size_t data_len, u8 *mac);
+ int sha384_prf(const u8 *key, size_t key_len, const char *label,
+ 	       const u8 *data, size_t data_len, u8 *buf, size_t buf_len);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h
+@@ -20,7 +20,7 @@
+ 
+ #define sha384_state nan_rdf_sha512_state
+ 
+-void sha384_init(struct sha384_state *md);
++void gen4m_sha384_init(struct sha384_state *md);
+ int sha384_process(struct sha384_state *md, const unsigned char *in,
+ 		   unsigned long inlen);
+ int sha384_done(struct sha384_state *md, unsigned char *out);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h
+@@ -22,7 +22,7 @@
+ 	u8 buf[SHA512_BLOCK_SIZE];
+ };
+ 
+-void sha512_init(struct nan_rdf_sha512_state *md);
++void gen4m_sha512_init(struct nan_rdf_sha512_state *md);
+ int sha512_process(struct nan_rdf_sha512_state *md, const unsigned char *in,
+ 		   unsigned long inlen);
+ int sha512_done(struct nan_rdf_sha512_state *md, unsigned char *out);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/fils.c b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/fils.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/fils.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/mgmt/fils.c
+@@ -217,7 +217,7 @@
+ 	*cp = EAP_ERP_CS_HMAC_SHA256_128;
+ 	cp++;
+ 
+-	if (hmac_sha256(erp->rIK, erp->rIKLen, buf, cp - buf, hash) < 0) {
++	if (gen4m_hmac_sha256(erp->rIK, erp->rIKLen, buf, cp - buf, hash) < 0) {
+ 		DBGLOG(FILS, ERROR, "sha256 failed\n");
+ 		return 0;
+ 	}
+@@ -914,7 +914,7 @@
+ 		return WLAN_STATUS_FAILURE;
+ 	}
+ 
+-	if (hmac_sha256(erp->rIK, erp->rIKLen, (const u8 *) hdr,
++	if (gen4m_hmac_sha256(erp->rIK, erp->rIKLen, (const u8 *) hdr,
+ 			end - ((const u8 *) hdr) - hash_len, hash) < 0) {
+ 		DBGLOG(FILS, ERROR,
+ 			   "EAP: hmac_sha256 failed\n");
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nan/nan_sec.c b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nan/nan_sec.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nan/nan_sec.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nan/nan_sec.c
+@@ -1477,7 +1477,7 @@
+ 	DBGLOG(NAN, INFO, "[%s] cipher:%d\n", __func__, cipher);
+ 
+ 	if (cipher == NAN_CIPHER_SUITE_ID_NCS_SK_GCM_256) {
+-		if (hmac_sha384(key, key_len, buf, len, hash)) {
++		if (gen4m_hmac_sha384(key, key_len, buf, len, hash)) {
+ 			DBGLOG(NAN, DEBUG, "[%s] ERROR! hmac_sha384() failed",
+ 			       __func__);
+ 			return WLAN_STATUS_FAILURE;
+@@ -1488,7 +1488,7 @@
+ 			    mic, NCS_SK_256_MIC_LEN);
+ 	} else {
+ 		/* NAN_CIPHER_SUITE_ID_NCS_SK_CCM_128 */
+-		if (hmac_sha256(key, key_len, buf, len, hash)) {
++		if (gen4m_hmac_sha256(key, key_len, buf, len, hash)) {
+ 			DBGLOG(NAN, DEBUG, "[%s] ERROR! hmac_sha256() failed",
+ 			       __func__);
+ 			return WLAN_STATUS_FAILURE;
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha256.c b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha256.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha256.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha256.c
+@@ -128,7 +128,7 @@
+ }
+ 
+ /**
+- * hmac_sha256 - HMAC-SHA256 over data buffer (RFC 2104)
++ * gen4m_hmac_sha256 - HMAC-SHA256 over data buffer (RFC 2104)
+  * @key: Key for HMAC operations
+  * @key_len: Length of the key in bytes
+  * @data: Pointers to the data area
+@@ -137,7 +137,7 @@
+  * Returns: 0 on success, -1 on failure
+  */
+ int
+-hmac_sha256(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
++gen4m_hmac_sha256(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
+ 	    u8 *mac) {
+ 	return hmac_sha256_vector(key, key_len, 1, &data, &data_len, mac);
+ }
+@@ -203,7 +203,7 @@
+ 	kalMemCpyS(pmkIdSrc+post,
+ 		(size_t)pmkIdSrcLen - (size_t)post,
+ 		aucServiceID, 6);
+-	hmac_sha256(key, 32, pmkIdSrc, (size_t)pmkIdSrcLen, pmkid);
++	gen4m_hmac_sha256(key, 32, pmkIdSrc, (size_t)pmkIdSrcLen, pmkid);
+ 	os_free(pmkIdSrc);
+ }
+ 
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384-internal.c b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384-internal.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384-internal.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384-internal.c
+@@ -30,7 +30,7 @@
+ 	struct sha384_state ctx = {0};
+ 	size_t i;
+ 
+-	sha384_init(&ctx);
++	gen4m_sha384_init(&ctx);
+ 	for (i = 0; i < num_elem; i++)
+ 		if (sha384_process(&ctx, addr[i], len[i]))
+ 			return -1;
+@@ -52,7 +52,7 @@
+  *   @return CRYPT_OK if successful
+  */
+ void
+-sha384_init(struct sha384_state *md) {
++gen4m_sha384_init(struct sha384_state *md) {
+ 	md->curlen = 0;
+ 	md->length = 0;
+ 	md->state[0] = CONST64(0xcbbb9d5dc1059ed8);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384.c b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha384.c
+@@ -81,7 +81,7 @@
+ }
+ 
+ /**
+- * hmac_sha384 - HMAC-SHA384 over data buffer (RFC 2104)
++ * gen4m_hmac_sha384 - HMAC-SHA384 over data buffer (RFC 2104)
+  * @key: Key for HMAC operations
+  * @key_len: Length of the key in bytes
+  * @data: Pointers to the data area
+@@ -90,7 +90,7 @@
+  * Returns: 0 on success, -1 on failure
+  */
+ int
+-hmac_sha384(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
++gen4m_hmac_sha384(const u8 *key, size_t key_len, const u8 *data, size_t data_len,
+ 	    u8 *mac) {
+ 	return hmac_sha384_vector(key, key_len, 1, &data, &data_len, mac);
+ }
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha512-internal.c b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha512-internal.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha512-internal.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wpa_supp/src/crypto/sha512-internal.c
+@@ -30,7 +30,7 @@
+ 	struct nan_rdf_sha512_state ctx = {0};
+ 	size_t i;
+ 
+-	sha512_init(&ctx);
++	gen4m_sha512_init(&ctx);
+ 	for (i = 0; i < num_elem; i++)
+ 		if (sha512_process(&ctx, addr[i], len[i]))
+ 			return -1;
+@@ -156,7 +156,7 @@
+  *   @return CRYPT_OK if successful
+  */
+ void
+-sha512_init(struct nan_rdf_sha512_state *md) {
++gen4m_sha512_init(struct nan_rdf_sha512_state *md) {
+ 	md->curlen = 0;
+ 	md->length = 0;
+ 	md->state[0] = CONST64(0x6a09e667f3bcc908);

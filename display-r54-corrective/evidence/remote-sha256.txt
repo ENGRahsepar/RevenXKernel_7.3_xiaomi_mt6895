@@ -1,0 +1,11 @@
+73c6c3ad2ef1323960afb0eb6cb3a497ea03811207f9629e87d89db7e7443123  vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+cd8bfb0026fc73a58009ab5ffcc44cf2822a287d662256bcaf546075b082c46e  vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
+74a3cf10f26fb2b847aa65968ba373ad914a0599e307db62a39bde5c111d2b3c  vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
+15ddfe155659cb05d1ab67728584fdf423791c334b6c2930f11e77dcdff7cc3d  vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+e430a597c68e5dfb59f41f7615fb4279ab86974aba8af8676a59e55f4897c92d  vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+6cd508877395717b82dd5256af50a6d43f5d86e9b77c338bae9eeccf84747e6d  vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+d80b9f9164ad22f7ae9abfaa865127ab2f2317bc16c336d000bb34e6834de028  vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_disp_ovl.c
+a83995078ae65adf7bfcc33a32c1394170972c6e8c6e632f020406264fb33413  vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_plane.c
+bfe0de1028ec7036c47718e5c6345eca1593c81edad142d6c68d3c8700edf9a1  arch/arm64/boot/dts/mediatek/xaga.dts
+71a0c58f2842d84149f0cafea4d02c30c6652ab4ab088745953e8befc97fcbc9  arch/arm64/configs/xaga_defconfig
+f5c2cedfbc72b650c51107d0b0b5e284dd42c773594e080ed9d8f5dea5b2fc87  drivers/gpu/drm/mediatek/mediatek_v2/xaga_hwc_abi.h

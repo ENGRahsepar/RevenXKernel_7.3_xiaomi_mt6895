@@ -1,0 +1,16 @@
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_cfg80211.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_p2p_cfg80211.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_init.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/gl_kal.c
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_cfg80211.h
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_p2p_ioctl.h
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/os/linux/include/gl_kal.h
+patching file vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/nic/nic_tx.c
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_cfg80211.c
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_p2p_cfg80211.c
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_init.c
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/gl_kal.c
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/include/gl_cfg80211.h
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/include/gl_p2p_ioctl.h
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/os/linux/include/gl_kal.h
+patching file vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m/nic/nic_tx.c

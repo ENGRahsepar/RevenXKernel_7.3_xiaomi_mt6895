@@ -1,0 +1,415 @@
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+@@ -11984,122 +11984,6 @@
+ 	return dev->of_node == data;
+ }
+ 
+-/* Install a real initial mode for LK/HWC handoff. Without fbdev, the core
+- * CRTC may otherwise stay disabled while the first HWC request only sets
+- * ACTIVE/DOZE_ACTIVE with no MODE_ID.
+- */
+-static int xaga_drm_publish_boot_mode(struct drm_device *drm)
+-{
+-	struct mtk_drm_private *priv = drm->dev_private;
+-	struct drm_crtc *crtc = priv->crtc[0];
+-	struct drm_connector *connector, *panel = NULL;
+-	struct drm_connector_list_iter iter;
+-	struct drm_encoder *encoder;
+-	struct drm_display_mode *mode, *selected;
+-	struct drm_display_mode boot_mode;
+-	struct drm_modeset_acquire_ctx ctx;
+-	struct drm_atomic_commit *state;
+-	struct drm_crtc_state *crtc_state;
+-	struct drm_connector_state *conn_state;
+-	int ret;
+-
+-	if (!crtc) {
+-		dev_info(drm->dev, "RevenX: publish boot mode skipped: no crtc0\n");
+-		return 0;
+-	}
+-
+-	dev_info(drm->dev,
+-		 "RevenX: publish boot mode enter: mtk_crtc enabled=%d crtc->enable=%d active=%d mode=%s\n",
+-		 to_mtk_crtc(crtc)->enabled,
+-		 crtc->state ? crtc->state->enable : -1,
+-		 crtc->state ? crtc->state->active : -1,
+-		 crtc->state ? crtc->state->adjusted_mode.name : "none");
+-
+-	drm_connector_list_iter_begin(drm, &iter);
+-	drm_for_each_connector_iter(connector, &iter) {
+-		if (connector->connector_type != DRM_MODE_CONNECTOR_DSI)
+-			continue;
+-		drm_connector_for_each_possible_encoder(connector, encoder) {
+-			if (encoder->possible_crtcs & drm_crtc_mask(crtc)) {
+-				panel = connector;
+-				drm_connector_get(panel);
+-				break;
+-			}
+-		}
+-		if (panel)
+-			break;
+-	}
+-	drm_connector_list_iter_end(&iter);
+-	if (!panel) {
+-		dev_info(drm->dev, "RevenX: publish boot mode: no DSI connector for crtc0\n");
+-		return -ENODEV;
+-	}
+-
+-	mutex_lock(&drm->mode_config.mutex);
+-	ret = panel->funcs->fill_modes(panel, drm->mode_config.max_width,
+-				       drm->mode_config.max_height);
+-	if (ret <= 0 || list_empty(&panel->modes)) {
+-		ret = ret < 0 ? ret : -ENODEV;
+-		mutex_unlock(&drm->mode_config.mutex);
+-		goto put_connector;
+-	}
+-	selected = list_first_entry(&panel->modes, struct drm_display_mode, head);
+-	list_for_each_entry(mode, &panel->modes, head) {
+-		if (mode->type & DRM_MODE_TYPE_PREFERRED)
+-			selected = mode;
+-		if (drm_mode_equal(mode, &crtc->state->adjusted_mode)) {
+-			selected = mode;
+-			break;
+-		}
+-	}
+-	drm_mode_copy(&boot_mode, selected);
+-	mutex_unlock(&drm->mode_config.mutex);
+-
+-	state = drm_atomic_commit_alloc(drm);
+-	if (!state) {
+-		ret = -ENOMEM;
+-		goto put_connector;
+-	}
+-	drm_modeset_acquire_init(&ctx, 0);
+-	state->acquire_ctx = &ctx;
+-retry:
+-	crtc_state = drm_atomic_get_crtc_state(state, crtc);
+-	if (IS_ERR(crtc_state)) {
+-		ret = PTR_ERR(crtc_state);
+-		goto out;
+-	}
+-	conn_state = drm_atomic_get_connector_state(state, panel);
+-	if (IS_ERR(conn_state)) {
+-		ret = PTR_ERR(conn_state);
+-		goto out;
+-	}
+-	ret = drm_atomic_set_crtc_for_connector(conn_state, crtc);
+-	if (ret)
+-		goto out;
+-	ret = drm_atomic_set_mode_for_crtc(crtc_state, &boot_mode);
+-	if (ret)
+-		goto out;
+-	crtc_state->active = true;
+-	ret = drm_atomic_commit(state);
+-	if (ret == -EDEADLK) {
+-		drm_atomic_commit_clear(state);
+-		drm_modeset_backoff(&ctx);
+-		goto retry;
+-	}
+-	dev_info(drm->dev,
+-		 "RevenX: publish boot mode '%s' %dx%d ret=%d crtc->enable=%d active=%d\n",
+-		 boot_mode.name, boot_mode.hdisplay, boot_mode.vdisplay, ret,
+-		 crtc->state ? crtc->state->enable : -1,
+-		 crtc->state ? crtc->state->active : -1);
+-out:
+-	drm_atomic_commit_put(state);
+-	drm_modeset_drop_locks(&ctx);
+-	drm_modeset_acquire_fini(&ctx);
+-put_connector:
+-	drm_connector_put(panel);
+-	return ret;
+-}
+-
+ static int mtk_drm_bind(struct device *dev)
+ {
+ 	struct mtk_drm_private *private = dev_get_drvdata(dev);
+@@ -12118,13 +12002,6 @@
+ 	if (ret < 0)
+ 		goto err_free;
+ 
+-	/* First enable initializes the adopted mode and LK framebuffer. */
+-	kthread_flush_work(&private->lateinit.work);
+-
+-	ret = xaga_drm_publish_boot_mode(drm);
+-	if (ret)
+-		DDPPR_ERR("RevenX: publish boot mode failed: %d\n", ret);
+-
+ 	ret = drm_dev_register(drm, 0);
+ 	if (ret < 0)
+ 		goto err_deinit;
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_crtc.c
+@@ -12977,8 +12977,6 @@
+ 	if (_parse_tag_videolfb(&vramsize, &fb_base, &fps) < 0) {
+ 		DDPPR_ERR("Can't access buffer info from dts\n");
+ 	} else {
+-		pr_info("RevenX: LK framebuffer base=%pa size=0x%x fps=%d\n",
+-			&fb_base, vramsize, fps);
+ 		fb_info->fb_pa = fb_base;
+ 		fb_info->width = ALIGN_TO_32(mtk_crtc->base.mode.hdisplay);
+ 		fb_info->height = ALIGN_TO_32(mtk_crtc->base.mode.vdisplay) * 3;
+@@ -19521,16 +19519,6 @@
+ 	/* for ap res switch */
+ 	mtk_crtc_divide_default_path_by_rsz(mtk_crtc);
+ 
+-	/* Power and prepare xaga before accessing first-frame registers. */
+-	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL &&
+-	    priv->data->mmsys_id == MMSYS_MT6895) {
+-		mtk_drm_top_clk_prepare_enable(crtc);
+-		mtk_crtc_v_idle_apsrc_control(crtc, NULL, true, false,
+-			MTK_APSRC_CRTC_DEFAULT, false);
+-		mtk_crtc_ddp_prepare(mtk_crtc);
+-		mtk_crtc_disable_unused_clk(crtc);
+-	}
+-
+ 	output_comp = mtk_ddp_comp_request_output(mtk_crtc);
+ 	if (output_comp)
+ 		mtk_ddp_comp_io_cmd(output_comp, NULL, SET_MMCLK_BY_DATARATE, &en);
+@@ -19538,9 +19526,8 @@
+ 	/*Need to move here to prevent cmdq time for first config*/
+ 	mtk_crtc_gce_event_config(crtc);
+ 
+-	/* Other SoCs retain the vendor trigger ordering. */
+-	if (priv->data->mmsys_id != MMSYS_MT6895 &&
+-	    mtk_crtc_with_trigger_loop(crtc)) {
++	/* 2. start trigger loop first to keep gce alive */
++	if (mtk_crtc_with_trigger_loop(crtc)) {
+ 		if (mtk_crtc_with_sodi_loop(crtc) &&
+ 			(!mtk_crtc_is_frame_trigger_mode(crtc)))
+ 			mtk_crtc_start_sodi_loop(crtc);
+@@ -19570,18 +19557,16 @@
+ 	mtk_crtc_first_enable_ddp_config(mtk_crtc);
+ 
+ 	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL) {
+-		if (priv->data->mmsys_id != MMSYS_MT6895) {
+-			/* 4. power on mtcmos & init apsrc*/
+-			mtk_drm_top_clk_prepare_enable(crtc);
++		/* 4. power on mtcmos & init apsrc*/
++		mtk_drm_top_clk_prepare_enable(crtc);
+ 
+-			mtk_crtc_v_idle_apsrc_control(crtc, NULL, true, false,
+-				MTK_APSRC_CRTC_DEFAULT, false);
++		mtk_crtc_v_idle_apsrc_control(crtc, NULL, true, false,
++			MTK_APSRC_CRTC_DEFAULT, false);
+ 
+-			/* 5. prepare modules would be used in this CRTC */
+-			mtk_crtc_ddp_prepare(mtk_crtc);
++		/* 5. prepare modules would be used in this CRTC */
++		mtk_crtc_ddp_prepare(mtk_crtc);
+ 
+-			mtk_crtc_disable_unused_clk(crtc);
+-		}
++		mtk_crtc_disable_unused_clk(crtc);
+ 
+ 		/* 6. sodi config */
+ 		if (priv->data->sodi_config) {
+@@ -19597,19 +19582,6 @@
+ 		}
+ 	}
+ 
+-	/* Start xaga triggers only after the data path and DSI are ready. */
+-	if (priv->data->mmsys_id == MMSYS_MT6895 &&
+-	    mtk_crtc_with_trigger_loop(crtc)) {
+-		if (mtk_crtc_with_sodi_loop(crtc) &&
+-			(!mtk_crtc_is_frame_trigger_mode(crtc)))
+-			mtk_crtc_start_sodi_loop(crtc);
+-
+-		if (mtk_crtc_with_event_loop(crtc))
+-			mtk_crtc_start_event_loop(crtc);
+-
+-		mtk_crtc_start_trig_loop(crtc);
+-	}
+-
+ 	comp = mtk_ddp_comp_request_output_lpc(mtk_crtc);
+ 	mtk_ddp_comp_io_cmd(comp, NULL, DSI_LPC_INIT_CONFIG, NULL);
+ 
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_gem.c
+@@ -197,28 +197,6 @@
+ 	mtk_gem->kvaddr = mtk_gem->cookie;
+ 	mtk_gem->sg = sgt;
+ 
+-	/* LK's OVL layers still fetch the bootloader framebuffer after the
+-	 * display M4U page tables are rebuilt. Keep that region accessible until
+-	 * the planes are reprogrammed with GEM buffers.
+-	 */
+-	if (fb_base && vramsize) {
+-		struct mtk_ddp_comp *comp = private->ddp_comp[DDP_COMPONENT_OVL0];
+-		struct iommu_domain *domain =
+-			comp ? iommu_get_domain_for_dev(comp->dev) : NULL;
+-		int map_ret = domain ? iommu_map(domain, fb_base, fb_base, vramsize,
+-				IOMMU_READ | IOMMU_WRITE, GFP_KERNEL) : -ENODEV;
+-
+-		if (map_ret == -EEXIST)
+-			pr_info("RevenX: LK framebuffer already mapped: %pa size=0x%x\n",
+-				&fb_base, vramsize);
+-		else if (map_ret)
+-			pr_err("RevenX: LK framebuffer map failed: %pa size=0x%x ret=%d\n",
+-				&fb_base, vramsize, map_ret);
+-		else
+-			pr_info("RevenX: LK framebuffer mapped: %pa size=0x%x\n",
+-				&fb_base, vramsize);
+-	}
+-
+ 	DDPINFO("%s cookie = %p dma_addr = %p size = %zu vramsize = %d\n",
+ 		__func__, mtk_gem->cookie, &mtk_gem->dma_addr, size, vramsize);
+ 
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_dsi.c
+@@ -6834,8 +6834,6 @@
+ 		mtk_dsi_gce_event_cfg(dsi, &dsi->ddp_comp, NULL);
+ 
+ 	if (dsi->output_en) {
+-		DDPMSG("%s: LK handoff fast path, DSI timing/DSC/panel setup skipped\n",
+-		       __func__);
+ #ifdef CONFIG_MI_DISP_NOTIFIER
+ 		if (!new_doze_state) {
+ 			blank = MI_DISP_DPMS_ON;
+@@ -19501,17 +19499,6 @@
+ 	{},
+ };
+ 
+-static bool mtk_dsi_lk_panel_ready(struct mtk_dsi *dsi)
+-{
+-	/* Other SoCs and panels without state reporting retain their old route. */
+-	if (dsi->driver_data != &mt6895_dsi_driver_data || dsi->is_slave)
+-		return true;
+-	if (!dsi->panel || !dsi->ext || !dsi->ext->funcs ||
+-	    !dsi->ext->funcs->get_panel_initialized)
+-		return true;
+-	return dsi->ext->funcs->get_panel_initialized(dsi->panel);
+-}
+-
+ static int mtk_dsi_probe(struct platform_device *pdev)
+ {
+ 	struct mtk_dsi *dsi;
+@@ -19524,7 +19511,6 @@
+ 	int comp_id;
+ 	int ret;
+ 	unsigned int alias;
+-	bool lk_panel_ready;
+ 
+ 	DDPINFO("%s+\n", __func__);
+ 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
+@@ -19714,11 +19700,10 @@
+ 	init_waitqueue_head(&dsi->irq_wait_queue);
+ 
+ 	pm_runtime_enable(dev);
+-	lk_panel_ready = mtk_dsi_lk_panel_ready(dsi);
+ 
+ #ifndef CONFIG_MTK_DISP_NO_LK
+ 	/* set ccf reference cnt = 1 */
+-	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL && lk_panel_ready)
++	if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL)
+ 		pm_runtime_get_sync(dev);
+ #endif
+ 
+@@ -19727,9 +19712,9 @@
+ 	alias = mtk_ddp_comp_get_alias(dsi->ddp_comp.id);
+ 	/* use atag information check which display enable in LK */
+ 	/* Assume DSI0 enable already in LK */
+-	if (lk_panel_ready && (mtk_disp_num_from_atag() & BIT(alias) ||
++	if (mtk_disp_num_from_atag() & BIT(alias) ||
+ 		(mtk_disp_num_from_atag() == 0 &&
+-		dsi->ddp_comp.id == DDP_COMPONENT_DSI0) || dsi->is_slave)) {
++		dsi->ddp_comp.id == DDP_COMPONENT_DSI0) || dsi->is_slave) {
+ #ifndef CONFIG_MTK_DISP_NO_LK
+ 		if (disp_helper_get_stage() == DISP_HELPER_STAGE_NORMAL) {
+ 			phy_power_on(dsi->phy);
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c b/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-36-02-0b-dsc-vdo/panel-l16-36-02-0b-dsc-vdo.c
+@@ -1403,7 +1403,6 @@
+ 	struct lcm *ctx;
+ 	struct device_node *backlight;
+ 	int ret;
+-	bool lk_panel_prepared;
+ 	pr_info("l16_36_02_0b_dsc_vdo %s+\n", __func__);
+ 	dsi_node = of_get_parent(dev->of_node);
+ 	if (dsi_node) {
+@@ -1429,7 +1428,7 @@
+ 	dsi->lanes = 4;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+ 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE
+-			 |MIPI_DSI_MODE_LPM;
++			 |MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET;
+ 	backlight = of_parse_phandle(dev->of_node, "backlight", 0);
+ 	if (backlight) {
+ 		ctx->backlight = of_find_backlight_by_node(backlight);
+@@ -1461,15 +1460,9 @@
+ 	ret = lcm_panel_vddi_regulator_init(dev);
+ 	if (ret)
+ 		return ret;
+-	/* Read before enabling: a restored supply does not restore panel state. */
+-	ret = regulator_is_enabled(disp_vddi);
+-	if (ret < 0)
+-		return ret;
+-	lk_panel_prepared = ret > 0;
+ 	ret = lcm_panel_vddi_enable(dev);
+ 	if (ret < 0)
+ 		return ret;
+-	dev_info(dev, "LK panel state retained: %d\n", lk_panel_prepared);
+ 	ext_params.err_flag_irq_gpio = of_get_named_gpio(
+ 		dev->of_node, "mi,esd-err-irq-gpio", 0);
+ 	/* Preserve this Xiaomi binding's raw second GPIO cell when present. */
+@@ -1495,8 +1488,8 @@
+ 	ext_params_120hz.err_flag_irq_flags = ext_params.err_flag_irq_flags;
+ 	ext_params_144hz.err_flag_irq_gpio = ext_params.err_flag_irq_gpio;
+ 	ext_params_144hz.err_flag_irq_flags = ext_params.err_flag_irq_flags;
+-	ctx->prepared = lk_panel_prepared;
+-	ctx->enabled = lk_panel_prepared;
++	ctx->prepared = true;
++	ctx->enabled = true;
+ 	ctx->hbm_enabled = false;
+ 	ctx->panel_info = panel_name;
+ 	ctx->dynamic_fps = 60;
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c b/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/panel-l16-42-02-0a-dsc-vdo/panel-l16-42-02-0a-dsc-vdo.c
+@@ -1435,7 +1435,6 @@
+ 	struct lcm *ctx;
+ 	struct device_node *backlight;
+ 	int ret;
+-	bool lk_panel_prepared;
+ 	pr_info("l16_42_02_0a_dsc_vdo %s+\n", __func__);
+ 	dsi_node = of_get_parent(dev->of_node);
+ 	if (dsi_node) {
+@@ -1461,7 +1460,7 @@
+ 	dsi->lanes = 4;
+ 	dsi->format = MIPI_DSI_FMT_RGB888;
+ 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE
+-			 |MIPI_DSI_MODE_LPM;
++			 |MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET;
+ 	backlight = of_parse_phandle(dev->of_node, "backlight", 0);
+ 	if (backlight) {
+ 		ctx->backlight = of_find_backlight_by_node(backlight);
+@@ -1493,14 +1492,9 @@
+ 	ret = lcm_panel_vddi_regulator_init(dev);
+ 	if (ret)
+ 		return ret;
+-	ret = regulator_is_enabled(disp_vddi);
+-	if (ret < 0)
+-		return ret;
+-	lk_panel_prepared = ret > 0;
+ 	ret = lcm_panel_vddi_enable(dev);
+ 	if (ret < 0)
+ 		return ret;
+-	dev_info(dev, "LK panel state retained: %d\n", lk_panel_prepared);
+ 	ext_params.err_flag_irq_gpio = of_get_named_gpio(
+ 		dev->of_node, "mi,esd-err-irq-gpio", 0);
+ 	/* Preserve this Xiaomi binding's raw second GPIO cell when present. */
+@@ -1526,8 +1520,8 @@
+ 	ext_params_120hz.err_flag_irq_flags = ext_params.err_flag_irq_flags;
+ 	ext_params_144hz.err_flag_irq_gpio = ext_params.err_flag_irq_gpio;
+ 	ext_params_144hz.err_flag_irq_flags = ext_params.err_flag_irq_flags;
+-	ctx->prepared = lk_panel_prepared;
+-	ctx->enabled = lk_panel_prepared;
++	ctx->prepared = true;
++	ctx->enabled = true;
+ 	ctx->hbm_enabled = false;
+ 	ctx->panel_info = panel_name;
+ 	ctx->dynamic_fps = 60;

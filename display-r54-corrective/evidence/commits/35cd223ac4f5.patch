@@ -1,0 +1,22 @@
+commit 35cd223ac4f5f673c7a299acc1878040a68bdb08
+Author:     akaliorg <alirahsepar199@gmail.com>
+AuthorDate: Mon Nov 30 19:51:19 2026 +0330
+Commit:     akaliorg <alirahsepar199@gmail.com>
+CommitDate: Mon Nov 30 19:51:19 2026 +0330
+
+    drm/mediatek: fix late-init flush API
+
+diff --git a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+index 86f5327a42ec..ac361d98d373 100644
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mediatek-drm/mtk_drm_drv.c
+@@ -12119,8 +12119,7 @@ static int mtk_drm_bind(struct device *dev)
+ 		goto err_free;
+ 
+ 	/* First enable initializes the adopted mode and LK framebuffer. */
+-	kthread_flush_work(private->lateinit.worker,
+-			   &private->lateinit.work);
++	kthread_flush_work(&private->lateinit.work);
+ 
+ 	ret = xaga_drm_publish_boot_mode(drm);
+ 	if (ret)

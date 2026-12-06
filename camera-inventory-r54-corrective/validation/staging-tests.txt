@@ -1,0 +1,8 @@
+native: PASS: 18 canonical modules; selected native-vcp-implementation
+native: PASS: obsolete names absent: mtk_cam_isp.ko, mtk_cam_plat_mt6895.ko, mtk_cam_plat_util.ko, mtk_ipesys_me.ko, vcp_native.ko
+aristotle: PASS: 17 canonical modules; selected modern-vcp-implementation
+aristotle: PASS: obsolete names absent: mtk_cam_isp.ko, mtk_cam_plat_mt6895.ko, mtk_cam_plat_util.ko, mtk_ipesys_me.ko, vcp_native.ko
+native: PASS: 18 canonical modules; selected native-vcp-implementation
+native: PASS: obsolete names absent: mtk_cam_isp.ko, mtk_cam_plat_mt6895.ko, mtk_cam_plat_util.ko, mtk_ipesys_me.ko, vcp_native.ko
+native with only modern vcp.ko: PASS: rejected inactive provider without replacing the prior canonical file
+All synthetic staging tests passed; no kernel compilation was performed.

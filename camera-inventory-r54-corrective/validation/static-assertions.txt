@@ -1,0 +1,51 @@
+PASS: exactly 12 scoped files changed; no parent Makefile, UAPI, or C edits
+PASS: DPE Makefile and ISP70 rule unchanged
+PASS: drivers/misc/mediatek/camera_mem/Makefile: obj-$(CONFIG_MTK_CAMERA_MEM_SUPPORT) += camera_mem.o
+PASS: drivers/misc/mediatek/cam_timesync/Makefile: obj-$(CONFIG_MTK_CAM_TIMESYNC) += archcounter_timesync.o
+PASS: drivers/misc/mediatek/cameraisp/src/isp_6s/Makefile: obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += camera_isp.o
+PASS: drivers/misc/mediatek/cameraisp/src/isp_6s/Makefile: obj-$(CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT) += cam_qos.o
+PASS: drivers/misc/mediatek/cameraisp/mfb/Makefile: obj-$(CONFIG_MTK_CAMERA_MFB_ISP6S) += camera_mfb_isp6s.o
+PASS: drivers/misc/mediatek/cameraisp/mfb/Makefile: camera_mfb_isp6s-objs += isp_6s/engine_request.o
+PASS: drivers/misc/mediatek/cameraisp/mfb/Makefile: camera_mfb_isp6s-objs += isp_6s/camera_mfb.o
+PASS: drivers/misc/mediatek/cameraisp/wpe/isp_6s/Makefile: obj-$(CONFIG_MTK_CAMERA_WPE_ISP6S) += camera_wpe_isp6s.o
+PASS: drivers/misc/mediatek/cameraisp/wpe/isp_6s/Makefile: camera_wpe_isp6s-objs += camera_wpe.o
+PASS: drivers/misc/mediatek/cameraisp/rsc/Makefile: obj-$(CONFIG_MTK_CAMERA_RSC_ISP6S) += camera_rsc_isp60.o
+PASS: drivers/misc/mediatek/cameraisp/rsc/Makefile: camera_rsc_isp60-objs += engine_request.o
+PASS: drivers/misc/mediatek/cameraisp/rsc/Makefile: camera_rsc_isp60-objs += isp_6s/camera_rsc.o
+PASS: drivers/misc/mediatek/cameraisp/fdvt/Makefile: obj-$(CONFIG_MTK_CAMERA_FD_ISP6S) += camera_fdvt_isp51.o
+PASS: drivers/misc/mediatek/cameraisp/fdvt/Makefile: camera_fdvt_isp51-objs += 5.1/camera_fdvt.o
+PASS: drivers/misc/mediatek/cameraisp/dip/isp_6s/Makefile: obj-$(CONFIG_MTK_CAMERA_DIP_ISP6S) += camera_dip_isp6s.o
+PASS: drivers/misc/mediatek/cameraisp/dip/isp_6s/Makefile: camera_dip_isp6s-objs += camera_dip.o
+PASS: CONFIG_MTK_CAMERA_DPE_ISP6S=m
+PASS: CONFIG_MTK_CAMERA_WPE_ISP6S=m
+PASS: CONFIG_MTK_CAMERA_MFB_ISP6S=m
+PASS: CONFIG_MTK_CAMERA_RSC_ISP6S=m
+PASS: CONFIG_MTK_CAMERA_FD_ISP6S=m
+PASS: CONFIG_MTK_CAMERA_DIP_ISP6S=m
+PASS: CONFIG_MTK_CAMERA_ISP_RAW_SUPPORT=m
+PASS: CONFIG_MTK_CAMERA_MEM_SUPPORT=m
+PASS: CONFIG_MTK_CAM_TIMESYNC=m
+PASS: ISP70 selection preserved
+PASS: dual-DIP selection unchanged
+PASS: 331 unique manifest entries
+PASS: all restored/canonical names occur exactly once; ISP70 retained
+PASS: all five obsolete staged names absent
+PASS: native GCE bridge retained
+PASS: native VCP composite and final selection emit vcp.ko
+PASS: no stale native VCP composite name remains
+PASS: Python AST and exact per-profile VCP source paths valid
+PASS: staging rejects inactive/ambiguous VCP providers
+PASS: staging removes all five obsolete destination names
+PASS: native profile remains default
+PASS: cp -aL model unchanged
+PASS: normal/recovery packaging paths unchanged and separate
+PASS: builder uses actual depmod topological ordering
+PASS: raw vendor symvers is used by symbol/order validation; vcp Kbuild rename is required
+PASS: R54 dependency excerpt covers all restored/canonical consumers
+PASS: all 129 scoped R54 provider references are staged, equivalent, or built-in
+PASS: v4l2-fwnode is built in
+PASS: current/R54 archcounter_timesync.c byte-identical
+PASS: 0001-camera-restore-r54-isp6s-selections.patch: repository-relative paths only
+PASS: 0002-camera-restore-archcounter-timesync-provider.patch: repository-relative paths only
+PASS: 0003-camera-stage-r54-module-artifacts.patch: repository-relative paths only
+All static assertions passed. No compile, modpost, package, or runtime result is claimed.

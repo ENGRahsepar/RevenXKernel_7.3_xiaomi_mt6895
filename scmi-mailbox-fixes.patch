@@ -1,0 +1,165 @@
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/tinysys.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/tinysys.c
+@@ -9,8 +9,8 @@
+ 
+ #include <linux/module.h>
+ #include <linux/scmi_protocol.h>
+-#include <common.h>
+-#include <notify.h>
++#include <drivers/firmware/arm_scmi/common.h>
++#include <drivers/firmware/arm_scmi/notify.h>
+ 
+ #include "protocol.h"
+ 
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/tinysys-scmi-drv.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/tinysys-scmi-drv.c
+@@ -27,6 +27,9 @@
+ {
+ 	int ret;
+ 
++	if (!ph || !tinysys_ops)
++		return -EPROBE_DEFER;
++
+ 	ret = tinysys_ops->common_set(ph, feature_id, p1, p2, p3, p4, p5);
+ 
+ 	if (ret)
+@@ -42,6 +45,9 @@
+ {
+ 	int ret;
+ 
++	if (!ph || !tinysys_ops)
++		return -EPROBE_DEFER;
++
+ 	ret = tinysys_ops->common_get(ph, feature_id, p1, rvalue);
+ 
+ 	if (ret)
+@@ -58,6 +64,9 @@
+ {
+ 	int ret;
+ 
++	if (!ph || !tinysys_ops)
++		return -EPROBE_DEFER;
++
+ 	ret = tinysys_ops->slbc_ctrl(ph, cmd, slbc_resv1, slbc_resv2, slbc_resv3, slbc_resv4, rvalue);
+ 
+ 	if (ret)
+@@ -99,7 +108,11 @@
+ 
+ 	int ret = 0;
+ 	int f_id = feature_id;
+-	struct scmi_device *sdev = t_info->sdev;
++	struct scmi_device *sdev;
++
++	if (!t_info || !t_info->sdev)
++		return -EPROBE_DEFER;
++	sdev = t_info->sdev;
+ 
+ 	if (notify_enable) {
+ 		ret = sdev->handle->notify_ops->devm_event_notifier_register(sdev,
+@@ -208,21 +221,22 @@
+ 	ret = scmi_tinysys_register();
+ 	if (ret) {
+ 		pr_err("tinysys-scmi register fail!, ret = %d\n", ret);
+-		ret = -EPROBE_DEFER;
+-		goto CLEAN;
++		return ret;
+ 	}
+ 
+ 	tinysys_ops = handle->devm_protocol_get(sdev, SCMI_PROTOCOL_TINYSYS, &ph);
+ 	if (IS_ERR(tinysys_ops)) {
+ 		pr_err("tinysys-scmi protocol get fail!, ret = %ld\n", PTR_ERR(tinysys_ops));
+-		ret = -EPROBE_DEFER;
++		ret = PTR_ERR(tinysys_ops);
++		tinysys_ops = NULL;
+ 		goto CLEAN;
+-    }
++	}
+ 
+ 	t_info = devm_kzalloc(dev, sizeof(*t_info), GFP_KERNEL);
+ 	if (!t_info) {
+ 		pr_err("tinysys-scmi t_info alloc fail\n");
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto CLEAN;
+ 	}
+ 	t_info->sdev = sdev;
+ 
+@@ -235,12 +249,24 @@
+ 	pr_notice("tinysys-scmi probe done!\n");
+ 	return 0;
+ CLEAN:
+-	pr_err("tinysys-scmi probe retry...\n");
++	pr_err("tinysys-scmi probe cleanup, ret = %d\n", ret);
++	t_info = NULL;
++	tinysys_ops = NULL;
+ 	scmi_tinysys_unregister();
+ 	return ret;
+ 
+ }
+ 
++static void scmi_tinysys_remove(struct scmi_device *sdev)
++{
++#ifdef TINYSYS_SCMI_DEBUG
++	device_remove_file(&sdev->dev, &dev_attr_tinysys_scmi_debug);
++#endif
++	t_info = NULL;
++	tinysys_ops = NULL;
++	scmi_tinysys_unregister();
++}
++
+ static const struct scmi_device_id scmi_id_table[] = {
+ 	{ SCMI_PROTOCOL_TINYSYS, "tinysys" },
+ 	{ },
+@@ -250,6 +276,7 @@
+ static struct scmi_driver scmi_tinysys_driver = {
+ 	.name = "scmi-tinysys",
+ 	.probe = scmi_tinysys_probe,
++	.remove = scmi_tinysys_remove,
+ 	.id_table = scmi_id_table,
+ };
+ module_scmi_driver(scmi_tinysys_driver);
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/Kbuild
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/Kbuild
+@@ -3,7 +3,7 @@
+ obj-m += tinysys-scmi.o
+ tinysys-scmi-y := tinysys-scmi-drv.o tinysys.o
+ CFLAGS_tinysys-scmi-drv.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -iquote$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -I$(srctree)/drivers/firmware/arm_scmi -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DTINYSYS_SCMI_DEBUG
+-CFLAGS_tinysys.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -iquote$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -I$(srctree)/drivers/firmware/arm_scmi -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DTINYSYS_SCMI_DEBUG
++CFLAGS_tinysys.o += -I$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -iquote$(XAGA_ROOT)/drivers/misc/mediatek/tinysys_scmi -I$(srctree) -I$(srctree)/drivers/firmware/arm_scmi -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DTINYSYS_SCMI_DEBUG
+ 
+ # Device module selection.
+ obj-m := tinysys-scmi.o
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/Kconfig
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/tinysys-scmi/Kconfig
+@@ -2,6 +2,8 @@
+ 
+ config MTK_TINYSYS_SCMI
+ 	tristate "Specify TINYSYS SCMI Interface Support"
++	depends on ARM_SCMI_PROTOCOL && MAILBOX
++	select MTK_TINYSYS_MBOX
+ 	help
+ 	  TINYSYS SCMI is for MediaTek in-house power protocol
+ 	  Set Y to enable this feature.
+--- a/vendor/mediatek/kernel_modules/platform/mt6895/mtk-mbox-mailbox/mtk-mbox-mailbox.c
++++ b/vendor/mediatek/kernel_modules/platform/mt6895/mtk-mbox-mailbox/mtk-mbox-mailbox.c
+@@ -345,18 +345,7 @@
+ 		.of_match_table = tinysys_mbox_of_ids,
+ 	}
+ };
+-static __init int mtk_tinysys_mbox_driver(void)
+-{
+-	u32 err = 0;
+-
+-	err = platform_driver_register(&tinysys_mbox_drv);
+-	if (err) {
+-		pr_notice("mtk_tinysys_mbox_driver failed:%d", err);
+-		return err;
+-	}
+-	return 0;
+-}
+-
+-module_init(mtk_tinysys_mbox_driver);
++MODULE_DEVICE_TABLE(of, tinysys_mbox_of_ids);
++module_platform_driver(tinysys_mbox_drv);
+ MODULE_LICENSE("GPL v2");
+ 

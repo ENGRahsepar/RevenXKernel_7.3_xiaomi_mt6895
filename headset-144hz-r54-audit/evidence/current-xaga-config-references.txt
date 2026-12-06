@@ -1,0 +1,40 @@
+drivers/power/supply/Kbuild.mtk:60:CFLAGS_sc8551.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+drivers/power/supply/Kbuild.mtk:61:CFLAGS_sc8561.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+drivers/power/supply/sc8551.c:1019:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+drivers/power/supply/sc8561.c:2378:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/Kbuild:57:CFLAGS_sc8551.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/Kbuild:58:CFLAGS_sc8561.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/Kbuild:64:CFLAGS_sc8551.o += -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/Kbuild:65:CFLAGS_sc8561.o += -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/sc8551.c:1019:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/charger-class/sc8561.c:2378:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/Kbuild:42:CFLAGS_sc8551.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/Kbuild:43:CFLAGS_sc8561.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/sc8551.c:1019:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/mt6375-charger/sc8561.c:2378:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/Kbuild:43:CFLAGS_sc8551.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-battery-manager/Kbuild:44:CFLAGS_sc8561.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/Kbuild:43:CFLAGS_sc8551.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/Kbuild:44:CFLAGS_sc8561.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/sc8551.c:1019:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/mtk-charger-framework/sc8561.c:2378:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/Kbuild:4:ccflags-y += -DCONFIG_TARGET_PRODUCT_XAGA
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/Kbuild:10:CFLAGS_pd_cp_manager.o += -DCONFIG_TARGET_PRODUCT_XAGA
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:185:#ifdef CONFIG_TARGET_PRODUCT_XAGA
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:580:#ifdef CONFIG_TARGET_PRODUCT_XAGA
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:668:#ifdef CONFIG_TARGET_PRODUCT_XAGA
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:846:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:930:#ifdef CONFIG_TARGET_PRODUCT_XAGA
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:1265:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/pd-cp-manager/pd_cp_manager.c:1279:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/sc8551/Kbuild:42:CFLAGS_sc8551.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/sc8551/Kbuild:43:CFLAGS_sc8561.o += -I$(XAGA_ROOT)/drivers/power/supply -iquote$(XAGA_ROOT)/drivers/power/supply -I$(srctree)/include/mediatek -I$(srctree)/include/mediatek/uapi -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/sc8551/Kbuild:50:CFLAGS_sc8551.o += -DCONFIG_TARGET_PRODUCT_XAGA=1
+vendor/mediatek/kernel_modules/platform/mt6895/sc8551/sc8551.c:1080:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/sc8551/sc8561.c:2387:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/inc/tfa98xx.h:180:#if defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c:91:#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c:1409:#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c:3285:#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c:3298:#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)
+vendor/mediatek/kernel_modules/platform/mt6895/snd-soc-tfa98xx/src/tfa98xx.c:3311:#if defined(CONFIG_TARGET_PRODUCT_MATISSE) || defined(CONFIG_TARGET_PRODUCT_RUBENS) || defined(CONFIG_TARGET_PRODUCT_XAGA)

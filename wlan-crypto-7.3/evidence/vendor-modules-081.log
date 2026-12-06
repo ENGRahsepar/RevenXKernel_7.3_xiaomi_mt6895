@@ -1,0 +1,1793 @@
+[RevenX] Running modules with JOBS=8
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+#
+# No change to .config
+#
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/kernel'
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'
+make: Entering directory '/home/akali/Documents/RevenX-android18-7.3'
+make[1]: Entering directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_p2p_kal.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_sa_log.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_sys_lock.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_vendor.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_vendor_logger.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_wext.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_wext_priv.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.o
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:739:10: warning: no previous prototype for function 'wextIsDesiredHS20IE' [-Wmissing-prototypes]
+  739 | u_int8_t wextIsDesiredHS20IE(uint8_t *pucCurIE,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:739:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  739 | u_int8_t wextIsDesiredHS20IE(uint8_t *pucCurIE,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:775:10: warning: no previous prototype for function 'wextIsDesiredInterworkingIE' [-Wmissing-prototypes]
+  775 | u_int8_t wextIsDesiredInterworkingIE(uint8_t *pucCurIE,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:775:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  775 | u_int8_t wextIsDesiredInterworkingIE(uint8_t *pucCurIE,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:817:10: warning: no previous prototype for function 'wextIsDesiredAdvProtocolIE' [-Wmissing-prototypes]
+  817 | u_int8_t wextIsDesiredAdvProtocolIE(uint8_t *pucCurIE,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:817:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  817 | u_int8_t wextIsDesiredAdvProtocolIE(uint8_t *pucCurIE,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:849:10: warning: no previous prototype for function 'wextIsDesiredRoamingConsortiumIE' [-Wmissing-prototypes]
+  849 | u_int8_t wextIsDesiredRoamingConsortiumIE(
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:849:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  849 | u_int8_t wextIsDesiredRoamingConsortiumIE(
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.o
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:3506:5: warning: no previous prototype for function 'wext_get_priv' [-Wmissing-prototypes]
+ 3506 | int wext_get_priv(struct net_device *prNetDev,
+      |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext.c:3506:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3506 | int wext_get_priv(struct net_device *prNetDev,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_vendor.c:2738:10: warning: no previous prototype for function 'fill_ml_iface' [-Wmissing-prototypes]
+ 2738 | uint32_t fill_ml_iface(struct ADAPTER *prAdapter, uint8_t *dst, uint8_t bss_idx)
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor.c:2738:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2738 | uint32_t fill_ml_iface(struct ADAPTER *prAdapter, uint8_t *dst, uint8_t bss_idx)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_vendor.c:3250:6: warning: no previous prototype for function 'forcePredBrIdx' [-Wmissing-prototypes]
+ 3250 | void forcePredBrIdx(
+      |      ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor.c:3250:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3250 | void forcePredBrIdx(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:545:1: warning: no previous prototype for function '__priv_set_int' [-Wmissing-prototypes]
+  545 | __priv_set_int(struct net_device *prNetDev,
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:544:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  544 | int
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:816:1: warning: no previous prototype for function '__priv_get_int' [-Wmissing-prototypes]
+  816 | __priv_get_int(struct net_device *prNetDev,
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:815:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  815 | int
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:1042:1: warning: no previous prototype for function '__priv_get_ints' [-Wmissing-prototypes]
+ 1042 | __priv_get_ints(struct net_device *prNetDev,
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:1041:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1041 | int
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:1137:1: warning: no previous prototype for function '__priv_set_struct' [-Wmissing-prototypes]
+ 1137 | __priv_set_struct(struct net_device *prNetDev,
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:1136:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1136 | int
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:1403:1: warning: no previous prototype for function '__priv_get_struct' [-Wmissing-prototypes]
+ 1403 | __priv_get_struct(struct net_device *prNetDev,
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:1402:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1402 | int
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:2491:1: warning: no previous prototype for function '__priv_ate_set' [-Wmissing-prototypes]
+ 2491 | __priv_ate_set(struct net_device *prNetDev,
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:2490:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2490 | int
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:3345:5: warning: no previous prototype for function 'priv_driver_get_dbg_level' [-Wmissing-prototypes]
+ 3345 | int priv_driver_get_dbg_level(struct net_device
+      |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:3345:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3345 | int priv_driver_get_dbg_level(struct net_device
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:3680:9: warning: no previous prototype for function 'priv_driver_rate_to_string' [-Wmissing-prototypes]
+ 3680 | int32_t priv_driver_rate_to_string(char *pcCommand,
+      |         ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:3680:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3680 | int32_t priv_driver_rate_to_string(char *pcCommand,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_p2p_kal.c:2766:6: warning: no previous prototype for function '__kalP2pIndicateChnlSwitchStarted' [-Wmissing-prototypes]
+ 2766 | void __kalP2pIndicateChnlSwitchStarted(struct ADAPTER *prAdapter,
+      |      ^
+wlan-drv-gen4m-6895/os/linux/gl_p2p_kal.c:2766:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2766 | void __kalP2pIndicateChnlSwitchStarted(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.o
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:10786:1: warning: no previous prototype for function 'priv_driver_get_chip_config_16' [-Wmissing-prototypes]
+ 10786 | priv_driver_get_chip_config_16(uint8_t *pucStartAddr, uint32_t u4Length,
+       | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:10785:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10785 | void
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:10815:1: warning: no previous prototype for function 'priv_driver_get_chip_config_4' [-Wmissing-prototypes]
+ 10815 | priv_driver_get_chip_config_4(uint32_t *pu4StartAddr, uint32_t u4Length,
+       | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:10814:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10814 | void
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:10963:5: warning: no previous prototype for function 'priv_driver_set_ap_start_impl' [-Wmissing-prototypes]
+ 10963 | int priv_driver_set_ap_start_impl(struct net_device *prNetDev, char *pcCommand,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:10963:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10963 | int priv_driver_set_ap_start_impl(struct net_device *prNetDev, char *pcCommand,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13279:9: warning: no previous prototype for function '_SetRddReport' [-Wmissing-prototypes]
+ 13279 | int32_t _SetRddReport(struct net_device *prNetDev,
+       |         ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13279:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13279 | int32_t _SetRddReport(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13345:9: warning: no previous prototype for function '_SetRadarDetectMode' [-Wmissing-prototypes]
+ 13345 | int32_t _SetRadarDetectMode(
+       |         ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13345:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13345 | int32_t _SetRadarDetectMode(
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13640:5: warning: no previous prototype for function 'parseValueInString' [-Wmissing-prototypes]
+ 13640 | int parseValueInString(
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13640:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13640 | int parseValueInString(
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13688:5: warning: no previous prototype for function 'priv_driver_set_ap_set_mac_acl' [-Wmissing-prototypes]
+ 13688 | int priv_driver_set_ap_set_mac_acl(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13688:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13688 | int priv_driver_set_ap_set_mac_acl(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13797:5: warning: no previous prototype for function 'priv_driver_set_ap_set_cfg' [-Wmissing-prototypes]
+ 13797 | int priv_driver_set_ap_set_cfg(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13797:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13797 | int priv_driver_set_ap_set_cfg(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13873:5: warning: no previous prototype for function 'priv_driver_set_ap_get_sta_list' [-Wmissing-prototypes]
+ 13873 | int priv_driver_set_ap_get_sta_list(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13873:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13873 | int priv_driver_set_ap_get_sta_list(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13930:5: warning: no previous prototype for function 'priv_driver_set_ap_sta_disassoc' [-Wmissing-prototypes]
+ 13930 | int priv_driver_set_ap_sta_disassoc(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13930:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13930 | int priv_driver_set_ap_sta_disassoc(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13987:5: warning: no previous prototype for function 'priv_driver_set_ap_nss' [-Wmissing-prototypes]
+ 13987 | int priv_driver_set_ap_nss(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:13987:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13987 | int priv_driver_set_ap_nss(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:14099:5: warning: no previous prototype for function 'priv_driver_set_ap_bw' [-Wmissing-prototypes]
+ 14099 | int priv_driver_set_ap_bw(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:14099:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14099 | int priv_driver_set_ap_bw(struct net_device *prNetDev,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:14146:1: warning: no previous prototype for function '__priv_set_ap' [-Wmissing-prototypes]
+ 14146 | __priv_set_ap(struct net_device *prNetDev,
+       | ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:14145:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14145 | int
+       | ^
+       | static 
+5 warnings generated.
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:16266:5: warning: no previous prototype for function 'priv_driver_set_ehtmcsmap' [-Wmissing-prototypes]
+ 16266 | int priv_driver_set_ehtmcsmap(struct net_device *prNetDev,
+       |     ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:16266:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16266 | int priv_driver_set_ehtmcsmap(struct net_device *prNetDev,
+       | ^
+       | static 
+  CC [M]  wlan-drv-gen4m-6895/os/linux/platform.o
+1 warning generated.
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:22075:9: warning: no previous prototype for function 'priv_driver_rx_stat_parser' [-Wmissing-prototypes]
+ 22075 | int32_t priv_driver_rx_stat_parser(
+       |         ^
+wlan-drv-gen4m-6895/os/linux/gl_wext_priv.c:22075:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 22075 | int32_t priv_driver_rx_stat_parser(
+       | ^
+       | static 
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_plat.o
+wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.c:223:6: warning: no previous prototype for function 'halCheckFullDump' [-Wmissing-prototypes]
+  223 | bool halCheckFullDump(struct ADAPTER *prAdapter)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.c:223:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  223 | bool halCheckFullDump(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.c:1034:6: warning: no previous prototype for function 'halCheckWfdmaStall' [-Wmissing-prototypes]
+ 1034 | void halCheckWfdmaStall(struct ADAPTER *prAdapter)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.c:1034:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1034 | void halCheckWfdmaStall(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.c:1050:6: warning: no previous prototype for function 'halCheckTxTimeout' [-Wmissing-prototypes]
+ 1050 | void halCheckTxTimeout(struct ADAPTER *prAdapter)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/dbg_pdma.c:1050:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1050 | void halCheckTxTimeout(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+2 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/wlan_service/agent/agent.o
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:927:6: warning: no previous prototype for function 'halManualUpdateWfdmaDmaDone' [-Wmissing-prototypes]
+  927 | void halManualUpdateWfdmaDmaDone(struct ADAPTER *prAdapter)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:927:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  927 | void halManualUpdateWfdmaDmaDone(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:1606:26: warning: no previous prototype for function 'halAcquireMsduTokenFromFreeList' [-Wmissing-prototypes]
+ 1606 | struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList(
+      |                          ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:1606:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1606 | struct MSDU_TOKEN_ENTRY *halAcquireMsduTokenFromFreeList(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:1631:6: warning: no previous prototype for function 'halReturnMsduTokenToFreeList' [-Wmissing-prototypes]
+ 1631 | void halReturnMsduTokenToFreeList(
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:1631:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1631 | void halReturnMsduTokenToFreeList(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:1660:6: warning: no previous prototype for function 'halProcessBeforeTxData' [-Wmissing-prototypes]
+ 1660 | void halProcessBeforeTxData(struct ADAPTER *prAdapter)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:1660:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1660 | void halProcessBeforeTxData(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+3 warnings generated.
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:3358:6: warning: no previous prototype for function 'halWpdmaAllocTxRing' [-Wmissing-prototypes]
+ 3358 | bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num,
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:3358:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3358 | bool halWpdmaAllocTxRing(struct GLUE_INFO *prGlueInfo, uint32_t u4Num,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:3442:6: warning: no previous prototype for function 'halWpdmaGetRxBuf' [-Wmissing-prototypes]
+ 3442 | void halWpdmaGetRxBuf(
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:3442:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3442 | void halWpdmaGetRxBuf(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:4111:6: warning: no previous prototype for function 'halWpdmaProcessDataDmaDoneByDdone' [-Wmissing-prototypes]
+ 4111 | void halWpdmaProcessDataDmaDoneByDdone(struct ADAPTER *prAdapter,
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:4111:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4111 | void halWpdmaProcessDataDmaDoneByDdone(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:4171:6: warning: no previous prototype for function 'halWpdmaProcessDataDmaDoneByIdx' [-Wmissing-prototypes]
+ 4171 | void halWpdmaProcessDataDmaDoneByIdx(struct ADAPTER *prAdapter,
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:4171:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4171 | void halWpdmaProcessDataDmaDoneByIdx(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/wlan_service/glue/hal/gen4m/operation_gen4m.o
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:4822:10: warning: no previous prototype for function 'halIsValidDataFormat' [-Wmissing-prototypes]
+ 4822 | u_int8_t halIsValidDataFormat(
+      |          ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:4822:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4822 | u_int8_t halIsValidDataFormat(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:6003:6: warning: no previous prototype for function 'halRxByWork' [-Wmissing-prototypes]
+ 6003 | void halRxByWork(struct GLUE_INFO *prGlueInfo)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hal_pdma.c:6003:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6003 | void halRxByWork(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:1770:6: warning: no previous prototype for function 'halZeroCopyPathCopyRxData' [-Wmissing-prototypes]
+ 1770 | bool halZeroCopyPathCopyRxData(struct GL_HIF_INFO *prHifInfo,
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:1770:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1770 | bool halZeroCopyPathCopyRxData(struct GL_HIF_INFO *prHifInfo,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:1901:6: warning: no previous prototype for function 'halZeroCopyPathFreeDataBuf' [-Wmissing-prototypes]
+ 1901 | void halZeroCopyPathFreeDataBuf(void *pucSrc, uint32_t u4Len,
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:1901:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1901 | void halZeroCopyPathFreeDataBuf(void *pucSrc, uint32_t u4Len,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:367:10: warning: no previous prototype for function 'kalDevRegL1ReadRange' [-Wmissing-prototypes]
+  367 | u_int8_t kalDevRegL1ReadRange(struct GLUE_INFO *glue,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:367:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  367 | u_int8_t kalDevRegL1ReadRange(struct GLUE_INFO *glue,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:2587:5: warning: no previous prototype for function 'halSetMemOps' [-Wmissing-prototypes]
+ 2587 | int halSetMemOps(
+      |     ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:2587:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2587 | int halSetMemOps(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:2602:6: warning: no previous prototype for function 'glUpdateRxCopyMemOps' [-Wmissing-prototypes]
+ 2602 | void glUpdateRxCopyMemOps(struct HIF_MEM_OPS *prMemOps)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/hif_mem.c:2602:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2602 | void glUpdateRxCopyMemOps(struct HIF_MEM_OPS *prMemOps)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:419:10: warning: no previous prototype for function 'kalDevRegL1WriteRange' [-Wmissing-prototypes]
+  419 | u_int8_t kalDevRegL1WriteRange(struct GLUE_INFO *glue,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:419:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  419 | u_int8_t kalDevRegL1WriteRange(struct GLUE_INFO *glue,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:471:10: warning: no previous prototype for function 'kalDevRegL2ReadRange' [-Wmissing-prototypes]
+  471 | u_int8_t kalDevRegL2ReadRange(struct GLUE_INFO *glue,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:471:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  471 | u_int8_t kalDevRegL2ReadRange(struct GLUE_INFO *glue,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:558:10: warning: no previous prototype for function 'kalDevRegL2WriteRange' [-Wmissing-prototypes]
+  558 | u_int8_t kalDevRegL2WriteRange(struct GLUE_INFO *glue,
+      |          ^
+wlan-drv-gen4m-6895/os/linux/hif/common/kal_pdma.c:558:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  558 | u_int8_t kalDevRegL2WriteRange(struct GLUE_INFO *glue,
+      | ^
+      | static 
+4 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.o
+  CC [M]  wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/sys_adaption_gen4m.o
+  CC [M]  wlan-drv-gen4m-6895/wlan_service/service/service_test.o
+4 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/wlan_service/service/test_engine.o
+wlan-drv-gen4m-6895/wlan_service/glue/hal/gen4m/operation_gen4m.c:3297:9: warning: no previous prototype for function 'mt_op_reset_recal_cnt' [-Wmissing-prototypes]
+ 3297 | s_int32 mt_op_reset_recal_cnt(
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/glue/hal/gen4m/operation_gen4m.c:3297:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3297 | s_int32 mt_op_reset_recal_cnt(
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:28:9: warning: no previous prototype for function 'agent_trtok' [-Wmissing-prototypes]
+   28 | u_char *agent_trtok(u_char *s, const u_char *ct)
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:28:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   28 | u_char *agent_trtok(u_char *s, const u_char *ct)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:1304:9: warning: no previous prototype for function 'byte_swap' [-Wmissing-prototypes]
+ 1304 | boolean byte_swap(u_int8 *dest, u_int16 dest_len, u_int8 *src,
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:1304:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1304 | boolean byte_swap(u_int8 *dest, u_int16 dest_len, u_int8 *src,
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:27:17: note: expanded from macro 'boolean'
+   27 | #define boolean unsigned char
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7482:9: warning: no previous prototype for function 'mt_agent_hqa_cmd_string_parser' [-Wmissing-prototypes]
+ 7482 | s_int32 mt_agent_hqa_cmd_string_parser(
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7482:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7482 | s_int32 mt_agent_hqa_cmd_string_parser(
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+1 warning generated.
+10 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/chips/common/cmm_asic_connac2x.o
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7787:9: warning: no previous prototype for function 'mt_agent_set_bw' [-Wmissing-prototypes]
+ 7787 | s_int32 mt_agent_set_bw(struct service_test *serv_test, u_char *arg)
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7787:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7787 | s_int32 mt_agent_set_bw(struct service_test *serv_test, u_char *arg)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7820:9: warning: no previous prototype for function 'mt_agent_set_ctrl_band' [-Wmissing-prototypes]
+ 7820 | s_int32 mt_agent_set_ctrl_band(
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7820:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7820 | s_int32 mt_agent_set_ctrl_band(
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7836:9: warning: no previous prototype for function 'mt_agent_set_pwr' [-Wmissing-prototypes]
+ 7836 | s_int32 mt_agent_set_pwr(
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7836:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7836 | s_int32 mt_agent_set_pwr(
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7877:9: warning: no previous prototype for function 'mt_agent_set_channel' [-Wmissing-prototypes]
+ 7877 | s_int32 mt_agent_set_channel(
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7877:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7877 | s_int32 mt_agent_set_channel(
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7963:9: warning: no previous prototype for function 'mt_agent_set_ru_cli' [-Wmissing-prototypes]
+ 7963 | s_int32 mt_agent_set_ru_cli(struct service_test *serv_test, u_char *arg)
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:7963:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7963 | s_int32 mt_agent_set_ru_cli(struct service_test *serv_test, u_char *arg)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:8039:9: warning: no previous prototype for function 'mt_agent_set_txant' [-Wmissing-prototypes]
+ 8039 | s_int32 mt_agent_set_txant(struct service_test *serv_test, u_char *arg)
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:8039:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8039 | s_int32 mt_agent_set_txant(struct service_test *serv_test, u_char *arg)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:8068:9: warning: no previous prototype for function 'mt_agent_set_rxant' [-Wmissing-prototypes]
+ 8068 | s_int32 mt_agent_set_rxant(struct service_test *serv_test, u_char *arg)
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/agent/agent.c:8068:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8068 | s_int32 mt_agent_set_rxant(struct service_test *serv_test, u_char *arg)
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+  CC [M]  wlan-drv-gen4m-6895/chips/common/dbg_connac2x.o
+wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.c:12:22: warning: no previous prototype for function 'net_ad_wrap_service' [-Wmissing-prototypes]
+   12 | struct service_test *net_ad_wrap_service(void *adapter)
+      |                      ^
+wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.c:12:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   12 | struct service_test *net_ad_wrap_service(void *adapter)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.c:17:6: warning: no previous prototype for function 'net_ad_thread_proceed_tx' [-Wmissing-prototypes]
+   17 | void net_ad_thread_proceed_tx(
+      |      ^
+wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.c:17:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   17 | void net_ad_thread_proceed_tx(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.c:22:6: warning: no previous prototype for function 'net_ad_thread_stop_tx' [-Wmissing-prototypes]
+   22 | void net_ad_thread_stop_tx(
+      |      ^
+wlan-drv-gen4m-6895/wlan_service/glue/osal/gen4m/net_adaption_gen4m.c:22:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   22 | void net_ad_thread_stop_tx(
+      | ^
+      | static 
+3 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/chips/soc7_0/soc7_0.o
+wlan-drv-gen4m-6895/wlan_service/service/test_engine.c:1925:9: warning: no previous prototype for function 'mt_engine_calc_phy' [-Wmissing-prototypes]
+ 1925 | s_int32 mt_engine_calc_phy(
+      |         ^
+wlan-drv-gen4m-6895/wlan_service/service/test_engine.c:1925:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1925 | s_int32 mt_engine_calc_phy(
+      | ^
+      | static 
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/wlan_service/glue/osal/include/sys_adaption.h:20:17: note: expanded from macro 's_int32'
+   20 | #define s_int32 signed int
+      |                 ^
+  CC [M]  wlan-drv-gen4m-6895/chips/soc7_0/dbg_soc7_0.o
+1 warning generated.
+  CC [M]  wlan-drv-gen4m-6895/chips/soc7_0/hal_dmashdl_soc7_0.o
+  CC [M]  wlan-drv-gen4m-6895/chips/common/pre_cal.o
+23 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/mgmt/he_ie.o
+10 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/mgmt/he_rlm.o
+wlan-drv-gen4m-6895/chips/common/cmm_asic_connac2x.c:399:6: warning: no previous prototype for function 'asicConnac2xWfdmaDummyCrRead' [-Wmissing-prototypes]
+  399 | void asicConnac2xWfdmaDummyCrRead(
+      |      ^
+wlan-drv-gen4m-6895/chips/common/cmm_asic_connac2x.c:399:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  399 | void asicConnac2xWfdmaDummyCrRead(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/chips/common/cmm_asic_connac2x.c:460:10: warning: no previous prototype for function 'asicConnac2xWfdmaIsNeedReInit' [-Wmissing-prototypes]
+  460 | u_int8_t asicConnac2xWfdmaIsNeedReInit(
+      |          ^
+wlan-drv-gen4m-6895/chips/common/cmm_asic_connac2x.c:460:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  460 | u_int8_t asicConnac2xWfdmaIsNeedReInit(
+      | ^
+      | static 
+2 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/mgmt/twt.o
+  CC [M]  wlan-drv-gen4m-6895/mgmt/twt_planner.o
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:219:6: warning: no previous prototype for function 'wlanDebugDumpCalibrationEMI' [-Wmissing-prototypes]
+  219 | void wlanDebugDumpCalibrationEMI(
+      |      ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:219:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  219 | void wlanDebugDumpCalibrationEMI(
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/mgmt/twt_req_fsm.o
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:252:10: warning: no previous prototype for function 'wlanAccessCalibrationEMI' [-Wmissing-prototypes]
+  252 | uint32_t wlanAccessCalibrationEMI(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:252:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  252 | uint32_t wlanAccessCalibrationEMI(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/nic/nic_ext_cmd_event.o
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:444:6: warning: no previous prototype for function 'wlanGetEpaElnaFromNvram' [-Wmissing-prototypes]
+  444 | void wlanGetEpaElnaFromNvram(
+      |      ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:444:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  444 | void wlanGetEpaElnaFromNvram(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:595:10: warning: no previous prototype for function 'wlanRcvPhyActionRsp' [-Wmissing-prototypes]
+  595 | uint32_t wlanRcvPhyActionRsp(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:595:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  595 | uint32_t wlanRcvPhyActionRsp(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:653:9: warning: no previous prototype for function '_AddConnfemSkuTag' [-Wmissing-prototypes]
+  653 | uint8_t _AddConnfemSkuTag(struct ADAPTER *prAdapter,
+      |         ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:653:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  653 | uint8_t _AddConnfemSkuTag(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:854:10: warning: no previous prototype for function 'wlanSendPhyActionV2' [-Wmissing-prototypes]
+  854 | uint32_t wlanSendPhyActionV2(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:854:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  854 | uint32_t wlanSendPhyActionV2(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:1013:10: warning: no previous prototype for function 'wlanSendPhyAction' [-Wmissing-prototypes]
+ 1013 | uint32_t wlanSendPhyAction(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/chips/common/pre_cal.c:1013:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1013 | uint32_t wlanSendPhyAction(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/nic/nic_txd_v2.o
+7 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/nic/nic_rxd_v2.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_coredump.o
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:820:6: warning: no previous prototype for function 'heRlmRspGenerateHeRnrIE' [-Wmissing-prototypes]
+  820 | void heRlmRspGenerateHeRnrIE(
+      |      ^
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:820:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  820 | void heRlmRspGenerateHeRnrIE(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1697:9: warning: no previous prototype for function 'heRlmUpdateSRParams' [-Wmissing-prototypes]
+ 1697 | uint8_t heRlmUpdateSRParams(
+      |         ^
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1697:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1697 | uint8_t heRlmUpdateSRParams(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1813:6: warning: no previous prototype for function 'heRlmReqGenerateHeHtcACtrlOM' [-Wmissing-prototypes]
+ 1813 | void heRlmReqGenerateHeHtcACtrlOM(
+      |      ^
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1813:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1813 | void heRlmReqGenerateHeHtcACtrlOM(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1869:1: warning: no previous prototype for function 'heRlmComposeHtcNullFrame' [-Wmissing-prototypes]
+ 1869 | heRlmComposeHtcNullFrame(
+      | ^
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1868:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1868 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1999:6: warning: no previous prototype for function 'heRlmInit' [-Wmissing-prototypes]
+ 1999 | void heRlmInit(
+      |      ^
+wlan-drv-gen4m-6895/mgmt/he_rlm.c:1999:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1999 | void heRlmInit(
+      | ^
+      | static 
+5 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.o
+  CC [M]  wlan-drv-gen4m-6895/os/linux/hif/axi/axi.o
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:196:1: warning: no previous prototype for function 'twtPlannerDrvAgrtAdd' [-Wmissing-prototypes]
+  196 | twtPlannerDrvAgrtAdd(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:195:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  195 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/twt_req_fsm.c:122:1: warning: no previous prototype for function 'twtReqFsmSteps' [-Wmissing-prototypes]
+  122 | twtReqFsmSteps(
+      | ^
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:244:1: warning: no previous prototype for function 'twtPlannerDrvAgrtModify' [-Wmissing-prototypes]
+  244 | twtPlannerDrvAgrtModify(
+      | ^
+wlan-drv-gen4m-6895/mgmt/twt_req_fsm.c:121:1: note: declare 'static' if the function is not intended to be used outside of this translation unitwlan-drv-gen4m-6895/mgmt/twt_planner.c:
+243:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  121   | 243v | ouiidn
+t      3| 2^_
+t      
+|       static | 
+^
+      | static 
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:278:1: warning: no previous prototype for function 'twtPlannerDrvAgrtGet' [-Wmissing-prototypes]
+  278 | twtPlannerDrvAgrtGet(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:277:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  277 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:305:1: warning: no previous prototype for function 'twtPlannerIsDrvAgrtExisting' [-Wmissing-prototypes]
+  305 | twtPlannerIsDrvAgrtExisting(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:304:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  304 | bool
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:370:6: warning: no previous prototype for function 'twtPlannerInit' [-Wmissing-prototypes]
+  370 | void twtPlannerInit(struct _TWT_PLANNER_T *pTWTPlanner)
+      |      ^
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:370:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  370 | void twtPlannerInit(struct _TWT_PLANNER_T *pTWTPlanner)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:1362:10: warning: no previous prototype for function 'twtPlannerAdjustNextTWT' [-Wmissing-prototypes]
+ 1362 | uint64_t twtPlannerAdjustNextTWT(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/mgmt/twt_planner.c:1362:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1362 | uint64_t twtPlannerAdjustNextTWT(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+1 warning generated.
+  CC [M]  wlan-drv-gen4m-6895/os/linux/hif/common/sw_wfdma.o
+  CC [M]  wlan-drv-gen4m-6895/nan/nanDiscovery.o
+6 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/nan/nanInstantCommMode.o
+  CC [M]  wlan-drv-gen4m-6895/nan/nanReg.o
+  CC [M]  wlan-drv-gen4m-6895/nan/nanRescheduler.o
+  CC [M]  wlan-drv-gen4m-6895/nan/nanScheduler.o
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:136:1: warning: no previous prototype for function 'nanGetChannelInfo' [-Wmissing-prototypes]
+  136 | nanGetChannelInfo(
+      | ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:135:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  135 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:213:10: warning: no previous prototype for function 'nanOidDataRequest' [-Wmissing-prototypes]
+  213 | uint32_t nanOidDataRequest(
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:213:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  213 | uint32_t nanOidDataRequest(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:251:10: warning: no previous prototype for function 'nanOidDataResponse' [-Wmissing-prototypes]
+  251 | uint32_t nanOidDataResponse(
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:251:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  251 | uint32_t nanOidDataResponse(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:284:10: warning: no previous prototype for function 'nanOidEndReq' [-Wmissing-prototypes]
+  284 | uint32_t nanOidEndReq(
+      |          ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:284:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  284 | uint32_t nanOidEndReq(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:2102:9: warning: no previous prototype for function 'nanNdpPsModeHandler' [-Wmissing-prototypes]
+ 2102 | int32_t nanNdpPsModeHandler(
+      |         ^
+wlan-drv-gen4m-6895/os/linux/gl_vendor_ndp.c:2102:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2102 | int32_t nanNdpPsModeHandler(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/axi/axi.c:182:5: warning: no previous prototype for function 'hifAxiRemove' [-Wmissing-prototypes]
+  182 | int hifAxiRemove(void)
+      |     ^
+wlan-drv-gen4m-6895/os/linux/hif/axi/axi.c:182:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  182 | int hifAxiRemove(void)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/axi/axi.c:532:5: warning: no previous prototype for function 'mtk_axi_resume' [-Wmissing-prototypes]
+  532 | int mtk_axi_resume(struct platform_device *pdev)
+      |     ^
+wlan-drv-gen4m-6895/os/linux/hif/axi/axi.c:532:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  532 | int mtk_axi_resume(struct platform_device *pdev)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/os/linux/hif/axi/axi.c:862:10: warning: no previous prototype for function 'glIsReadClearReg' [-Wmissing-prototypes]
+  862 | u_int8_t glIsReadClearReg(uint32_t u4Address)
+      |          ^
+wlan-drv-gen4m-6895/os/linux/hif/axi/axi.c:862:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  862 | u_int8_t glIsReadClearReg(uint32_t u4Address)
+      | ^
+      | static 
+5 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/nan/nanTest.o
+3 warnings generated.
+  CC [M]  wlan-drv-gen4m-6895/nan/nan_cmd_event.o
+wlan-drv-gen4m-6895/os/linux/hif/common/sw_wfdma.c:273:6: warning: no previous prototype for function 'halSwWfdmaIsFull' [-Wmissing-prototypes]
+  273 | bool halSwWfdmaIsFull(struct GLUE_INFO *prGlueInfo)
+      |      ^
+wlan-drv-gen4m-6895/os/linux/hif/common/sw_wfdma.c:273:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  273 | bool halSwWfdmaIsFull(struct GLUE_INFO *prGlueInfo)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanReg.c:135:9: warning: no previous prototype for function 'nanRegFindRecordIdx' [-Wmissing-prototypes]
+  135 | uint8_t nanRegFindRecordIdx(uint8_t ucOperatingClass)
+      |         ^
+wlan-drv-gen4m-6895/nan/nanReg.c:135:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  135 | uint8_t nanRegFindRecordIdx(uint8_t ucOperatingClass)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanReg.c:148:9: warning: no previous prototype for function 'nanRegGet20MHzPrimaryChnlIndex' [-Wmissing-prototypes]
+  148 | uint8_t nanRegGet20MHzPrimaryChnlIndex(uint8_t ucOperatingClass,
+      |         ^
+wlan-drv-gen4m-6895/nan/nanReg.c:148:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  148 | uint8_t nanRegGet20MHzPrimaryChnlIndex(uint8_t ucOperatingClass,
+      | ^
+      | static 
+1 warning generated.
+In file included from wlan-drv-gen4m-6895/nan/nanDiscovery.c:10:
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha256.h:21:5: error: conflicting types for 'hmac_sha256'
+   21 | int hmac_sha256(const u8 *key, size_t key_len, const u8 *data,
+      |     ^
+/home/akali/Documents/RevenX-android18-7.3/include/crypto/sha2.h:508:6: note: previous declaration is here
+  508 | void hmac_sha256(const struct hmac_sha256_key *key,
+      |      ^
+wlan-drv-gen4m-6895/nan/nanReg.c:291:1: warning: no previous prototype for function 'nanRegGetSco' [-Wmissing-prototypes]
+  291 | nanRegGetSco(uint8_t ucOperatingClass)
+      | ^
+wlan-drv-gen4m-6895/nan/nanReg.c:290:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  290 | enum ENUM_CHNL_EXT
+      | ^
+      | static 
+In file included from wlan-drv-gen4m-6895/nan/nanDiscovery.c:15:
+In file included from /home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/FourWayHandShake.h:46:
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384.h:21:5: error: conflicting types for 'hmac_sha384'
+   21 | int hmac_sha384(const u8 *key, size_t key_len, const u8 *data,
+      |     ^
+/home/akali/Documents/RevenX-android18-7.3/include/crypto/sha2.h:717:6: note: previous declaration is here
+  717 | void hmac_sha384(const struct hmac_sha384_key *key,
+      |      ^
+In file included from wlan-drv-gen4m-6895/nan/nanDiscovery.c:15:
+In file included from /home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/FourWayHandShake.h:51:
+In file included from /home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h:17:
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha512_i.h:25:6: error: conflicting types for 'sha512_init'
+   25 | void sha512_init(struct nan_rdf_sha512_state *md);
+      |      ^
+/home/akali/Documents/RevenX-android18-7.3/include/crypto/sha2.h:754:6: note: previous declaration is here
+  754 | void sha512_init(struct sha512_ctx *ctx);
+      |      ^
+In file included from wlan-drv-gen4m-6895/nan/nanDiscovery.c:15:
+In file included from /home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/FourWayHandShake.h:51:
+/home/akali/Documents/RevenX-android18-7.3/vendor/mediatek/kernel_modules/platform/mt6895/wlan-drv-gen4m-6895/include/wpa_supp/src/crypto/sha384_i.h:23:6: error: conflicting types for 'sha384_init'
+   23 | void sha384_init(struct sha384_state *md);
+      |      ^
+/home/akali/Documents/RevenX-android18-7.3/include/crypto/sha2.h:579:6: note: previous declaration is here
+  579 | void sha384_init(struct sha384_ctx *ctx);
+      |      ^
+wlan-drv-gen4m-6895/nan/nanReg.c:562:9: warning: no previous prototype for function 'nanRegGetOperatingClass' [-Wmissing-prototypes]
+  562 | uint8_t nanRegGetOperatingClass(uint16_t u2Bw, uint8_t ucChannel,
+      |         ^
+wlan-drv-gen4m-6895/nan/nanReg.c:562:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  562 | uint8_t nanRegGetOperatingClass(uint16_t wlan-drv-gen4m-6895/nan/nanDiscovery.cu:248B:w1,:  uwarning: ino previous prototype for function 'nanConvertMatchFilter' [-Wmissing-prototypes]n
+t8_t ucChan   n48e | ln,a
+n      C| o^n
+v      e| rstatic t
+MatchFilter(uint8_t *pucFilterDst, uint8_t *pucFilterSrc,
+      | ^
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:47:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   47 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:89:1: warning: no previous prototype for function 'nanConvertUccMatchFilter' [-Wmissing-prototypes]
+   89 | nanConvertUccMatchFilter(uint8_t *pucFilterDst, uint8_t *pucFilterSrc,
+      | ^
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:88:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   88 | void
+      | ^
+      | static 
+  CC [M]  wlan-drv-gen4m-6895/nan/nan_data_engine.o
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:1501:1: warning: no previous prototype for function 'nanDiscResetServiceSession' [-Wmissing-prototypes]
+ 1501 | nanDiscResetServiceSession(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:1500:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1500 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:1571:1: warning: no previous prototype for function 'nanDiscReleaseAllServiceSession' [-Wmissing-prototypes]
+ 1571 | nanDiscReleaseAllServiceSession(struct ADAPTER *prAdapter) {
+      | ^
+wlan-drv-gen4m-6895/nan/nanDiscovery.c:1570:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1570 | void
+      | ^
+      | static 
+4 warnings and 4 errors generated.
+make[4]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:290: wlan-drv-gen4m-6895/nan/nanDiscovery.o] Error 1
+make[4]: *** Waiting for unfinished jobs....
+4 warnings generated.
+wlan-drv-gen4m-6895/nan/nanRescheduler.c:854:1: warning: no previous prototype for function 'nanRescheduleGetOngoingTokenEvent' [-Wmissing-prototypes]
+  854 | nanRescheduleGetOngoingTokenEvent(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/nan/nanRescheduler.c:853:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  853 | enum RESCHEDULE_SOURCE
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:563:6: warning: no previous prototype for function 'nanGetChBound' [-Wmissing-prototypes]
+  563 | void nanGetChBound(uint8_t ucPrimaryCh, enum ENUM_CHANNEL_WIDTH eChannelWidth,
+      |      ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:563:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  563 | void nanGetChBound(uint8_t ucPrimaryCh, enum ENUM_CHANNEL_WIDTH eChannelWidth,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:610:1: warning: no previous prototype for function 'nanChConCurrType' [-Wmissing-prototypes]
+  610 | nanChConCurrType(uint8_t ucPrimaryChNew,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:609:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  609 | enum _ENUM_CNM_CH_CONCURR_T
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:800:1: warning: no previous prototype for function 'nanGetTimelineMgmtByBand' [-Wmissing-prototypes]
+  800 | nanGetTimelineMgmtByBand(struct ADAPTER *prAdapter, enum ENUM_BAND eBand)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:799:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  799 | struct _NAN_TIMELINE_MGMT_T *
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:849:1: warning: no previous prototype for function 'nanGetNegoControlBlock' [-Wmissing-prototypes]
+  849 | nanGetNegoControlBlock(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:848:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  848 | struct _NAN_CRB_NEGO_CTRL_T *
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:861:10: warning: no previous prototype for function 'nanOverConcurrentChannelLimit' [-Wmissing-prototypes]
+  861 | u_int8_t nanOverConcurrentChannelLimit(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:861:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  861 | u_int8_t nanOverConcurrentChannelLimit(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:926:10: warning: no previous prototype for function 'nanIsAllowedChannel' [-Wmissing-prototypes]
+  926 | u_int8_t nanIsAllowedChannel(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:926:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  926 | u_int8_t nanIsAllowedChannel(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1011:1: warning: no previous prototype for function 'nanIsRangingSlot' [-Wmissing-prototypes]
+ 1011 | nanIsRangingSlot(struct ADAPTER *prAdapter, size_t szSlotIdx,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1010:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1010 | unsigned char
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1046:1: warning: no previous prototype for function 'nanSchedAvailAttrCtrlTimeout' [-Wmissing-prototypes]
+ 1046 | nanSchedAvailAttrCtrlTimeout(struct ADAPTER *prAdapter, uintptr_t ulParam)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1045:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1045 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1058:1: warning: no previous prototype for function 'nanSchedPeerAcquireAvailabilityDB' [-Wmissing-prototypes]
+ 1058 | nanSchedPeerAcquireAvailabilityDB(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1057:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1057 | struct _NAN_AVAILABILITY_DB_T *
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1103:1: warning: no previous prototype for function 'nanSchedResetPeerSchDesc' [-Wmissing-prototypes]
+ 1103 | nanSchedResetPeerSchDesc(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1102:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1102 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1199:1: warning: no previous prototype for function 'nanSchedReleaseAllPeerSchDesc' [-Wmissing-prototypes]
+ 1199 | nanSchedReleaseAllPeerSchDesc(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1198:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1198 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1264:1: warning: no previous prototype for function 'nanSchedResetFawNdcTimeline' [-Wmissing-prototypes]
+ 1264 | nanSchedResetFawNdcTimeline(void)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1263:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1263 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1274:1: warning: no previous prototype for function 'nanSchedGetFawNdcTimeline' [-Wmissing-prototypes]
+ 1274 | nanSchedGetFawNdcTimeline(uint8_t ucTimelineMgmtIndex)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1273:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1273 | struct _NAN_FAW_NDC_TIMELINE_T*
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1281:1: warning: no previous prototype for function 'nanSchedGetPeerSchDesc' [-Wmissing-prototypes]
+ 1281 | nanSchedGetPeerSchDesc(struct ADAPTER *prAdapter, uint32_t u4SchIdx)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1280:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1280 | struct _NAN_PEER_SCH_DESC_T *
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1348:6: warning: no previous prototype for function 'nanSchedDumpPeerSchDesc' [-Wmissing-prototypes]
+ 1348 | void nanSchedDumpPeerSchDesc(struct ADAPTER *prAdapter,
+      |      ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1348:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1348 | void nanSchedDumpPeerSchDesc(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1437:1: warning: no previous prototype for function 'nanSchedLookupPeerSchRecordIdx' [-Wmissing-prototypes]
+ 1437 | nanSchedLookupPeerSchRecordIdx(struct ADAPTER *prAdapter, uint8_t *pucNmiAddr)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1436:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1436 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1496:1: warning: no previous prototype for function 'nanSchedResetPeerSchedRecord' [-Wmissing-prototypes]
+ 1496 | nanSchedResetPeerSchedRecord(struct ADAPTER *prAdapter, uint32_t u4SchIdx)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1495:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1495 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1532:1: warning: no previous prototype for function 'nanSchedAcquirePeerSchedRecord' [-Wmissing-prototypes]
+ 1532 | nanSchedAcquirePeerSchedRecord(struct ADAPTER *prAdapter, uint8_t *pucNmiAddr)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1531:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1531 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1571:1: warning: no previous prototype for function 'nanSchedReleasePeerSchedRecord' [-Wmissing-prototypes]
+ 1571 | nanSchedReleasePeerSchedRecord(struct ADAPTER *prAdapter, uint32_t u4SchIdx)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1570:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1570 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1597:1: warning: no previous prototype for function 'nanSchedPeerGetAvailabilityDbIdx' [-Wmissing-prototypes]
+ 1597 | nanSchedPeerGetAvailabilityDbIdx(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1596:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1596 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1712:1: warning: no previous prototype for function 'nanSchedPeerAvailabilityDbValidByDesc' [-Wmissing-prototypes]
+ 1712 | nanSchedPeerAvailabilityDbValidByDesc(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1711:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1711 | unsigned char
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1726:1: warning: no previous prototype for function 'nanSchedPeerAvailabilityDbValidByID' [-Wmissing-prototypes]
+ 1726 | nanSchedPeerAvailabilityDbValidByID(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1725:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1725 | unsigned char
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1743:10: warning: no previous prototype for function 'nanSchedPeerAvailabilityDbValid' [-Wmissing-prototypes]
+ 1743 | u_int8_t nanSchedPeerAvailabilityDbValid(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:1743:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1743 | u_int8_t nanSchedPeerAvailabilityDbValid(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2163:1: warning: no previous prototype for function 'nanParserGenChnlEntryField' [-Wmissing-prototypes]
+ 2163 | nanParserGenChnlEntryField(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2162:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2162 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2287:10: warning: no previous prototype for function 'nanParserGenBandChnlEntryListField' [-Wmissing-prototypes]
+ 2287 | uint32_t nanParserGenBandChnlEntryListField(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2287:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2287 | uint32_t nanParserGenBandChnlEntryListField(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2444:1: warning: no previous prototype for function 'nanQueryPeerPotentialChnlInfoBySlot' [-Wmissing-prototypes]
+ 2444 | nanQueryPeerPotentialChnlInfoBySlot(
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2443:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2443 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2688:1: warning: no previous prototype for function 'nanQueryPeerPotentialBandInfoBySlot' [-Wmissing-prototypes]
+ 2688 | nanQueryPeerPotentialBandInfoBySlot(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2687:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2687 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2850:1: warning: no previous prototype for function 'nanGetCommittedChnlInfoBySlot' [-Wmissing-prototypes]
+ 2850 | nanGetCommittedChnlInfoBySlot(struct ADAPTER *prAdapter, uint16_t u2SlotIdx)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2849:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2849 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2868:1: warning: no previous prototype for function 'nanGetPrimaryChnlBySlot' [-Wmissing-prototypes]
+ 2868 | nanGetPrimaryChnlBySlot(struct ADAPTER *prAdapter, uint16_t u2SlotIdx,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2867:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2867 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2943:1: warning: no previous prototype for function 'nanGetPeerChnlInfoBySlot' [-Wmissing-prototypes]
+ 2943 | nanGetPeerChnlInfoBySlot(struct ADAPTER *prAdapter, uint32_t u4SchIdx,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2942:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2942 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2990:1: warning: no previous prototype for function 'nanGetPeerTimelineChnlInfoBySlot' [-Wmissing-prototypes]
+ 2990 | nanGetPeerTimelineChnlInfoBySlot(struct ADAPTER *prAdapter, uint32_t u4SchIdx,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:2989:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2989 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3562:1: warning: no previous prototype for function 'nanSchedAcquireChnlTimeline' [-Wmissing-prototypes]
+ 3562 | nanSchedAcquireChnlTimeline(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3561:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3561 | struct _NAN_CHANNEL_TIMELINE_T *
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3608:1: warning: no previous prototype for function 'nanSchedConvergeChnlInfo' [-Wmissing-prototypes]
+ 3608 | nanSchedConvergeChnlInfo(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3607:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3607 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3719:27: warning: no previous prototype for function 'nanSchedGetFixedChnlInfo' [-Wmissing-prototypes]
+ 3719 | union _NAN_BAND_CHNL_CTRL nanSchedGetFixedChnlInfo(struct ADAPTER *prAdapter)
+      |                           ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3719:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3719 | union _NAN_BAND_CHNL_CTRL nanSchedGetFixedChnlInfo(struct ADAPTER *prAdapter)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3761:10: warning: no previous prototype for function 'nanSchedMergeAvailabileChnlList' [-Wmissing-prototypes]
+ 3761 | uint32_t nanSchedMergeAvailabileChnlList(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3761:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3761 | uint32_t nanSchedMergeAvailabileChnlList(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3919:10: warning: no previous prototype for function 'nanSchedAddCrbToRangingChnlList' [-Wmissing-prototypes]
+ 3919 | uint32_t nanSchedAddCrbToRangingChnlList(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3919:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3919 | uint32_t nanSchedAddCrbToRangingChnlList(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3988:10: warning: no previous prototype for function 'nanSchedDeleteCrbFromChnlList' [-Wmissing-prototypes]
+ 3988 | uint32_t nanSchedDeleteCrbFromChnlList(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:3988:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 3988 | uint32_t nanSchedDeleteCrbFromChnlList(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4050:1: warning: no previous prototype for function 'nanSchedSetSchRecordCommNdcCtrl' [-Wmissing-prototypes]
+ 4050 | nanSchedSetSchRecordCommNdcCtrl(
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4049:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4049 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4091:1: warning: no previous prototype for function 'nanSchedPeerPurgeOldCrb' [-Wmissing-prototypes]
+ 4091 | nanSchedPeerPurgeOldCrb(struct ADAPTER *prAdapter, uint32_t u4SchIdx)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4090:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4090 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4143:1: warning: no previous prototype for function 'nanSchedPeerDataPathConflict' [-Wmissing-prototypes]
+ 4143 | nanSchedPeerDataPathConflict(struct ADAPTER *prAdapter, uint8_t *pucNmiAddr)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4142:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4142 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4147:1: warning: no previous prototype for function 'nanSchedPeerRangingConflict' [-Wmissing-prototypes]
+ 4147 | nanSchedPeerRangingConflict(struct ADAPTER *prAdapter, uint8_t *pucNmiAddr)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4146:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4146 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4152:9: warning: no previous prototype for function 'nanPeerToLocalMapId' [-Wmissing-prototypes]
+ 4152 | uint8_t nanPeerToLocalMapId(struct ADAPTER *prAdapter,
+      |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4152:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4152 | uint8_t nanPeerToLocalMapId(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4234:1: warning: no previous prototype for function 'nanSchedPeerInterpretScheduleEntryList' [-Wmissing-prototypes]
+ 4234 | nanSchedPeerInterpretScheduleEntryList(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4233:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4233 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4314:1: warning: no previous prototype for function 'nanSchedPeerChkQos' [-Wmissing-prototypes]
+ 4314 | nanSchedPeerChkQos(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4313:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4313 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4391:1: warning: no previous prototype for function 'nanSchedPeerChkTimeline' [-Wmissing-prototypes]
+ 4391 | nanSchedPeerChkTimeline(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4390:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4390 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4470:1: warning: no previous prototype for function 'nanSchedPeerChkDataPath' [-Wmissing-prototypes]
+ 4470 | nanSchedPeerChkDataPath(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4469:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4469 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4523:1: warning: no previous prototype for function 'nanSchedPeerChkRanging' [-Wmissing-prototypes]
+ 4523 | nanSchedPeerChkRanging(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4522:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4522 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4545:1: warning: no previous prototype for function 'nanSchedPeerChkAvailability' [-Wmissing-prototypes]
+ 4545 | nanSchedPeerChkAvailability(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4544:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4544 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4620:1: warning: no previous prototype for function 'nanSchedPeerInNegoState' [-Wmissing-prototypes]
+ 4620 | nanSchedPeerInNegoState(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:4619:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 4619 | unsigned char
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5323:10: warning: no previous prototype for function 'nanGetCommonBandWithNdl' [-Wmissing-prototypes]
+ 5323 | uint32_t nanGetCommonBandWithNdl(struct ADAPTER *prAdapter,
+      |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5323:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5323 | uint32_t nanGetCommonBandWithNdl(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5345:9: warning: no previous prototype for function 'nanGetPeerUlwChannel' [-Wmissing-prototypes]
+ 5345 | uint8_t nanGetPeerUlwChannel(struct ADAPTER *prAdapter, uint8_t ucPeerChannel[],
+      |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5345:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5345 | uint8_t nanGetPeerUlwChannel(struct ADAPTER *prAdapter, uint8_t ucPeerChannel[],
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5654:1: warning: no previous prototype for function 'nanGetNafHighestCommonBand' [-Wmissing-prototypes]
+ 5654 | nanGetNafHighestCommonBand(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5653:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5653 | enum _NAN_SUPPORTED_BAND_BIT
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5688:1: warning: no previous prototype for function 'nanGetHighestCommonBand' [-Wmissing-prototypes]
+ 5688 | nanGetHighestCommonBand(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5687:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5687 | enum _NAN_SUPPORTED_BAND_BIT
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5759:1: warning: no previous prototype for function 'nanInsertConditionalAvailability' [-Wmissing-prototypes]
+ 5759 | nanInsertConditionalAvailability(uint8_t *pucAvailabilityAttr,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:5758:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 5758 | struct _NAN_ATTR_NAN_AVAILABILITY_T*
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:6454:6: warning: no previous prototype for function 'nanSchedChkPeerCommittedBand' [-Wmissing-prototypes]
+ 6454 | void nanSchedChkPeerCommittedBand(struct ADAPTER *prAdapter,
+      |      ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:6454:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 6454 | void nanSchedChkPeerCommittedBand(struct ADAPTER *prAdapter,
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:7358:1: warning: no previous prototype for function 'nanSchedUpdateLocalUlw' [-Wmissing-prototypes]
+ 7358 | nanSchedUpdateLocalUlw(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:7357:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 7357 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:8349:6: warning: no previous prototype for function 'nanSet6GModeCtrl' [-Wmissing-prototypes]
+ 8349 | void nanSet6GModeCtrl(struct ADAPTER *prAdapter, uint8_t mode)
+      |      ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:8349:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8349 | void nanSet6GModeCtrl(struct ADAPTER *prAdapter, uint8_t mode)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:8392:33: warning: no previous prototype for function 'nanBwTransmitMaxBw' [-Wmissing-prototypes]
+ 8392 | enum ENUM_MAX_BANDWIDTH_SETTING nanBwTransmitMaxBw(
+      |                                 ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:8392:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8392 | enum ENUM_MAX_BANDWIDTH_SETTING nanBwTransmitMaxBw(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:8438:1: warning: no previous prototype for function 'nanSchedSetDwDefChnl' [-Wmissing-prototypes]
+ 8438 | nanSchedSetDwDefChnl(
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:8437:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 8437 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9124:1: warning: no previous prototype for function 'nanSchedNegoDumpState' [-Wmissing-prototypes]
+ 9124 | nanSchedNegoDumpState(struct ADAPTER *prAdapter, const char *pcFunc,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9123:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9123 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9171:1: warning: no previous prototype for function 'nanSchedNegoSelectChnlInfo' [-Wmissing-prototypes]
+ 9171 | nanSchedNegoSelectChnlInfo(struct ADAPTER *prAdapter, uint32_t u4SlotIdx,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9170:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9170 | union _NAN_BAND_CHNL_CTRL
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9434:1: warning: no previous prototype for function 'nanSchedNegoDecideChnlInfoForEmptySlot' [-Wmissing-prototypes]
+ 9434 | nanSchedNegoDecideChnlInfoForEmptySlot(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9433:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9433 | uint32_t
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9472:1: warning: no previous prototype for function 'nanSchedNegoSyncSchFindNextPeerSchRec' [-Wmissing-prototypes]
+ 9472 | nanSchedNegoSyncSchFindNextPeerSchRec(struct ADAPTER *prAdapter)
+      | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:9471:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 9471 | struct _NAN_PEER_SCHEDULE_RECORD_T *
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10705:1: warning: no previous prototype for function 'nanSchedNegoValidateCondChnlList' [-Wmissing-prototypes]
+ 10705 | nanSchedNegoValidateCondChnlList(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10704:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10704 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10759:1: warning: no previous prototype for function 'nanSchedNegoCommitCondChnlList' [-Wmissing-prototypes]
+ 10759 | nanSchedNegoCommitCondChnlList(struct ADAPTER *prAdapter)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10758:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10758 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10817:1: warning: no previous prototype for function 'nanSchedNegoChkChnlConflict' [-Wmissing-prototypes]
+ 10817 | nanSchedNegoChkChnlConflict(struct ADAPTER *prAdapter, uint32_t u4SlotIdx,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10816:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10816 | enum _ENUM_CHNL_CHECK_T
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10877:1: warning: no previous prototype for function 'nanSchedNegoUpdateDatabase' [-Wmissing-prototypes]
+ 10877 | nanSchedNegoUpdateDatabase(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10876:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10876 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10986:10: warning: no previous prototype for function 'nanSchedNegoGenQosCriteria' [-Wmissing-prototypes]
+ 10986 | uint32_t nanSchedNegoGenQosCriteria(struct ADAPTER *prAdapter)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:10986:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 10986 | uint32_t nanSchedNegoGenQosCriteria(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11220:1: warning: no previous prototype for function 'nanSchedIsRmtHasCommit5gCh' [-Wmissing-prototypes]
+ 11220 | nanSchedIsRmtHasCommit5gCh(struct ADAPTER *prAdapter)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11219:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11219 | unsigned char
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11258:1: warning: no previous prototype for function 'nanSchedNegoChkQosSpecForRspState' [-Wmissing-prototypes]
+ 11258 | nanSchedNegoChkQosSpecForRspState(
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11257:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11257 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11323:1: warning: no previous prototype for function 'nanSchedNegoChkQosSpec' [-Wmissing-prototypes]
+ 11323 | nanSchedNegoChkQosSpec(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11322:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11322 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11351:1: warning: no previous prototype for function 'nanSchedNegoIsRmtAvailabilityConflict' [-Wmissing-prototypes]
+ 11351 | nanSchedNegoIsRmtAvailabilityConflict(struct ADAPTER *prAdapter)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11350:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11350 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11536:10: warning: no previous prototype for function 'nanGetCommittedSlotsByBand' [-Wmissing-prototypes]
+ 11536 | uint32_t nanGetCommittedSlotsByBand(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11536:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11536 | uint32_t nanGetCommittedSlotsByBand(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+1 warning generated.
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11910:1: warning: no previous prototype for function 'nanSchedNegoIsLocalCrbConflict' [-Wmissing-prototypes]
+ 11910 | nanSchedNegoIsLocalCrbConflict(
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11909:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11909 | unsigned char
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11996:1: warning: no previous prototype for function 'nanSchedNegoIsCrbEqual' [-Wmissing-prototypes]
+ 11996 | nanSchedNegoIsCrbEqual(
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:11995:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 11995 | unsigned char
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12048:1: warning: no previous prototype for function 'nanSchedNegoMergeCrb' [-Wmissing-prototypes]
+ 12048 | nanSchedNegoMergeCrb(
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12047:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12047 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12069:1: warning: no previous prototype for function 'nanSchedNegoMergeCrbByBand' [-Wmissing-prototypes]
+ 12069 | nanSchedNegoMergeCrbByBand(
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12068:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12068 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12483:15: warning: no previous prototype for function 'nanSchedNegoTryToFindCrb' [-Wmissing-prototypes]
+ 12483 | unsigned char nanSchedNegoTryToFindCrb(struct ADAPTER *prAdapter,
+       |               ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12483:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12483 | unsigned char nanSchedNegoTryToFindCrb(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12644:10: warning: no previous prototype for function 'nanSchedNegoGenDefCrb' [-Wmissing-prototypes]
+ 12644 | uint32_t nanSchedNegoGenDefCrb(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12644:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12644 | uint32_t nanSchedNegoGenDefCrb(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12830:1: warning: no previous prototype for function 'nanSchedNegoCheckNdcCrbConflict' [-Wmissing-prototypes]
+ 12830 | nanSchedNegoCheckNdcCrbConflict(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12829:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12829 | unsigned char
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12995:10: warning: no previous prototype for function 'nanIsNdcTimelineConflict' [-Wmissing-prototypes]
+ 12995 | u_int8_t nanIsNdcTimelineConflict(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:12995:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 12995 | u_int8_t nanIsNdcTimelineConflict(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13136:10: warning: no previous prototype for function 'nanGetCurrentNdcSlotIdx' [-Wmissing-prototypes]
+ 13136 | uint32_t nanGetCurrentNdcSlotIdx(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13136:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13136 | uint32_t nanGetCurrentNdcSlotIdx(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13221:10: warning: no previous prototype for function 'nanGetNdcSlotIndex' [-Wmissing-prototypes]
+ 13221 | uint32_t nanGetNdcSlotIndex(struct ADAPTER *prAdapter, size_t szTimeLineIdx)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13221:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13221 | uint32_t nanGetNdcSlotIndex(struct ADAPTER *prAdapter, size_t szTimeLineIdx)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13354:10: warning: no previous prototype for function 'nanSetNdcSlotIndex' [-Wmissing-prototypes]
+ 13354 | uint32_t nanSetNdcSlotIndex(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13354:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13354 | uint32_t nanSetNdcSlotIndex(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13529:10: warning: no previous prototype for function 'nanSchedNegoAllocNdcCtrl' [-Wmissing-prototypes]
+ 13529 | uint32_t nanSchedNegoAllocNdcCtrl(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13529:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13529 | uint32_t nanSchedNegoAllocNdcCtrl(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13613:1: warning: no previous prototype for function 'nanSchedNegoResetControlInfo' [-Wmissing-prototypes]
+ 13613 | nanSchedNegoResetControlInfo(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13612:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13612 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13831:1: warning: no previous prototype for function 'nanSchedNegoDataPathChkRmtCrbProposalForRspState' [-Wmissing-prototypes]
+ 13831 | nanSchedNegoDataPathChkRmtCrbProposalForRspState(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:13830:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 13830 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14099:1: warning: no previous prototype for function 'nanSchedNegoRangingChkRmtCrbProposalForRspState' [-Wmissing-prototypes]
+ 14099 | nanSchedNegoRangingChkRmtCrbProposalForRspState(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14098:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14098 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14187:1: warning: no previous prototype for function 'nanSchedNegoDataPathChkRmtCrbProposalForWaitRspState' [-Wmissing-prototypes]
+ 14187 | nanSchedNegoDataPathChkRmtCrbProposalForWaitRspState(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14186:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14186 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14312:1: warning: no previous prototype for function 'nanSchedNegoRangingChkRmtCrbProposalForWaitRspState' [-Wmissing-prototypes]
+ 14312 | nanSchedNegoRangingChkRmtCrbProposalForWaitRspState(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14311:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14311 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14833:1: warning: no previous prototype for function 'nanSchedAddPotentialWindows' [-Wmissing-prototypes]
+ 14833 | nanSchedAddPotentialWindows(struct ADAPTER *prAdapter, uint8_t *pucBuf,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:14832:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 14832 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16151:10: warning: no previous prototype for function 'nanSchedTransferFawAvailMap' [-Wmissing-prototypes]
+ 16151 | uint32_t nanSchedTransferFawAvailMap(uint32_t bitmap)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16151:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16151 | uint32_t nanSchedTransferFawAvailMap(uint32_t bitmap)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16194:10: warning: no previous prototype for function 'nanSchedTransferNdcAvailMap' [-Wmissing-prototypes]
+ 16194 | uint32_t nanSchedTransferNdcAvailMap(uint32_t u4Bitmap)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16194:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16194 | uint32_t nanSchedTransferNdcAvailMap(uint32_t u4Bitmap)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16219:1: warning: no previous prototype for function 'nanSchedGetTimelineByBand' [-Wmissing-prototypes]
+ 16219 | nanSchedGetTimelineByBand(struct ADAPTER *prAdapter, enum ENUM_BAND eBand)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16218:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16218 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16766:1: warning: no previous prototype for function 'nanSchedCmdUpdateAvailabilityDb' [-Wmissing-prototypes]
+ 16766 | nanSchedCmdUpdateAvailabilityDb(struct ADAPTER *prAdapter,
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:16765:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 16765 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17256:1: warning: no previous prototype for function 'nanSchedEventScheduleConfig' [-Wmissing-prototypes]
+ 17256 | nanSchedEventScheduleConfig(struct ADAPTER *prAdapter, uint8_t *pucBuf)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17255:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17255 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17286:1: warning: no previous prototype for function 'nanSchedEventDevCapability' [-Wmissing-prototypes]
+ 17286 | nanSchedEventDevCapability(struct ADAPTER *prAdapter, uint8_t *pucBuf)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17285:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17285 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17428:1: warning: no previous prototype for function 'nanSchedEventNanAttr' [-Wmissing-prototypes]
+ 17428 | nanSchedEventNanAttr(struct ADAPTER *prAdapter, uint8_t *pucBody)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17427:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17427 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17478:1: warning: no previous prototype for function 'nanSchedEventDwInterval' [-Wmissing-prototypes]
+ 17478 | nanSchedEventDwInterval(struct ADAPTER *prAdapter, uint8_t *pucBuf)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17477:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17477 | uint32_t
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17558:1: warning: no previous prototype for function 'nanGetNonNanTimeline' [-Wmissing-prototypes]
+ 17558 | nanGetNonNanTimeline(struct ADAPTER *prAdapter, uint8_t ucNetIdx)
+       | ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17557:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17557 | struct _NAN_NONNAN_NETWORK_TIMELINE_T *
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17967:10: warning: no previous prototype for function 'nanIsDbdcAllowed' [-Wmissing-prototypes]
+ 17967 | u_int8_t nanIsDbdcAllowed(enum ENUM_BAND eNanBand, enum ENUM_BAND eNonNanBand)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:17967:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 17967 | u_int8_t nanIsDbdcAllowed(enum ENUM_BAND eNanBand, enum ENUM_BAND eNonNanBand)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:18999:9: warning: no previous prototype for function 'select6gChannel' [-Wmissing-prototypes]
+ 18999 | uint8_t select6gChannel(struct ADAPTER *prAdapter)
+       |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:18999:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 18999 | uint8_t select6gChannel(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19036:9: warning: no previous prototype for function 'select5gChannel' [-Wmissing-prototypes]
+ 19036 | uint8_t select5gChannel(struct ADAPTER *prAdapter)
+       |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19036:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19036 | uint8_t select5gChannel(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19055:9: warning: no previous prototype for function 'select2gChannel' [-Wmissing-prototypes]
+ 19055 | uint8_t select2gChannel(struct ADAPTER *prAdapter)
+       |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19055:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19055 | uint8_t select2gChannel(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19084:10: warning: no previous prototype for function 'determineBitmap' [-Wmissing-prototypes]
+ 19084 | uint32_t determineBitmap(struct ADAPTER *prAdapter, enum ENUM_BAND eBand)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19084:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19084 | uint32_t determineBitmap(struct ADAPTER *prAdapter, enum ENUM_BAND eBand)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19107:10: warning: no previous prototype for function 'nanDetermineChannelInfoAndBitmap' [-Wmissing-prototypes]
+ 19107 | u_int8_t nanDetermineChannelInfoAndBitmap(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19107:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19107 | u_int8_t nanDetermineChannelInfoAndBitmap(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19155:10: warning: no previous prototype for function 'nanCheckIsNeedRescheduleWithP2p' [-Wmissing-prototypes]
+ 19155 | u_int8_t nanCheckIsNeedRescheduleWithP2p(struct ADAPTER *prAdapter,
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19155:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19155 | u_int8_t nanCheckIsNeedRescheduleWithP2p(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19241:10: warning: no previous prototype for function 'nanGetCurrentNdlState' [-Wmissing-prototypes]
+ 19241 | uint32_t nanGetCurrentNdlState(struct ADAPTER *prAdapter)
+       |          ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19241:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19241 | uint32_t nanGetCurrentNdlState(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19419:6: warning: no previous prototype for function 'nanReleaseNdcByBand' [-Wmissing-prototypes]
+ 19419 | void nanReleaseNdcByBand(struct ADAPTER *prAdapter, enum ENUM_BAND eBand)
+       |      ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:19419:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 19419 | void nanReleaseNdcByBand(struct ADAPTER *prAdapter, enum ENUM_BAND eBand)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:20044:9: warning: no previous prototype for function 'nanSchedNegoChk56GIntersectBySlot' [-Wmissing-prototypes]
+ 20044 | uint8_t nanSchedNegoChk56GIntersectBySlot(struct ADAPTER *prAdapter,
+       |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:20044:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 20044 | uint8_t nanSchedNegoChk56GIntersectBySlot(struct ADAPTER *prAdapter,
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:20119:16: warning: no previous prototype for function 'nanSchedGetMaxCap' [-Wmissing-prototypes]
+ 20119 | enum ENUM_BAND nanSchedGetMaxCap(struct ADAPTER *prAdapter)
+       |                ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:20119:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 20119 | enum ENUM_BAND nanSchedGetMaxCap(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanScheduler.c:21630:9: warning: no previous prototype for function 'nanCountConflictSlots' [-Wmissing-prototypes]
+ 21630 | uint8_t nanCountConflictSlots(struct ADAPTER *prAdapter)
+       |         ^
+wlan-drv-gen4m-6895/nan/nanScheduler.c:21630:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 21630 | uint8_t nanCountConflictSlots(struct ADAPTER *prAdapter)
+       | ^
+       | static 
+wlan-drv-gen4m-6895/nan/nanTest.c:182:6: warning: no previous prototype for function 'nicNanGetCmdInfoQueryTestBuffer' [-Wmissing-prototypes]
+  182 | void nicNanGetCmdInfoQueryTestBuffer(
+      |      ^
+wlan-drv-gen4m-6895/nan/nanTest.c:182:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  182 | void nicNanGetCmdInfoQueryTestBuffer(
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nanTest.c:190:1: warning: no previous prototype for function 'nanScheduleNegoTestFunc' [-Wmissing-prototypes]
+  190 | nanScheduleNegoTestFunc(struct ADAPTER *prAdapter, uint8_t *pucNmiAddr,
+      | ^
+wlan-drv-gen4m-6895/nan/nanTest.c:189:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  189 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:13:13: warning: no previous prototype for function 'nanCmdTagString' [-Wmissing-prototypes]
+   13 | const char *nanCmdTagString(uint32_t tag)
+      |             ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:13:7: note: declare 'static' if the function is not intended to be used outside of this translation unit
+   13 | const char *nanCmdTagString(uint32_t tag)
+      |       ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:172:6: warning: no previous prototype for function 'nanGetSubCmdIdString' [-Wmissing-prototypes]
+  172 | void nanGetSubCmdIdString(uint32_t tag, char subcmd[], size_t szBufSize)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:172:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  172 | void nanGetSubCmdIdString(uint32_t tag, char subcmd[], size_t szBufSize)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:572:6: warning: no previous prototype for function 'nicNanEventDiscoveryResult' [-Wmissing-prototypes]
+  572 | void nicNanEventDiscoveryResult(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:572:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  572 | void nicNanEventDiscoveryResult(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      | ^
+      | static 
+2 warnings generated.
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:608:6: warning: no previous prototype for function 'nicNanReceiveEvent' [-Wmissing-prototypes]
+  608 | void nicNanReceiveEvent(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:608:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  608 | void nicNanReceiveEvent(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:641:6: warning: no previous prototype for function 'nicNanRepliedEvnt' [-Wmissing-prototypes]
+  641 | void nicNanRepliedEvnt(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:641:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  641 | void nicNanRepliedEvnt(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:656:6: warning: no previous prototype for function 'nicNanPublishTerminateEvt' [-Wmissing-prototypes]
+  656 | void nicNanPublishTerminateEvt(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:656:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  656 | void nicNanPublishTerminateEvt(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:669:6: warning: no previous prototype for function 'nicNanEventSTATxCTL' [-Wmissing-prototypes]
+  669 | void nicNanEventSTATxCTL(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:669:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  669 | void nicNanEventSTATxCTL(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:677:6: warning: no previous prototype for function 'nicNanSubscribeTerminateEvt' [-Wmissing-prototypes]
+  677 | void nicNanSubscribeTerminateEvt(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      |      ^
+wlan-drv-gen4m-6895/nan/nan_cmd_event.c:677:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  677 | void nicNanSubscribeTerminateEvt(struct ADAPTER *prAdapter, uint8_t *pcuEvtBuf)
+      | ^
+      | static 
+8 warnings generated.
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:224:1: warning: no previous prototype for function 'nanDataResponseTimeout' [-Wmissing-prototypes]
+  224 | nanDataResponseTimeout(struct ADAPTER *prAdapter, uintptr_t ulParam) {
+      | ^
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:223:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  223 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:264:1: warning: no previous prototype for function 'nanDataProtocolTimeout' [-Wmissing-prototypes]
+  264 | nanDataProtocolTimeout(struct ADAPTER *prAdapter, uintptr_t ulParam) {
+      | ^
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:263:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  263 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:313:1: warning: no previous prototype for function 'nanDataRetryTimeout' [-Wmissing-prototypes]
+  313 | nanDataRetryTimeout(struct ADAPTER *prAdapter, uintptr_t ulParam) {
+      | ^
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:312:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  312 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:356:1: warning: no previous prototype for function 'nanDataSecurityTimeout' [-Wmissing-prototypes]
+  356 | nanDataSecurityTimeout(struct ADAPTER *prAdapter, uintptr_t ulParam) {
+      | ^
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:355:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+  355 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:1762:1: warning: no previous prototype for function 'nanDataPathSetupSuccess' [-Wmissing-prototypes]
+ 1762 | nanDataPathSetupSuccess(struct ADAPTER *prAdapter,
+      | ^
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:1761:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1761 | void
+      | ^
+      | static 
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:2944:10: warning: no previous prototype for function 'nanIsNdpSetupOngoing' [-Wmissing-prototypes]
+ 2944 | u_int8_t nanIsNdpSetupOngoing(
+      |          ^
+wlan-drv-gen4m-6895/nan/nan_data_engine.c:2944:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 2944 | u_int8_t nanIsNdpSetupOngoing(
+      | ^
+      | static 
+6 warnings generated.
+112 warnings generated.
+make[3]: *** [/home/akali/Documents/RevenX-android18-7.3/scripts/Makefile.build:551: wlan-drv-gen4m-6895] Error 2
+make[2]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:2279: .] Error 2
+make[1]: *** [/home/akali/Documents/RevenX-android18-7.3/Makefile:261: __sub-make] Error 2
+make[1]: Leaving directory '/home/akali/Documents/RevenX-android18-7.3/out/vendor-modules'
+make: *** [Makefile:261: __sub-make] Error 2
+make: Leaving directory '/home/akali/Documents/RevenX-android18-7.3'

@@ -1,0 +1,15 @@
+PASS changed-file scope: exactly six intended source files
+PASS old synchronous ready gate/permanent failed-owner path removed
+PASS successful main probe owns late init; every probe error enters cleanup and returns
+PASS main registers last; deferral continues later; synchronous errors return
+PASS provider callback publication is success-only and cleared on cleanup
+PASS 7.3 mailbox/devm ownership retained; non-devm mailbox IRQs freed
+PASS IPI partial registration and rpmsg teardown API present
+PASS vmalloc mailbox allocations use vfree
+PASS runtime logger uninit preserved; full teardown clears control pointers
+PASS native board profile byte-identical: 94634e64436ec58c6fa4e416556e762b68e19cce8955a80c2400a1368889c521
+PASS no codec/UAPI/profile/DTS/firmware changes in patch
+PASS all static checks
+PASS git apply --check, application, resolved-tree identity, and whitespace checks
+PASS all seven pristine input hashes still match the remote live sources
+PASS R54 reference hash still matches

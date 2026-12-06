@@ -1,0 +1,37 @@
+Read-only remote provenance collected 2026-12-05 over SSH as akali@engrahsepar.
+
+R54
+  path: /home/akali/Documents/Default Project/android_kernel_xiaomi_mt6895
+  branch: 17.0-r54
+  HEAD: 9598a04349e616806c487bc772b9ec61ebac25f7
+  role: authoritative working 5.10.274/R54 source and module/dependency baseline
+
+Current kernel
+  path: /home/akali/Documents/RevenX-android18-7.3
+  branch: revenx-main
+  HEAD: 34544faf82043ffb7c5cd33bc25146008f38770a
+  role: live source worktree; unrelated uncommitted API edits were not modified
+  note: this is newer than the branch/HEAD recorded in the earlier audit
+
+Builder
+  path: /home/akali/Documents/Default Project/revenx-builder
+  branch: main
+  HEAD: b9b39b024a2ef69adeb67b79a5fa77254c08b81c
+  live modified paths observed: AGENTS.md, README.md, TESTING.md, config.sh, config/module-aliases.txt
+  role: live builder worktree; no remote edits made
+
+Stock/R54 artifacts read only
+  /home/akali/esk_builder/modules/load/modules.load
+  /home/akali/esk_builder/modules/load/modules.load.vendor_boot
+  /home/akali/esk_builder/modules/load/modules.load.recovery
+  /home/akali/infinity/vendor/xiaomi/mt6895-common/proprietary/vendor/etc/init/init.{bt_drv,connfem,conninfra,gps_drv,gps_pwr,gps_scp,wlan_drv}.rc
+  /home/akali/infinity/device/xiaomi/mt6895-common/vendor.prop
+  /home/akali/infinity/out/target/product/xaga/obj/PACKAGING/kernel_modules_intermediates/lib/modules/5.10.274-ESK-Reborn_V0.3.3-R54P1/9598a043/modules.dep
+
+Snapshot conventions
+  evidence/snapshots/current: exact live current-kernel files fetched with remote cat
+  evidence/snapshots/r54: exact R54 files fetched with remote cat from the clean baseline worktree
+  evidence/snapshots/builder: exact live builder files fetched with remote cat
+  evidence/snapshots/stock: exact stock manifests and R54 depmod data fetched with remote cat
+
+No SSH command wrote a remote file, changed a Git index/reference, built source, or packaged artifacts.

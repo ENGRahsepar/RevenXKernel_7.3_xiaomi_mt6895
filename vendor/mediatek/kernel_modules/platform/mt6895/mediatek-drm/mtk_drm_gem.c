@@ -1187,6 +1187,10 @@ static int mtk_drm_mml_gem_submit(struct drm_device *dev, void *data,
 	}
 
 	mml_ctx = mtk_drm_get_mml_drm_ctx(dev, crtc);
+	if (!mml_ctx) {
+		ret = -ENODEV;
+		goto err_handle_create;
+	}
 	if (mml_ctx) {
 		DDPINFO("%s:%d mml_drm_submit +\n", __func__, __LINE__);
 		ret = mml_drm_submit(mml_ctx, submit_kernel, NULL);

@@ -54,6 +54,11 @@ case "${1:-all}" in
     dtbs)
         mkdir -p "$OUT_DIR/dtb"
         dtc -I dts -O dtb -o "$OUT_DIR/dtb/xaga.dtb" "$XAGA_ROOT/arch/arm64/boot/dts/mediatek/xaga.dts"
+        if [[ "${BOOT_DEBUG:-0}" == "1" ]]; then
+            fdtput -p -t s "$OUT_DIR/dtb/xaga.dtb" /chosen enforcing 0
+            fdtput -p -t s "$OUT_DIR/dtb/xaga.dtb" /chosen androidboot.selinux permissive
+            fdtput -p -t s "$OUT_DIR/dtb/xaga.dtb" /chosen printk.devkmsg on
+        fi
         ;;
     all)
         "$0" kernel

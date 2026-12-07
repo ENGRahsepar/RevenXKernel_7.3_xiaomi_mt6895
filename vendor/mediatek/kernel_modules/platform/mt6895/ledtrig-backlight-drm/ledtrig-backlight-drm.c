@@ -14,6 +14,10 @@
 
 #include "mtk_disp_notify.h"
 
+/* Present and exported in 7.3, but no longer declared in linux/leds.h. */
+extern void led_set_brightness_nosleep(struct led_classdev *led_cdev,
+				       unsigned int value);
+
 #define BLANK		1
 #define UNBLANK		0
 
@@ -51,9 +55,9 @@ static int drm_notifier_callback(struct notifier_block *p,
 
 	if ((n->old_status == UNBLANK) ^ n->invert) {
 		n->brightness = led->brightness;
-		led_set_brightness_sync(led, LED_OFF);
+		led_set_brightness_nosleep(led, LED_OFF);
 	} else {
-		led_set_brightness_sync(led, n->brightness);
+		led_set_brightness_nosleep(led, n->brightness);
 	}
 
 	n->old_status = new_status;
@@ -88,9 +92,9 @@ static ssize_t bl_drm_trig_invert_store(struct device *dev,
 
 	/* After inverting, we need to update the LED. */
 	if ((n->old_status == BLANK) ^ n->invert)
-		led_set_brightness_sync(led, LED_OFF);
+		led_set_brightness_nosleep(led, LED_OFF);
 	else
-		led_set_brightness_sync(led, n->brightness);
+		led_set_brightness_nosleep(led, n->brightness);
 
 	return num;
 }

@@ -8,7 +8,7 @@ This document describes source and local-image validation only. RevenX has not y
 
 ## Android 18 / 7.3 port status
 
-The compatibility design below retains the RevenX 6.12.119 baseline's userspace constraints, but earlier references to 316 modules and completed local checks were historical 6.12 evidence. The current 7.3 results are independently rebuilt: `kernel-030.log` produced 163 in-tree modules, `vendor-modules-068.log` staged 377 unique modules, and `validate-011.log` passed package, normal/recovery symbol, stock-normal coverage, and no-flash Infinity rehearsal checks. The separate `out-clean-validate010` run reproduced all gates from fresh output directories. The 6.12 tree remains unbooted and is not a hardware-behavior reference; working 5.10.274/R54 remains authoritative. No 7.3 device boot or runtime compatibility is claimed.
+The compatibility design below retains the RevenX 6.12.119 baseline's userspace constraints, but earlier references to 316 modules and completed local checks were historical 6.12 evidence. The current 7.3 results are independently rebuilt: `kernel-030.log` produced 163 in-tree modules, `vendor-modules-068.log` staged 377 unique modules, and `validate-013.log` passed package, normal/recovery symbol, stock-normal coverage, and no-flash Infinity rehearsal checks. The separate `out-clean-validate010` run reproduced all gates from fresh output directories. The 6.12 tree remains unbooted and is not a hardware-behavior reference; working 5.10.274/R54 remains authoritative. No 7.3 device boot or runtime compatibility is claimed.
 
 The same native-firmware, r54 UK 1.38, Vulkan 1.3, camera, guarded AFBC, legacy HWC, and no-MGLRU requirements remain mandatory for 7.3. The fresh xaga configuration has no duplicate in-tree clock/pinctrl providers and keeps Arm `MALI_DEVFREQ` disabled. R54 SPI delay behavior, the R54 IR character-device ABI, gen4m/Mali linkage, native VCP/codec paths, and the restored camera EEPROM/sensor interfaces are build-validated. NFC, secure-element, IR transmit, WLAN, GPU, camera, codec, and Android service behavior still require device validation.
 
@@ -52,7 +52,7 @@ RevenX includes a narrow adapter in the active `vendor/mediatek/kernel_modules/p
 
 Infinity's Composer is a 64-bit AArch64 blob and no 32-bit Composer is installed. The legacy adapter is intentionally scoped to that 64-bit HWC; a legacy 32-bit HWC would need a separate compat layout and is not claimed as supported.
 
-The guarded RGB888 AFBC legacy-pitch correction in `4bf51f0c4bd7` remains separate and unchanged. Standard AFBC is enabled only for the 32x8 sparse/split/YTR layout required by the actual gralloc blob, while all private xaga modifiers remain accepted. Legacy MML and CHIST requests use field-wise conversion with exact size/offset assertions and mode-4→5 translation; there is no native-layout prefix copy or fake PQ success path. ISP70 is the sole DPE provider, matching Infinity/R54 and avoiding the ISP60/ISP70 node conflict.
+The guarded RGB888 AFBC legacy-pitch correction in `4bf51f0c4bd7` remains separate and unchanged. Standard AFBC is enabled only for the 32x8 sparse/split/YTR layout required by the actual gralloc blob, while all private xaga modifiers remain accepted. AFBC GEMs are not marked secure, and MML context acquisition failures return `-ENODEV` instead of reaching a NULL dereference. Legacy MML and CHIST requests use field-wise conversion with exact size/offset assertions and mode-4→5 translation; there is no native-layout prefix copy or fake PQ success path. ISP70 is the sole DPE provider, matching Infinity/R54 and avoiding the ISP60/ISP70 node conflict.
 
 ### Mali, GED, and Vulkan
 
@@ -66,11 +66,11 @@ The RevenX builder:
 - packages all 377 source-selected modules with 7.3.0-RevenX vermagic;
 - resolves only the explicit audited xaga module aliases;
 - derives separate normal-boot and recovery first-stage lists from the complete depmod graph;
-- includes all shared providers needed by vendor_dlkm and preserves 14 audited normal-first-stage supplements that recovery-first union staging would otherwise suppress;
+- includes all shared providers needed by vendor_dlkm and preserves 12 audited normal-first-stage supplements plus two recovery-first/normal-second cleanup modules, whose intentional duplicate files restore stock probe timing without loading twice in one mode;
 - preserves audited non-symbol MediaTek probe dependencies and checks stock-normal reachability in addition to symbol resolution;
-- installs 215 vendor_boot files and 162 vendor_dlkm files with no physical overlap.
+- installs 215 vendor_boot files and 164 vendor_dlkm files with no physical overlap.
 
-`validate-011.log` reports zero unresolved or ordering errors for 368 normal and 362 recovery modules using combined in-tree and external-vendor `Module.symvers` data. Stock-normal coverage passes for all 174 stock entries, and independent layout checks confirm every supplement's singular placement and required provider order.
+`validate-013.log` reports zero unresolved or ordering errors for 368 normal and 362 recovery modules using combined in-tree and external-vendor `Module.symvers` data. Stock-normal coverage passes for all 174 stock entries, and independent layout checks confirm every supplement's singular placement and required provider order.
 
 The stock Infinity DTBO contains one 78,417-byte overlay at offset 64. Packaging retains the original DTBO bytes and uses the RevenX DTB as the vendor_boot base. The local no-flash rehearsal successfully repacked Infinity's actual boot, vendor_boot, and vendor_dlkm images. The platform vendor ramdisk contains the shared first-stage modules; the recovery fragment has no `lib/modules` and is correctly left unchanged. The rehearsed vendor_dlkm EROFS image is smaller than the original image. Infinity's top-level vbmeta already sets the hashtree-disabled flag; no broad new AVB-disable step has been added.
 

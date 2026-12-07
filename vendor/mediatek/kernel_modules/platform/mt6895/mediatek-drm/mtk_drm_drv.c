@@ -11918,31 +11918,113 @@ EXPORT_SYMBOL(mtk_drm_compat_ioctl);
 #define mtk_drm_compat_ioctl NULL
 #endif
 
-/* Infinity X's HWC issues the 4.14 layering ABI (128-byte request,
- * 60-byte layers, ioctl 0xc0806445), which differs from the native 6.12
- * structure. Translate only that request and preserve normal DRM dispatch.
+#define XAGA_R54_DRM_IOCTL_MTK_MML_GEM_SUBMIT \
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_MTK_MML_GEM_SUBMIT, \
+		 struct xaga_r54_mml_submit)
+#define XAGA_R54_DRM_IOCTL_MTK_GET_CHIST_CAPS \
+	DRM_IOWR(DRM_COMMAND_BASE + DRM_MTK_GET_CHIST_CAPS, \
+		 struct xaga_r54_chist_caps)
+
+static_assert(XAGA_R54_DRM_IOCTL_MTK_MML_GEM_SUBMIT == 0xc220644e);
+static_assert(DRM_IOCTL_MTK_MML_GEM_SUBMIT == 0xc2d0644e);
+static_assert(XAGA_R54_DRM_IOCTL_MTK_GET_CHIST_CAPS == 0xc1206487);
+static_assert(DRM_IOCTL_MTK_GET_CHIST_CAPS == 0xc1286487);
+static_assert(sizeof(struct drm_mtk_channel_config) ==
+	      sizeof(struct xaga_r54_chist_channel_config));
+static_assert(sizeof(struct drm_mtk_chist_caps) == 296);
+static_assert(offsetof(struct drm_mtk_chist_caps, chist_config) == 16);
+static_assert(MTK_DRM_DISP_CHIST_CHANNEL_COUNT == XAGA_R54_CHIST_CHANNEL_COUNT);
+
+static int xaga_r54_chist_get_caps_ioctl(struct drm_device *dev, void *data,
+					 struct drm_file *file_priv)
+{
+	struct xaga_r54_chist_caps *legacy = data;
+	struct drm_mtk_chist_caps native = {};
+	unsigned int i;
+	int ret;
+
+	if (!legacy)
+		return -EFAULT;
+
+	native.device_id = legacy->device_id;
+	native.support_color = legacy->support_color;
+	ret = mtk_drm_ioctl_chist_get_caps(dev, &native, file_priv);
+	if (ret)
+		return ret;
+
+	legacy->device_id = native.device_id;
+	legacy->support_color = native.support_color;
+	/* Native lcm_width/lcm_height occupy bytes 8..15. Do not expose them
+	 * where R54 PQ expects the first two channel entries.
+	 */
+	memset(legacy->chist_config, 0, sizeof(legacy->chist_config));
+	for (i = 0; i < XAGA_R54_CHIST_CHANNEL_COUNT; i++) {
+		legacy->chist_config[i].enabled = native.chist_config[i].enabled;
+		legacy->chist_config[i].color_format =
+			native.chist_config[i].color_format;
+		legacy->chist_config[i].bin_count = native.chist_config[i].bin_count;
+		legacy->chist_config[i].channel_id = native.chist_config[i].channel_id;
+		legacy->chist_config[i].blk_width = native.chist_config[i].blk_width;
+		legacy->chist_config[i].blk_height = native.chist_config[i].blk_height;
+		legacy->chist_config[i].roi_start_x = native.chist_config[i].roi_start_x;
+		legacy->chist_config[i].roi_start_y = native.chist_config[i].roi_start_y;
+		legacy->chist_config[i].roi_end_x = native.chist_config[i].roi_end_x;
+		legacy->chist_config[i].roi_end_y = native.chist_config[i].roi_end_y;
+	}
+	return 0;
+}
+
+/* Translate only the three R54 requests whose fields are incompatible with
+ * the native structures. All other requests preserve normal DRM dispatch.
  */
 static long xaga_drm_ioctl(struct file *file, unsigned int cmd,
 			   unsigned long arg)
 {
-	struct xaga_hwc_layering data;
 	void __user *argp = (void __user *)arg;
-	long ret;
+
+	if (cmd == XAGA_R54_DRM_IOCTL_MTK_MML_GEM_SUBMIT) {
+		struct xaga_r54_mml_submit data;
+
+		if (copy_from_user(&data, argp, sizeof(data)))
+			return -EFAULT;
+		/* The adapter performs nested conversion and job/fence copyback. */
+		return drm_ioctl_kernel(file, xaga_r54_mml_gem_submit_ioctl, &data,
+					DRM_AUTH | DRM_RENDER_ALLOW);
+	}
+
+	if (cmd == XAGA_R54_DRM_IOCTL_MTK_GET_CHIST_CAPS) {
+		struct xaga_r54_chist_caps data;
+		long ret;
+
+		if (copy_from_user(&data, argp, sizeof(data)))
+			return -EFAULT;
+		ret = drm_ioctl_kernel(file, xaga_r54_chist_get_caps_ioctl, &data, 0);
+		if (ret)
+			return ret;
+		if (copy_to_user(argp, &data, sizeof(data)))
+			return -EFAULT;
+		return 0;
+	}
 
 	if (cmd != DRM_IOWR(DRM_COMMAND_BASE + DRM_MTK_LAYERING_RULE,
 			    struct xaga_hwc_layering))
 		return drm_ioctl(file, cmd, arg);
 
-	if (copy_from_user(&data, argp, sizeof(data)))
-		return -EFAULT;
-	/* Preserve the normal DRM unplug/authentication checks. */
-	ret = drm_ioctl_kernel(file, xaga_layering_rule_ioctl, &data,
-			       DRM_AUTH | DRM_RENDER_ALLOW);
-	if (ret)
-		return ret;
-	if (copy_to_user(argp, &data, sizeof(data)))
-		return -EFAULT;
-	return 0;
+	{
+		struct xaga_hwc_layering data;
+		long ret;
+
+		if (copy_from_user(&data, argp, sizeof(data)))
+			return -EFAULT;
+		/* Preserve the normal DRM unplug/authentication checks. */
+		ret = drm_ioctl_kernel(file, xaga_layering_rule_ioctl, &data,
+				       DRM_AUTH | DRM_RENDER_ALLOW);
+		if (ret)
+			return ret;
+		if (copy_to_user(argp, &data, sizeof(data)))
+			return -EFAULT;
+		return 0;
+	}
 }
 
 static const struct file_operations mtk_drm_fops = {

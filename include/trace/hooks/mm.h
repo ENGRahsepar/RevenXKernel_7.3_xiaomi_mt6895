@@ -67,6 +67,11 @@ DECLARE_HOOK(android_vh_workingset_memcg_refault_skip_account,
 	TP_PROTO(struct folio *folio, struct lruvec *lruvec, bool *skip),
 	TP_ARGS(folio, lruvec, skip));
 
+DECLARE_HOOK(android_vh_do_page_trylock,
+	TP_PROTO(const struct folio *folio, struct rw_semaphore *sem,
+		 bool *got_lock, bool *success),
+	TP_ARGS(folio, sem, got_lock, success));
+
 #endif /* _TRACE_HOOK_MM_H */
 /* This part must be outside protection */
 #include <trace/define_trace.h>

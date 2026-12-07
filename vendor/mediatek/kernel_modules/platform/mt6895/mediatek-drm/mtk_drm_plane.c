@@ -8,6 +8,7 @@
 #include <drm/drm_print.h>
 #include <drm/drm_blend.h>
 #include <drm/drm_framebuffer.h>
+#include <drm/drm_gem_framebuffer_helper.h>
 #include <drm/drm_plane.h>
 #include <drm/drm_plane_helper.h>
 #include <drm/drm_fourcc.h>
@@ -49,14 +50,72 @@ static const u32 formats[] = {
  * Keep the legacy declaration local to xaga's DT marker.
  */
 #define XAGA_FMT_MOD_VENDOR (0x0aULL << 56)
+
+/*
+ * The OVL AFBC path only implements the 32x8 AFBC layout. Do not advertise
+ * other block sizes or layouts; its header/tile arithmetic assumes 32x8.
+ */
+#define MTK_AFBC_32X8_SPLIT_YTR \
+	DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_32x8 | \
+				AFBC_FORMAT_MOD_SPARSE | \
+				AFBC_FORMAT_MOD_SPLIT | \
+				AFBC_FORMAT_MOD_YTR)
+
 static const u64 xaga_format_modifiers[] = {
 	DRM_FORMAT_MOD_LINEAR,
 	XAGA_FMT_MOD_VENDOR | MTK_FMT_NONE,
 	XAGA_FMT_MOD_VENDOR | MTK_FMT_PREMULTIPLIED,
 	XAGA_FMT_MOD_VENDOR | MTK_FMT_SECURE,
 	XAGA_FMT_MOD_VENDOR | MTK_FMT_PREMULTIPLIED | MTK_FMT_SECURE,
+	MTK_AFBC_32X8_SPLIT_YTR,
 	DRM_FORMAT_MOD_INVALID,
 };
+
+static bool xaga_private_modifiers_enabled(void)
+{
+	return of_machine_is_compatible("mediatek,MT6895") &&
+		of_property_read_bool(of_root, "xaga,dt-ver");
+}
+
+static bool mtk_plane_format_mod_supported(struct drm_plane *plane,
+					   uint32_t format, uint64_t modifier)
+{
+	if (modifier == DRM_FORMAT_MOD_LINEAR)
+		return true;
+
+	if (!xaga_private_modifiers_enabled())
+		return false;
+
+	/* Preserve every private modifier accepted before AFBC support. */
+	switch (modifier) {
+	case XAGA_FMT_MOD_VENDOR | MTK_FMT_NONE:
+	case XAGA_FMT_MOD_VENDOR | MTK_FMT_PREMULTIPLIED:
+	case XAGA_FMT_MOD_VENDOR | MTK_FMT_SECURE:
+	case XAGA_FMT_MOD_VENDOR | MTK_FMT_PREMULTIPLIED | MTK_FMT_SECURE:
+		return true;
+	default:
+		break;
+	}
+
+	if (plane->type == DRM_PLANE_TYPE_CURSOR)
+		return false;
+
+	switch (format) {
+	case DRM_FORMAT_XRGB8888:
+	case DRM_FORMAT_ARGB8888:
+	case DRM_FORMAT_XBGR8888:
+	case DRM_FORMAT_ABGR8888:
+	case DRM_FORMAT_BGRX8888:
+	case DRM_FORMAT_RGBX8888:
+	case DRM_FORMAT_BGRA8888:
+	case DRM_FORMAT_RGBA8888:
+		break;
+	default:
+		return false;
+	}
+
+	return modifier == MTK_AFBC_32X8_SPLIT_YTR;
+}
 
 #if !IS_ENABLED(CONFIG_DRM_MEDIATEK_AUTO_YCT)
 unsigned int to_crtc_plane_index(unsigned int plane_index)
@@ -388,6 +447,7 @@ static const struct drm_plane_funcs mtk_plane_funcs = {
 	.atomic_destroy_state = mtk_drm_plane_destroy_state,
 	.atomic_set_property = mtk_plane_atomic_set_property,
 	.atomic_get_property = mtk_plane_atomic_get_property,
+	.format_mod_supported = mtk_plane_format_mod_supported,
 };
 
 static int mtk_plane_atomic_check(struct drm_plane *plane,
@@ -530,6 +590,7 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	struct total_tile_overhead_v to_v_info;
 	bool use_frame_submit;
 	dma_addr_t use_lk_addr = 0;
+	bool afbc;
 
 	if (!crtc)
 		return;
@@ -544,6 +605,8 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 
 	if ((!fb) || (mtk_crtc->ddp_mode == DDP_NO_USE))
 		return;
+
+	afbc = drm_is_afbc(fb->modifier);
 
 	if (priv && crtc_index < MAX_CRTC && priv->usage[crtc_index] == DISP_OPENING) {
 		DDPINFO("%s: skip in opening\n", __func__);
@@ -682,7 +745,11 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		mtk_plane_state->pending.enable = plane_visible;
 		mtk_plane_state->pending.pitch = fb->pitches[0];
 		mtk_plane_state->pending.format = fb->format->format;
-		mtk_plane_state->pending.modifier = fb->modifier;
+		/*
+		 * AFBC modifiers share low bits with the vendor MTK_FMT_* flags.
+		 * OVL must not interpret AFBC as PREMULTIPLIED or SECURE.
+		 */
+		mtk_plane_state->pending.modifier = afbc ? MTK_FMT_AFBC : fb->modifier;
 
 		if (unlikely(use_lk_addr))
 			mtk_plane_state->pending.addr = use_lk_addr;
@@ -794,6 +861,15 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 		mtk_plane_state->pending.is_sec = false;
 	for (i = 0; i < PLANE_PROP_MAX; i++)
 		mtk_plane_state->pending.prop_val[i] = mtk_plane_state->prop_val[i];
+
+	/*
+	 * Standard AFBC is signalled through fb->modifier, while downstream OVL
+	 * consumes the vendor COMPRESS/VPITCH properties.
+	 */
+	if (afbc) {
+		mtk_plane_state->pending.prop_val[PLANE_PROP_COMPRESS] = 1;
+		mtk_plane_state->pending.prop_val[PLANE_PROP_VPITCH] = fb->height;
+	}
 
 	wmb(); /* Make sure the above parameters are set before update */
 	mtk_plane_state->pending.dirty = true;
@@ -960,8 +1036,7 @@ int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *plane,
 	const u64 *modifiers = NULL;
 	int err;
 
-	if (of_machine_is_compatible("mediatek,MT6895") &&
-	    of_property_read_bool(of_root, "xaga,dt-ver"))
+	if (xaga_private_modifiers_enabled())
 		modifiers = xaga_format_modifiers;
 
 	err = drm_universal_plane_init(dev, &plane->base, possible_crtcs,

@@ -643,6 +643,7 @@ struct anon_vma *folio_lock_anon_vma_read(const struct folio *folio,
 	struct anon_vma *anon_vma = NULL;
 	struct anon_vma *root_anon_vma;
 	unsigned long anon_mapping;
+	bool success = false;
 
 	VM_WARN_ON_FOLIO(!folio_test_locked(folio), folio);
 
@@ -665,6 +666,12 @@ struct anon_vma *folio_lock_anon_vma_read(const struct folio *folio,
 			up_read(&root_anon_vma->rwsem);
 			anon_vma = NULL;
 		}
+		goto out;
+	}
+
+	trace_android_vh_do_page_trylock(folio, NULL, NULL, &success);
+	if (success) {
+		anon_vma = NULL;
 		goto out;
 	}
 
@@ -3094,12 +3101,23 @@ static void __rmap_walk_file(struct folio *folio, struct address_space *mapping,
 {
 	pgoff_t pgoff_end = pgoff_start + nr_pages - 1;
 	struct vm_area_struct *vma;
+	bool got_lock = false, success = false;
 
 	VM_WARN_ON_FOLIO(folio && mapping != folio_mapping(folio), folio);
 	VM_WARN_ON_FOLIO(folio && pgoff_start != folio_pgoff(folio), folio);
 	VM_WARN_ON_FOLIO(folio && nr_pages != folio_nr_pages(folio), folio);
 
 	if (!locked) {
+		if (folio)
+			trace_android_vh_do_page_trylock(folio,
+					&mapping->i_mmap_rwsem, &got_lock,
+					&success);
+		if (success) {
+			if (!got_lock)
+				return;
+			goto lookup;
+		}
+
 		if (i_mmap_trylock_read(mapping))
 			goto lookup;
 

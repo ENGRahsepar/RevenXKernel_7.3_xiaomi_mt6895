@@ -34,7 +34,20 @@
 #include "drivers/gpu/drm/mediatek/mml/mtk-mml.h"
 #include "drivers/gpu/drm/mediatek/mml/mtk-mml-drm-adaptor.h"
 #include "drivers/gpu/drm/mediatek/mml/mtk-mml-driver.h"
+#include "xaga_hwc_abi.h"
 #include <linux/of_platform.h>
+
+static_assert(MML_MAX_OUTPUTS == XAGA_R54_MML_MAX_OUTPUTS);
+static_assert(MML_MAX_PLANES == XAGA_R54_MML_MAX_PLANES);
+static_assert(sizeof(struct mml_frame_info) == 360);
+static_assert(sizeof(struct mml_frame_buffer) == 264);
+static_assert(sizeof(struct mml_submit) == 720);
+static_assert(offsetof(struct mml_submit, info) == 8);
+static_assert(offsetof(struct mml_submit, buffer) == 368);
+static_assert(offsetof(struct mml_submit, layer) == 640);
+static_assert(offsetof(struct mml_submit, end) == 680);
+static_assert(offsetof(struct mml_submit, pq_param) == 696);
+static_assert(offsetof(struct mml_submit, update) == 716);
 
 static const struct drm_gem_object_funcs mtk_drm_gem_object_funcs = {
 	.free = mtk_drm_gem_free_object,
@@ -893,8 +906,184 @@ void print_mml_submit(struct mml_submit *args)
 	DDPMSG("====  %s e ====\n", __func__);
 }
 
-int mtk_drm_ioctl_mml_gem_submit(struct drm_device *dev, void *data,
-			 struct drm_file *file_priv)
+static int xaga_r54_mml_mode_to_native(__s8 mode, __s8 *native_mode)
+{
+	switch (mode) {
+	case XAGA_R54_MML_MODE_NOT_SUPPORT:
+		*native_mode = MML_MODE_NOT_SUPPORT;
+		break;
+	case XAGA_R54_MML_MODE_UNKNOWN:
+		*native_mode = MML_MODE_UNKNOWN;
+		break;
+	case XAGA_R54_MML_MODE_DIRECT_LINK:
+		*native_mode = MML_MODE_DIRECT_LINK;
+		break;
+	case XAGA_R54_MML_MODE_RACING:
+		*native_mode = MML_MODE_RACING;
+		break;
+	case XAGA_R54_MML_MODE_MML_DECOUPLE:
+		*native_mode = MML_MODE_MML_DECOUPLE;
+		break;
+	case XAGA_R54_MML_MODE_MDP_DECOUPLE:
+		/* Native MML_MODE_MML_DECOUPLE2 took the old numeric value. */
+		*native_mode = MML_MODE_MDP_DECOUPLE;
+		break;
+	case XAGA_R54_MML_MODE_DDP_ADDON:
+		*native_mode = MML_MODE_DDP_ADDON;
+		break;
+	case XAGA_R54_MML_MODE_SRAM_READ:
+		*native_mode = MML_MODE_SRAM_READ;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static void xaga_r54_mml_frame_data_to_native(
+	const struct xaga_r54_mml_frame_data *src, struct mml_frame_data *dst)
+{
+	unsigned int i;
+
+	memset(dst, 0, sizeof(*dst));
+	dst->width = src->width;
+	dst->height = src->height;
+	dst->y_stride = src->y_stride;
+	dst->uv_stride = src->uv_stride;
+	dst->vert_stride = src->vert_stride;
+	dst->format = src->format;
+	dst->modifier = src->modifier;
+	dst->profile = src->profile;
+	/* color stays unknown so the native legacy-profile path is used. */
+	for (i = 0; i < MML_MAX_PLANES; i++)
+		dst->plane_offset[i] = src->plane_offset[i];
+	dst->plane_cnt = src->plane_cnt;
+	dst->secure = src->secure;
+}
+
+static void xaga_r54_mml_rect_to_native(
+	const struct xaga_r54_mml_rect *src, struct mml_rect *dst)
+{
+	dst->left = src->left;
+	dst->top = src->top;
+	dst->width = src->width;
+	dst->height = src->height;
+}
+
+static void xaga_r54_mml_frame_dest_to_native(
+	const struct xaga_r54_mml_frame_dest *src, struct mml_frame_dest *dst)
+{
+	memset(dst, 0, sizeof(*dst));
+	xaga_r54_mml_frame_data_to_native(&src->data, &dst->data);
+	xaga_r54_mml_rect_to_native(&src->crop.r, &dst->crop.r);
+	dst->crop.x_sub_px = src->crop.x_sub_px;
+	dst->crop.y_sub_px = src->crop.y_sub_px;
+	dst->crop.w_sub_px = src->crop.w_sub_px;
+	dst->crop.h_sub_px = src->crop.h_sub_px;
+	xaga_r54_mml_rect_to_native(&src->compose, &dst->compose);
+	dst->rotate = src->rotate;
+	dst->flip = src->flip;
+	dst->pq_config.en = src->pq_config.en;
+	dst->pq_config.en_sharp = src->pq_config.en_sharp;
+	dst->pq_config.en_ur = src->pq_config.en_ur;
+	dst->pq_config.en_dc = src->pq_config.en_dc;
+	dst->pq_config.en_color = src->pq_config.en_color;
+	dst->pq_config.en_hdr = src->pq_config.en_hdr;
+	dst->pq_config.en_ccorr = src->pq_config.en_ccorr;
+	dst->pq_config.en_dre = src->pq_config.en_dre;
+	/* hfg_en had no consumer in R54. Do not guess a native replacement;
+	 * en_region_pq/en_fg and all other native-only bits remain disabled.
+	 */
+}
+
+static int xaga_r54_mml_frame_info_to_native(
+	const struct xaga_r54_mml_frame_info *src, struct mml_frame_info *dst)
+{
+	unsigned int i;
+	int ret;
+
+	memset(dst, 0, sizeof(*dst));
+	xaga_r54_mml_frame_data_to_native(&src->src, &dst->src);
+	/* R54 has no region-PQ segment map: info.seg_map stays empty. */
+	for (i = 0; i < MML_MAX_OUTPUTS; i++)
+		xaga_r54_mml_frame_dest_to_native(&src->dest[i], &dst->dest[i]);
+	dst->act_time = src->act_time;
+	dst->dest_cnt = src->dest_cnt;
+	ret = xaga_r54_mml_mode_to_native(src->mode, &dst->mode);
+	if (ret)
+		return ret;
+	dst->alpha = src->alpha;
+	/* layer_id was unused by the R54 MML driver. Native cfg_thread/dl_pos,
+	 * disp_done_event/ovlsys_id/mutex_src/pry_mode retain zero defaults.
+	 */
+	return 0;
+}
+
+static void xaga_r54_mml_buffer_to_native(
+	const struct xaga_r54_mml_buffer *src, struct mml_buffer *dst)
+{
+	unsigned int i;
+
+	memset(dst, 0, sizeof(*dst));
+	for (i = 0; i < MML_MAX_PLANES; i++) {
+		dst->fd[i] = src->fd[i];
+		dst->dmabuf[i] = src->dmabuf[i];
+		dst->size[i] = src->size[i];
+	}
+	dst->cnt = src->cnt;
+	dst->fence = src->fence;
+	dst->use_dma = src->use_dma;
+	dst->flush = src->flush;
+	dst->invalid = src->invalid;
+}
+
+static void xaga_r54_mml_frame_buffer_to_native(
+	const struct xaga_r54_mml_frame_buffer *src,
+	struct mml_frame_buffer *dst)
+{
+	unsigned int i;
+
+	memset(dst, 0, sizeof(*dst));
+	xaga_r54_mml_buffer_to_native(&src->src, &dst->src);
+	/* No segment-map buffer exists in the legacy request. */
+	for (i = 0; i < MML_MAX_OUTPUTS; i++)
+		xaga_r54_mml_buffer_to_native(&src->dest[i], &dst->dest[i]);
+	dst->dest_cnt = src->dest_cnt;
+}
+
+static void xaga_r54_mml_pq_param_to_native(
+	const struct xaga_r54_mml_pq_param *src, struct mml_pq_param *dst)
+{
+	memset(dst, 0, sizeof(*dst));
+	dst->enable = src->enable;
+	dst->time_stamp = src->time_stamp;
+	dst->scenario = src->scenario;
+	dst->layer_id = src->layer_id;
+	dst->disp_id = src->disp_id;
+	dst->src_gamut = src->src_gamut;
+	dst->dst_gamut = src->dst_gamut;
+	dst->src_hdr_video_mode = src->src_hdr_video_mode;
+	dst->metadata_mem_id = src->metadata_mem_id;
+	dst->video_param.video_id = src->video_param.video_id;
+	dst->video_param.time_stamp = src->video_param.time_stamp;
+	dst->video_param.ishdr2sdr = src->video_param.ishdr2sdr;
+	dst->video_param.param_table = src->video_param.param_table;
+	dst->video_param.xml_mode_id = src->video_param.xml_mode_id;
+	dst->video_param.buffer_fd = src->video_param.buffer_fd;
+	dst->video_param.qpsum = src->video_param.qpsum;
+	dst->user_info = src->user_info;
+	/* Film grain, rotate/ds_param, app/panel/SVP/bypass/brightness fields
+	 * are native-only and remain zero rather than reading past the 68-byte
+	 * legacy PQ object.
+	 */
+}
+
+/* submit_user is a kernel-copied top-level request. nested_user specifies
+ * whether its job and pq_param pointers still refer to userspace objects.
+ */
+static int mtk_drm_mml_gem_submit(struct drm_device *dev, void *data,
+				  struct drm_file *file_priv, bool nested_user)
 {
 	int ret = 0;
 	int i = 0;
@@ -938,7 +1127,14 @@ int mtk_drm_ioctl_mml_gem_submit(struct drm_device *dev, void *data,
 	}
 
 	if (submit_user->job) {
-		ret = copy_from_user(submit_kernel->job, submit_user->job, sizeof(struct mml_job));
+		if (nested_user) {
+			ret = copy_from_user(submit_kernel->job, submit_user->job,
+					     sizeof(struct mml_job));
+		} else {
+			memcpy(submit_kernel->job, submit_user->job,
+			       sizeof(struct mml_job));
+			ret = 0;
+		}
 		if (ret) {
 			DDPMSG("[%s][%d][%d] copy_from_user fail\n", __func__, __LINE__, ret);
 			goto err_handle_create;
@@ -960,8 +1156,15 @@ int mtk_drm_ioctl_mml_gem_submit(struct drm_device *dev, void *data,
 				goto err_handle_create;
 			}
 
-			ret = copy_from_user(submit_kernel->pq_param[i], submit_user->pq_param[i],
-				sizeof(struct mml_pq_param));
+			if (nested_user) {
+				ret = copy_from_user(submit_kernel->pq_param[i],
+						     submit_user->pq_param[i],
+						     sizeof(struct mml_pq_param));
+			} else {
+				memcpy(submit_kernel->pq_param[i], submit_user->pq_param[i],
+				       sizeof(struct mml_pq_param));
+				ret = 0;
+			}
 			if (ret) {
 				DDPMSG("[%s][%d][%d] copy_from_user fail\n",
 				__func__, __LINE__, ret);
@@ -1039,9 +1242,16 @@ int mtk_drm_ioctl_mml_gem_submit(struct drm_device *dev, void *data,
 	}
 
 	if (submit_user->job) {
-		ret = copy_to_user(submit_user->job, submit_kernel->job, sizeof(struct mml_job));
-		if (ret)
-			DDPMSG("[%s][%d][%d] copy_to_user fail\n", __func__, __LINE__, ret);
+		if (nested_user) {
+			ret = copy_to_user(submit_user->job, submit_kernel->job,
+					   sizeof(struct mml_job));
+			if (ret)
+				DDPMSG("[%s][%d][%d] copy_to_user fail\n",
+				       __func__, __LINE__, ret);
+		} else {
+			memcpy(submit_user->job, submit_kernel->job,
+			       sizeof(struct mml_job));
+		}
 	}
 
 	mml_drm_put_context(mml_ctx);	/* ref cnt dec */
@@ -1060,6 +1270,74 @@ err_handle_create:
 
 	DDPINFO("%s:%d -\n", __func__, __LINE__);
 
+	return ret;
+}
+
+int mtk_drm_ioctl_mml_gem_submit(struct drm_device *dev, void *data,
+				 struct drm_file *file_priv)
+{
+	return mtk_drm_mml_gem_submit(dev, data, file_priv, true);
+}
+
+int xaga_r54_mml_gem_submit_ioctl(struct drm_device *dev, void *data,
+				  struct drm_file *file_priv)
+{
+	struct xaga_r54_mml_submit *legacy = data;
+	struct xaga_r54_mml_job legacy_job = {};
+	struct mml_pq_param native_pq[MML_MAX_OUTPUTS] = {};
+	struct mml_submit native = {};
+	struct mml_job native_job = {};
+	unsigned int i;
+	int ret;
+
+	if (!legacy)
+		return -EFAULT;
+
+	ret = xaga_r54_mml_frame_info_to_native(&legacy->info, &native.info);
+	if (ret)
+		return ret;
+	xaga_r54_mml_frame_buffer_to_native(&legacy->buffer, &native.buffer);
+	native.layer.width = legacy->layer_width;
+	native.layer.height = legacy->layer_height;
+	/* max_size and dl_out had no R54 equivalents. Zero skips the native
+	 * max_size override and selects its dl_out fallback; disp_id zero is
+	 * the primary display.
+	 */
+	native.end.sec = legacy->end.sec;
+	native.end.nsec = legacy->end.nsec;
+	native.update = legacy->update;
+
+	if (legacy->job) {
+		if (copy_from_user(&legacy_job, (void __user *)legacy->job,
+				   sizeof(legacy_job)))
+			return -EFAULT;
+		native_job.jobid = legacy_job.jobid;
+		native_job.fence = legacy_job.fence;
+		native.job = &native_job;
+	}
+
+	for (i = 0; i < MML_MAX_OUTPUTS; i++) {
+		struct xaga_r54_mml_pq_param legacy_pq;
+
+		if (!legacy->pq_param[i])
+			continue;
+		if (copy_from_user(&legacy_pq,
+				   (void __user *)legacy->pq_param[i],
+				   sizeof(legacy_pq)))
+			return -EFAULT;
+		xaga_r54_mml_pq_param_to_native(&legacy_pq, &native_pq[i]);
+		native.pq_param[i] = &native_pq[i];
+	}
+
+	ret = mtk_drm_mml_gem_submit(dev, &native, file_priv, false);
+
+	if (legacy->job) {
+		legacy_job.jobid = native_job.jobid;
+		legacy_job.fence = native_job.fence;
+		if (copy_to_user((void __user *)legacy->job, &legacy_job,
+				 sizeof(legacy_job)))
+			return -EFAULT;
+	}
 	return ret;
 }
 

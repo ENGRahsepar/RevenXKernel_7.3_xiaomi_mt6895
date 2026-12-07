@@ -876,9 +876,17 @@ static enum folio_references folio_check_references(struct folio *folio,
 {
 	int referenced_ptes, referenced_folio;
 	vma_flags_t vma_flags;
+	bool trylock_fail = false;
 
+	trace_android_vh_page_trylock_set(folio);
 	referenced_ptes = folio_referenced(folio, 1, sc->target_mem_cgroup,
 					   &vma_flags);
+	trace_android_vh_page_trylock_get_result(folio, &trylock_fail);
+	if (trylock_fail) {
+		/* Match R54's TestClearPageReferenced on the deferred path. */
+		folio_test_clear_referenced(folio);
+		return FOLIOREF_KEEP;
+	}
 
 	/*
 	 * The supposedly reclaimable folio was found to be in a VM_LOCKED vma.
@@ -1072,6 +1080,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
 	unsigned int nr_reclaimed = 0, nr_demoted = 0;
 	unsigned int pgactivate = 0;
 	bool do_demote_pass;
+	bool folio_trylock_result = false;
 	struct swap_io_ctx ctx = {};
 
 	folio_batch_init(&free_folios);
@@ -1352,6 +1361,8 @@ retry:
 			if (folio_test_large(folio))
 				flags |= TTU_SYNC;
 
+			if (!ignore_references)
+				trace_android_vh_page_trylock_set(folio);
 			try_to_unmap(folio, flags);
 			if (folio_mapped(folio)) {
 				stat->nr_unmap_fail += nr_pages;
@@ -1478,6 +1489,7 @@ retry:
 					 * increment nr_reclaimed here (and
 					 * leave it off the LRU).
 					 */
+					trace_android_vh_page_trylock_clear(folio);
 					nr_reclaimed += nr_pages;
 					continue;
 				}
@@ -1510,6 +1522,7 @@ free_it:
 		 */
 		nr_reclaimed += nr_pages;
 
+		trace_android_vh_page_trylock_clear(folio);
 		folio_unqueue_deferred_split(folio);
 		if (folio_batch_add(&free_folios, folio) == 0) {
 			mem_cgroup_uncharge_folios(&free_folios);
@@ -1540,6 +1553,9 @@ activate_locked:
 			count_memcg_folio_events(folio, PGACTIVATE, nr_pages);
 		}
 keep_locked:
+		/* Clear R54 trylock metadata before the folio is requeued. */
+		trace_android_vh_page_trylock_get_result(folio,
+							 &folio_trylock_result);
 		folio_unlock(folio);
 keep:
 		list_add(&folio->lru, &ret_folios);
@@ -2033,6 +2049,7 @@ static unsigned long shrink_inactive_list(unsigned long nr_to_scan,
 	nr_reclaimed = shrink_folio_list(&folio_list, pgdat, sc, &stat, false,
 					 lruvec_memcg(lruvec));
 
+	trace_android_vh_handle_failed_page_trylock(&folio_list);
 	move_folios_to_lru(&folio_list);
 
 	mod_lruvec_state(lruvec, PGDEMOTE_KSWAPD + reclaimer_offset(sc),
@@ -2117,6 +2134,7 @@ static void shrink_active_list(unsigned long nr_to_scan,
 			}
 		}
 
+		trace_android_vh_page_trylock_set(folio);
 		/* Referenced or rmap lock contention: rotate */
 		if (folio_referenced(folio, 0, sc->target_mem_cgroup,
 				     &vma_flags) != 0) {
@@ -2130,11 +2148,13 @@ static void shrink_active_list(unsigned long nr_to_scan,
 			 * so we ignore them here.
 			 */
 			if (is_exec_file_folio(folio, &vma_flags)) {
+				trace_android_vh_page_trylock_clear(folio);
 				nr_rotated += folio_nr_pages(folio);
 				list_add(&folio->lru, &l_active);
 				continue;
 			}
 		}
+		trace_android_vh_page_trylock_clear(folio);
 
 		folio_clear_active(folio);	/* we are de-activating */
 		folio_set_workingset(folio);
@@ -2214,6 +2234,7 @@ unsigned long reclaim_pages(struct list_head *folio_list)
 
 	return nr_reclaimed;
 }
+EXPORT_SYMBOL_GPL(reclaim_pages);
 
 static unsigned long shrink_list(enum lru_list lru, unsigned long nr_to_scan,
 				 struct lruvec *lruvec, struct scan_control *sc)

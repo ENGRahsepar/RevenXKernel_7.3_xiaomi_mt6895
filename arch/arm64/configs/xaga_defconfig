@@ -10245,3 +10245,7 @@ CONFIG_MI_MINET=m
 CONFIG_MI_MIWILL=m
 CONFIG_MI_MEMORY_MONITOR=m
 CONFIG_MI_THERMAL_INTERFACE=m
+
+# R54 asynchronous reclaim modules; no built-in reclaim behavior is enabled.
+CONFIG_KSHRINK_SLABD=m
+CONFIG_KSHRINK_LRUVECD=m

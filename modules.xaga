@@ -8,7 +8,9 @@ apusys.ko
 archcounter_timesync.ko
 arm_smmu_v3.ko
 arm_dsu_pmu.ko
+asix.ko
 audio_ipi.ko
+ax88179_178a.ko
 backlight_cooling.ko
 blocktag.ko
 board_temp.ko
@@ -20,7 +22,6 @@ cache-parity.ko
 cam_qos.ko
 camera_af_media.ko
 camera_dip_isp6s.ko
-camera_dpe_isp60.ko
 camera_dpe_isp70.ko
 camera_eeprom.ko
 camera_fdvt_isp51.ko
@@ -164,6 +165,7 @@ mtk-cqdma.ko
 mtk-dvfsrc-devfreq.ko
 mtk-dvfsrc-helper.ko
 mtk-dvfsrc-regulator.ko
+mtk-dvfsrc-start.ko
 mtk-dvfsrc.ko
 mtk-emi.ko
 mtk-icc-core.ko
@@ -352,6 +354,7 @@ zram.ko
 zsmalloc.ko
 mtk_u_ether.ko
 mtk_usb_f_rndis.ko
+usbnet.ko
 ln8000_charger.ko
 sc8561.ko
 rt6160-regulator.ko
@@ -362,6 +365,7 @@ millet.ko
 mi_memory_info.ko
 sla.ko
 minet.ko
+mii.ko
 miwill.ko
 miwill_mode_redudancy.ko
 mi_memory_monitor.ko
@@ -369,3 +373,5 @@ mi_thermal_interface.ko
 mtk-ssc.ko
 emi-slb.ko
 mtk-vmm-spm.ko
+kshrink_slabd.ko
+kshrink_lruvecd.ko

@@ -43,7 +43,7 @@ JOBS=8 ./build.sh all
 JOBS=8 ./build.sh validate
 ```
 
-The builder uses AOSP Clang and isolated `kernel-build-tools` libelf headers/libraries. The existing xaga AnyKernel3 layout is retained, including `Image.zst`, dependency-ordered module archives, the xaga DTB, the stock Infinity DTBO, and the matching native firmware profile. Current 7.3 artifact counts and `validate-009` results are recorded below; they are local validation evidence, not a device-boot claim.
+The builder uses AOSP Clang and isolated `kernel-build-tools` libelf headers/libraries. The existing xaga AnyKernel3 layout is retained, including `Image.zst`, dependency-ordered module archives, the xaga DTB, the stock Infinity DTBO, and the matching native firmware profile. Current 7.3 artifact counts and `validate-011` results are recorded below; they are local validation evidence, not a device-boot claim.
 
 No package is flashed and no release is published automatically.
 
@@ -52,14 +52,15 @@ No package is flashed and no release is published automatically.
 Established for 7.3 through 2026-12-06:
 
 - `xaga_defconfig` is regenerated before source build targets; MGLRU, VNL serial-debug options, duplicate in-tree clock/pinctrl providers, and Arm `MALI_DEVFREQ` are disabled.
-- `kernel-028.log` compiled `7.3.0-RevenX` and 163 in-tree modules with `JOBS=8`; in-tree modpost completed without unresolved symbols.
-- `vendor-modules-060.log` completed external modpost and staged 371 unique source-selected modules with matched in-tree/external symbol data.
+- `kernel-030.log` compiled `7.3.0-RevenX` and 165 in-tree modules with `JOBS=8`; in-tree modpost completed without unresolved symbols.
+- `vendor-modules-068.log` completed external modpost and staged 377 unique source-selected modules with matched in-tree/external symbol data.
 - The R54 MMC/CQHCI, platform, display-seed, heap, SLBC, RPMB/MASP, EMI/CQDMA, and power-domain restorations passed their focused artifact, export, dependency, and uniqueness checks. The heap and SLBC splits do not use stubs, aliases, duplicate exports, or duplicate platform providers.
 - `dtbs-006.log` generated the 403,910-byte `xaga.dtb` with all 25 R54 unused-power-domain nodes. Its SHA-256 is `ecff4971dd5e0bd825c757f6590ff81541113e239ae8b8b584c8ef1893760d10`; DTS warning classes and counts are unchanged from `dtbs-005.log` and remain visible for review.
-- `validate-009.log` created `RevenX-7.3.0-VNL-AnyKernel3.zip` and passed normal and recovery symbol/order checks with 362 and 356 modules respectively, each with zero errors. Stock-normal coverage passed for all 174 stock entries, including the 14 audited normal-first-stage supplements.
-- The ZIP passes integrity testing and the local Infinity boot/vendor_boot/vendor_dlkm rehearsal. The package contains 215 vendor_boot and 156 vendor_dlkm module files with no physical overlap. DTB, kernel, and native firmware payloads were verified without writing device images or partitions.
+- `validate-011.log` created `RevenX-7.3.0-VNL-AnyKernel3.zip` and passed normal and recovery symbol/order checks with 368 and 362 modules respectively, each with zero errors. Stock-normal coverage passed for all 174 stock entries, including the 14 audited normal-first-stage supplements.
+- The ZIP passes integrity testing and the local Infinity boot/vendor_boot/vendor_dlkm rehearsal. The package contains 215 vendor_boot and 162 vendor_dlkm module files with no physical overlap. DTB, kernel, and native firmware payloads were verified without writing device images or partitions.
 - A separate `out-clean-validate010` build reproduced every gate from a fresh output directory. Its module-clean rule now skips `make clean` until an external Kbuild/Makefile exists; `KBUILD_MODPOST_WARN=1` was used only to create the initial cross-symbol metadata, and all final clean-build/modpost/package steps ran without it.
-- Clean-output candidate ZIP SHA-256: `810d0257fb58bbb896bb99bf0d16a48939f3720d32a697e603c524f4b7b7f468`.
+- Final `validate-011` candidate ZIP SHA-256: `52d47504245191e624cb22ee49db51d2dfebf028e43d5dc8735891ec85c02cd0`.
+- Final integration also restores standard 32x8 split/YTR AFBC, field-wise legacy MML/CHIST translation, real USB-Ethernet/DVFSRC-start and kshrink providers, and a single stock ISP70 DPE owner. The AFBC scope and RGB888/BGR888 guard are unchanged, MML does not use prefix copies or fake PQ handlers, and the SSPM softdep is ASCII-only.
 
 These are build, dependency, package, and local-image results only. No 7.3 device has been flashed or booted. They do not establish display/GPU operation, normal non-stagger direct-coupled camera behavior, RPMB I/O, CQDMA binding, or any other hardware compatibility. The restored CQDMA module retains R54's `mediatek,mt6765-cqdma` match, which does not bind the xaga `mediatek,cqdma` node; no unproven match-table change is hidden by the package checks.
 
@@ -69,7 +70,7 @@ Still required:
 - Runtime heap allocation/IOMMU, SLBC SCMI/SRAM, RPMB/TEE health, power-domain cleanup, suspend/resume, and normal-versus-recovery probe checks. Do not use destructive RPMB writes or fault injection as validation shortcuts.
 - Separate rooted-variant integration and validation only after VNL is stable.
 
-**Do not treat a successful build or rehearsal as proof of AOSP boot compatibility.** Nothing should be flashed without explicit user confirmation and a verified rollback path.
+**Do not treat a successful build or rehearsal as proof of AOSP boot compatibility.** Strict locked/verified AVB boot is unsupported; installation requires an unlocked/verification-relaxed configuration. Nothing should be flashed without explicit user confirmation, verification of that state, and a verified rollback path.
 
 ## Credits and attribution
 

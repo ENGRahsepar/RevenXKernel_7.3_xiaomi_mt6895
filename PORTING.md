@@ -2,7 +2,7 @@
 
 ## Status
 
-This branch is a **work in progress**. The exact Android 6.12.119-to-7.3.0 upstream delta has been applied to the stable RevenX 6.12.119 tree with a three-way merge. All 24 merge conflicts are resolved. `kernel-028.log` built the 7.3 kernel and 163 in-tree modules with `JOBS=8`; `vendor-modules-060.log` staged 371 unique modules, and `validate-009.log` passed package, normal/recovery symbol, stock-coverage, and no-flash rehearsal checks. Device boot and hardware validation remain separate open gates. No 7.3 boot or release claim is made.
+This branch is a **work in progress**. The exact Android 6.12.119-to-7.3.0 upstream delta has been applied to the stable RevenX 6.12.119 tree with a three-way merge. All 24 merge conflicts are resolved. `kernel-030.log` built the 7.3 kernel and 165 in-tree modules with `JOBS=8`; `vendor-modules-068.log` staged 377 unique modules, and `validate-011.log` passed package, normal/recovery symbol, stock-coverage, and no-flash rehearsal checks. Device boot and hardware validation remain separate open gates. No 7.3 boot or release claim is made.
 
 The original 5.10.274 R54 branch and the published RevenX 6.12 branch remain unchanged. The source-merge checkpoint is `b590f4f34a8a`; the initial successful kernel build is based on `22a0ed0a21ed`, followed by the Kconfig warning cleanup `38fdad2d3661`.
 
@@ -36,7 +36,9 @@ Do not debug Android/zygote failures by changing unrelated userspace or security
 - [x] Complete cfg80211 `wireless_dev`, `radio_idx`, ROC `rx_addr`, radar link ID, and caller-owned 64-bit control-port cookie migration.
 - [x] Validate the effective DTB, all module aliases/dependencies, stock-normal coverage, and actual package contents before any device test.
 
-Current validation completed the matched kernel/external symbol bootstrap and all source-selected outputs. `kernel-028.log` and `vendor-modules-060.log` have no unresolved-symbol or missing-namespace failures. Focused audits cover the five display seeds, four MMC/CQHCI modules, 14 platform modules, the four-module SLBC split, the `system_heap`/`mtk_mm_heap` shared-engine split, RPMB/MASP, and the three power/EMI outputs. `dtbs-006.log` retains identical warning classes/counts while adding all 25 R54 power-domain contracts. `validate-009.log` passes 362 normal and 356 recovery symbol checks with zero errors, verifies all 174 stock-normal entries, and completes the no-flash Infinity rehearsal. The independent `out-clean-validate010` run repeated all gates from a fresh output directory after guarding the initial module clean against a missing Kbuild/Makefile; warning suppression was limited to the initial symbol bootstrap and excluded from every final output. These results supersede the earlier incomplete `kernel-009`/`vendor-modules-085` state; runtime validation has not started.
+Current validation completed the matched kernel/external symbol bootstrap and all source-selected outputs. `kernel-030.log` and `vendor-modules-068.log` have no unresolved-symbol or missing-namespace failures. Focused audits cover the five display seeds, four MMC/CQHCI modules, 14 platform modules, the four-module SLBC split, the `system_heap`/`mtk_mm_heap` shared-engine split, RPMB/MASP, and the three power/EMI outputs. `dtbs-006.log` retains identical warning classes/counts while adding all 25 R54 power-domain contracts. `validate-011.log` passes 368 normal and 362 recovery symbol checks with zero errors, verifies all 174 stock-normal entries, and completes the no-flash Infinity rehearsal. The independent `out-clean-validate010` run repeated all gates from a fresh output directory after guarding the initial module clean against a missing Kbuild/Makefile; warning suppression was limited to the initial symbol bootstrap and excluded from every final output. These results supersede the earlier incomplete `kernel-009`/`vendor-modules-085` state; runtime validation has not started.
+
+Final integration adds only the standard 32x8 split/YTR AFBC layout, field-wise legacy MML/CHIST translation, real kshrink/USB-net/DVFSRC providers, and the stock ISP70 DPE owner. Legacy MML mode 4 maps by value to native mode 5, and CHIST_CAPS is repacked without exposing LCM dimensions as channel data. These are source/build/ABI checks, not evidence of successful rendering, MML composition, DPE probing, or kshrink reclaim under pressure.
 
 The build worktree is `/home/akali/Documents/RevenX-android18-7.3`. Linux 7.3 Kbuild rejects paths containing spaces, so the original `Default Project` worktree path could not be used. The original 5.10 source remains in place and clean.
 
@@ -56,8 +58,8 @@ Conflict policy: retain RevenX/xaga changes where they are still required, prefe
 
 - [x] Run the builder input check with the verified native firmware profile.
 - [x] Generate a fresh xaga configuration and explicitly disable MGLRU after new Android defaults are applied.
-- [x] Build the kernel with `JOBS=8`; `kernel-028.log` produced `7.3.0-RevenX`, `Image.gz`, `Module.symvers`, and 163 in-tree modules.
-- [x] Build all source-selected vendor modules and the xaga DTB; `vendor-modules-060.log` staged 371 unique modules and `dtbs-006.log` generated the 403,910-byte DTB.
+- [x] Build the kernel with `JOBS=8`; `kernel-030.log` produced `7.3.0-RevenX`, `Image.gz`, `Module.symvers`, and 165 in-tree modules.
+- [x] Build all source-selected vendor modules and the xaga DTB; `vendor-modules-068.log` staged 377 unique modules and `dtbs-006.log` generated the 403,910-byte DTB.
 - [x] Restore required build fixes for out-of-tree `O=` module builds, including `$(src)` path handling and non-recursive DTB rules.
 - [x] Audit the active vendor `tinysys-scmi` and `mtk-mbox-mailbox` Kbuild modules without duplicate in-tree modules or stubs. Private SCMI headers, provider-error propagation, remove cleanup, and OF aliases/module unregister support are retained.
 
